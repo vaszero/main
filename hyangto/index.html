@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>향토음식연구회 AI 꿀팁 15가지 · 실습 페이지</title>
+<style>
+  :root{--blue:#2f5baf;--green:#10a37f;--bg:#eef2f9;--ink:#222;--sub:#4d4d4d;--ok:#1e8e3e;--c:var(--blue)}
+  body.gpt{--c:var(--green)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);font-size:20px;line-height:1.6}
+  header{background:var(--c);color:#fff;padding:20px 16px 16px;text-align:center}
+  header h1{margin:0;font-size:26px}
+  header p{margin:6px 0 0;font-size:17px;opacity:.9}
+  .tools{position:sticky;top:0;z-index:6;display:flex;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .tools button{flex:1;border:0;background:#fff;padding:16px 6px;font-size:22px;font-weight:800;color:#888;border-bottom:5px solid transparent;cursor:pointer}
+  .tools button.on{color:var(--c);border-bottom-color:var(--c)}
+  nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#fff;border-top:1px solid #eee}
+  nav a{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:var(--bg);color:var(--c);font-weight:700;text-decoration:none;font-size:17px}
+  main{max-width:860px;margin:0 auto;padding:16px}
+  h2{color:var(--c);font-size:25px;margin:30px 4px 12px;scroll-margin-top:130px}
+  .card{background:#fff;border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .tag{display:inline-block;background:var(--c);color:#fff;border-radius:8px;padding:2px 10px;font-size:16px;font-weight:700}
+  .tag.demo{background:#8a8a8a}
+  .card h3{margin:8px 0 6px;font-size:23px}
+  .how{color:var(--sub);font-size:18px;margin:0 0 10px}
+  .prompt{background:#f5f7fc;border:2px solid #d5def0;border-radius:12px;padding:14px;font-size:21px;white-space:pre-wrap;word-break:keep-all;margin-top:12px}
+  button.copy{display:block;width:100%;margin-top:10px;padding:16px;border:0;border-radius:12px;background:var(--c);color:#fff;font-size:22px;font-weight:700;cursor:pointer}
+  button.copy.done{background:var(--ok)}
+  .note{font-size:17px;color:var(--sub);margin-top:8px}
+  .warn{background:#fff6e5;border-radius:12px;padding:12px 14px;font-size:18px;margin-top:10px}
+  footer{text-align:center;color:var(--sub);font-size:16px;padding:30px 10px 50px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ChatGPT · 제미나이 AI 꿀팁 15가지</h1>
+  <p>향토음식연구회 AI 체험 특강 · 2026. 12. 1.(화) · 강사 정경</p>
+</header>
+<nav>
+  <a href="#p1">1부 ChatGPT</a><a href="#p2">2부 제미나이</a>
+</nav>
+<main id="main"></main>
+<footer>강사 정경 · 010-9727-6345<br>바스제로 컨설팅 · 한국AI평생교육협회<br><small>메뉴 이름은 앱 버전에 따라 조금 다를 수 있습니다.</small></footer>
+<script>
+// how: 안내, p: 복사할 문장들, say: 말로 할 문장, warn: 주의, note: 덧붙임, demo: 강사 화면 시연
+const SECTIONS = [
+ ['p1','1부 · ChatGPT로 해 보기','chatgpt.com (휴대폰은 ChatGPT 앱)에 로그인 → [복사하기] → 입력창에 붙여넣기 → 보내기',[
+  {tag:'꿀팁 1',t:'대충 묻기 vs 자세히 묻기',how:'먼저 짧게 물어보고, 그다음 자세히 물어서 두 답을 비교합니다.',
+   p:['팥죽 만드는 법 알려 줘','나는 향토음식연구회 회원이야. 12월 모임에서 회원 20명이 먹을 동지 팥죽을 만들려고 해. 재료와 순서를 알려 줘. 설탕은 적게, 새알심도 넣어 줘. 큰 글씨 표로 정리해 줘.'],
+   note:'상황 · 할 일 · 조건 · 결과 형식, 4가지가 들어 있어요.'},
+  {tag:'꿀팁 2',t:'고쳐 묻기',how:'답이 마음에 안 들면 새로 묻지 말고 같은 채팅에서 이어서 고쳐 달라고 합니다.',
+   p:['방금 답을 5줄로 짧게 줄여 줘.','재료만 뽑아서 장보기 목록으로 바꿔 줘. 가게별로 나눠 줘.','어르신도 알아듣기 쉬운 말로 바꿔 줘.']},
+  {tag:'꿀팁 3',t:'AI 답 확인하기',how:'AI는 그럴듯하게 틀릴 때가 있어요. 확실한 것과 추측을 나눠 달라고 합니다.',
+   p:['강원도 감자옹심이의 유래를 알려 줘. 확실한 내용과 추측인 내용을 나눠서 쓰고, 참고한 출처 링크도 붙여 줘.'],
+   note:'출처 링크는 직접 눌러서 정말 그 내용이 있는지 확인해 보세요.'},
+  {tag:'꿀팁 4',t:'나에 대한 정보 저장',how:'한 번 알려 주면 다음부터 내 상황에 맞춰 답합니다. [ ] 부분을 바꿔서 보내세요. 저장된 내용 보기: 프로필 → 설정 → 개인 맞춤 설정 → 메모리',
+   p:['앞으로 나에 대해 기억해 줘. 나는 [원주]에 사는 향토음식연구회 회원이고, 전통 음식과 [장 담그기]에 관심이 많아. 답은 쉬운 말로, 짧게, 표로 정리해 줘.'],
+   warn:'어떤 채팅에서도 넣지 않기: 주민등록번호 · 통장·카드번호 · 비밀번호 · 다른 사람 얼굴 사진과 전화번호. 기록을 남기기 싫으면 오른쪽 위 \'임시 채팅\'.'},
+  {tag:'꿀팁 5',t:'체험행사 이름 · 안내문',
+   p:['향토음식연구회가 12월에 \'전통 장 담그기 체험행사\'를 열어. 기억에 남는 행사 이름 5개를 추천해 주고, 그중 1번으로 회원들에게 보낼 문자 안내문을 써 줘. 날짜·장소·준비물·문의처는 [ ]로 비워 둬.'],
+   note:'마음에 드는 이름을 골라 "3번으로 다시 써 줘"처럼 고쳐 보세요.'},
+  {tag:'꿀팁 6',t:'말로 대화하기',how:'입력창 오른쪽 음성 버튼(물결 모양) → 마이크 \'허용\' → 아래 문장을 말로 하기. 끝낼 때는 X. PC에 마이크가 없으면 휴대폰 앱으로.',
+   say:'(말로) 너는 체험행사에 처음 온 손님이야. 내가 감자옹심이를 소개할 테니, 궁금한 걸 하나씩 물어봐 줘.'},
+  {tag:'꿀팁 7-1',t:'내 사진으로 증명사진 · 피규어',how:'＋ 버튼으로 내 셀카를 올린 뒤 둘 중 하나를 붙여넣기 (다른 사람 사진은 쓰지 않기)',
+   p:['이 사진 속 내 얼굴은 그대로 두고, 흰 배경에 단정한 옷차림의 증명사진으로 만들어 줘.','이 사진 속 나를 앞치마를 두른 요리 명인 피규어로 만들어 줘. 책상 위에 피규어가 서 있고, 옆에 피규어 상자도 함께 보이게.'],
+   note:'무료 계정은 하루에 만들 수 있는 그림 수가 적어요. 막히면 2부 제미나이에서 같은 문장으로.'},
+  {tag:'꿀팁 7-2',t:'우리 음식 그림',
+   p:['강원도 감자옹심이 한 그릇을 따뜻한 수채화 그림으로 그려 줘. 나무 식탁 위에 김이 모락모락 나게.'],
+   note:'[감자옹심이] 대신 내가 잘 만드는 음식 이름을 넣어 보세요.'},
+  {tag:'꿀팁 7-3',t:'행사 포스터',
+   p:['향토음식연구회 \'전통 장 담그기 체험행사\' 포스터를 만들어 줘. 장독과 메주가 있는 따뜻한 분위기로, 맨 위에 행사 이름을 크게 넣고 날짜·장소 자리는 비워 둬.'],
+   note:'글자가 틀리면 "포스터 속 글자만 바르게 고쳐 줘"라고 다시 묻기.'},
+  {tag:'꿀팁 8 · 시연',demo:1,t:'우리 음식 퀴즈 게임',
+   p:['향토음식 퀴즈 게임을 만들어 줘. 문제 5개, 보기 3개, 누르면 정답이 나오게. 화면에서 바로 풀 수 있게 만들어 줘.'],
+   note:'화면에 게임이 안 뜨면 "캔버스로 만들어 줘"라고 다시 묻기.'}]],
+ ['p2','2부 · 제미나이로 해 보기','gemini.google.com (휴대폰은 Gemini 앱)에 구글 아이디로 로그인 → [복사하기] → 입력창에 붙여넣기 → 보내기',[
+  {tag:'미리 주문',t:'응원가 먼저 맡겨 두기 (꿀팁 14)',how:'음악은 만드는 데 시간이 걸려서 2부 시작할 때 미리 넣어 둡니다. 도구 → 음악 만들기 → 붙여넣기',
+   p:['향토음식연구회 응원가를 만들어 줘. 신나는 트로트 풍으로, 가사에 \'손맛\', \'정성\', \'우리 음식\'이 들어가게.'],
+   note:'무료는 약 30초 길이. 안 만들어지면 설정에서 \'Gemini 앱 활동\'이 켜져 있는지 확인.'},
+  {tag:'꿀팁 9',t:'유튜브 요리 영상 요약',how:'유튜브에서 영상 주소를 복사해 [ ] 자리에 붙여넣기',
+   p:['이 유튜브 영상에서 재료와 만드는 순서만 큰 글씨 표로 정리해 줘. [영상 주소]']},
+  {tag:'꿀팁 10',t:'냉장고 사진으로 메뉴 받기',how:'＋ 버튼 → 카메라(또는 사진) → 냉장고 안을 찍어 올린 뒤 붙여넣기',
+   p:['이 사진 속 재료로 30분 안에 만들 수 있는 반찬 3가지를 추천해 줘. 사진에 없는 재료가 필요하면 따로 표시해 줘.']},
+  {tag:'꿀팁 11',t:'손글씨 레시피 → 표',how:'공책에 쓴 레시피를 찍어 올린 뒤 붙여넣기',
+   p:['이 손글씨 레시피를 재료·분량·만드는 순서로 나눠 표로 정리해 줘. 글씨가 확실하지 않은 곳은 [?]로 표시해 줘.']},
+  {tag:'꿀팁 12',t:'분량 바꾸기',
+   p:['이 레시피를 20인분으로 바꿔 줘. 숟가락 대신 g과 컵으로도 함께 적어 줘.']},
+  {tag:'꿀팁 13',t:'노트북LM 인포그래픽',how:'notebooklm.google 접속(구글 아이디 그대로) → 새 노트북 → 레시피 사진·파일 올리기 → 오른쪽 스튜디오 → 인포그래픽 → 요청란에 붙여넣기',
+   p:['어르신이 보기 쉽게 큰 글씨로, 재료와 만드는 순서를 그림으로 보여 줘.'],
+   note:'만드는 데 몇 분 걸려요. 그림 속 글자는 꼭 다시 확인하세요.'},
+  {tag:'꿀팁 14',t:'연구회 응원가 듣기',how:'2부 시작 때 맡겨 둔 응원가를 열어 들어 봅니다. 마음에 들면 저장하거나 공유하기.',
+   p:['방금 응원가를 더 느리고 정겨운 국악 풍으로 다시 만들어 줘.']},
+  {tag:'꿀팁 15',t:'Google Vids로 영상 만들기',how:'PC에서 vids.new 접속(구글 아이디 그대로, 무료) → AI 동영상 만들기 → 붙여넣기. 무료는 한 달에 몇 번만 됩니다. 휴대폰에서는 안 돼요.',
+   p:['김이 모락모락 나는 감자옹심이 한 그릇이 시골 부엌 나무 식탁에 놓여 있고, 할머니 손이 숟가락을 올려놓는 따뜻한 장면'],
+   note:'제미나이 앱 안의 동영상 만들기는 유료입니다. 무료로는 Google Vids나 노트북LM \'동영상 개요\'를 쓰세요.'},
+  {tag:'보너스 · 시연',demo:1,t:'노트북LM 라디오 · 영상 개요',how:'꿀팁 13 노트북에서 스튜디오 → \'오디오 개요\'는 두 진행자가 라디오처럼, \'동영상 개요\'는 설명 영상으로 만들어 줍니다. (강사 화면으로 보기)'}]]
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let h='';
+for(const [id,title,use,items] of SECTIONS){
+  h+=`<h2 id="${id}">${title}</h2><div class="card"><p class="how">${esc(use)}</p><p class="how">[ ] 안의 글자는 내 상황에 맞게 바꿔도 됩니다.</p></div>`;
+  for(const it of items){
+    h+=`<div class="card"><span class="tag${it.demo?' demo':''}">${it.tag}</span><h3>${esc(it.t)}</h3>`;
+    if(it.how) h+=`<p class="how">${esc(it.how)}</p>`;
+    for(const p of it.p||[]) h+=`<div class="prompt">${esc(p)}</div><button class="copy">복사하기</button>`;
+    if(it.say) h+=`<div class="prompt">${esc(it.say)}</div>`;
+    if(it.warn) h+=`<div class="warn">${esc(it.warn)}</div>`;
+    if(it.note) h+=`<p class="note">${esc(it.note)}</p>`;
+    h+='</div>';
+  }
+}
+document.getElementById('main').innerHTML=h;
+document.getElementById('main').addEventListener('click',e=>{
+  const b=e.target.closest('button.copy'); if(!b) return;
+  const t=b.previousElementSibling.innerText.trim();
+  const ok=()=>{b.textContent='복사됨 ✓ 이제 붙여넣기';b.classList.add('done');setTimeout(()=>{b.textContent='복사하기';b.classList.remove('done')},2500)};
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(_){alert('길게 눌러 직접 복사해 주세요')}a.remove()};
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,fb); else fb();
+});
+</script>
+</body>
+</html>
