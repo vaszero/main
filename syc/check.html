@@ -178,9 +178,10 @@ function startHost() {
 /* ---------- 참가자 (휴대폰) ---------- */
 function startPlayer() {
   $('player').hidden = false;
-  let round = 'pre', conn = null;
+  let round = 'pre', conn = null, pending = null;
+  const flush = () => { conn.send(pending); pending = null; $('player').hidden = true; $('done').hidden = false; };
   const pick = {};
-  $('sendBtn').disabled = true; $('pMsg').textContent = '강사 화면과 연결 중…';
+  $('pMsg').textContent = '강사 화면과 연결 중…';
 
   function draw() {
     $('pTitle').textContent = round === 'pre' ? '나는 AI를 얼마나 쓰고 있을까?' : '오늘 해 보고 나서, 지금 나는?';
@@ -196,12 +197,12 @@ function startPlayer() {
 
   function connect() {
     const peer = new Peer();
-    peer.on('error', () => { $('pMsg').textContent = '강사 화면을 찾는 중… 잠시만요'; peer.destroy(); setTimeout(connect, 3000); });
+    peer.on('error', () => { if (!pending) $('pMsg').textContent = '강사 화면이 아직 안 열렸어요. 먼저 골라 두고 제출해도 됩니다'; peer.destroy(); setTimeout(connect, 3000); });
     peer.on('open', () => {
       conn = peer.connect(HOST_ID, {reliable: true});
-      conn.on('open', () => { $('sendBtn').disabled = false; $('pMsg').textContent = ''; });
+      conn.on('open', () => { $('sendBtn').disabled = false; $('pMsg').textContent = ''; if (pending) flush(); });
       conn.on('data', d => { if (d && d.type === 'state' && d.round !== round) { round = d.round; draw(); } });
-      conn.on('close', () => { $('sendBtn').disabled = true; $('pMsg').textContent = '연결이 끊겼어요. 다시 연결 중…'; setTimeout(connect, 2000); });
+      conn.on('close', () => { setTimeout(connect, 2000); });
     });
   }
   connect();
@@ -211,9 +212,10 @@ function startPlayer() {
     if (!name) { $('pMsg').textContent = '닉네임을 써 주세요'; return; }
     const miss = QS.filter(q => inRound(q, round) && !(pick[q.id] || []).length);
     if (miss.length) { $('pMsg').textContent = '"' + miss[0].t + '"을(를) 골라 주세요'; return; }
-    if (!conn || !conn.open) { $('pMsg').textContent = '아직 연결 중이에요. 잠시 뒤 다시 눌러 주세요'; return; }
-    conn.send({type:'ans', round, name, a: pick});
-    $('player').hidden = true; $('done').hidden = false;
+    pending = {type:'ans', round, name, a: pick};
+    // shortcut: 강사 화면이 아직 안 열렸으면 이 창에 답을 들고 있다가 연결되는 순간 보냄
+    if (conn && conn.open) flush();
+    else { $('sendBtn').disabled = true; $('pMsg').textContent = '답은 저장됐어요. 강사 화면이 열리면 자동으로 보내집니다. 이 창을 닫지 마세요'; }
   };
 }
 </script>
