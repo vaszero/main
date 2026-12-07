@@ -62,10 +62,9 @@ input{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:14px;bor
 #quiz .card{width:100%;max-width:420px;padding:18px;border-radius:22px;background:linear-gradient(#3a1470,#22094a);border:2px solid #ffd34d;box-shadow:0 0 40px #ffd34d55;animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop{from{transform:scale(.5);opacity:0}}
 #quiz h3{margin:0;color:#ffd34d;text-align:center;font-family:'Fredoka','Noto Sans KR',sans-serif;font-size:20px}
-#qText{background:#fff;color:#222;border-radius:14px;padding:16px 10px;margin:12px 0;text-align:center;font-weight:800;font-size:23px}
-#qBar{height:6px;border-radius:3px;background:#ffd34d;margin-bottom:12px;transform-origin:left}
-#qBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#qBtns button{padding:16px 4px;border-radius:14px;font-weight:800;font-size:17px;box-shadow:0 5px 0 #0007}
+#qText{background:#fff;color:#222;border-radius:14px;padding:16px 10px;margin:12px 0;text-align:center;font-weight:800;font-size:20px;line-height:1.45}
+#qBtns{display:grid;gap:8px}
+#qBtns button{padding:14px 12px;border-radius:14px;font-weight:800;font-size:17px;text-align:left;box-shadow:0 5px 0 #0007}
 #qRes{text-align:center;font-size:19px;font-weight:800;min-height:1.4em;margin-top:10px}
 .c0{background:var(--b0)}.c1{background:var(--b1)}.c2{background:var(--b2)}.c3{background:var(--b3)}
 /* 강사 화면 */
@@ -81,7 +80,7 @@ input{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:14px;bor
 #hostMsg{color:#777;font-size:1.8vh}
 .panel{padding:2vh 1.6vw;overflow:hidden}
 .panel h2{margin:0 0 1.4vh;font-size:3vh;color:#ffd34d}
-.rk{display:grid;grid-template-columns:5vw 1fr 10vw;align-items:center;font-size:3.4vh;padding:.9vh 0;border-bottom:1px solid #ffffff1a}
+.rk{display:grid;grid-template-columns:5vw 1fr 15vw;align-items:center;font-size:3.4vh;padding:.9vh 0;border-bottom:1px solid #ffffff1a}
 .rk.top{font-size:4.2vh}
 .rk .s{text-align:right;font-family:'Fredoka',sans-serif}
 .rk .live{font-size:1.9vh;color:#ffd34d;margin-left:.6vw}
@@ -94,10 +93,11 @@ input{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:14px;bor
 <section id="start" class="pane" hidden><div class="in">
   <div class="logo" style="margin:10px 0 6px"><b>JELLY TETRIS</b><small>AI 업무 자동화 퀴즈판</small></div>
   <div class="box rules">
+    <div>🍬 테트리스 <b>2줄</b>을 지우면 퀴즈가 나와요</div>
+    <div>🏆 <b id="goalTxt">5</b>문제를 <b>먼저</b> 다 맞히면 1등! (틀리면 2줄 더)</div>
     <div>🕹️ 조이스틱 ◀ ▶ 이동 · ▼ 빨리 내리기</div>
     <div>🔴 A 돌리기 · 🟣 B 바로 떨어뜨리기 · HOLD 칸 눌러 보관</div>
-    <div>🍬 줄을 지우거나 블록 8개마다 <b>젤리 퀴즈</b>! 맞히면 보너스</div>
-    <div>⏱️ <b id="secTxt">120</b>초 · 순위는 강사 화면에</div>
+    <div>⏱️ 제한 <b id="secTxt">5분</b> · 순위는 강사 화면에</div>
   </div>
   <input id="nameIn" maxlength="8" placeholder="닉네임 (순위에 나와요)">
   <button class="coin" id="goBtn">● INSERT COIN · 시작</button>
@@ -106,21 +106,21 @@ input{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:14px;bor
 
 <section id="play" hidden>
   <div id="top">
-    <div class="box"><div class="lab">SCORE</div><div class="val f" id="sc">0</div></div>
+    <div class="box"><div class="lab">QUIZ</div><div class="val f" id="qz" style="color:#ffd34d">0/5</div></div>
     <div class="logo"><b style="font-size:24px">JELLY</b><small>TETRIS</small></div>
-    <div class="box"><div class="lab">LEVEL</div><div class="val f" id="lv">1</div></div>
+    <div class="box"><div class="lab">TIME</div><div class="val f" id="tm" style="color:#3ec8f5">0:00</div></div>
   </div>
   <div id="mid">
     <div class="side">
       <div class="box"><div class="lab">NEXT</div><canvas id="nextC" width="56" height="44"></canvas></div>
       <div class="box"><div class="lab">LINES</div><div class="val f" id="ln" style="color:#4fd17a">0</div></div>
-      <div class="box"><div class="lab">QUIZ</div><div class="val f" id="qz" style="color:#ffd34d;font-size:19px">0/0</div></div>
+      <div class="box"><div class="lab">LEVEL</div><div class="val f" id="lv">1</div></div>
     </div>
     <div id="boardWrap"><canvas id="board"></canvas><div id="flash" class="f"></div></div>
     <div class="side">
-      <div class="box"><div class="lab">TIME</div><div class="val f" id="tm" style="color:#3ec8f5">120</div></div>
+      <div class="box"><div class="lab">문제까지</div><div class="val f" id="need" style="color:#ffd34d">2줄</div></div>
       <div class="box" id="holdBox" style="cursor:pointer"><div class="lab">HOLD</div><canvas id="holdC" width="56" height="44"></canvas></div>
-      <div class="box"><div class="lab">COMBO</div><div class="val f" id="cb" style="color:#ff6fae">-</div></div>
+      <div class="box"><div class="lab">남은 시간</div><div class="val f" id="left" style="color:#ff6fae;font-size:19px">5:00</div></div>
     </div>
   </div>
   <div id="ctrl">
@@ -131,19 +131,18 @@ input{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:14px;bor
 </section>
 
 <div id="quiz" hidden><div class="card">
-  <h3>🍬 젤리 퀴즈! 어디에 들어갈까?</h3>
+  <h3 id="qHead">🍬 젤리 퀴즈!</h3>
   <div id="qText"></div>
-  <div id="qBar"></div>
   <div id="qBtns"></div>
   <div id="qRes"></div>
 </div></div>
 
 <section id="end" class="pane" hidden><div class="in">
-  <div class="logo" style="margin-top:10px"><b>GAME OVER</b><small>내 점수</small></div>
+  <div class="logo" style="margin-top:10px"><b id="endTitle">CLEAR!</b><small id="endSub">내 기록</small></div>
   <div id="fin" class="f">0</div>
-  <p id="endMsg" style="text-align:center"></p>
+  <p id="endMsg" style="text-align:center"></p><p style="text-align:center;font-size:14px;color:#c9a8ff">다시 해도 가장 좋은 기록만 순위에 남아요</p>
   <div id="misses"></div>
-  <button class="coin" id="againBtn">● 한 번 더 (최고 점수만 남아요)</button>
+  <button class="coin" id="againBtn">● 한 번 더</button>
 </div></section>
 
 <section id="host" hidden>
@@ -151,7 +150,7 @@ input{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:14px;bor
   <div id="hbody">
     <div id="qrBox"><div id="qr"></div><p>휴대폰 카메라로 찍어 주세요</p><p id="hostMsg">연결 중…</p></div>
     <div class="box panel"><h2>🏆 순위</h2><div id="rank"></div></div>
-    <div class="box panel"><h2>많이 틀린 퀴즈</h2><div id="missTop"></div></div>
+    <div class="box panel"><h2>많이 틀린 문제</h2><div id="missTop"></div></div>
   </div>
 </section>
 
@@ -159,19 +158,31 @@ input{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:14px;bor
 const QP = new URLSearchParams(location.search);
 const ROOM = QP.get('room');
 const HOST_ID = 'vaszero-syc-1208-game' + (ROOM ? '-' + ROOM.replace(/[^a-z0-9]/gi, '') : '');
-const KEY = 'syc1208-tetris' + (ROOM ? '-' + ROOM : '');
-const GAME_MS = +QP.get('ms') || 120000; // ?ms= 는 시험용
-const QUIZ_MS = 8000;
-const BINS = [{t:'엑셀 수식'},{t:'매크로·VBA'},{t:'AI 잘 쓰는 법'},{t:'넣으면 안 됨'}];
-const CARDS = [
-  ['COUNTIFS',0],['INDEX / MATCH',0],['IFERROR',0],['TEXT(날짜,"yymmdd")',0],['LEFT · FIND · MID',0],['XLOOKUP',0],
-  ['For r = 2 To lastRow',1],['MsgBox',1],['Alt + F11',1],['.xlsm으로 저장',1],['Cells(r, 8).Value',1],['Alt + F8로 실행',1],
-  ['머리글 + 2줄만 붙여넣기',2],['같은 대화창에서 이어서 고치기',2],['원본 2~3줄과 대조',2],['합계로 다시 확인',2],['다른 AI에 같은 질문',2],['상황·할 일·형식·확인 4칸',2],
-  ['고객 실명 + 전화번호',3],['주민등록번호',3],['회사 계정 비밀번호',3],['실제 고객 명단 원본',3],['환자 진료 기록',3],['계좌번호',3],
+const KEY = 'syc1208-tetris2' + (ROOM ? '-' + ROOM : '');
+const GOAL = 5;              // 다 맞히면 끝나는 문제 수
+const LINES_PER_Q = 2;       // 문제 하나 여는 데 필요한 줄
+const GAME_MS = +QP.get('ms') || 300000; // 제한 5분 (?ms= 는 시험용)
+// 오늘 실습 문제. a[0]이 정답 (화면에서는 섞어서 보여 줌)
+const QUIZ = [
+  {q:'생년월일을 "960514"처럼 6자리 글자로 바꾸는 함수는?', a:['TEXT(날짜,"yymmdd")','SUM','COUNTIF','LEFT(날짜,6)']},
+  {q:'이름과 생년월일, 두 조건이 모두 맞는지 셀 때 쓴 함수는?', a:['COUNTIFS','COUNT','IF','SUM']},
+  {q:'과정명으로 [과정표]에서 교육비를 찾아올 때 쓴 함수 조합은?', a:['INDEX / MATCH','SUM / AVERAGE','LEFT / RIGHT','MAX / MIN']},
+  {q:'실습 1에서 합계가 #N/A로 나온 원인은?', a:['과정명 띄어쓰기가 달라서','엑셀 버전이 낮아서','셀 색깔이 달라서','글꼴이 달라서']},
+  {q:'#N/A를 IFERROR로 숨기면 생기는 문제는?', a:['교육비가 빠진 채 합계가 맞아 보인다','파일이 지워진다','매크로가 안 돌아간다','아무 문제 없다']},
+  {q:'AI에 내 표를 보여 줄 때 가장 좋은 방법은?', a:['머리글과 2~3줄만 붙여넣기','실명까지 표 전체 붙여넣기','파일 이름만 알려 주기','아무것도 안 주고 질문하기']},
+  {q:'업무 요청 4칸에 들어가지 않는 것은?', a:['내 기분','내 상황','할 일','형식']},
+  {q:'AI 답을 확인하는 방법이 아닌 것은?', a:['AI가 자신 있다고 하면 믿기','원본 2~3줄과 대조','합계로 다시 계산','다른 AI에 같은 질문']},
+  {q:'AI에 넣으면 안 되는 것은?', a:['고객 실명과 전화번호','가상 실습 데이터','열 이름(머리글)','수식 질문']},
+  {q:'VBA 편집기를 여는 단축키는?', a:['Alt + F11','Ctrl + F11','Alt + F4','Ctrl + S']},
+  {q:'매크로가 들어 있는 파일은 어떤 형식으로 저장할까?', a:['.xlsm','.xlsx','.csv','.pdf']},
+  {q:"VBA 코드에서 ' 로 시작하는 초록 글씨는?", a:['설명 (실행 안 됨)','오류 표시','반복 명령','저장 명령']},
+  {q:'매크로를 실행한 뒤 Ctrl + Z로 되돌릴 수 있을까?', a:['안 된다 → 복사본에서 실행','된다','한 번만 된다','저장 전에는 된다']},
+  {q:'AI에게 고쳐 달라고 할 때 좋은 말은?', a:['"방금 말한 부분만 고치고 나머지는 그대로"','새 채팅을 열고 처음부터 다시','"전부 다시 해 줘"','아무 말 없이 같은 질문 반복']},
 ];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
 /* ---------- 테트리스 규칙 (화면과 분리) ---------- */
 const W = 10, H = 20;
@@ -198,14 +209,16 @@ function fits(g, m, x, y) {
 }
 const fullRows = g => g.map((row, i) => row.every(v => v) ? i : -1).filter(i => i >= 0);
 const clearRows = (g, rows) => { const k = g.filter((_, i) => !rows.includes(i)); while (k.length < H) k.unshift(Array(W).fill(0)); return k; };
-const lineScore = (n, lv) => [0, 100, 300, 500, 800][n] * lv;
-const gravityMs = lv => Math.max(90, 800 - (lv - 1) * 85);
+const gravityMs = lv => Math.max(120, 800 - (lv - 1) * 80);
+// 순위: 많이 맞힌 사람 먼저, 같으면 빨리 끝낸(또는 빨리 맞힌) 사람 먼저
+const rankCmp = (a, b) => b.c - a.c || a.ms - b.ms;
 // 셀프 점검
 console.assert(JSON.stringify(rot(rot(rot(rot(SHAPES[3]))))) === JSON.stringify(SHAPES[3]), 'rot4');
 console.assert(fits(emptyGrid(), SHAPES[2], 8, 18) && !fits(emptyGrid(), SHAPES[2], 9, 18) && !fits(emptyGrid(), SHAPES[2], 0, 19), 'fits');
 console.assert((() => { const g = emptyGrid(); g[19].fill(1); g[17].fill(1); return fullRows(g).join() === '17,19'; })(), 'fullRows');
 console.assert((() => { const g = emptyGrid(); g[19].fill(1); g[17].fill(1); g[18][0] = 2; const k = clearRows(g, [17, 19]); return k.length === H && k[19][0] === 2 && k[19][1] === 0; })(), 'clearRows');
-console.assert(lineScore(4, 2) === 1600 && gravityMs(1) === 800 && gravityMs(30) === 90, 'score');
+console.assert([{c:3,ms:9},{c:5,ms:200},{c:5,ms:100}].sort(rankCmp).map(r => r.ms).join() === '100,200,9', 'rank');
+console.assert(QUIZ.every(x => x.a.length === 4 && new Set(x.a).size === 4) && QUIZ.length >= GOAL * 2, 'quiz');
 
 if (typeof Peer === 'undefined') document.body.innerHTML = '<p style="padding:40px;font-size:22px">인터넷 연결을 확인하고 새로고침해 주세요.</p>';
 else if (QP.has('host')) startHost(); else startPlayer();
@@ -213,6 +226,7 @@ else if (QP.has('host')) startHost(); else startPlayer();
 /* ---------- 강사 화면 ---------- */
 function startHost() {
   $('host').hidden = false;
+  // best: {닉네임: {c 맞힌 수, ms 걸린 시간, done}}, live: 진행 중 기록, miss: {문제 번호: 틀린 횟수}
   let st = {best:{}, miss:{}};
   try { st = JSON.parse(localStorage.getItem(KEY)) || st; } catch (e) {}
   const live = {};
@@ -227,15 +241,16 @@ function startHost() {
     });
     peer.on('disconnected', () => { if (!peer.destroyed) peer.reconnect(); });
     peer.on('connection', conn => conn.on('data', d => {
-      if (!d || d.type !== 'score') return;
+      if (!d || d.type !== 'prog') return;
       const name = String(d.name || '').trim().slice(0, 8) || '익명';
-      const sc = Math.max(0, Math.min(999999, Math.round(+d.score || 0)));
+      const r = {c: Math.max(0, Math.min(GOAL, d.c | 0)), ms: Math.max(0, Math.min(GAME_MS, +d.ms || 0))};
       if (d.done) {
         delete live[name];
-        st.best[name] = Math.max(st.best[name] || 0, sc);
-        (Array.isArray(d.miss) ? d.miss : []).slice(0, 40).forEach(i => { if (CARDS[i]) st.miss[i] = (st.miss[i] || 0) + 1; });
+        const old = st.best[name];
+        if (!old || rankCmp(r, old) < 0) st.best[name] = r;
+        (Array.isArray(d.miss) ? d.miss : []).slice(0, 40).forEach(i => { if (QUIZ[i]) st.miss[i] = (st.miss[i] || 0) + 1; });
         save();
-      } else live[name] = sc;
+      } else live[name] = r;
       render();
     }));
   }
@@ -249,13 +264,17 @@ function startHost() {
   function render() {
     const names = new Set([...Object.keys(st.best), ...Object.keys(live)]);
     $('count').textContent = names.size + '명';
-    const rows = [...names].map(n => ({n, s: Math.max(st.best[n] || 0, live[n] || 0), on: n in live})).sort((a, b) => b.s - a.s).slice(0, 10);
+    const rows = [...names].map(n => {
+      const b = st.best[n], l = live[n];
+      const r = b && (!l || rankCmp(b, l) <= 0) ? b : l;
+      return {n, c: r.c, ms: r.ms, on: !!l};
+    }).sort(rankCmp).slice(0, 10);
     const medal = ['🥇','🥈','🥉'];
-    $('rank').innerHTML = rows.map((r, i) => `<div class="rk${i < 3 ? ' top' : ''}"><span>${medal[i] || i + 1}</span><span>${esc(r.n)}${r.on ? '<span class="live">플레이 중</span>' : ''}</span><span class="s">${r.s}</span></div>`).join('')
+    $('rank').innerHTML = rows.map((r, i) => `<div class="rk${i < 3 ? ' top' : ''}"><span>${medal[i] || i + 1}</span><span>${esc(r.n)}${r.on ? '<span class="live">플레이 중</span>' : ''}</span><span class="s">${r.c === GOAL ? '✅ ' + mmss(r.ms) : r.c + '/' + GOAL}</span></div>`).join('')
       || '<p style="font-size:2.6vh;color:#c9a8ff">아직 참가자가 없어요</p>';
-    $('missTop').innerHTML = Object.entries(st.miss).sort((a, b) => b[1] - a[1]).slice(0, 5)
-      .map(([i, c]) => `<div class="mc">${esc(CARDS[i][0])} <b>${c}번</b><small>정답: ${esc(BINS[CARDS[i][1]].t)}</small></div>`).join('')
-      || '<p style="font-size:2.4vh;color:#c9a8ff">게임이 끝나면 여기에 모여요</p>';
+    $('missTop').innerHTML = Object.entries(st.miss).sort((a, b) => b[1] - a[1]).slice(0, 4)
+      .map(([i, c]) => `<div class="mc">${esc(QUIZ[i].q)}<small>정답: ${esc(QUIZ[i].a[0])} · <b>${c}명 틀림</b></small></div>`).join('')
+      || '<p style="font-size:2.4vh;color:#c9a8ff">틀린 문제가 여기에 모여요</p>';
   }
   render();
 }
@@ -263,10 +282,11 @@ function startHost() {
 /* ---------- 참가자 (휴대폰) ---------- */
 function startPlayer() {
   $('start').hidden = false;
-  $('secTxt').textContent = Math.round(GAME_MS / 1000);
+  $('goalTxt').textContent = GOAL;
+  $('secTxt').textContent = mmss(GAME_MS).replace(':00', '분');
   try { $('nameIn').value = localStorage.getItem('syc1208-nick') || ''; } catch (e) {}
 
-  // 연결: 못 보낸 점수는 들고 있다가 연결되면 보냄(진행 점수는 최신 것만)
+  // 연결: 못 보낸 기록은 들고 있다가 연결되면 보냄(진행 기록은 최신 것만)
   let conn = null, outbox = [];
   const flush = () => { while (conn && conn.open && outbox.length) conn.send(outbox.shift()); };
   const send = m => { if (!m.done) outbox = outbox.filter(x => x.done); outbox.push(m); flush(); };
@@ -281,9 +301,10 @@ function startPlayer() {
   })();
 
   const cv = $('board'), ctx = cv.getContext('2d');
-  let CELL = 22, DPR = Math.min(2, devicePixelRatio || 1);
+  let CELL = 22;
+  const DPR = Math.min(2, devicePixelRatio || 1);
   function layout() {
-    const mid = $('mid'), avH = mid.clientHeight - 12, avW = innerWidth - 16 - 2 * 72 - 12;
+    const avH = $('mid').clientHeight - 12, avW = innerWidth - 16 - 2 * 72 - 12;
     CELL = Math.max(14, Math.floor(Math.min(avH / H, avW / W)));
     cv.width = W * CELL * DPR; cv.height = H * CELL * DPR;
     cv.style.width = W * CELL + 'px'; cv.style.height = H * CELL + 'px';
@@ -291,14 +312,14 @@ function startPlayer() {
   }
   addEventListener('resize', () => { if (!$('play').hidden) layout(); });
 
-  // 젤리 블록 그리기: 둥근 사각 + 위 밝게 아래 어둡게 + 광택
+  // 젤리 블록: 둥근 사각 + 위 밝게 아래 어둡게 + 광택
   function shade(hex, k) {
     const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v + (k > 0 ? (255 - v) * k : v * k))));
     return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`;
   }
-  function jelly(c, x, y, s, color, sy = 1, alpha = 1) {
+  function jelly(c, x, y, s, color, sy = 1) {
     const p = s * .06, w = s - 2 * p, h = (s - 2 * p) * sy, top = y + p + (s - 2 * p) * (1 - sy);
-    c.save(); c.globalAlpha = alpha;
+    c.save();
     c.shadowColor = shade(color, -.5); c.shadowBlur = s * .25; c.shadowOffsetY = s * .08;
     const g = c.createLinearGradient(0, top, 0, top + h);
     g.addColorStop(0, shade(color, .45)); g.addColorStop(.45, color); g.addColorStop(1, shade(color, -.3));
@@ -316,8 +337,8 @@ function startPlayer() {
     m.forEach((r, y) => r.forEach((v, x) => v && jelly(c, ox + x * s, oy + y * s, s, COLORS[t])));
   }
 
-  let name, grid, cur, nextT, holdT, holdUsed, bag, score, lines, level, combo, pieces, sinceQuiz;
-  let tLeft, last, dropAcc, running, quizOn, clearing, landed, parts, miss, qRight, qTotal, raf, lastSent;
+  let name, grid, cur, nextT, holdT, holdUsed, bag, lines, level, bank, correct, pending;
+  let used, last, dropAcc, running, quizOn, clearing, lastClear, landed, parts, miss, raf, lastSent, qDeck;
   const bagNext = () => { if (!bag.length) bag = shuffle([1,2,3,4,5,6,7]); return bag.pop(); };
 
   $('goBtn').onclick = () => {
@@ -331,40 +352,44 @@ function startPlayer() {
   function start() {
     $('start').hidden = $('end').hidden = true; $('play').hidden = false;
     layout();
-    grid = emptyGrid(); bag = []; score = lines = combo = pieces = sinceQuiz = 0; level = 1;
-    holdT = 0; holdUsed = false; lastClear = false; parts = []; miss = []; qRight = qTotal = 0; landed = null; clearing = null; quizOn = false;
+    grid = emptyGrid(); bag = []; lines = bank = correct = pending = 0; level = 1;
+    holdT = 0; holdUsed = false; lastClear = false; parts = []; miss = []; landed = null; clearing = null; quizOn = false;
+    qDeck = shuffle(QUIZ.map((_, i) => i));
+    if (QP.has('debug')) window.__fill = n => { for (let y = H - n; y < H; y++) grid[y] = Array(W).fill(3); }; // 시험용: 아래 n줄을 꽉 채움
     nextT = bagNext(); spawn();
-    if (QP.has('debug')) window.__fill = n => { for (let y = H - n; y < H; y++) grid[y] = Array(W).fill(3).map((v, x) => x === 4 ? 0 : v); }; // 시험용
-    tLeft = GAME_MS; last = performance.now(); dropAcc = 0; running = true; lastSent = 0;
-    hud(); send({type:'score', name, score: 0});
+    used = 0; last = performance.now(); dropAcc = 0; running = true; lastSent = 0;
+    hud(); report();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   }
+  const report = (done) => send({type:'prog', name, c: correct, ms: Math.round(used), done: done ? 1 : 0, miss: done ? miss : undefined});
   function spawn() {
     const t = nextT; nextT = bagNext();
     const m = SHAPES[t].map(r => r.slice());
     cur = {t, m, x: Math.floor((W - m[0].length) / 2), y: t === 1 ? -1 : 0};
     holdUsed = false;
-    if (!fits(grid, cur.m, cur.x, cur.y)) finish();
+    // 꼭대기까지 차면 판만 비우고 계속 (맞힌 문제는 그대로)
+    if (!fits(grid, cur.m, cur.x, cur.y)) { grid = emptyGrid(); flash('판 리셋!', '#ff9db8'); }
   }
+  const busy = () => !running || quizOn || clearing;
   function move(dx, dy) {
-    if (!running || quizOn || clearing) return false;
+    if (busy()) return false;
     if (fits(grid, cur.m, cur.x + dx, cur.y + dy)) { cur.x += dx; cur.y += dy; return true; }
     if (dy) lock();
     return false;
   }
   function rotate() {
-    if (!running || quizOn || clearing) return;
+    if (busy()) return;
     const m = rot(cur.m);
     for (const k of [0, -1, 1, -2, 2]) if (fits(grid, m, cur.x + k, cur.y)) { cur.m = m; cur.x += k; return; }
     if (fits(grid, m, cur.x, cur.y - 1)) { cur.m = m; cur.y--; }
   }
   function hardDrop() {
-    if (!running || quizOn || clearing) return;
-    let n = 0; while (fits(grid, cur.m, cur.x, cur.y + 1)) { cur.y++; n++; }
-    score += n * 2; lock();
+    if (busy()) return;
+    while (fits(grid, cur.m, cur.x, cur.y + 1)) cur.y++;
+    lock();
   }
   function hold() {
-    if (!running || quizOn || clearing || holdUsed) return;
+    if (busy() || holdUsed) return;
     const t = cur.t;
     if (holdT) { cur = {t: holdT, m: SHAPES[holdT].map(r => r.slice()), x: 3, y: holdT === 1 ? -1 : 0}; holdT = t; }
     else { holdT = t; spawn(); }
@@ -373,70 +398,58 @@ function startPlayer() {
   function lock() {
     const cells = [];
     cur.m.forEach((r, y) => r.forEach((v, x) => { if (v) { const gy = cur.y + y; if (gy < 0) return; grid[gy][cur.x + x] = v; cells.push(gy * W + cur.x + x); } }));
-    if (cur.y < 0 && cur.m.some((r, y) => cur.y + y < 0 && r.some(v => v))) return finish();
     landed = {cells: new Set(cells), t0: performance.now()};
-    pieces++; sinceQuiz++;
     const rows = fullRows(grid);
     if (rows.length) {
-      combo++;
-      score += lineScore(rows.length, level) + (combo > 1 ? 50 * (combo - 1) * level : 0);
-      lines += rows.length; level = 1 + Math.floor(lines / 5);
-      flash(rows.length >= 4 ? 'TETRIS!' : rows.length + ' LINE' + (combo > 1 ? ` · ${combo} COMBO` : ''), '#ffd34d');
+      lines += rows.length; bank += rows.length; level = 1 + Math.floor(lines / 4);
+      while (bank >= LINES_PER_Q) { bank -= LINES_PER_Q; pending++; }
+      flash(rows.length >= 4 ? 'TETRIS!' : rows.length + ' LINE!', '#ffd34d');
       rows.forEach(r => { for (let x = 0; x < W; x++) burst(x, r, COLORS[grid[r][x]]); });
       clearing = {rows, t0: performance.now()};
-    } else { combo = 0; afterLock(); }
+    } else afterLock();
     hud();
   }
-  // 블록이 놓인 뒤: 줄을 지웠거나 블록 8개째면 퀴즈
-  let lastClear = false;
   function afterLock() {
     if (!running) return;
-    const want = lastClear || sinceQuiz >= 8;
-    lastClear = false;
     spawn();
-    if (running && want) quiz();
+    if (pending) quiz();
   }
   function burst(cx, cy, color) {
     for (let i = 0; i < 5; i++) parts.push({x: (cx + .5) * CELL, y: (cy + .5) * CELL, vx: (Math.random() - .5) * 6, vy: -Math.random() * 6 - 1, life: 1, color, s: CELL * (.15 + Math.random() * .2)});
   }
   function flash(t, color) { $('flash').textContent = t; $('flash').style.color = color; $('flash').style.opacity = 1; clearTimeout(flash.t); flash.t = setTimeout(() => $('flash').style.opacity = 0, 900); }
   function hud() {
-    $('sc').textContent = score; $('lv').textContent = level; $('ln').textContent = lines;
-    $('cb').textContent = combo > 1 ? combo : '-'; $('qz').textContent = qRight + '/' + qTotal;
+    $('qz').textContent = correct + '/' + GOAL; $('lv').textContent = level; $('ln').textContent = lines;
+    $('need').textContent = (LINES_PER_Q - bank) + '줄';
     drawMini('nextC', nextT); drawMini('holdC', holdT);
-    const now = performance.now();
-    if (now - lastSent > 600) { lastSent = now; send({type:'score', name, score}); }
   }
 
-  /* 젤리 퀴즈 */
-  let qDeck = [], qCur, qT0, qTimer;
+  /* 젤리 퀴즈: 2줄마다 한 문제, 맞힌 문제만 셈 */
+  let qCur, qOrder;
   function quiz() {
-    sinceQuiz = 0; quizOn = true;
-    if (!qDeck.length) qDeck = shuffle(CARDS.map((_, i) => i));
-    qCur = qDeck.pop(); qT0 = performance.now();
-    $('qText').textContent = CARDS[qCur][0];
-    $('qBtns').innerHTML = BINS.map((b, i) => `<button class="c${i}" data-i="${i}">${esc(b.t)}</button>`).join('');
-    $('qBtns').querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); answer(+b.dataset.i); }));
+    pending--; quizOn = true; setDir(null);
+    if (!qDeck.length) qDeck = shuffle(QUIZ.map((_, i) => i));
+    qCur = qDeck.pop();
+    qOrder = shuffle([0, 1, 2, 3]);
+    $('qHead').textContent = `🍬 젤리 퀴즈 · ${correct + 1}번째 문제`;
+    $('qText').textContent = QUIZ[qCur].q;
+    $('qBtns').innerHTML = qOrder.map((k, i) => `<button class="c${i}" data-k="${k}">${'ABCD'[i]}. ${esc(QUIZ[qCur].a[k])}</button>`).join('');
+    $('qBtns').querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); answer(+b.dataset.k); }));
     $('qRes').textContent = ''; $('quiz').hidden = false;
-    $('qBar').style.transition = 'none'; $('qBar').style.transform = 'scaleX(1)';
-    requestAnimationFrame(() => { $('qBar').style.transition = `transform ${QUIZ_MS}ms linear`; $('qBar').style.transform = 'scaleX(0)'; });
-    qTimer = setTimeout(() => answer(-1), QUIZ_MS);
   }
-  function answer(i) {
+  function answer(k) {
     if (!quizOn || $('qRes').textContent) return;
-    clearTimeout(qTimer);
-    const ok = i === CARDS[qCur][1];
-    qTotal++;
-    if (ok) {
-      qRight++;
-      const bonus = 200 + 100 * level + Math.round(200 * Math.max(0, 1 - (performance.now() - qT0) / QUIZ_MS));
-      score += bonus; $('qRes').style.color = '#4fd17a'; $('qRes').textContent = `정답! +${bonus} 🍬`;
-    } else {
-      miss.push(qCur); $('qRes').style.color = '#ff9db8';
-      $('qRes').textContent = (i < 0 ? '시간 끝! ' : '땡! ') + '정답: ' + BINS[CARDS[qCur][1]].t;
+    const ok = k === 0;
+    if (ok) { correct++; $('qRes').style.color = '#4fd17a'; $('qRes').textContent = correct === GOAL ? '🎉 마지막 문제까지 정답!' : `정답! ${correct}/${GOAL} 🍬`; }
+    else {
+      miss.push(qCur); qDeck.unshift(qCur); // 틀린 문제는 나중에 다시 나옴
+      $('qRes').style.color = '#ff9db8'; $('qRes').textContent = '땡! 정답: ' + QUIZ[qCur].a[0] + ' · 2줄 더!';
     }
-    hud();
-    setTimeout(() => { $('quiz').hidden = true; quizOn = false; last = performance.now(); }, ok ? 700 : 1500);
+    hud(); report();
+    setTimeout(() => {
+      $('quiz').hidden = true; quizOn = false; last = performance.now();
+      if (correct >= GOAL) finish(true); else if (pending) quiz();
+    }, ok ? 800 : 1800);
   }
 
   /* 조작: 조이스틱 · A · B · HOLD · 키보드 */
@@ -446,7 +459,7 @@ function startPlayer() {
     dir = d; clearTimeout(rep);
     $('knob').style.transform = d === 'L' ? 'translateX(-26px)' : d === 'R' ? 'translateX(26px)' : d === 'D' ? 'translateY(26px)' : '';
     if (!d) return;
-    const step = () => { if (d === 'D') { if (move(0, 1)) score++; } else move(d === 'L' ? -1 : 1, 0); };
+    const step = () => d === 'D' ? move(0, 1) : move(d === 'L' ? -1 : 1, 0);
     step();
     rep = setTimeout(function again() { if (dir !== d) return; step(); rep = setTimeout(again, d === 'D' ? 45 : 70); }, d === 'D' ? 120 : 180);
   }
@@ -464,31 +477,25 @@ function startPlayer() {
   $('holdBox').addEventListener('pointerdown', e => { e.preventDefault(); hold(); });
   addEventListener('keydown', e => {
     if ($('play').hidden) return;
-    if (quizOn && '1234'.includes(e.key)) return answer(+e.key - 1);
+    if (quizOn && '1234'.includes(e.key)) return answer(qOrder[+e.key - 1]);
     const k = e.key;
     if (k === 'ArrowLeft') move(-1, 0); else if (k === 'ArrowRight') move(1, 0);
-    else if (k === 'ArrowDown') { if (move(0, 1)) score++; } else if (k === 'ArrowUp' || k === 'x') rotate();
+    else if (k === 'ArrowDown') move(0, 1); else if (k === 'ArrowUp' || k === 'x') rotate();
     else if (k === ' ') hardDrop(); else if (k === 'c') hold(); else return;
     e.preventDefault();
   });
 
-  /* 루프·그리기 */
+  /* 루프·그리기 (퀴즈 푸는 시간도 기록에 들어감) */
   function loop(now) {
     const dt = Math.min(100, now - last); last = now;
-    if (running && !quizOn) {
-      tLeft -= dt;
-      if (tLeft <= 0) return finish();
-      if (clearing) {
-        if (now - clearing.t0 > 260) {
-          grid = clearRows(grid, clearing.rows);
-          clearing = null; lastClear = true; afterLock();
-        }
-      } else {
-        dropAcc += dt;
-        if (dropAcc >= gravityMs(level)) { dropAcc = 0; move(0, 1); }
-      }
+    if (running) {
+      used += dt;
+      if (used >= GAME_MS) return finish(false);
+      if (clearing && now - clearing.t0 > 260) { grid = clearRows(grid, clearing.rows); clearing = null; afterLock(); }
+      else if (!clearing && !quizOn) { dropAcc += dt; if (dropAcc >= gravityMs(level)) { dropAcc = 0; move(0, 1); } }
+      if (now - lastSent > 2000) { lastSent = now; report(); }
     }
-    $('tm').textContent = Math.max(0, Math.ceil(tLeft / 1000));
+    $('tm').textContent = mmss(used); $('left').textContent = mmss(GAME_MS - used);
     draw(now);
     if (running) raf = requestAnimationFrame(loop);
   }
@@ -503,11 +510,9 @@ function startPlayer() {
     const wob = lt < .6 ? 1 - .2 * Math.exp(-lt * 7) * Math.cos(lt * 30) : 1;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const v = grid[y][x]; if (!v) continue;
-      const flashRow = clearing && clearing.rows.includes(y);
-      jelly(ctx, x * S, y * S, S, flashRow ? '#ffffff' : COLORS[v], landed && landed.cells.has(y * W + x) ? wob : 1);
+      jelly(ctx, x * S, y * S, S, clearing && clearing.rows.includes(y) ? '#ffffff' : COLORS[v], landed && landed.cells.has(y * W + x) ? wob : 1);
     }
     if (running && !clearing && cur) {
-      // 떨어질 자리 (점선)
       let gy = cur.y; while (fits(grid, cur.m, cur.x, gy + 1)) gy++;
       ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2;
       cur.m.forEach((r, y) => r.forEach((v, x) => { if (v && gy + y >= 0) { ctx.beginPath(); ctx.roundRect((cur.x + x) * S + 3, (gy + y) * S + 3, S - 6, S - 6, S * .2); ctx.stroke(); } }));
@@ -518,17 +523,19 @@ function startPlayer() {
     parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .3; ctx.globalAlpha = p.life; ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 7); ctx.fill(); });
     ctx.globalAlpha = 1;
   }
-  function finish() {
+  function finish(clear) {
     if (!running) return;
-    running = false; cancelAnimationFrame(raf); clearTimeout(qTimer);
+    running = false; cancelAnimationFrame(raf);
     $('quiz').hidden = true; quizOn = false; setDir(null);
     $('play').hidden = true; $('end').hidden = false;
-    $('fin').textContent = score;
-    send({type:'score', name, score, done: 1, miss});
-    $('endMsg').textContent = `줄 ${lines}개 · 퀴즈 ${qRight}/${qTotal} 정답 · ` + ((conn && conn.open) ? '강사 화면에서 순위 확인!' : '연결되면 점수가 자동으로 올라가요');
+    $('endTitle').textContent = clear ? 'CLEAR!' : 'TIME UP';
+    $('endSub').textContent = clear ? `${GOAL}문제 모두 정답 · 내 기록` : '맞힌 문제';
+    $('fin').textContent = clear ? mmss(used) : `${correct}/${GOAL}`;
+    report(true);
+    $('endMsg').textContent = `지운 줄 ${lines}개 · ` + ((conn && conn.open) ? '강사 화면에서 순위 확인!' : '연결되면 기록이 자동으로 올라가요');
     const u = [...new Set(miss)];
-    $('misses').innerHTML = u.length ? '<p><b>틀린 퀴즈 다시 보기</b></p>' + u.map(i => `<div class="box miss"><b>${esc(CARDS[i][0])}</b>정답: ${esc(BINS[CARDS[i][1]].t)}</div>`).join('')
-      : (qTotal ? '<p style="text-align:center">퀴즈를 모두 맞혔어요! 🍬</p>' : '');
+    $('misses').innerHTML = u.length ? '<p><b>틀린 문제 다시 보기</b></p>' + u.map(i => `<div class="box miss"><b>${esc(QUIZ[i].q)}</b>정답: ${esc(QUIZ[i].a[0])}</div>`).join('')
+      : (correct ? '<p style="text-align:center">틀린 문제 없이 통과! 🍬</p>' : '');
   }
 }
 </script>
