@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>카드 분류 게임 · 서울청년센터 중구 심화반</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--c:#1f4e79;--bg:#f3f5f8;--ink:#222;--b0:#10a37f;--b1:#c15f3c;--b2:#3b6fd8;--b3:#d23b3b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;cursor:pointer}
+input{width:100%;font:inherit;padding:12px;border:2px solid #ccd;border-radius:12px}
+.big{width:100%;padding:16px;background:var(--c);color:#fff;font-size:20px;margin-top:12px}
+/* 시작·결과 */
+.pane{max-width:520px;margin:0 auto;padding:22px 16px 40px;font-size:18px}
+.pane h1{font-size:25px;color:var(--c);margin:6px 0 10px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.legend div{color:#fff;border-radius:10px;padding:10px;font-weight:800;font-size:16px}
+.legend small{display:block;font-weight:500;font-size:13px;opacity:.9}
+#msg{text-align:center;color:#c33;margin-top:10px;min-height:1em;font-size:16px}
+#score2{font-size:54px;font-weight:800;color:var(--c);text-align:center;margin:10px 0}
+.miss{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+.miss b{display:block}
+/* 게임판 */
+#play{position:fixed;inset:0;display:flex;flex-direction:column;background:#eaf0f7;touch-action:manipulation;user-select:none}
+#hud{display:flex;justify-content:space-between;padding:10px 14px;font-weight:800;font-size:18px}
+#time{color:var(--c)}
+#field{position:relative;flex:1;overflow:hidden}
+#card{position:absolute;left:50%;top:0;width:84%;max-width:420px;transform:translate(-50%,-100%);background:#fff;border-radius:16px;padding:18px 14px;text-align:center;font-weight:800;font-size:23px;box-shadow:0 4px 14px #0002;will-change:transform}
+#fx{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:30px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .25s}
+#bins{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 8px 14px}
+#bins button{color:#fff;padding:20px 6px;font-size:19px;border-radius:14px}
+#bins button:active{transform:scale(.96)}
+.c0{background:var(--b0)}.c1{background:var(--b1)}.c2{background:var(--b2)}.c3{background:var(--b3)}
+/* 강사 화면 */
+#host{padding:2vh 2.5vw;height:100vh;display:flex;flex-direction:column}
+#host header{display:flex;align-items:center;gap:2vw}
+#host h1{margin:0;font-size:4.6vh;color:var(--c);flex:1}
+#count{font-size:4vh;font-weight:800}
+#hbody{flex:1;display:grid;grid-template-columns:19vw 1fr 27vw;gap:2vw;margin-top:2vh;min-height:0}
+#qrBox{background:#fff;border-radius:2vh;padding:2vh;text-align:center;align-self:start}
+#qr img,#qr canvas{width:100%!important;height:auto!important}
+#qrBox p{margin:1vh 0 0;font-size:2vh}
+#hostMsg{color:#777;font-size:1.8vh}
+.panel{background:#fff;border-radius:2vh;padding:2vh 1.6vw;overflow:hidden}
+.panel h2{margin:0 0 1.4vh;font-size:3vh;color:var(--c)}
+.rk{display:grid;grid-template-columns:5vw 1fr 9vw;align-items:center;font-size:3.4vh;padding:.9vh 0;border-bottom:1px solid #eee}
+.rk .n{font-weight:800}.rk .s{text-align:right;font-weight:800}
+.rk.top{font-size:4vh}
+.rk .live{font-size:2vh;color:#e07b00;margin-left:.6vw}
+.mc{font-size:2.5vh;padding:1vh 0;border-bottom:1px solid #eee}
+.mc small{display:block;color:#777;font-size:2vh}
+</style>
+</head>
+<body>
+
+<section id="start" class="pane" hidden>
+  <h1>떨어지는 카드, 어디로?</h1>
+  <p>오늘 배운 내용 카드가 떨어집니다. 알맞은 칸을 빨리 누를수록 점수가 커져요. <b>60초</b> 동안!</p>
+  <div class="legend" id="legend"></div>
+  <input id="nameIn" maxlength="8" placeholder="닉네임 (순위에 나와요)">
+  <button class="big" id="goBtn">시작!</button>
+  <div id="msg"></div>
+</section>
+
+<section id="play" hidden>
+  <div id="hud"><span id="time">60</span><span id="combo"></span><span id="score">0점</span></div>
+  <div id="field"><div id="card"></div><div id="fx"></div></div>
+  <div id="bins"></div>
+</section>
+
+<section id="end" class="pane" hidden>
+  <h1>끝! 내 점수</h1>
+  <div id="score2">0</div>
+  <p id="endMsg" style="text-align:center"></p>
+  <div id="misses"></div>
+  <button class="big" id="againBtn">한 번 더 (최고 점수만 남아요)</button>
+</section>
+
+<section id="host" hidden>
+  <header><h1>카드 분류 게임 · 순위</h1><div id="count">0명</div></header>
+  <div id="hbody">
+    <div id="qrBox"><div id="qr"></div><p>휴대폰 카메라로 찍어 주세요</p><p id="hostMsg">연결 중…</p></div>
+    <div class="panel"><h2>순위</h2><div id="rank"></div></div>
+    <div class="panel"><h2>많이 틀린 카드</h2><div id="missTop"></div></div>
+  </div>
+</section>
+
+<script>
+const ROOM = new URLSearchParams(location.search).get('room');
+const HOST_ID = 'vaszero-syc-1208-game' + (ROOM ? '-' + ROOM.replace(/[^a-z0-9]/gi, '') : '');
+const KEY = 'syc1208-game' + (ROOM ? '-' + ROOM : '');
+const BINS = [
+  {t:'엑셀 수식', s:'함수·수식'},
+  {t:'매크로·VBA', s:'코드·단축키'},
+  {t:'AI 잘 쓰는 법', s:'요청·확인'},
+  {t:'넣으면 안 됨', s:'AI에 금지'},
+];
+// [카드, 정답 칸 번호]
+const CARDS = [
+  ['COUNTIFS',0],['INDEX / MATCH',0],['IFERROR',0],['TEXT(날짜,"yymmdd")',0],['LEFT · FIND · MID',0],['XLOOKUP',0],
+  ['For r = 2 To lastRow',1],['MsgBox',1],['Alt + F11',1],['.xlsm으로 저장',1],['Cells(r, 8).Value',1],['Alt + F8로 실행',1],
+  ['머리글 + 2줄만 붙여넣기',2],['같은 대화창에서 이어서 고치기',2],['원본 2~3줄과 대조',2],['합계로 다시 확인',2],['다른 AI에 같은 질문',2],['상황·할 일·형식·확인 4칸',2],
+  ['고객 실명 + 전화번호',3],['주민등록번호',3],['회사 계정 비밀번호',3],['실제 고객 명단 원본',3],['환자 진료 기록',3],['계좌번호',3],
+];
+const GAME_MS = +(new URLSearchParams(location.search).get("ms")) || 60000; // ?ms= 는 시험용
+
+// 점수: 정답이면 100 + 빨리 누른 만큼(최대 100) + 연속 정답 보너스, 오답·놓침 -30
+function points(ok, frac, combo) {
+  if (!ok) return -30;
+  return 100 + Math.round(100 * Math.max(0, 1 - frac)) + Math.min(combo, 10) * 10;
+}
+// 떨어지는 시간: 4.2초에서 시작해 갈수록 빨라짐(최소 1.8초)
+const fallMs = n => Math.max(1800, 4200 - n * 110);
+console.assert(points(true, 0, 0) === 200 && points(true, 1, 0) === 100 && points(true, .5, 3) === 180 && points(false, 0, 5) === -30, 'points');
+console.assert(fallMs(0) === 4200 && fallMs(100) === 1800, 'fallMs');
+console.assert(CARDS.every(c => c[1] >= 0 && c[1] < BINS.length), 'cards');
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+if (typeof Peer === 'undefined') document.body.innerHTML = '<p style="padding:40px;font-size:22px">인터넷 연결을 확인하고 새로고침해 주세요.</p>';
+else if (new URLSearchParams(location.search).has('host')) startHost(); else startPlayer();
+
+/* ---------- 강사 화면 ---------- */
+function startHost() {
+  $('host').hidden = false;
+  // best: {닉네임: 최고 점수}, live: {닉네임: 진행 중 점수}, miss: {카드: 틀린 횟수}
+  let st = {best:{}, miss:{}};
+  try { st = JSON.parse(localStorage.getItem(KEY)) || st; } catch (e) {}
+  const live = {};
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  new QRCode($('qr'), {text: location.origin + location.pathname + (ROOM ? '?room=' + encodeURIComponent(ROOM) : ''), width: 400, height: 400});
+
+  function open() {
+    const peer = new Peer(HOST_ID);
+    peer.on('open', () => $('hostMsg').textContent = '기다리는 중');
+    peer.on('error', e => {
+      $('hostMsg').textContent = '연결 다시 시도 중… (' + e.type + ')';
+      if (e.type === 'unavailable-id' || e.type === 'network' || e.type === 'server-error') { peer.destroy(); setTimeout(open, 4000); }
+    });
+    peer.on('disconnected', () => { if (!peer.destroyed) peer.reconnect(); });
+    peer.on('connection', conn => conn.on('data', d => {
+      if (!d || d.type !== 'score') return;
+      const name = String(d.name || '').trim().slice(0, 8) || '익명';
+      const sc = Math.max(0, Math.min(99999, Math.round(+d.score || 0)));
+      if (d.done) {
+        delete live[name];
+        st.best[name] = Math.max(st.best[name] || 0, sc);
+        (Array.isArray(d.miss) ? d.miss : []).slice(0, 40).forEach(i => { if (CARDS[i]) st.miss[i] = (st.miss[i] || 0) + 1; });
+        save();
+      } else live[name] = sc;
+      render();
+    }));
+  }
+  open();
+
+  let lastR = 0;
+  addEventListener('keydown', e => {
+    if (e.key !== 'R' || !e.shiftKey) return;
+    if (Date.now() - lastR < 800) { st = {best:{}, miss:{}}; Object.keys(live).forEach(k => delete live[k]); save(); render(); }
+    lastR = Date.now();
+  });
+
+  function render() {
+    const names = new Set([...Object.keys(st.best), ...Object.keys(live)]);
+    $('count').textContent = names.size + '명';
+    const rows = [...names].map(n => ({n, s: Math.max(st.best[n] || 0, live[n] || 0), on: n in live}))
+      .sort((a, b) => b.s - a.s).slice(0, 10);
+    const medal = ['🥇','🥈','🥉'];
+    $('rank').innerHTML = rows.map((r, i) => `<div class="rk${i < 3 ? ' top' : ''}"><span>${medal[i] || i + 1}</span><span class="n">${esc(r.n)}${r.on ? '<span class="live">게임 중</span>' : ''}</span><span class="s">${r.s}</span></div>`).join('')
+      || '<p style="font-size:2.6vh;color:#777">아직 참가자가 없어요</p>';
+    $('missTop').innerHTML = Object.entries(st.miss).sort((a, b) => b[1] - a[1]).slice(0, 5)
+      .map(([i, c]) => `<div class="mc">${esc(CARDS[i][0])} <b>${c}번</b><small>정답: ${esc(BINS[CARDS[i][1]].t)}</small></div>`).join('')
+      || '<p style="font-size:2.4vh;color:#777">게임이 끝나면 여기에 모여요</p>';
+  }
+  render();
+}
+
+/* ---------- 참가자 (휴대폰) ---------- */
+function startPlayer() {
+  $('start').hidden = false;
+  $('legend').innerHTML = BINS.map((b, i) => `<div class="c${i}">${esc(b.t)}<small>${esc(b.s)}</small></div>`).join('');
+  $('bins').innerHTML = BINS.map((b, i) => `<button class="c${i}" data-i="${i}">${esc(b.t)}</button>`).join('');
+  try { $('nameIn').value = localStorage.getItem('syc1208-nick') || ''; } catch (e) {}
+
+  let conn = null;
+  const outbox = [];
+  const send = m => { outbox.push(m); while (conn && conn.open && outbox.length) conn.send(outbox.shift()); };
+  function connect() {
+    const peer = new Peer();
+    peer.on('error', () => { peer.destroy(); setTimeout(connect, 3000); });
+    peer.on('open', () => {
+      conn = peer.connect(HOST_ID, {reliable: true});
+      conn.on('open', () => { while (outbox.length) conn.send(outbox.shift()); });
+      conn.on('close', () => setTimeout(connect, 2000));
+    });
+  }
+  connect();
+
+  let name, score, combo, n, deck, cur, t0, endAt, raf, miss, lock;
+  $('goBtn').onclick = () => {
+    name = $('nameIn').value.trim();
+    if (!name) { $('msg').textContent = '닉네임을 써 주세요'; return; }
+    try { localStorage.setItem('syc1208-nick', name); } catch (e) {}
+    play();
+  };
+  $('againBtn').onclick = play;
+  $('bins').querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); answer(+b.dataset.i); }));
+
+  function play() {
+    $('start').hidden = $('end').hidden = true; $('play').hidden = false;
+    score = 0; combo = 0; n = 0; miss = []; deck = [];
+    endAt = performance.now() + GAME_MS;
+    send({type:'score', name, score: 0});
+    next();
+    tick();
+  }
+  function next() {
+    if (!deck.length) deck = shuffle(CARDS.map((_, i) => i));
+    cur = deck.pop(); n++; lock = false;
+    $('card').textContent = CARDS[cur][0];
+    t0 = performance.now();
+  }
+  function tick() {
+    const now = performance.now();
+    $('time').textContent = Math.max(0, Math.ceil((endAt - now) / 1000)) + '초';
+    if (now >= endAt) return finish();
+    const frac = (now - t0) / fallMs(n);
+    const h = $('field').clientHeight, ch = $('card').offsetHeight;
+    $('card').style.transform = `translate(-50%, ${-ch + frac * (h + ch)}px)`;
+    if (frac >= 1 && !lock) judge(-1, frac);
+    raf = requestAnimationFrame(tick);
+  }
+  function answer(i) { if (!lock && !$('play').hidden) judge(i, (performance.now() - t0) / fallMs(n)); }
+  function judge(i, frac) {
+    lock = true;
+    const ok = i === CARDS[cur][1];
+    combo = ok ? combo + 1 : 0;
+    const p = points(ok, frac, combo - 1);
+    score = Math.max(0, score + p);
+    if (!ok) miss.push(cur);
+    $('fx').textContent = ok ? `+${p}` : (i < 0 ? '놓침! ' : '땡! ') + '→ ' + BINS[CARDS[cur][1]].t;
+    $('fx').style.color = ok ? '#1a7f37' : '#d23b3b';
+    $('fx').style.opacity = 1; setTimeout(() => $('fx').style.opacity = 0, ok ? 350 : 900);
+    $('score').textContent = score + '점';
+    $('combo').textContent = combo >= 2 ? `🔥 ${combo}연속` : '';
+    send({type:'score', name, score});
+    setTimeout(next, ok ? 150 : 700);
+  }
+  function finish() {
+    cancelAnimationFrame(raf);
+    $('play').hidden = true; $('end').hidden = false;
+    $('score2').textContent = score;
+    send({type:'score', name, score, done: 1, miss});
+    $('endMsg').textContent = (conn && conn.open) ? '강사 화면에서 순위를 확인하세요!' : '강사 화면과 연결되면 점수가 자동으로 올라가요';
+    const uniq = [...new Set(miss)];
+    $('misses').innerHTML = uniq.length
+      ? '<p><b>틀린 카드 다시 보기</b></p>' + uniq.map(i => `<div class="miss"><b>${esc(CARDS[i][0])}</b>정답: ${esc(BINS[CARDS[i][1]].t)}</div>`).join('')
+      : '<p style="text-align:center">하나도 안 틀렸어요! 👏</p>';
+  }
+}
+</script>
+</body>
+</html>
