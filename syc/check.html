@@ -79,13 +79,16 @@ input{width:100%;font:inherit;padding:12px;border:2px solid #ccd;border-radius:1
 </section>
 
 <script>
-const HOST_ID = 'vaszero-syc-1208-check';
-const KEY = 'syc1208-check';
+// ?room=이름 을 붙이면 별도 방(시험용). QR 주소에는 없음
+const ROOM = new URLSearchParams(location.search).get('room');
+const HOST_ID = 'vaszero-syc-1208-check' + (ROOM ? '-' + ROOM.replace(/[^a-z0-9]/gi, '') : '');
+const KEY = 'syc1208-check' + (ROOM ? '-' + ROOM : '');
 // r: 묻는 회차 (pre 사전, post 사후, both 둘 다), multi: 여러 개 고르기
 const QS = [
   {id:'who', r:'pre', t:'지금 나는', o:['직장인','취업·이직 준비','학생','기타']},
   {id:'freq', r:'pre', t:'생성형 AI를 쓰는 빈도', o:['거의 안 씀','주 1~2번','거의 매일']},
   {id:'ai', r:'pre', multi:1, t:'써 본 AI (여러 개)', o:['ChatGPT','Claude','코파일럿','둘 다 처음']},
+  {id:'paid', r:'pre', multi:1, t:'유료로 쓰는 AI (여러 개)', o:['ChatGPT 유료','Claude 유료','그 외 유료 AI','무료만 씀']},
   {id:'xl', r:'both', t:'엑셀 일에 AI를 써 본 정도', o:['아직 없음','수식을 물어봄','파일 올려 분석까지']},
   {id:'vba', r:'both', t:'매크로·VBA', o:['처음','녹화(기록)만 해 봄','코드를 고쳐 봄','직접 만들어 봄']},
   {id:'my', r:'both', t:'나만의 AI(GPTs·Gem·스킬)', o:['처음','남이 만든 것 써 봄','직접 만들어 봄']},
@@ -100,8 +103,8 @@ function tally(answers, q) {
   Object.values(answers).forEach(a => (a[q.id] || []).forEach(i => { if (i >= 0 && i < c.length) c[i]++; }));
   return c;
 }
-console.assert(tally({a:{xl:[0]},b:{xl:[2]},c:{xl:[2]}}, QS[3]).join() === '1,0,2', 'tally');
-console.assert(tally({a:{ai:[0,2]},b:{}}, QS[2]).join() === '1,0,1,0', 'tally multi');
+console.assert(tally({a:{xl:[0]},b:{xl:[2]},c:{xl:[2]}}, QS.find(q => q.id === 'xl')).join() === '1,0,2', 'tally');
+console.assert(tally({a:{ai:[0,2]},b:{}}, QS.find(q => q.id === 'ai')).join() === '1,0,1,0', 'tally multi');
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
@@ -116,7 +119,7 @@ function startHost() {
   try { data = JSON.parse(localStorage.getItem(KEY)) || data; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
   const conns = new Set();
-  const joinUrl = location.origin + location.pathname;
+  const joinUrl = location.origin + location.pathname + (ROOM ? '?room=' + encodeURIComponent(ROOM) : '');
   new QRCode($('qr'), {text: joinUrl, width: 400, height: 400});
 
   function open() {
@@ -127,7 +130,7 @@ function startHost() {
       $('hostMsg').textContent = '연결 다시 시도 중… (' + e.type + ')';
       if (e.type === 'unavailable-id' || e.type === 'network' || e.type === 'server-error') { peer.destroy(); setTimeout(open, 4000); }
     });
-    peer.on('disconnected', () => peer.reconnect());
+    peer.on('disconnected', () => { if (!peer.destroyed) peer.reconnect(); });
     peer.on('connection', conn => {
       conns.add(conn);
       conn.on('open', () => conn.send({type:'state', round}));
