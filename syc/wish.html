@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>다음에 더 배우고 싶은 것 · 서울청년센터 중구 심화반</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--c:#1f4e79;--bg:#f3f5f8;--ink:#222}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;cursor:pointer}
+/* 참가자(휴대폰) */
+#player{max-width:520px;margin:0 auto;padding:18px 16px 60px;font-size:18px}
+#player h1{font-size:23px;color:var(--c);margin:6px 0}
+input,textarea{width:100%;font:inherit;padding:12px;border:2px solid #ccd;border-radius:12px;margin-top:10px}
+textarea{height:140px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:#e4ebf3;color:#234;padding:8px 12px;font-size:15px;font-weight:500}
+.big{width:100%;padding:16px;background:var(--c);color:#fff;font-size:20px;margin-top:12px}
+#pMsg{text-align:center;color:#c33;margin-top:10px;min-height:1em}
+/* 강사 화면 */
+#host{padding:2vh 2.5vw;height:100vh;display:flex;flex-direction:column}
+#host header{display:flex;align-items:center;gap:2vw}
+#host h1{margin:0;font-size:4.4vh;color:var(--c);flex:1}
+#count{font-size:4.2vh;font-weight:800}
+#body{flex:1;display:grid;grid-template-columns:19vw 1fr;gap:2vw;margin-top:2vh;min-height:0}
+#qrBox{background:#fff;border-radius:2vh;padding:2vh;text-align:center;align-self:start}
+#qr img,#qr canvas{width:100%!important;height:auto!important}
+#qrBox p{margin:1vh 0 0;font-size:2vh}
+#hostMsg{font-size:1.8vh;color:#777}
+#wall{display:flex;flex-wrap:wrap;gap:1.4vh 1.2vw;align-content:flex-start;overflow:auto}
+.note{background:#fff7c2;border-radius:1.2vh;padding:1.4vh 1.2vw;font-size:2.4vh;max-width:28vw;box-shadow:0 .3vh .8vh #0002}
+.note small{display:block;color:#776;font-size:1.7vh;margin-top:.6vh}
+#pop{position:fixed;inset:0;display:grid;place-items:center;background:#0006;z-index:9}
+#pop .note{max-width:60vw;font-size:5.4vh;padding:5vh 4vw;animation:in .45s cubic-bezier(.2,1.4,.4,1)}
+#pop .note small{font-size:2.8vh}
+@keyframes in{from{transform:scale(.4) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+
+<section id="player" hidden>
+  <h1>다음에 더 배우고 싶은 것</h1>
+  <p>한 줄이면 충분해요. 강사 화면에 바로 뜹니다. 여러 번 보내도 돼요.</p>
+  <input id="nameIn" maxlength="10" placeholder="닉네임 (안 써도 돼요)">
+  <textarea id="wishIn" maxlength="120" placeholder="예: 매크로로 보고서 자동으로 만들기"></textarea>
+  <div class="chips" id="chips"></div>
+  <button class="big" id="sendBtn">보내기</button>
+  <div id="pMsg"></div>
+</section>
+
+<section id="host" hidden>
+  <header>
+    <h1>다음에 더 배우고 싶은 것</h1>
+    <div id="count">0개</div>
+  </header>
+  <div id="body">
+    <div id="qrBox"><div id="qr"></div><p>휴대폰 카메라로 찍어 주세요</p><p id="hostMsg">연결 중…</p></div>
+    <div id="wall"></div>
+  </div>
+</section>
+<div id="pop" hidden></div>
+
+<script>
+const ROOM = new URLSearchParams(location.search).get('room');
+const HOST_ID = 'vaszero-syc-1208-wish' + (ROOM ? '-' + ROOM.replace(/[^a-z0-9]/gi, '') : '');
+const KEY = 'syc1208-wish' + (ROOM ? '-' + ROOM : '');
+const CHIPS = ['보고서 자동화','매크로 더 깊게','나만의 AI 비서(스킬)','파워포인트·문서 만들기','데이터 분석·차트','취업 서류에 AI 쓰기'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const noteHtml = w => `<div class="note">${esc(w.t)}${w.n ? `<small>— ${esc(w.n)}</small>` : ''}</div>`;
+
+if (typeof Peer === 'undefined') document.body.innerHTML = '<p style="padding:40px;font-size:22px">인터넷 연결을 확인하고 새로고침해 주세요.</p>';
+else if (new URLSearchParams(location.search).has('host')) startHost(); else startPlayer();
+
+/* ---------- 강사 화면 ---------- */
+function startHost() {
+  $('host').hidden = false;
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} };
+  new QRCode($('qr'), {text: location.origin + location.pathname + (ROOM ? '?room=' + encodeURIComponent(ROOM) : ''), width: 400, height: 400});
+
+  // 팝업은 한 번에 하나씩, 4초씩 차례로
+  const queue = [];
+  let showing = false;
+  function next() {
+    if (showing || !queue.length) return;
+    showing = true;
+    $('pop').innerHTML = noteHtml(queue.shift()); $('pop').hidden = false;
+    setTimeout(() => { $('pop').hidden = true; showing = false; render(); next(); }, 4000);
+  }
+  $('pop').onclick = () => { $('pop').hidden = true; };
+
+  function open() {
+    const peer = new Peer(HOST_ID);
+    peer.on('open', () => $('hostMsg').textContent = '기다리는 중');
+    peer.on('error', e => {
+      $('hostMsg').textContent = '연결 다시 시도 중… (' + e.type + ')';
+      if (e.type === 'unavailable-id' || e.type === 'network' || e.type === 'server-error') { peer.destroy(); setTimeout(open, 4000); }
+    });
+    peer.on('disconnected', () => { if (!peer.destroyed) peer.reconnect(); });
+    peer.on('connection', conn => conn.on('data', d => {
+      const t = d && d.type === 'wish' ? String(d.t || '').trim().slice(0, 120) : '';
+      if (!t) return;
+      const w = {t, n: String(d.n || '').trim().slice(0, 10)};
+      list.push(w); save(); queue.push(w); next();
+      $('count').textContent = list.length + '개';
+    }));
+  }
+  open();
+
+  // 강사용: Shift+R 두 번 → 전부 지우기
+  let lastR = 0;
+  addEventListener('keydown', e => {
+    if (e.key !== 'R' || !e.shiftKey) return;
+    if (Date.now() - lastR < 800) { list = []; save(); render(); }
+    lastR = Date.now();
+  });
+
+  function render() {
+    $('count').textContent = list.length + '개';
+    $('wall').innerHTML = list.slice().reverse().map(noteHtml).join('');
+  }
+  render();
+}
+
+/* ---------- 참가자 (휴대폰) ---------- */
+function startPlayer() {
+  $('player').hidden = false;
+  let conn = null;
+  const outbox = [];
+  const flush = () => { while (conn && conn.open && outbox.length) conn.send(outbox.shift()); };
+  $('chips').innerHTML = CHIPS.map(c => `<button class="chip">${esc(c)}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    const v = $('wishIn').value.trim();
+    $('wishIn').value = v ? v + ', ' + b.textContent : b.textContent;
+  });
+
+  function connect() {
+    const peer = new Peer();
+    peer.on('error', () => { peer.destroy(); setTimeout(connect, 3000); });
+    peer.on('open', () => {
+      conn = peer.connect(HOST_ID, {reliable: true});
+      conn.on('open', () => { if (outbox.length) { flush(); ok(); } });
+      conn.on('close', () => setTimeout(connect, 2000));
+    });
+  }
+  connect();
+
+  const ok = () => { $('pMsg').style.color = '#1a7f37'; $('pMsg').textContent = '보냈어요! 강사 화면을 봐 주세요. 더 있으면 또 써 주세요'; };
+  $('sendBtn').onclick = () => {
+    const t = $('wishIn').value.trim();
+    if (!t) { $('pMsg').style.color = ''; $('pMsg').textContent = '배우고 싶은 것을 한 줄 써 주세요'; return; }
+    outbox.push({type: 'wish', t, n: $('nameIn').value.trim()});
+    $('wishIn').value = '';
+    if (conn && conn.open) { flush(); ok(); }
+    else { $('pMsg').style.color = ''; $('pMsg').textContent = '저장됐어요. 강사 화면과 연결되면 자동으로 보내집니다'; }
+  };
+}
+</script>
+</body>
+</html>
