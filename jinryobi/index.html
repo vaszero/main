@@ -74,7 +74,6 @@ td:nth-child(8), td:nth-child(9), th:nth-child(8), th:nth-child(9) { text-align:
     <h2 id="r-title"></h2>
     <p class="cond" id="r-cond"></p>
     <div class="stats">
-      <div><span>검색건수</span><b id="r-count"></b></div>
       <div class="big"><span>평균 본인부담금</span><b id="r-avg"></b></div>
       <div><span>최소</span><b id="r-min"></b></div>
       <div><span>최대</span><b id="r-max"></b></div>
@@ -148,7 +147,6 @@ function run() {
   $("result").hidden = false;
   $("r-title").textContent = `${name} 님의 예상 진료비`;
   $("r-cond").textContent = [q.dept, q.doctor, q.code.toUpperCase(), q.surgery, q.ins].join(" · ");
-  $("r-count").textContent = s.count + "건";
   $("r-avg").textContent = won(s.avg);
   $("r-min").textContent = won(s.min);
   $("r-max").textContent = won(s.max);
