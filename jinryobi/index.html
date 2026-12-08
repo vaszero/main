@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>예상 진료비 조회 실습</title>
+<meta property="og:title" content="예상 진료비 조회 실습" />
+<meta property="og:description" content="가상 환자 이름으로 수술 전 본인부담 예상 금액을 조회해 보는 강의 실습 화면" />
+<meta name="robots" content="noindex" />
+<style>
+:root { --ink:#16202b; --soft:#5a6672; --line:#d8dde6; --accent:#46519a; --bg:#f4f5f9; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+.wrap { max-width:560px; margin:0 auto; padding:20px 16px 48px; }
+.wrap.wide { max-width:1200px; }
+h1 { font-size:24px; margin:4px 0 8px; color:var(--accent); }
+h1 small { font-size:14px; color:var(--soft); font-weight:500; margin-left:6px; }
+h2 { font-size:20px; margin:0 0 4px; color:var(--accent); }
+.notice { background:#e8eaf6; border-radius:10px; padding:10px 12px; font-size:14px; margin:0 0 14px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+label { display:block; font-size:13px; font-weight:600; color:var(--soft); margin-bottom:12px; }
+input, select { display:block; width:100%; margin-top:5px; font:inherit; font-size:16px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
+input:focus, select:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.sub { font-size:13px; color:var(--soft); margin:2px 0 6px; }
+.examples { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; }
+.examples button { font:inherit; font-size:14px; padding:10px 8px; border:1px solid var(--accent); color:var(--accent); background:#fff; border-radius:10px; }
+#go, #enter { width:100%; font:inherit; font-weight:700; font-size:17px; padding:14px; border:0; border-radius:12px; background:var(--accent); color:#fff; }
+#go:disabled { opacity:.5; }
+.msg { color:#b3261e; font-size:14px; min-height:1.2em; margin:10px 0 0; }
+.cond { color:var(--soft); font-size:14px; margin:0 0 12px; }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.stats div { background:var(--bg); border-radius:10px; padding:10px 12px; }
+.stats .big { grid-column:1 / -1; background:var(--accent); color:#fff; }
+.stats span { display:block; font-size:12px; opacity:.8; }
+.stats b { font-size:20px; }
+.stats .big b { font-size:28px; }
+.foot { font-size:12px; color:var(--soft); margin:12px 0 0; }
+.bar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; font-size:18px; }
+.live { font-size:13px; color:#2f6b52; margin-left:8px; }
+.ghost { font:inherit; font-size:14px; padding:8px 14px; border:1px solid #b3261e; color:#b3261e; background:#fff; border-radius:10px; }
+.table { overflow:auto; background:#fff; border:1px solid var(--line); border-radius:14px; }
+table { width:100%; border-collapse:collapse; font-size:16px; }
+th, td { padding:10px 12px; border-bottom:1px solid #eef0f4; text-align:left; white-space:nowrap; }
+th { background:#fafbfd; font-size:14px; color:var(--soft); position:sticky; top:0; }
+td:nth-child(8), td:nth-child(9), th:nth-child(8), th:nth-child(9) { text-align:right; }
+.sec { font-size:16px; margin:18px 0 6px; color:var(--accent); }
+.sec small { font-size:12px; color:var(--soft); font-weight:500; }
+.bill { width:100%; border-collapse:collapse; font-size:15px; }
+.bill td { padding:7px 4px; border-bottom:1px solid #eef0f4; white-space:normal; }
+.bill td:last-child { text-align:right; white-space:nowrap; }
+.bill .sub td { color:var(--soft); font-size:14px; padding-left:16px; }
+.bill .key td { font-weight:700; color:var(--accent); border-top:2px solid var(--accent); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>예상 진료비 조회 <small>실습</small></h1>
+  <p class="notice">실제 이름 대신 <b>가상 환자 이름</b>을 넣어 주세요. 조회 기록(이름·조건·금액·시간)은 원무과 화면에 표시됩니다.</p>
+
+  <section class="card">
+    <label>가상 환자 이름<input id="f-name" maxlength="20" placeholder="예) 김하늘" autocomplete="off" /></label>
+    <p class="sub">예시를 누르면 조건이 자동으로 채워집니다</p>
+    <div class="examples" id="examples"></div>
+    <label>진료과<select id="f-dept"><option value="">선택</option></select></label>
+    <label>주치의<select id="f-doctor"><option value="">선택</option></select></label>
+    <label>심사상병코드<input id="f-code" maxlength="12" placeholder="예) M170 (앞자리만 넣어도 됨)" autocomplete="off" /></label>
+    <label>수술명<input id="f-surgery" maxlength="40" placeholder="예) 담낭 절제" autocomplete="off" /></label>
+    <label>보험유형<select id="f-ins"><option value="">선택</option></select></label>
+    <button id="go" type="button">조회하기</button>
+    <p id="msg" class="msg" role="status"></p>
+  </section>
+
+  <section class="card result" id="result" hidden>
+    <h2 id="r-title"></h2>
+    <p class="cond" id="r-cond"></p>
+    <div class="stats">
+      <div><span>검색건수</span><b id="r-count"></b></div>
+      <div class="big"><span>평균 본인부담금</span><b id="r-avg"></b></div>
+      <div><span>최소</span><b id="r-min"></b></div>
+      <div><span>최대</span><b id="r-max"></b></div>
+      <div><span>평균 재원일수</span><b id="r-days"></b></div>
+    </div>
+    <h3 class="sec">진료비 상세 내역 <small>(비슷한 사례 평균)</small></h3>
+    <table class="bill" id="r-bill"></table>
+    <p class="foot">실습용 가상 예시입니다. 실제 진료비와는 다릅니다. 평균값이라 항목 합계가 1원 단위로 다를 수 있습니다.</p>
+  </section>
+</main>
+<script>
+// 구글 시트(Apps Script 웹 앱) 주소 — 배포 후 넣기
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3IWrh-000mUN5_MQCeFsRKONHSOGbkJNrPgtSkYr7RuoP_cj_BXgUM-0fyVHwyUZV/exec";
+
+const $ = (id) => document.getElementById(id);
+const won = (n) => (n == null ? "—" : n.toLocaleString("ko-KR") + "원");
+
+// 16장 예시 카드 4건과 그 요약 결과만 담음 (원자료는 올리지 않음)
+// 결과값: 실습용 예시 수치
+const EXAMPLES = [
+  { label: "① 무릎 인공관절", name: "김하늘", dept: "정형외과", doctor: "한도윤", code: "M170", surgery: "무릎관절 교체", ins: "건강보험",
+    r: { count: 59, avg: 7051383, min: 3873766, max: 14653505, days: "14.7",
+         total: 17010145, gong: 9958761, selfIns: 3020410, nonIns: 3163956, full: 867018, room: 108475, surgFee: 333528 } },
+  { label: "② 담낭 절제", name: "이바다", dept: "외과", doctor: "서지후", code: "K810", surgery: "담낭 절제", ins: "건강보험",
+    r: { count: 77, avg: 2309877, min: 1158680, max: 4168295, days: "5.8",
+         total: 7647416, gong: 5337538, selfIns: 1763016, nonIns: 447851, full: 99011, room: 20779, surgFee: 557945 } },
+  { label: "③ 유방암 수술", name: "박소원", dept: "외과", doctor: "윤재민", code: "C5091", surgery: "전초림프절", ins: "건강보험",
+    r: { count: 49, avg: 1823546, min: 508603, max: 3131632, days: "3.1",
+         total: 7572779, gong: 5749233, selfIns: 939206, nonIns: 859161, full: 25179, room: 0, surgFee: 534170 } },
+  { label: "④ 허리 척추 유합", name: "최가람", dept: "신경외과", doctor: "정하람", code: "M9973", surgery: "척추사이 유합", ins: "건강보험",
+    r: { count: 24, avg: 6963710, min: 2691288, max: 10515587, days: "16.9",
+         total: 16466611, gong: 9502900, selfIns: 2770411, nonIns: 3739497, full: 453803, room: 0, surgFee: 433556 } },
+];
+
+const norm = (s) => s.replace(/\s+/g, "").toUpperCase();
+
+// 입력이 예시 4건 중 하나와 같을 때만 결과를 돌려줌
+function find(q) {
+  const ex = EXAMPLES.find((e) =>
+    e.dept === q.dept && e.doctor === q.doctor && e.ins === q.ins &&
+    norm(e.code) === norm(q.code) && norm(e.surgery) === norm(q.surgery));
+  return ex ? ex.r : null;
+}
+
+function fill(sel, items) {
+  const cur = sel.value;
+  sel.replaceChildren(new Option("선택", ""), ...items.map((v) => new Option(v, v)));
+  if (items.includes(cur)) sel.value = cur;
+}
+const uniq = (a) => [...new Set(a)];
+const fillDoctors = () =>
+  fill($("f-doctor"), uniq(EXAMPLES.filter((e) => !$("f-dept").value || e.dept === $("f-dept").value).map((e) => e.doctor)));
+
+function query() {
+  return { dept: $("f-dept").value, doctor: $("f-doctor").value, code: $("f-code").value.trim(), surgery: $("f-surgery").value.trim(), ins: $("f-ins").value };
+}
+
+function run() {
+  const name = $("f-name").value.trim();
+  if (!name) {
+    $("msg").textContent = "가상 환자 이름을 먼저 넣어 주세요.";
+    $("f-name").focus();
+    return;
+  }
+  const q = query(), s = find(q);
+  if (!s) {
+    $("result").hidden = true;
+    $("msg").textContent = "실습용이라 화면 위 예시 4건만 조회됩니다. 예시 카드 내용과 똑같이 넣어 주세요.";
+    return;
+  }
+  $("result").hidden = false;
+  $("r-title").textContent = `${name} 님의 예상 진료비`;
+  $("r-cond").textContent = [q.dept, q.doctor, q.code.toUpperCase(), q.surgery, q.ins].join(" · ");
+  $("r-count").textContent = s.count + "건";
+  $("r-avg").textContent = won(s.avg);
+  $("r-min").textContent = won(s.min);
+  $("r-max").textContent = won(s.max);
+  $("r-days").textContent = s.days + "일";
+  const rowsBill = [
+    ["총 진료비", s.total, ""],
+    ["건강보험(공단) 부담", s.gong, "sub"],
+    ["환자 본인부담", s.avg, "sub"],
+    ["① 급여 본인부담", s.selfIns, "sub"],
+    ["② 비급여" + (s.room ? " (병실차액 " + won(s.room) + " 포함)" : ""), s.nonIns, "sub"],
+    ["③ 전액 본인부담", s.full, "sub"],
+    ["참고: 그중 수술료", s.surgFee, "sub"],
+    ["최종 예상 본인부담금 (①+②+③)", s.avg, "key"],
+  ];
+  $("r-bill").replaceChildren(...rowsBill.map(([k, v, c]) => {
+    const tr = document.createElement("tr"); if (c) tr.className = c;
+    const a = document.createElement("td"), b = document.createElement("td");
+    a.textContent = k; b.textContent = won(v); tr.append(a, b); return tr;
+  }));
+  $("msg").textContent = "";
+  // 원무과 화면용 기록 전송 (no-cors: 응답은 못 읽지만 구글 시트에는 쌓임)
+  fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ name, ...q, code: q.code.toUpperCase(), count: s.count, avg: s.avg, total: s.total, gong: s.gong }) })
+    .catch(() => ($("msg").textContent = "조회는 됐지만 원무과 화면에 기록되지 않았습니다. 인터넷 연결을 확인해 주세요."));
+  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+for (const ex of EXAMPLES) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = ex.label;
+  b.addEventListener("click", () => {
+    if (!$("f-name").value.trim()) $("f-name").value = ex.name;
+    $("f-dept").value = ex.dept;
+    fillDoctors();
+    $("f-doctor").value = ex.doctor;
+    $("f-code").value = ex.code;
+    $("f-surgery").value = ex.surgery;
+    $("f-ins").value = ex.ins;
+  });
+  $("examples").append(b);
+}
+
+fill($("f-dept"), uniq(EXAMPLES.map((e) => e.dept)));
+fillDoctors();
+fill($("f-ins"), uniq(EXAMPLES.map((e) => e.ins)));
+$("f-dept").addEventListener("change", fillDoctors);
+$("go").addEventListener("click", run);
+$("go").disabled = false;
+$("go").textContent = "조회하기";
+
+</script>
+</body>
+</html>
