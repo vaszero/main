@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 강의</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div class="viewport"><div class="stage">
+
+<!-- ================= 오프닝 ================= -->
+
+<section class="slide" data-scene="network" data-title="표지">
+  <div class="kicker rise" data-cfg="org">한국금형산업협동조합 · 뿌리ISC</div>
+  <h1 class="rise" style="--d:.25s" data-cfg="title">ChatGPT로 묻고,<br>Claude로 일한다</h1>
+  <p class="lead rise" style="--d:.45s; margin-top:40px" data-cfg="subtitle">금형 현장 AI 실무 교육 · 2시간</p>
+  <p class="small rise" style="--d:.6s; margin-top:50px">강사 <b data-cfg="presenter" style="color:#fff">정경</b> · <span data-cfg="presenterOrg">바스제로 컨설팅</span></p>
+</section>
+
+<section class="slide" data-scene="particles" data-title="강사 소개" style="padding:60px 90px">
+  <div class="profile">
+    <div class="pf-left pop" style="--d:.2s">
+      <div class="media pf-photo"><img src="images/profile.jpg" alt="" onerror="this.parentNode.classList.add('missing')"><div class="placeholder"><b>📷 강사 사진</b><code>images/profile.jpg</code></div></div>
+      <div class="pf-name">강사 정 경</div>
+      <div class="pf-role">경영컨설턴트 · AI 실무교육<br>AI 마케팅 실전 운영자</div>
+      <div class="pf-contact">W. vaszero.com<br>바스제로 컨설팅 대표<br>한국AI평생교육협회 협회장</div>
+    </div>
+    <div class="pf-right">
+      <div class="kicker rise" style="--d:.2s; margin-bottom:14px">INSTRUCTOR PROFILE</div>
+      <h2 class="rise" style="--d:.3s; font-size:66px; margin-bottom:26px">AI로 일하는 법을<br>현장에 알려주는 <span class="grad">경영컨설턴트</span></h2>
+      <div class="pf-badge rise" style="--d:.4s">실제 기업의 AI 마케팅을 매일 운영하는 실전형 강사 · <b>강의 200건+ · 컨설팅 100건+</b></div>
+      <div class="pf-grid rise" style="--d:.55s">
+        <div>
+          <h4>AI 교육·강의</h4>
+          <ul>
+            <li>[기업] 한화생명 · 사회복지법인 다하</li>
+            <li>[대학] 한국폴리텍대학 AI 강사 · 한국복지사이버대 특임교수</li>
+            <li>[서울 강남] AI 활용교육 1·2·3기 운영</li>
+            <li>[공공] 강원경제진흥원 소담스퀘어 외 다수</li>
+          </ul>
+        </div>
+        <div>
+          <h4>이력 · 저서</h4>
+          <ul>
+            <li>現 바스제로 컨설팅 대표 · 한국AI평생교육협회 협회장</li>
+            <li>경희대 경영대학원 의료경영학과 MBA</li>
+            <li>공저 『AI 시대, 1인 기업으로 살아남기』 『일 프로가 되는 AI』</li>
+            <li>네이버 블로그 누적 290만 방문</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide center" data-scene="particles" data-title="시작하기 전에">
+  <div class="kicker rise">시작하기 전에</div>
+  <h2 class="rise" style="--d:.25s; font-size:120px">이 화면,<br><span class="grad">PPT가 아닙니다</span></h2>
+  <p class="lead rise" style="--d:.6s">AI로 만든 <b>웹앱</b>입니다.<br>만드는 법은 마지막에 공개!</p>
+</section>
+
+<section class="slide" data-scene="particles" data-title="단체 채팅방" data-step="welcome">
+  <div class="cols l2">
+    <div>
+      <div class="kicker rise">STEP 1</div>
+      <h2 class="rise" style="--d:.2s">단체 채팅방<br>들어오기</h2>
+      <ol class="steps">
+        <li class="rise" style="--d:.4s"><b>휴대폰으로 QR 찍기</b></li>
+        <li class="rise" style="--d:.55s"><b>채팅방 입장</b></li>
+        <li class="rise" style="--d:.7s"><span>올라온 <b>허브 주소</b>를<br>PC에서 열기</span></li>
+      </ol>
+    </div>
+    <div class="qr-wrap pop" style="--d:.3s" data-qr="chat">
+      <div class="qr"></div>
+      <div class="qr-url" data-cfg="chatName">강의 단체 채팅방</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="강의 허브" data-step="welcome">
+  <div class="cols l2">
+    <div>
+      <div class="kicker rise">STEP 2</div>
+      <h2 class="rise" style="--d:.2s">PC에서<br><span class="grad">강의 허브</span> 열기</h2>
+      <p class="lead rise" style="--d:.4s">오늘 쓸 문장은 <b>전부 허브에</b>.<br>타이핑 대신 <b>[복사하기]</b></p>
+    </div>
+    <div class="qr-wrap pop" style="--d:.3s" data-qr="hub">
+      <div class="qr"></div>
+      <div class="qr-url"></div>
+      <div class="qr-warn"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="로그인" data-step="welcome">
+  <div class="kicker rise">STEP 3</div>
+  <h2 class="rise" style="--d:.2s">AI 2개, <span class="grad">로그인</span>해 두기</h2>
+  <div class="cols top">
+    <div class="card pop" style="--d:.35s; border-color:rgba(62,232,160,.5)">
+      <span class="tag good">1부</span>
+      <h3>ChatGPT</h3>
+      <p><b>chatgpt.com</b></p>
+    </div>
+    <div class="card pop" style="--d:.5s; border-color:rgba(255,150,90,.55)">
+      <span class="tag" style="background:rgba(255,150,90,.18); color:#ffaa77">2부</span>
+      <h3>Claude</h3>
+      <p><b>claude.ai</b></p>
+    </div>
+  </div>
+  <p class="lead rise" style="--d:.7s; margin-top:40px">무료 계정도 OK · <b>개인 계정</b>으로</p>
+</section>
+
+<section class="slide" data-scene="network" data-title="약속 3가지" data-step="welcome">
+  <div class="kicker rise">오늘의 약속</div>
+  <div class="big3" style="margin-top:10px">
+    <div class="it rise" style="--d:.2s"><div class="n">1</div><div>도면·단가·고객사 이름은 넣지 않기<small>실습은 가상 자료로, 내 일은 “○○사”, “A금형”으로</small></div></div>
+    <div class="it rise" style="--d:.45s"><div class="n">2</div><div>AI 답은 초안<small>치수·공차·금액·날짜는 원본으로 다시 확인</small></div></div>
+    <div class="it rise" style="--d:.7s"><div class="n">3</div><div>막히면 다른 AI로<small>무료 한도에 걸리면 ChatGPT ↔ Claude</small></div></div>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="퀴즈 1" data-step="q-pre" data-quiz="pre">
+  <div class="cols l2">
+    <div>
+      <div class="kicker rise">진단 · 사전 체크</div>
+      <h2 class="rise" style="--d:.2s">나는 AI를<br>얼마나 쓰고 있을까?</h2>
+      <p class="lead rise" style="--d:.4s">허브 맨 위 <b>[진단]</b>에서<br>4문항 체크</p>
+      <div class="live rise" style="--d:.6s; margin-top:40px"><span class="dot"></span>지금 <b data-count="pre">0</b>명 응답</div>
+    </div>
+    <div class="qr-wrap pop" style="--d:.3s" data-qr="hub">
+      <div class="qr"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="퀴즈 1 결과" data-step="q-pre" data-quiz="pre">
+  <div class="row" style="justify-content:space-between; margin-bottom:30px">
+    <h2 class="rise" style="--d:.1s; margin:0">오늘 이 반의 <span class="grad">AI 지도</span></h2>
+    <div class="live rise" style="--d:.2s"><span class="dot"></span><b data-count="pre">0</b>명</div>
+  </div>
+  <div class="results rise" style="--d:.3s" data-results="pre"></div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="오늘의 여정">
+  <div class="kicker rise">오늘의 여정 · 2시간</div>
+  <h2 class="rise" style="--d:.2s">기능을 알고 → <span class="grad">내 것으로</span></h2>
+  <div class="timeline">
+    <div class="tl gpt pop" style="--d:.35s"><div class="t">1부 · 60분</div><h4>ChatGPT</h4><p>기능 이해 · 실무 활용<br>개인 설정 · 요청 공식<br>메일 · 번역 · 불량 분석<br>앱 연결 · 이미지</p></div>
+    <div class="tl claude pop" style="--d:.55s"><div class="t">2부 · 60분</div><h4>Claude</h4><p>개인화 스킬 · 플러그인<br>보고서 · 엑셀 만들기<br>나만의 스킬 제작<br>GPT에도 장착</p></div>
+  </div>
+</section>
+
+<!-- ================= 1부 ChatGPT ================= -->
+
+<section class="slide zoom center" data-scene="knot" data-title="1부">
+  <div class="kicker rise" style="--d:.3s">1부 · 60분</div>
+  <h1 class="rise" style="--d:.45s; font-size:200px"><span class="grad">ChatGPT</span></h1>
+  <p class="lead rise" style="--d:.7s; margin-top:30px">기능을 알고, 현장에 쓴다</p>
+</section>
+
+<section class="slide" data-scene="particles" data-title="개인 설정이란" data-step="settings">
+  <div class="kicker rise">1-1 개인 맞춤 설정</div>
+  <h2 class="rise" style="--d:.2s">AI에게 <span class="grad">나를 먼저</span> 소개</h2>
+  <div class="cols top">
+    <div class="card bad pop" style="--d:.4s">
+      <span class="tag bad">설정 전</span>
+      <p>“금형이 뭐냐면요…”<br>매번 설명<br>→ <b>누구에게나 같은 답</b></p>
+    </div>
+    <div class="card good pop" style="--d:.6s">
+      <span class="tag good">설정 후</span>
+      <p>“사출금형 품질 담당”을<br>이미 알고 있음<br>→ <b>내 현장에 맞춘 답</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="사용자 지정 지침 따라하기" data-step="settings" style="padding:46px 90px 70px; justify-content:flex-start">
+  <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:22px">
+    <div class="walk-cap">① 왼쪽 아래 <b>내 이름</b> 클릭</div>
+    <div class="wdots"><i class="wdot"></i><i class="wdot"></i><i class="wdot"></i><i class="wdot"></i><i class="wdot"></i><i class="wdot"></i><i class="wdot"></i></div>
+  </div>
+  <div class="walk">
+    <!-- 장면 1·2: 사이드바 -->
+    <div class="wscene" data-scene="1">
+      <div class="m-side">
+        <div class="m-new">✎ 새 채팅</div>
+        <div class="m-list"><div>사출 불량 원인 정리</div><div>거래처 납기 메일</div><div>주간 생산 보고</div><div>금형 수리 보고서</div><div>안전수칙 번역</div></div>
+        <div class="m-me t-profile"><span class="m-av">홍</span><div>홍길동<small>Free</small></div></div>
+      </div>
+      <div class="m-main"><div class="m-hello">무엇을 도와드릴까요?</div><div class="m-input">무엇이든 물어보세요</div></div>
+    </div>
+    <div class="wscene" data-scene="2">
+      <div class="m-side">
+        <div class="m-new">✎ 새 채팅</div>
+        <div class="m-list dim"><div>사출 불량 원인 정리</div><div>거래처 납기 메일</div><div>주간 생산 보고</div></div>
+        <div class="m-pop">
+          <div class="m-pop-me"><span class="m-av">홍</span>홍길동</div>
+          <div>✦ 플랜 업그레이드</div>
+          <div class="t-personal">◔ 개인 설정</div>
+          <div>◯ 프로필</div>
+          <div>⚙ 설정</div>
+          <div class="sep">⊕ 도움말</div>
+          <div>↪ 로그아웃</div>
+        </div>
+        <div class="m-me on"><span class="m-av">홍</span><div>홍길동<small>Free</small></div></div>
+      </div>
+      <div class="m-main"><div class="m-hello">무엇을 도와드릴까요?</div><div class="m-input">무엇이든 물어보세요</div></div>
+    </div>
+    <!-- 장면 3: 개인 설정 화면 -->
+    <div class="wscene" data-scene="3">
+      <div class="m-page">
+        <div class="m-h">개인 설정</div>
+        <div class="m-sub">사용자 지정 지침</div>
+        <div class="m-row"><div><b>ChatGPT</b><small>모든 채팅에 적용할 추가 지침과 맥락을 제공하세요.</small></div><span class="m-btn t-edit">편집</span></div>
+        <div class="m-row"><div><b>Codex</b><small>Codex 채팅에 적용됩니다.</small></div><span class="m-btn">편집</span></div>
+        <div class="m-row"><div><b>Dot</b><small>무엇을 우선 처리할지 알려 주세요.</small></div><span class="m-btn">편집</span></div>
+      </div>
+    </div>
+    <!-- 장면 4: 지침 입력 창 -->
+    <div class="wscene" data-scene="4">
+      <div class="m-page form">
+        <div class="m-h">ChatGPT 사용자 지정 지침</div>
+        <div class="m-area big t-main"><span data-fill="예: 답변 방식, 말투, 형식…"></span></div>
+        <div class="m-lbl">별명</div>
+        <div class="m-area"><span data-fill="예: 홍 대리"></span></div>
+        <div class="m-lbl">직업</div>
+        <div class="m-area t-job"><span data-fill="예: 회사에서 맡은 일"></span></div>
+        <div class="m-lbl">More about you</div>
+        <div class="m-area mid t-more"><span data-fill="관심사, 가치관, 선호 사항…"></span></div>
+      </div>
+    </div>
+    <!-- 장면 5: 새 채팅에서 확인 -->
+    <div class="wscene" data-scene="5">
+      <div class="m-side">
+        <div class="m-new t-newchat">✎ 새 채팅</div>
+        <div class="m-list"><div>사출 불량 원인 정리</div><div>거래처 납기 메일</div></div>
+        <div class="m-me"><span class="m-av">홍</span><div>홍길동<small>Free</small></div></div>
+      </div>
+      <div class="m-main"><div class="m-hello">무엇을 도와드릴까요?</div><div class="m-input">나를 어떻게 알고 있어? 3줄로 말해 줘.</div></div>
+    </div>
+    <div class="w-ring"></div>
+    <div class="w-arrow"><svg viewBox="0 0 100 60" width="130" height="78"><path d="M96 30 L62 4 L62 20 L4 20 L4 40 L62 40 L62 56 Z" fill="#ff3b6b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="w-ripple"></div>
+    <div class="w-cursor"><svg viewBox="0 0 24 24" width="54" height="54"><path d="M4 2 L4 20 L9 15 L12.5 22 L15.5 20.6 L12 13.8 L19 13.8 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="같은 질문 다른 결과" data-step="prompt">
+  <div class="kicker rise">1-2 요청 잘 쓰기</div>
+  <h2 class="rise" style="--d:.2s">같은 질문, <span class="grad">다른 답</span></h2>
+  <div class="cols top">
+    <div class="card bad pop" style="--d:.4s">
+      <span class="tag bad">대충</span>
+      <div class="prompt" style="margin:14px 0 24px">사출 불량 원인 알려 줘</div>
+      <p>→ <b>교과서 같은 답</b></p>
+    </div>
+    <div class="card good pop" style="--d:.7s">
+      <span class="tag good">자세히</span>
+      <div class="prompt" style="margin:14px 0 24px; font-size:32px">PP 내장 부품, 파팅라인에 <b>버</b>.<br>원인을 금형·조건·소재로 나눠<br>[원인/확인법/조치] 표로</div>
+      <p>→ <b>바로 점검할 목록</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="요청 4칸" data-step="prompt">
+  <div class="kicker rise">1-2 요청 잘 쓰기</div>
+  <h2 class="rise" style="--d:.1s">요청, <span class="grad">4칸만</span> 채우기</h2>
+  <div class="formula">
+    <div class="blk"><div class="k c1"><small>①</small>상황</div><p>나는 누구,<br>어떤 자료</p></div>
+    <div class="plus">+</div>
+    <div class="blk"><div class="k c3"><small>②</small>할 일</div><p>무엇을<br>해 달라</p></div>
+    <div class="plus">+</div>
+    <div class="blk"><div class="k c4"><small>③</small>형식</div><p>표로,<br>3줄로</p></div>
+    <div class="plus">+</div>
+    <div class="blk"><div class="k c5"><small>④</small>확인</div><p>맞는지<br>확인하는 법</p></div>
+  </div>
+  <p class="lead rise" style="--d:1.2s; margin-top:50px">허브 <b>[조립기]</b>에 칸만 채우면 문장 완성</p>
+</section>
+
+<section class="slide" data-scene="particles" data-title="고쳐 묻기" data-step="fix">
+  <div class="kicker rise">1-3 고쳐 묻기 · 확인하기</div>
+  <h2 class="rise" style="--d:.2s">새 채팅 말고, <span class="grad">이어서</span></h2>
+  <div class="cols top">
+    <div class="card pop" style="--d:.4s">
+      <span class="tag info">고쳐 묻기</span>
+      <p>“금형 쪽 원인만 더 자세히”<br>“신입도 알게 쉬운 말로”</p>
+    </div>
+    <div class="card pop" style="--d:.6s">
+      <span class="tag bad">확인하기</span>
+      <p>“확실한 것과 <b>[추측]</b>을 나눠 줘”<br>→ 수치·규격은 <b>원본 확인</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="network" data-title="현장 실무 3종" data-step="field">
+  <div class="kicker rise">1-4 현장 실무</div>
+  <h2 class="rise" style="--d:.2s">매일 하는 일, <span class="grad">5분 컷</span></h2>
+  <div class="chain">
+    <div class="node"><div class="ic">✉️</div><h4>영문 메일</h4><p>해외 거래처<br>납기 지연 안내</p></div>
+    <div class="arr">·</div>
+    <div class="node"><div class="ic">🌏</div><h4>번역</h4><p>외국인 근로자<br>안전수칙</p></div>
+    <div class="arr">·</div>
+    <div class="node"><div class="ic">📝</div><h4>회의록</h4><p>시사출 회의 메모<br>→ 할 일 표</p></div>
+  </div>
+</section>
+
+<section class="slide" data-scene="bars" data-title="불량 데이터 분석" data-step="data">
+  <div style="max-width:960px">
+    <div class="kicker rise">1-5 데이터 분석</div>
+    <h2 class="rise" style="--d:.2s">불량 기록 붙이면<br><span class="grad">파레토</span>가 나온다</h2>
+    <ol class="steps">
+      <li class="rise" style="--d:.4s"><span>허브 <b>가상 불량 기록</b> 복사</span></li>
+      <li class="rise" style="--d:.55s"><span>유형별 표 + <b>차트</b></span></li>
+      <li class="rise" style="--d:.7s"><span><b>보고 3줄</b>까지</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="분석 확인" data-step="data">
+  <div class="kicker rise">1-5 정답 맞춰 보기</div>
+  <h2 class="rise" style="--d:.2s">AI 숫자, <span class="grad">맞았나요?</span></h2>
+  <table class="cmp-table rise" style="--d:.35s">
+    <thead><tr><th>불량 유형</th><th>건수</th><th>비율</th></tr></thead>
+    <tbody>
+      <tr><th>버</th><td><b style="color:#fff">56</b></td><td>53%</td></tr>
+      <tr><th>웰드라인</th><td>26</td><td>25%</td></tr>
+      <tr><th>미성형</th><td>14</td><td>13%</td></tr>
+      <tr><th>수축</th><td>9</td><td>9%</td></tr>
+    </tbody>
+  </table>
+  <p class="lead rise" style="--d:.6s; margin-top:30px">합계 <b>105건</b> · 버 56건 중 <b>46건이 1호기 A커버</b></p>
+</section>
+
+<section class="slide" data-scene="particles" data-title="GPT 기능">
+  <div class="kicker rise">1-6 ChatGPT 기능 한눈에</div>
+  <div class="carousel-wrap rise" style="--d:.3s; height:760px">
+    <div class="carousel">
+      <div class="fc" style="transform:rotateY(0deg) translateZ(560px)"><div class="ic">💬</div><h4>음성 대화</h4><p>말로 묻고<br>말로 듣기</p></div>
+      <div class="fc" style="transform:rotateY(45deg) translateZ(560px)"><div class="ic">📎</div><h4>파일 분석</h4><p>엑셀·PDF·사진</p></div>
+      <div class="fc" style="transform:rotateY(90deg) translateZ(560px)"><div class="ic">🔎</div><h4>웹 검색</h4><p>최신 규격·뉴스</p></div>
+      <div class="fc" style="transform:rotateY(135deg) translateZ(560px)"><div class="ic">🧠</div><h4>메모리</h4><p>나를 기억</p></div>
+      <div class="fc" style="transform:rotateY(180deg) translateZ(560px)"><div class="ic">📁</div><h4>프로젝트</h4><p>금형별로<br>대화 모으기</p></div>
+      <div class="fc" style="transform:rotateY(225deg) translateZ(560px)"><div class="ic">🎨</div><h4>이미지</h4><p>포스터·사진</p></div>
+      <div class="fc" style="transform:rotateY(270deg) translateZ(560px)"><div class="ic">🔌</div><h4>앱 연결</h4><p>드라이브·메일</p></div>
+      <div class="fc" style="transform:rotateY(315deg) translateZ(560px)"><div class="ic">🧩</div><h4>스킬</h4><p>내 업무 방식<br>장착</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="앱 연결" data-step="apps">
+  <div class="cols l2">
+    <div class="video-box rise" style="--d:.2s">
+      <video src="videos/02-gpt-apps.mp4" preload="metadata" controls playsinline onerror="this.parentNode.classList.add('missing')"></video>
+      <div class="placeholder"><b>🎬 녹화 영상 자리</b><span>앱(플러그인) 연결 화면</span><code>videos/02-gpt-apps.mp4</code></div>
+    </div>
+    <div>
+      <div class="kicker rise">1-7 앱(플러그인) 연결</div>
+      <h2 class="rise" style="--d:.2s; font-size:76px">GPT에<br>내 도구 연결</h2>
+      <ol class="steps">
+        <li class="rise" style="--d:.4s"><span><b>설정 → 앱</b></span></li>
+        <li class="rise" style="--d:.55s"><span><b>연결</b> 허용</span></li>
+        <li class="rise" style="--d:.7s"><span>대화에서 <b>불러 쓰기</b></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="안전 포스터" data-step="image">
+  <div class="cols r2">
+    <div>
+      <div class="kicker rise">1-8 이미지</div>
+      <h2 class="rise" style="--d:.2s">현장 <span class="grad">안전 포스터</span></h2>
+      <p class="lead rise" style="--d:.4s">[글자] [그림] [디자인] [출력]<br><b>칸을 나눠</b> 말하면<br>글자도 또렷하게</p>
+    </div>
+    <div class="pop" style="--d:.4s">
+      <div class="media portrait" style="max-width:560px; margin:auto"><img src="images/safety-poster.jpg" alt="" onerror="this.parentNode.classList.add('missing')"><div class="placeholder"><b>⚠️ 포스터 예시</b><code>images/safety-poster.jpg</code></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="증명사진" data-step="idphoto">
+  <div class="cols r2">
+    <div>
+      <div class="kicker rise">사이드 실습</div>
+      <h2 class="rise" style="--d:.2s">내 사진으로<br><span class="grad">증명사진</span></h2>
+      <p class="lead rise" style="--d:.4s"><b>[그대로 둘 것]</b>을 꼭!<br>얼굴은 원본 그대로</p>
+    </div>
+    <div class="row" style="gap:26px">
+      <div style="flex:1; --d:.4s" class="pop">
+        <div class="media portrait"><img src="images/idphoto-before.jpg" alt="" onerror="this.parentNode.classList.add('missing')"><div class="placeholder"><b>BEFORE</b><code>images/idphoto-before.jpg</code></div></div>
+      </div>
+      <div style="font-size:70px; color:var(--cyan)">→</div>
+      <div style="flex:1; --d:.6s" class="pop">
+        <div class="media portrait"><img src="images/idphoto-after.jpg" alt="" onerror="this.parentNode.classList.add('missing')"><div class="placeholder"><b>AFTER</b><code>images/idphoto-after.jpg</code></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="연하장" data-step="card">
+  <div class="cols l2">
+    <div>
+      <div class="kicker rise">1-9 실습</div>
+      <h2 class="rise" style="--d:.2s">거래처에 보낼<br>2027 <span class="grad">연하장</span></h2>
+      <p class="lead rise" style="--d:.4s">정미년 · <b>붉은 양의 해</b> 🐑<br>회사용 · 내 사진용 2가지</p>
+    </div>
+    <div class="pop" style="--d:.4s">
+      <div class="media portrait" style="max-width:540px; margin:auto"><img src="images/newyear-card.jpg" alt="" onerror="this.parentNode.classList.add('missing')"><div class="placeholder"><b>🐑 연하장 예시</b><code>images/newyear-card.jpg</code></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="퀴즈 2" data-step="q-mid" data-quiz="mid">
+  <div class="kicker rise">1부 정리 · 실시간 투표</div>
+  <h2 class="rise" style="--d:.2s; margin-bottom:30px">내일 바로 <span class="grad">써먹을 것</span>은?</h2>
+  <div class="cols r2" style="align-items:center">
+    <div class="qr-wrap">
+      <div data-qr="hub" class="qr-wrap pop" style="--d:.2s"><div class="qr sm"></div></div>
+      <div class="live rise" style="--d:.4s"><span class="dot"></span><b data-count="mid">0</b>명</div>
+    </div>
+    <div class="results one rise" style="--d:.4s" data-results="mid"></div>
+  </div>
+</section>
+
+<section class="slide center" data-scene="particles" data-title="쉬는 시간" data-step="break">
+  <div class="kicker rise">잠깐 쉬어요</div>
+  <div class="timer rise" style="--d:.2s" data-timer>5:00</div>
+  <p class="lead rise" style="--d:.4s">2부: <span class="grad" style="font-weight:800">Claude</span> · 나만의 스킬 만들기</p>
+</section>
+
+<!-- ================= 2부 Claude ================= -->
+
+<section class="slide zoom center" data-scene="knot" data-title="2부">
+  <div class="kicker rise" style="--d:.3s">2부 · 60분</div>
+  <h1 class="rise" style="--d:.45s; font-size:200px"><span class="grad">Claude</span></h1>
+  <p class="lead rise" style="--d:.7s; margin-top:30px">한 번 가르치면, 계속 쓴다</p>
+</section>
+
+<section class="slide" data-scene="particles" data-title="GPT vs Claude" data-step="claude">
+  <h2 class="rise" style="--d:.1s">무엇이 <span class="grad">다른가?</span></h2>
+  <div class="cols">
+    <div class="flip" style="--d:.3s"><div class="inner">
+      <div class="face front gpt">
+        <h3>ChatGPT</h3><div class="motto">“만능 도우미”</div>
+        <ul><li>이미지·음성</li><li>앱 연결</li><li>빠른 아이디어</li></ul>
+      </div>
+      <div class="face back">?</div>
+    </div></div>
+    <div class="flip" style="--d:.9s"><div class="inner">
+      <div class="face front claude">
+        <h3>Claude</h3><div class="motto">“꼼꼼한 실무자”</div>
+        <ul><li>긴 문서 정리</li><li>Word·엑셀 파일</li><li>스킬로 자동화</li></ul>
+      </div>
+      <div class="face back">?</div>
+    </div></div>
+  </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="보고서 만들기" data-step="doc">
+  <div class="cols l2">
+    <div class="video-box rise" style="--d:.2s">
+      <video src="videos/03-claude-report.mp4" preload="metadata" controls playsinline onerror="this.parentNode.classList.add('missing')"></video>
+      <div class="placeholder"><b>🎬 녹화 영상 자리</b><span>Claude로 수리 보고서 만드는 화면</span><code>videos/03-claude-report.mp4</code></div>
+    </div>
+    <div>
+      <div class="kicker rise">2-1 문서 만들기</div>
+      <h2 class="rise" style="--d:.2s; font-size:76px">현장 메모 →<br><span class="grad">수리 보고서</span></h2>
+      <p class="lead rise" style="--d:.4s">Word 파일로<br><b>바로 내려받기</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="bars" data-title="엑셀 만들기" data-step="excel">
+  <div style="max-width:980px">
+    <div class="kicker rise">2-2 엑셀 만들기</div>
+    <h2 class="rise" style="--d:.2s"><span class="grad">금형 관리대장</span><br>엑셀로 받기</h2>
+    <ol class="steps">
+      <li class="rise" style="--d:.4s"><span>쇼트 수 <b>사용률 수식</b></span></li>
+      <li class="rise" style="--d:.55s"><span>80% 넘으면 <b>빨간색</b></span></li>
+      <li class="rise" style="--d:.7s"><span><b>다음 점검일</b> 자동</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" data-scene="network" data-title="스킬이란" data-step="skill">
+  <div class="kicker rise">2-3 개인화 스킬</div>
+  <h2 class="rise" style="--d:.2s">스킬 = <span class="grad">내 업무 매뉴얼</span></h2>
+  <div class="cols top">
+    <div class="card bad pop" style="--d:.4s">
+      <span class="tag bad">스킬 없이</span>
+      <p>“금형정보·현상·원인·조치·재발방지 순서로, 표로, 공문 말투로…”<br><b>매번 길게</b></p>
+    </div>
+    <div class="card good pop" style="--d:.6s">
+      <span class="tag good">스킬 있으면</span>
+      <p>“수리 보고서 써 줘”<br><br><b>한 줄이면 끝</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="스킬 만들기" data-step="skill">
+  <div class="cols l2">
+    <div class="video-box rise" style="--d:.2s">
+      <video src="videos/04-claude-skill.mp4" preload="metadata" controls playsinline onerror="this.parentNode.classList.add('missing')"></video>
+      <div class="placeholder"><b>🎬 녹화 영상 자리</b><span>Claude 스킬 만드는 화면</span><code>videos/04-claude-skill.mp4</code></div>
+    </div>
+    <div>
+      <div class="kicker rise">2-4 실습 · 15분</div>
+      <ol class="steps">
+        <li class="rise" style="--d:.3s"><span>반복 업무 <b>1개</b></span></li>
+        <li class="rise" style="--d:.45s"><span>AI가 <b>질문</b> → 답하기</span></li>
+        <li class="rise" style="--d:.6s"><span><b>스킬 저장</b></span></li>
+        <li class="rise" style="--d:.75s"><span><b>한 줄</b>로 실행</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="스킬 아이디어" data-step="skill">
+  <div class="kicker rise">2-4 무엇을 스킬로?</div>
+  <h2 class="rise" style="--d:.2s">금형 현장 <span class="grad">스킬 아이디어</span></h2>
+  <div class="row rise" style="--d:.4s; flex-wrap:wrap; gap:22px">
+    <span class="chip">🛠 금형 수리 보고서</span>
+    <span class="chip">🧪 시사출 결과 보고</span>
+    <span class="chip">📋 견적 요청 정리</span>
+    <span class="chip">📊 주간 생산 보고</span>
+    <span class="chip">✅ 설비 점검표</span>
+    <span class="chip">🌏 외국인 근로자 안내문</span>
+    <span class="chip">✉️ 거래처 영문 메일</span>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="GPT에도 장착" data-step="gptskill">
+  <div class="kicker rise">2-5 GPT에도 장착</div>
+  <h2 class="rise" style="--d:.2s">한 번 만든 스킬,<br><span class="grad">어디서든</span></h2>
+  <table class="cmp-table rise" style="--d:.4s">
+    <thead><tr><th></th><th>Claude</th><th>ChatGPT</th></tr></thead>
+    <tbody>
+      <tr><th>강점</th><td>문서·엑셀 결과물</td><td>이미지·앱 연결</td></tr>
+      <tr><th>공통</th><td colspan="2" class="span">내 방식 한 번 정리 → 계속 재사용</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide" data-scene="network" data-title="이 화면의 비밀" data-step="deploy">
+  <div class="kicker rise">보너스</div>
+  <h2 class="rise" style="--d:.2s">이 화면은 <span class="grad">어떻게?</span></h2>
+  <div class="chain">
+    <div class="node"><div class="ic">💬</div><h4>말로 설명</h4><p>Claude에게</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🖥</div><h4>웹앱 완성</h4><p>슬라이드·허브</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🐙</div><h4>GitHub</h4><p>무료로 올리기</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🔗</div><h4>주소·QR</h4><p>누구나 접속</p></div>
+  </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="GitHub 배포" data-step="deploy">
+  <div class="kicker rise">보너스 · 시연</div>
+  <div class="video-box rise" style="--d:.2s; max-width:1500px; margin:0 auto">
+    <video src="videos/05-github-deploy.mp4" preload="metadata" controls playsinline onerror="this.parentNode.classList.add('missing')"></video>
+    <div class="placeholder"><b>🎬 녹화 영상 자리</b><span>GitHub Pages 배포 화면</span><code>videos/05-github-deploy.mp4</code></div>
+  </div>
+</section>
+
+<!-- ================= 마무리 ================= -->
+
+<section class="slide" data-scene="particles" data-title="퀴즈 3" data-step="q-post" data-quiz="post">
+  <div class="cols l2">
+    <div>
+      <div class="kicker rise">진단 · 사후 체크</div>
+      <h2 class="rise" style="--d:.2s">2시간 전과<br><span class="grad">비교해 볼까요?</span></h2>
+      <p class="lead rise" style="--d:.4s">처음과 <b>같은 4문항</b></p>
+      <div class="live rise" style="--d:.6s; margin-top:40px"><span class="dot"></span>지금 <b data-count="post">0</b>명 응답</div>
+    </div>
+    <div class="qr-wrap pop" style="--d:.3s" data-qr="hub">
+      <div class="qr"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="전후 비교" data-step="q-post" data-quiz="compare">
+  <h2 class="rise" style="--d:.1s; margin-bottom:30px">강의 전 → <span class="grad">강의 후</span></h2>
+  <div class="legend rise" style="--d:.2s"><span><i style="background:rgba(160,175,220,.55)"></i>강의 전</span><span><i style="background:linear-gradient(90deg,#38e1ff,#3ee8a0)"></i>강의 후</span><span>(100점 만점)</span></div>
+  <div class="compare rise" style="--d:.3s" data-compare></div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="결과물 챙기기" data-step="end">
+  <div class="kicker rise">끝내기 전에</div>
+  <h2 class="rise" style="--d:.2s">결과물 챙기고, <span class="grad">로그아웃</span></h2>
+  <ol class="steps">
+    <li class="rise" style="--d:.35s"><span>만든 파일·스킬 → <b>내 메일·카톡</b>으로</span></li>
+    <li class="rise" style="--d:.5s"><span>ChatGPT·Claude <b>로그아웃</b></span></li>
+    <li class="rise" style="--d:.65s"><span><b>다운로드 폴더</b> 정리</span></li>
+  </ol>
+</section>
+
+<section class="slide" data-scene="network" data-title="마무리" data-step="end">
+  <div class="kicker rise">오늘의 핵심 3줄</div>
+  <div class="big3" style="margin:10px 0 60px">
+    <div class="it rise" style="--d:.2s"><div class="n">1</div><div>나를 먼저 소개하라<small>개인 맞춤 설정</small></div></div>
+    <div class="it rise" style="--d:.45s"><div class="n">2</div><div>4칸으로 묻고, 이어서 고쳐라<small>상황 · 할 일 · 형식 · 확인</small></div></div>
+    <div class="it rise" style="--d:.7s"><div class="n">3</div><div>반복되는 일은 스킬로<small>한 번 가르치면 계속 쓴다</small></div></div>
+  </div>
+  <h2 class="rise" style="--d:1s; margin:0">감사합니다 <span class="grad">· Q&amp;A</span></h2>
+</section>
+
+</div></div>
+
+<!-- 화면 고정 요소 -->
+<div class="progress"></div>
+<div class="hud counter">1 / 1</div>
+<div class="hud mode">● 연결 중…</div>
+<div class="hud navbtns"><button data-nav="prev" title="이전">←</button><button data-nav="help" title="도움말">?</button><button data-nav="next" title="다음">→</button></div>
+<div class="toast"></div>
+<div class="blackout"></div>
+<div class="help"><div class="box">
+  <h3>⌨️ 강사용 단축키</h3>
+  <table>
+    <tr><td><kbd>→</kbd> <kbd>Space</kbd> <kbd>PageDown</kbd></td><td>다음 장 (프레젠터 리모컨도 동작)</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>PageUp</kbd></td><td>이전 장</td></tr>
+    <tr><td><kbd>F</kbd></td><td>전체화면 켜기/끄기</td></tr>
+    <tr><td><kbd>B</kbd> 또는 <kbd>.</kbd></td><td>화면 검게</td></tr>
+    <tr><td><kbd>P</kbd></td><td>이 장의 영상 재생/일시정지</td></tr>
+    <tr><td><kbd>T</kbd></td><td>쉬는 시간 타이머 다시 시작</td></tr>
+    <tr><td><kbd>D</kbd></td><td>퀴즈·결과 장에서 가짜 응답 넣기 (리허설용)</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>R</kbd></td><td>모든 응답 지우기 (실제 강의 직전에)</td></tr>
+    <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>처음 / 마지막 장</td></tr>
+  </table>
+  <p class="small" style="margin-top:18px; font-size:16px">아무 곳이나 누르면 닫힙니다.</p>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/quizzes.js"></script>
+<script src="js/store.js"></script>
+<script src="js/three-bg.js"></script>
+<script src="js/walk.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

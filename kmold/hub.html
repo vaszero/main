@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>실습 허브</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root { --c:#1f4e79; --gpt:#10a37f; --cl:#c15f3c; --xl:#1d6f42; --bg:#eef2f7; --ink:#222; --sub:#4d4d4d; --ok:#1e8e3e; --warn:#b3261e; --line:#d9e0ea; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; scroll-padding-top:150px; }
+body { background:var(--bg); color:var(--ink); font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:19px; line-height:1.65; word-break:keep-all; padding-bottom:90px; }
+b { font-weight:800; }
+
+/* 머리 */
+.hd { background:var(--c); color:#fff; text-align:center; padding:22px 16px 18px; }
+.hd h1 { font-size:28px; font-weight:800; }
+.hd p { font-size:15px; opacity:.85; margin-top:4px; }
+.bar { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 2px 8px rgba(0,0,0,.04); }
+.bar .in { max-width:900px; margin:0 auto; padding:10px 14px; }
+.toc { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
+.toc::-webkit-scrollbar { display:none; }
+.toc a { flex:none; font-size:15px; font-weight:700; color:var(--c); text-decoration:none; padding:7px 14px; border-radius:999px; border:1px solid var(--line); background:#f6f8fb; }
+.toc a.cur { background:var(--c); color:#fff; border-color:var(--c); }
+.row2 { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; }
+.now { display:none; align-items:center; gap:8px; font-size:15px; color:var(--sub); cursor:pointer; min-width:0; }
+.now.show { display:flex; }
+.now .dot { width:9px; height:9px; border-radius:50%; background:#e53935; flex:none; animation:blink 1.2s infinite; }
+.now b { color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@keyframes blink { 50% { opacity:.25; } }
+.follow { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--sub); cursor:pointer; user-select:none; flex:none; margin-left:auto; }
+.switch { width:42px; height:24px; border-radius:12px; background:#c5ced9; position:relative; transition:.2s; }
+.switch::after { content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.2s; }
+.follow.on .switch { background:var(--c); }
+.follow.on .switch::after { left:21px; }
+
+main { max-width:900px; margin:0 auto; padding:0 14px; }
+.part { margin:34px 4px 6px; }
+.part h2 { font-size:26px; color:var(--c); font-weight:800; }
+.part p { font-size:16px; color:var(--sub); }
+
+/* 카드 */
+.sec { background:#fff; border-radius:16px; padding:22px 22px 20px; margin-top:14px; box-shadow:0 1px 3px rgba(0,0,0,.06); border:2px solid transparent; transition:border-color .3s; }
+.sec.here { border-color:var(--c); }
+.lab { display:inline-flex; align-items:center; gap:6px; margin-bottom:6px; }
+.tag { font-size:13px; font-weight:800; color:#fff; background:var(--c); border-radius:6px; padding:2px 9px; }
+.tool { font-size:13px; font-weight:800; border-radius:6px; padding:2px 9px; }
+.tool.gpt { color:var(--gpt); background:#e3f5ef; }
+.tool.claude { color:var(--cl); background:#f8e9e3; }
+.live { display:none; font-size:12px; font-weight:800; color:#fff; background:#e53935; border-radius:6px; padding:2px 7px; }
+.sec.here .live { display:inline-block; }
+.sec h3 { font-size:22px; font-weight:800; margin-bottom:6px; }
+.desc { color:var(--sub); font-size:17px; }
+ol.st { margin:12px 0 4px 0; padding-left:0; list-style:none; counter-reset:s; }
+ol.st li { counter-increment:s; position:relative; padding-left:36px; margin:7px 0; font-size:17px; }
+ol.st li::before { content:counter(s); position:absolute; left:0; top:2px; width:25px; height:25px; border-radius:50%; background:var(--c); color:#fff; font-size:14px; font-weight:800; display:grid; place-items:center; }
+
+.pr { margin-top:14px; }
+.pr .lbl { font-size:14px; font-weight:800; color:var(--c); margin-bottom:5px; }
+.pr .box { background:#f5f7fc; border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:17px; white-space:pre-wrap; }
+.copy { display:block; width:100%; margin-top:8px; border:0; border-radius:10px; padding:12px; font:inherit; font-size:17px; font-weight:800; color:#fff; background:var(--c); cursor:pointer; }
+.copy.ok { background:var(--ok); }
+.note { margin-top:12px; padding:11px 14px; border-radius:10px; font-size:16px; }
+.note.check { background:#e8f5ec; color:#14532d; }
+.note.tip { background:#fff8e1; color:#5d4300; }
+.note.warn { background:#fdecea; color:#7f1d1d; }
+
+/* 로그인 / 약속 */
+.login .cnt { font-weight:800; color:var(--c); margin:10px 0 6px; font-size:18px; }
+.lrow { display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px solid var(--line); background:#f6f8fb; border-radius:10px; padding:10px 14px; margin-top:8px; }
+.lrow a { font-weight:800; color:var(--c); text-decoration:none; }
+.lrow label { font-size:15px; color:var(--sub); display:flex; align-items:center; gap:6px; cursor:pointer; }
+.lrow input { width:18px; height:18px; }
+.rules { margin-top:8px; padding-left:0; list-style:none; counter-reset:r; }
+.rules li { counter-increment:r; position:relative; padding:10px 0 10px 42px; border-top:1px solid var(--line); font-size:17px; }
+.rules li:first-child { border-top:0; }
+.rules li::before { content:counter(r); position:absolute; left:0; top:10px; width:30px; height:30px; border-radius:8px; background:var(--c); color:#fff; font-weight:800; display:grid; place-items:center; }
+
+/* 조립기 */
+.bld label { display:block; font-size:14px; font-weight:800; color:var(--c); margin:12px 0 4px; }
+.bld input { width:100%; font:inherit; font-size:17px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#f9fbfd; }
+.bld .out { margin-top:12px; background:#f5f7fc; border:1px dashed #b8c4d4; border-radius:12px; padding:14px 16px; min-height:60px; white-space:pre-wrap; color:var(--sub); }
+
+/* 퀴즈 */
+.q { margin-top:16px; }
+.q .qt { font-weight:800; margin-bottom:8px; }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+@media (max-width:560px) { .opts { grid-template-columns:1fr; } }
+.opt { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:#f6f8fb; font-size:16px; cursor:pointer; min-height:48px; }
+.opt input { display:none; }
+.opt .rb { width:20px; height:20px; border-radius:50%; border:2px solid #9aa7b8; flex:none; position:relative; }
+.opt.sel { border-color:var(--c); background:#e8eff7; font-weight:700; }
+.opt.sel .rb { border-color:var(--c); }
+.opt.sel .rb::after { content:''; position:absolute; inset:3px; border-radius:50%; background:var(--c); }
+.submit { width:100%; margin-top:16px; border:0; border-radius:12px; padding:15px; font:inherit; font-size:18px; font-weight:800; color:#fff; background:var(--c); cursor:pointer; }
+.submit:disabled { opacity:.35; cursor:default; }
+.done { display:none; text-align:center; padding:16px 10px 4px; }
+.done .big { font-size:40px; }
+.done p { color:var(--sub); }
+.done button { margin-top:8px; background:none; border:1px solid var(--line); color:var(--sub); border-radius:10px; padding:8px 16px; font:inherit; font-size:15px; cursor:pointer; }
+.quiz.sent form { display:none; }
+.quiz.sent .done { display:block; }
+
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(120px); background:#222; color:#fff; font-weight:800; padding:12px 22px; border-radius:999px; font-size:16px; transition:transform .3s; z-index:9; }
+.toast.show { transform:translateX(-50%) translateY(0); }
+footer { text-align:center; color:#7a8699; font-size:13px; margin-top:34px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="hd"><h1 id="hubTitle">AI 실습 허브</h1><p id="hubSub"></p></div>
+<div class="bar"><div class="in">
+  <nav class="toc" id="toc"></nav>
+  <div class="row2">
+    <div class="now" id="now"><span class="dot"></span><span>지금</span><b id="nowTitle">-</b></div>
+    <div class="follow on" id="follow"><span>강사 화면 따라가기</span><div class="switch"></div></div>
+  </div>
+</div></div>
+
+<main id="sections"></main>
+<footer id="foot"></footer>
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/quizzes.js"></script>
+<script src="js/store.js"></script>
+<script src="js/hub-content.js"></script>
+<script>
+(function () {
+  const cfg = window.LECTURE_CONFIG || {};
+  const SECS = window.HUB_SECTIONS || [];
+  const PARTS = window.HUB_PARTS || [];
+  const QUIZZES = window.QUIZZES || {};
+  const $ = function (s) { return document.querySelector(s); };
+  const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  const plain = (cfg.title || '').replace(/<br\s*\/?>/g, ' ');
+
+  $('#hubTitle').textContent = plain;
+  $('#hubSub').textContent = [cfg.org, '강사 ' + (cfg.presenter || '')].filter(Boolean).join(' · ');
+  $('#foot').innerHTML = '강사 ' + esc(cfg.presenter || '') + ' · ' + esc(cfg.presenterOrg || '') +
+    '<br>실습 자료의 회사·이름·숫자는 모두 가상입니다. 메뉴 이름은 버전에 따라 조금 다를 수 있습니다.<br><span id="mode"></span>';
+  document.title = '실습 허브 · ' + plain;
+
+  let sid = localStorage.getItem('hub_sid');
+  if (!sid) { sid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); localStorage.setItem('hub_sid', sid); }
+
+  /* ---------- 화면 만들기 ---------- */
+  const TOOL = { gpt: '▶ ChatGPT', claude: '▶ Claude', excel: '▶ 엑셀' };
+  const RULES = [
+    '<b>도면·단가·고객사 이름·실제 직원 이름</b>은 AI에 넣지 않아요. 실습은 가상 자료로, 내 일은 “○○사”, “A금형”처럼 바꿔서.',
+    '<b>AI 답은 초안</b>이에요. 치수·공차·금액·날짜는 원본과 계산기로 다시 확인해요.',
+    '<b>한 AI가 막히면 다른 AI로.</b> 무료 한도에 걸리면 ChatGPT ↔ Claude.'
+  ];
+  const firstOf = {};
+  let html = '', toc = '', lastPart = '';
+  SECS.forEach(function (s, idx) {
+    if (s.part !== lastPart) {
+      const p = PARTS.find(function (x) { return x.key === s.part; }) || {};
+      html += '<div class="part" id="part' + idx + '"><h2>' + esc(s.part) + '</h2>' + (p.desc ? '<p>' + esc(p.desc) + '</p>' : '') + '</div>';
+      toc += '<a href="#part' + idx + '" data-part="' + esc(s.part) + '">' + esc(s.part.replace(/ · .*/, '')) + '</a>';
+      lastPart = s.part;
+    }
+    const domId = firstOf[s.id] ? s.id + '-' + idx : s.id;
+    if (!firstOf[s.id]) firstOf[s.id] = domId;
+    html += '<section class="sec" data-step="' + s.id + '" id="' + domId + '"><div class="lab">' +
+      (s.tag ? '<span class="tag">' + esc(s.tag) + '</span>' : '') +
+      (s.tool ? '<span class="tool ' + s.tool + '">' + TOOL[s.tool] + '</span>' : '') +
+      '<span class="live">지금</span></div><h3>' + esc(s.title) + '</h3>';
+    if (s.desc) html += '<div class="desc">' + s.desc + '</div>';
+    if (s.special === 'login') {
+      html += '<div class="login"><div class="cnt"><span id="lc">0</span> / 2 연결</div>' +
+        '<div class="lrow"><a href="https://chatgpt.com/" target="_blank" rel="noopener">↗ ChatGPT 열기</a><label><input type="checkbox" data-login="gpt">로그인 완료</label></div>' +
+        '<div class="lrow"><a href="https://claude.ai/" target="_blank" rel="noopener">↗ Claude 열기</a><label><input type="checkbox" data-login="claude">로그인 완료</label></div></div>';
+    }
+    if (s.special === 'rules') html += '<ol class="rules">' + RULES.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ol>';
+    if (s.special === 'builder') {
+      html += '<div class="bld">' +
+        '<label>① 상황 · 나는 누구, 어떤 자료</label><input data-b="0" placeholder="예: 나는 사출금형 회사 생산관리 담당이야. 11월 설비별 가동 기록이 있어.">' +
+        '<label>② 할 일</label><input data-b="1" placeholder="예: 가동률이 낮은 설비와 이유를 찾아 줘.">' +
+        '<label>③ 형식</label><input data-b="2" placeholder="예: [설비 / 가동률 / 원인 후보] 표 + 3줄 요약으로.">' +
+        '<label>④ 확인</label><input data-b="3" placeholder="예: 계산한 방법도 한 줄로 알려 줘.">' +
+        '<div class="out" id="bOut">칸을 채우면 여기에 문장이 만들어져요.</div>' +
+        '<button class="copy" id="bCopy">복사하기</button></div>';
+    }
+    if (s.steps) html += '<ol class="st">' + s.steps.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>';
+    (s.prompts || []).forEach(function (p, i) {
+      html += '<div class="pr"><div class="lbl">' + esc(p.label) + '</div><div class="box">' + esc(p.text) + '</div>' +
+        '<button class="copy" data-i="' + idx + ':' + i + '">복사하기</button></div>';
+    });
+    if (s.quiz && QUIZZES[s.quiz]) {
+      const qz = QUIZZES[s.quiz];
+      html += '<div class="quiz" data-quiz="' + s.quiz + '"><form>';
+      qz.questions.forEach(function (q, qi) {
+        html += '<div class="q"><div class="qt">' + (qz.questions.length > 1 ? (qi + 1) + '. ' : '') + esc(q.q) + '</div><div class="opts">';
+        q.options.forEach(function (o, oi) {
+          html += '<label class="opt"><input type="radio" name="' + s.quiz + '_' + qi + '" value="' + oi + '"><span class="rb"></span>' + esc(o) + '</label>';
+        });
+        html += '</div></div>';
+      });
+      html += '<button type="submit" class="submit" disabled>응답 보내기</button></form>' +
+        '<div class="done"><div class="big">✅</div><p>응답이 전달되었어요. 강사 화면을 봐 주세요.</p><button type="button" class="redo">다시 고르기</button></div></div>';
+    }
+    if (s.check) html += '<div class="note check">✔ 확인 · ' + s.check + '</div>';
+    if (s.tip) html += '<div class="note tip">💡 ' + s.tip + '</div>';
+    if (s.warn) html += '<div class="note warn">⚠ ' + s.warn + '</div>';
+    html += '</section>';
+  });
+  $('#sections').innerHTML = html;
+  $('#toc').innerHTML = toc;
+
+  /* ---------- 복사 ---------- */
+  let toastT;
+  function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 1800); }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (res, rej) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  function doCopy(btn, text) {
+    copyText(text).then(function () {
+      btn.textContent = '✓ 복사됨 · 입력창에 Ctrl+V'; btn.classList.add('ok'); toast('복사했어요!');
+      setTimeout(function () { btn.textContent = '복사하기'; btn.classList.remove('ok'); }, 2200);
+    }).catch(function () { toast('복사가 안 되면 글자를 드래그해서 복사해 주세요'); });
+  }
+  document.addEventListener('click', function (e) {
+    const b = e.target.closest('.copy[data-i]');
+    if (!b) return;
+    const p = b.dataset.i.split(':');
+    doCopy(b, SECS[+p[0]].prompts[+p[1]].text);
+  });
+
+  /* ---------- 로그인 체크 ---------- */
+  function loginCount() {
+    const boxes = document.querySelectorAll('[data-login]');
+    let n = 0;
+    boxes.forEach(function (c) { if (c.checked) n++; });
+    const el = $('#lc'); if (el) el.textContent = n;
+  }
+  document.querySelectorAll('[data-login]').forEach(function (c) {
+    c.checked = localStorage.getItem('hub_login_' + c.dataset.login) === '1';
+    c.addEventListener('change', function () { localStorage.setItem('hub_login_' + c.dataset.login, c.checked ? '1' : '0'); loginCount(); });
+  });
+  loginCount();
+
+  /* ---------- 조립기 ---------- */
+  const bIns = document.querySelectorAll('[data-b]');
+  const NUM = ['①', '②', '③', '④'];
+  function build() {
+    const parts = [];
+    bIns.forEach(function (i) { if (i.value.trim()) parts.push(NUM[+i.dataset.b] + ' ' + i.value.trim()); });
+    return parts.join('\n');
+  }
+  bIns.forEach(function (i) { i.addEventListener('input', function () { const t = build(); $('#bOut').textContent = t || '칸을 채우면 여기에 문장이 만들어져요.'; }); });
+  const bc = $('#bCopy');
+  if (bc) bc.addEventListener('click', function () { const t = build(); if (!t) { toast('칸을 하나 이상 채워 주세요'); return; } doCopy(bc, t); });
+
+  /* ---------- 퀴즈 ---------- */
+  document.querySelectorAll('.quiz').forEach(function (qEl) {
+    const qid = qEl.dataset.quiz;
+    const quiz = QUIZZES[qid];
+    const form = qEl.querySelector('form');
+    const btn = form.querySelector('.submit');
+    const saved = JSON.parse(localStorage.getItem('hub_ans_' + qid) || 'null');
+    function update() {
+      form.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('sel', o.querySelector('input').checked); });
+      btn.disabled = quiz.questions.some(function (q, qi) { return !form.querySelector('input[name="' + qid + '_' + qi + '"]:checked'); });
+    }
+    if (saved) {
+      saved.forEach(function (v, qi) { const i = form.querySelector('input[name="' + qid + '_' + qi + '"][value="' + v + '"]'); if (i) i.checked = true; });
+      qEl.classList.add('sent');
+    }
+    form.addEventListener('change', update);
+    update();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const ans = quiz.questions.map(function (q, qi) { return +form.querySelector('input[name="' + qid + '_' + qi + '"]:checked').value; });
+      btn.disabled = true; btn.textContent = '보내는 중…';
+      Promise.resolve(Store.submit(qid, sid, ans)).then(function () {
+        localStorage.setItem('hub_ans_' + qid, JSON.stringify(ans));
+        qEl.classList.add('sent'); btn.textContent = '응답 보내기'; toast('응답 완료!');
+      }).catch(function () { btn.disabled = false; btn.textContent = '응답 보내기'; toast('전송 실패. 인터넷 연결을 확인해 주세요'); });
+    });
+    qEl.querySelector('.redo').addEventListener('click', function () { qEl.classList.remove('sent'); update(); });
+  });
+
+  /* ---------- 강사 화면 따라가기 ---------- */
+  const followEl = $('#follow');
+  let follow = localStorage.getItem('hub_follow') !== '0';
+  followEl.classList.toggle('on', follow);
+  let currentStep = '';
+  function jump(id) { const el = document.getElementById(firstOf[id] || id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  followEl.addEventListener('click', function () {
+    follow = !follow; followEl.classList.toggle('on', follow);
+    localStorage.setItem('hub_follow', follow ? '1' : '0');
+    if (follow && currentStep) jump(currentStep);
+  });
+  $('#now').addEventListener('click', function () { if (currentStep) jump(currentStep); });
+  Store.onCurrent(function (c) {
+    if (!c || !c.step) return;
+    const sec = SECS.find(function (s) { return s.id === c.step; });
+    if (!sec) return;
+    const changed = c.step !== currentStep;
+    currentStep = c.step;
+    $('#now').classList.add('show');
+    $('#nowTitle').textContent = (sec.tag ? sec.tag + ' · ' : '') + sec.title;
+    document.querySelectorAll('section.sec').forEach(function (s) { s.classList.toggle('here', s.dataset.step === c.step); });
+    document.querySelectorAll('#toc a').forEach(function (a) {
+      const on = a.dataset.part === sec.part;
+      a.classList.toggle('cur', on);
+      if (on) a.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+    if (follow && changed) jump(c.step);
+  });
+
+  Store.init().then(function () {
+    $('#mode').textContent = Store.mode === 'firebase' ? '● 실시간 연결됨' : '● 데모 모드 (강사 컴퓨터 미리보기)';
+  });
+})();
+</script>
+</body>
+</html>
