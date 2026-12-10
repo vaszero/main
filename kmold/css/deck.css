@@ -111,6 +111,10 @@ h3 { font-size: 50px; font-weight: 800; margin-bottom: 22px; }
 .qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .qr { width: 440px; height: 440px; background: #fff; border-radius: 32px; padding: 26px; box-shadow: 0 0 80px rgba(56, 225, 255, .35); }
 .qr.sm { width: 340px; height: 340px; padding: 20px; }
+.hub-link { display: flex; align-items: center; gap: 30px; margin-top: 50px; padding: 30px 30px 30px 50px; border-radius: 28px; background: rgba(255, 255, 255, .08); border: 2px solid rgba(56, 225, 255, .5); box-shadow: 0 0 60px rgba(56, 225, 255, .2); }
+.hl-url { flex: 1; font-size: 60px; font-weight: 800; color: #fff; word-break: break-all; user-select: all; letter-spacing: -.01em; }
+.hl-copy { flex: none; font: inherit; font-size: 36px; font-weight: 800; padding: 22px 40px; border-radius: 18px; border: 0; background: var(--cyan); color: #04121f; cursor: pointer; }
+.hl-copy.ok { background: var(--green); }
 .qr.big { width: 740px; height: 740px; padding: 8px; }
 .qr svg { width: 100%; height: 100%; display: block; }
 .qr .qr-empty { width: 100%; height: 100%; display: grid; place-items: center; text-align: center; color: #333; font-size: 26px; line-height: 1.5; border: 3px dashed #bbb; border-radius: 16px; padding: 20px; }

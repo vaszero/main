@@ -15,7 +15,7 @@ window.LECTURE_CONFIG = {
   chatName: '강의 단체 채팅방',
 
   // 허브 주소. 비워두면 지금 슬라이드 주소 기준으로 자동 계산합니다.
-  hubUrl: '',
+  hubUrl: 'https://vaszero.github.io/main/kmold/hub.html',
 
   // 쉬는 시간(분)
   breakMinutes: 10,

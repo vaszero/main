@@ -28,6 +28,18 @@
     if (cfg.hubUrl) return cfg.hubUrl;
     return new URL('hub.html', location.href.split('#')[0]).href;
   }
+  // 허브 주소 표시 + 강사용 복사 버튼
+  document.querySelectorAll('[data-hub-url]').forEach(function (e) { e.textContent = hubUrl(); });
+  document.querySelectorAll('[data-copy-hub]').forEach(function (b) {
+    b.addEventListener('click', function (ev) {
+      ev.stopPropagation(); b.blur();
+      const text = hubUrl();
+      const done = function () { b.textContent = '✓ 복사됨'; b.classList.add('ok'); setTimeout(function () { b.textContent = '주소 복사'; b.classList.remove('ok'); }, 2000); };
+      const legacy = function () { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy);
+      else legacy();
+    });
+  });
   function qrSvg(text) {
     if (!window.qrcode) return '<div class="qr-empty">QR 생성 도구를<br>불러오지 못했습니다<br>(인터넷 연결 확인)</div>';
     const q = qrcode(0, 'M');
