@@ -427,7 +427,7 @@ body:hover .navbtns { opacity: .8; }
 /* ---------- 강사 미니미 (47장) ---------- */
 .minime { margin-top: -40px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .minime .mm { width: 440px; height: auto; display: block; -webkit-mask-image: radial-gradient(ellipse 58% 60% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 58% 60% at 50% 50%, #000 62%, transparent 100%); }
-.slide.active .minime .mm { animation: mmHop 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+
 .mm-bubble { position: relative; background: #fff; color: #1b1e2b; font-size: 44px; font-weight: 800; line-height: 1.3; padding: 22px 34px; border-radius: 34px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.35); animation: mmTalk 2.4s ease-in-out infinite; }
 .mm-bubble b { color: #e8a400; }
 .mm-bubble:after { content: ''; position: absolute; left: 50%; bottom: -22px; margin-left: -18px; border: 18px solid transparent; border-top: 24px solid #fff; border-bottom: 0; }
