@@ -253,6 +253,7 @@ table.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; fon
 .profile { display: grid; grid-template-columns: 500px 1fr; gap: 70px; align-items: center; }
 .pf-left { text-align: center; }
 .pf-photo { aspect-ratio: 4 / 5; width: 400px; margin: 0 auto 30px; border: 3px dashed rgba(62, 232, 160, .6); }
+.pf-photo:not(.missing) { border: 4px solid rgba(255, 255, 255, .85); border-radius: 28px; box-shadow: 0 24px 60px rgba(0, 0, 0, .5), 0 0 0 10px rgba(56, 225, 255, .12); }
 .pf-photo img { object-fit: cover; }
 .pf-name { font-size: 64px; font-weight: 800; letter-spacing: .2em; margin-bottom: 14px; }
 .pf-role { font-size: 30px; color: var(--sub); line-height: 1.5; margin-bottom: 24px; }
