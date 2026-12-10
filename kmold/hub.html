@@ -70,6 +70,8 @@ ol.st li::before { content:counter(s); position:absolute; left:0; top:2px; width
 .login .cnt { font-weight:800; color:var(--c); margin:10px 0 6px; font-size:18px; }
 .lrow { display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px solid var(--line); background:#f6f8fb; border-radius:10px; padding:10px 14px; margin-top:8px; }
 .lrow a { font-weight:800; color:var(--c); text-decoration:none; }
+.lrow.done { background:#e8f5ec; border-color:#9ed3ae; }
+.lrow.done label { color:var(--ok); font-weight:800; }
 .lrow label { font-size:15px; color:var(--sub); display:flex; align-items:center; gap:6px; cursor:pointer; }
 .lrow input { width:18px; height:18px; }
 .rules { margin-top:8px; padding-left:0; list-style:none; counter-reset:r; }
@@ -168,9 +170,10 @@ footer { text-align:center; color:#7a8699; font-size:13px; margin-top:34px; line
       '<span class="live">지금</span></div><h3>' + esc(s.title) + '</h3>';
     if (s.desc) html += '<div class="desc">' + s.desc + '</div>';
     if (s.special === 'login') {
-      html += '<div class="login"><div class="cnt"><span id="lc">0</span> / 2 연결</div>' +
-        '<div class="lrow"><a href="https://chatgpt.com/" target="_blank" rel="noopener">↗ ChatGPT 열기</a><label><input type="checkbox" data-login="gpt">로그인 완료</label></div>' +
-        '<div class="lrow"><a href="https://claude.ai/" target="_blank" rel="noopener">↗ Claude 열기</a><label><input type="checkbox" data-login="claude">로그인 완료</label></div></div>';
+      const L = { gpt: ['https://chatgpt.com/', 'ChatGPT'], claude: ['https://claude.ai/', 'Claude'] };
+      html += '<div class="login">' + (s.ai ? [s.ai] : ['gpt', 'claude']).map(function (k) {
+        return '<div class="lrow"><a href="' + L[k][0] + '" target="_blank" rel="noopener">↗ ' + L[k][1] + ' 열기</a><label><input type="checkbox" data-login="' + k + '">로그인 완료</label></div>';
+      }).join('') + '</div>';
     }
     if (s.special === 'rules') html += '<ol class="rules">' + RULES.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ol>';
     if (s.special === 'builder') {
@@ -236,10 +239,7 @@ footer { text-align:center; color:#7a8699; font-size:13px; margin-top:34px; line
 
   /* ---------- 로그인 체크 ---------- */
   function loginCount() {
-    const boxes = document.querySelectorAll('[data-login]');
-    let n = 0;
-    boxes.forEach(function (c) { if (c.checked) n++; });
-    const el = $('#lc'); if (el) el.textContent = n;
+    document.querySelectorAll('[data-login]').forEach(function (c) { c.closest('.lrow').classList.toggle('done', c.checked); });
   }
   document.querySelectorAll('[data-login]').forEach(function (c) {
     c.checked = localStorage.getItem('hub_login_' + c.dataset.login) === '1';

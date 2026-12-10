@@ -7,7 +7,7 @@
    special : 'login' | 'rules' | 'builder'   quiz: quizzes.js 이름
    ========================================================= */
 window.HUB_PARTS = [
-  { key: '시작', desc: '진단에 답하고, AI 2개에 로그인해 두세요.' },
+  { key: '시작', desc: 'ChatGPT에 로그인하고, 진단에 답해 주세요.' },
   { key: '1부 · ChatGPT', desc: 'ChatGPT 기능 이해와 실무 활용 (60분)' },
   { key: '2부 · Claude', desc: '개인화 스킬·플러그인 제작과 활용 (60분)' },
   { key: '마무리', desc: '결과물을 챙기고, 2시간 전과 비교해 봐요.' }
@@ -15,8 +15,8 @@ window.HUB_PARTS = [
 
 window.HUB_SECTIONS = [
   /* ================= 시작 ================= */
-  { id: 'welcome', part: '시작', tag: '계정', title: 'AI 2개 로그인해 두기', special: 'login',
-    desc: '1부는 ChatGPT, 2부는 Claude를 씁니다. 무료 계정도 됩니다. 회사 계정 말고 <b>개인 계정</b>으로.',
+  { id: 'welcome', part: '시작', tag: '계정', tool: 'gpt', title: 'ChatGPT 로그인', special: 'login', ai: 'gpt',
+    desc: '1부는 ChatGPT로 합니다. 무료 계정도 됩니다. 회사 계정 말고 <b>개인 계정</b>으로.',
     tip: '컴퓨터실 공용 PC예요. 끝나면 꼭 로그아웃합니다.' },
 
   { id: 'welcome', part: '시작', tag: '약속', title: '오늘 지킬 약속 3가지', special: 'rules' },
@@ -124,8 +124,12 @@ window.HUB_SECTIONS = [
   { id: 'q-mid', part: '1부 · ChatGPT', tag: '투표', title: '1부에서 내일 바로 써먹을 것은?', quiz: 'mid' },
 
   /* ================= 2부 Claude ================= */
-  { id: 'break', part: '2부 · Claude', tag: '쉬는 시간', title: 'Claude 로그인 확인',
-    desc: '<b>claude.ai</b>에 로그인돼 있는지 확인해 두세요. 2부는 Claude로 합니다.' },
+  { id: 'break', part: '2부 · Claude', tag: '쉬는 시간', title: '10분 쉬어요',
+    desc: '쉬는 동안 아래 <b>Claude 로그인</b>을 미리 해 두셔도 좋아요.' },
+
+  { id: 'claude-login', part: '2부 · Claude', tag: '계정', tool: 'claude', title: 'Claude 로그인', special: 'login', ai: 'claude',
+    desc: '2부는 Claude로 합니다. 새 탭에서 열어 로그인해 주세요. 무료 계정도 됩니다. <b>개인 계정</b>으로.',
+    tip: '끝나면 ChatGPT와 Claude 모두 로그아웃합니다.' },
 
   { id: 'claude', part: '2부 · Claude', tag: '2-0', tool: 'claude', title: 'ChatGPT와 Claude',
     desc: 'ChatGPT는 <b>만능 도우미</b>, Claude는 <b>꼼꼼한 실무자</b>. 보고서·엑셀처럼 <b>파일로 받아야 하는 일</b>은 Claude에게 맡겨 보세요.' },
