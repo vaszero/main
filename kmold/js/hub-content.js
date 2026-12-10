@@ -200,7 +200,7 @@ window.HUB_SECTIONS = [
 
   { id: 'deploy', part: '2부 · Claude', tag: '보너스', tool: 'claude', title: '이 강의 화면처럼 웹페이지 만들기',
     desc: '오늘 강의 화면도 Claude로 만들었어요. 말로 설명하면 휴대폰에서 바로 쓰는 웹앱이 나옵니다. 시간이 남으면 해 보세요.',
-    files: [{ href: 'files/webapp/checklist.html', name: '금형교체_체크리스트.html', note: '완성 예시 · 휴대폰에서 눌러 보세요' }],
+    files: [{ href: 'files/webapp/checklist.html', open: true, name: '▶ 완성 예시 열어 보기', note: '완성 예시 · 휴대폰에서 눌러 보세요' }],
     prompts: [
       { label: '웹앱 만들기', text:
 '우리 팀 [금형 교체 체크리스트]를 휴대폰에서 체크할 수 있는 한 페이지짜리 웹페이지로 만들어 줘.\n체크하면 초록색으로 바뀌고, 맨 위에 진행률이 보이게. 큰 글씨, 파일 하나(index.html)로.' }
@@ -211,6 +211,11 @@ window.HUB_SECTIONS = [
   /* ================= 마무리 ================= */
   { id: 'q-post', part: '마무리', tag: '진단', title: '2시간 후의 나', quiz: 'post',
     desc: '처음과 같은 질문입니다. 지금의 나로 다시 답해 주세요.' },
+
+  { id: 'game', part: '마무리', tag: '게임', title: '🏆 금형이의 AI 공장 달리기',
+    desc: '오늘 배운 10문제를 달리면서 풀어요. 왼쪽·오른쪽을 눌러 <b>정답 문</b>으로! 불량품 상자는 피하고 AI 토큰은 줍기.',
+    files: [{ href: 'game.html', open: true, name: '▶ 게임 시작', note: '약 1분 · 여러 번 해도 돼요' }],
+    tip: '끝나면 결과 화면(점수 + 인증 코드)을 캡처해서 <b>단체 채팅방</b>에 올려 주세요. 최고 점수 1등을 뽑아요!' },
 
   { id: 'end', part: '마무리', tag: '끝내기 전', title: '결과물 챙기고 로그아웃',
     steps: ['만든 보고서·엑셀·스킬 지침을 <b>내 메일이나 카톡 “나와의 채팅”</b>으로 보내기', 'ChatGPT·Claude 왼쪽 아래 내 이름 → <b>로그아웃</b>', '<b>다운로드 폴더</b>의 실습 파일 지우기 → 브라우저 창 모두 닫기'],

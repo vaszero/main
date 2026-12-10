@@ -64,6 +64,7 @@
       if (!url) { box.innerHTML = '<div class="qr-empty">채팅방 링크를<br><b>js/config.js</b>의<br>chatUrl에 넣어주세요</div>'; return; }
     } else {
       url = hubUrl();
+      if (kind === 'game') url = url.replace(/hub\.html.*$/, 'game.html');
       if (isLocalFile && warn) warn.textContent = '※ 지금은 내 컴퓨터 미리보기라 휴대폰에서는 열리지 않습니다. GitHub에 올리면 실제 주소 QR로 바뀝니다.';
     }
     box.innerHTML = qrSvg(url);

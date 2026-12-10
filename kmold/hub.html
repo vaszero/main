@@ -190,7 +190,7 @@ footer { text-align:center; color:#7a8699; font-size:13px; margin-top:34px; line
         '<div class="out" id="bOut">칸을 채우면 여기에 문장이 만들어져요.</div>' +
         '<button class="copy" id="bCopy">복사하기</button></div>';
     }
-    if (s.files) html += '<div class="files">' + s.files.map(function (f) { return '<a class="dl" href="' + encodeURI(f.href) + '" download="' + esc(f.name) + '"><b>⬇ ' + esc(f.name) + '</b><span>' + esc(f.note) + '</span></a>'; }).join('') + '</div>';
+    if (s.files) html += '<div class="files">' + s.files.map(function (f) { return '<a class="dl" href="' + encodeURI(f.href) + '"' + (f.open ? ' target="_blank" rel="noopener"' : ' download="' + esc(f.name) + '"') + '><b>' + (f.open ? '' : '⬇ ') + esc(f.name) + '</b><span>' + esc(f.note) + '</span></a>'; }).join('') + '</div>';
     if (s.steps) html += '<ol class="st">' + s.steps.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>';
     (s.prompts || []).forEach(function (p, i) {
       html += '<div class="pr"><div class="lbl">' + esc(p.label) + '</div><div class="box">' + esc(p.text) + '</div>' +
