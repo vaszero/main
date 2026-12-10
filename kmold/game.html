@@ -44,6 +44,7 @@
     <div class="sub">오늘 배운 것, 몸으로 복습!</div>
     <div class="how">
       👈👉 화면 <b>왼쪽·오른쪽</b>을 눌러 줄 바꾸기<br>
+      ⌨️ 컴퓨터는 키보드 <b>← →</b> 키 (마우스 클릭도 돼요)<br>
       🚪 위에 나온 문제의 <b>정답 문</b>으로 달리기<br>
       🪙 AI 토큰 줍고, 📦 불량품 상자는 피하기<br>
       ❤️ 3번 부딪히면 끝! 연속 정답은 <b>콤보 점수</b>
@@ -72,7 +73,7 @@
       <div class="row hide" id="eRankRow"><span>실시간 순위</span><b id="eRank" style="color:#7dffb0"></b></div>
       <div class="wrong" id="eWrong"></div>
     </div>
-    <div class="note">📺 <b>강사 화면</b>에서 내 순위를 확인하세요!<br>(이 화면을 캡처해 두면 인증용으로 좋아요)</div>
+    <div class="note">📺 <b>강사 화면</b>을 보세요!<br>모두 끝나면 1·2·3등이 시상대에 올라가요</div>
     <button class="ghost" id="bAgain">한 번 더 (최고 점수만 인정)</button>
   </div>
 </div></div>
@@ -105,7 +106,8 @@ const Live = (function () {
     ready, get on() { return !!ref; }, get state() { return state; }, get players() { return players; }, sid,
     onState: f => hooks.state.push(f), onPlayers: f => hooks.players.push(f),
     join(name) { if (!me) return; const prev = players[sid] || {}; me.set({ name, score: 0, round: 0, hearts: 3, right: 0, combo: 0, best: Math.max(prev.best || 0, prev.score || 0), t: Date.now() }); },
-    push(d) { if (me) me.update(Object.assign({ t: Date.now() }, d)); }
+    push(d) { if (me) me.update(Object.assign({ t: Date.now() }, d)); },
+    view(d) { if (ref) ref.child('view/' + sid).set(d); }
   };
 })();
 
@@ -404,9 +406,20 @@ function wrapText(t, x, y, maxW, size) {
 
 /* ================= 루프 ================= */
 let last = 0, raf = 0;
+/* 강사 화면 중계용: 내 화면 상태를 0.2초마다 보냄 */
+let lastView = 0;
+function snap(done) {
+  const r = y => Math.round(y / H * 1000) / 1000;
+  return { l: S.lane, h: S.hearts, s: S.score, c: S.combo, r: S.round, q: S.curQ ? S.curQ.q : '',
+    v: Math.round(S.speed / 700 * 1000) / 1000, u: S.hurt > 0 ? 1 : 0, d: done ? 1 : 0,
+    o: S.objs.filter(o => o.y > -80 && o.y < H + 40 && !o.got && !o.hit).slice(0, 14)
+      .map(o => o.type === 'gate' ? ['g', o.correctLane, r(o.y), o.done ? 1 : 0, o.labels[0], o.labels[1]] : [o.type === 'coin' ? 'c' : 'b', o.lane, r(o.y)]),
+    t: Date.now() };
+}
 function loop(ts) {
   const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
   if (S && !S.over) { update(dt); if (!S.over) draw(); }
+  if (S && !S.over && Live.on && ts - lastView > 200) { lastView = ts; Live.view(snap()); }
   raf = requestAnimationFrame(loop);
 }
 
@@ -421,13 +434,11 @@ $('bStart').onclick = async () => {
   $('bStart').textContent = '연결 중…';
   const live = await Promise.race([Live.ready, new Promise(r => setTimeout(() => r(false), 4000))]);
   $('bStart').textContent = '▶ 출발!';
-  if (!live || !Live.state.status || Live.state.status === 'end') { start(n); return; }   // 강사 경주가 없으면 바로 연습
-  Live.join(n);
-  if (Live.state.status === 'run' && Date.now() > (Live.state.startAt || 0)) { start(n); return; }
-  waitRoom(n);
+  if (live) Live.join(n);   // 강사 화면에 내 캐릭터 등장
+  start(n);                 // 기다리지 않고 바로 혼자 시작
 };
 $('nick').addEventListener('keydown', e => { if (e.key === 'Enter') $('bStart').click(); });
-$('bAgain').onclick = () => { if (Live.on && Live.state.status && Live.state.status !== 'end') Live.join(S.name); start(S.name); };
+$('bAgain').onclick = () => { if (Live.on) Live.join(S.name); start(S.name); };
 
 /* 대기실: 강사가 [출발]을 누르면 카운트다운 후 동시에 시작 */
 let waiting = null;
@@ -486,6 +497,7 @@ function code(name, sc, right) {
 function endGame() {
   S.over = true; draw();
   const mine = Live.players[Live.sid];
+  if (Live.on) Live.view(snap(true));
   if (mine) Live.push({ done: true, score: S.score, right: S.right, hearts: S.hearts, round: S.round, best: Math.max(S.score, mine.best || 0) });
   const best = Math.max(S.score, +localStorage.getItem('game_best') || 0);
   localStorage.setItem('game_best', best);
