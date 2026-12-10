@@ -72,6 +72,11 @@ ol.st li::before { content:counter(s); position:absolute; left:0; top:2px; width
 .lrow a { font-weight:800; color:var(--c); text-decoration:none; }
 .lrow.done { background:#e8f5ec; border-color:#9ed3ae; }
 .lrow.done label { color:var(--ok); font-weight:800; }
+.files { display:grid; gap:8px; margin:12px 0; }
+.dl { display:flex; flex-direction:column; gap:2px; padding:12px 14px; border:2px dashed #7aa7e8; border-radius:12px; background:#f2f7ff; text-decoration:none; color:inherit; }
+.dl b { color:#1d5bd8; font-size:16px; }
+.dl span { font-size:13px; color:#667; }
+.dl:hover { background:#e4efff; }
 .lrow label { font-size:15px; color:var(--sub); display:flex; align-items:center; gap:6px; cursor:pointer; }
 .lrow input { width:18px; height:18px; }
 .rules { margin-top:8px; padding-left:0; list-style:none; counter-reset:r; }
@@ -185,6 +190,7 @@ footer { text-align:center; color:#7a8699; font-size:13px; margin-top:34px; line
         '<div class="out" id="bOut">칸을 채우면 여기에 문장이 만들어져요.</div>' +
         '<button class="copy" id="bCopy">복사하기</button></div>';
     }
+    if (s.files) html += '<div class="files">' + s.files.map(function (f) { return '<a class="dl" href="' + encodeURI(f.href) + '" download="' + esc(f.name) + '"><b>⬇ ' + esc(f.name) + '</b><span>' + esc(f.note) + '</span></a>'; }).join('') + '</div>';
     if (s.steps) html += '<ol class="st">' + s.steps.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>';
     (s.prompts || []).forEach(function (p, i) {
       html += '<div class="pr"><div class="lbl">' + esc(p.label) + '</div><div class="box">' + esc(p.text) + '</div>' +
