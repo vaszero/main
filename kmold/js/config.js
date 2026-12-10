@@ -26,5 +26,8 @@ window.LECTURE_CONFIG = {
   roomId: 'kmold-2026',
 
   // 실시간 응답용 Firebase 설정. 비워두면(null) "데모 모드"로 동작합니다.
-  firebase: null
+  firebase: {
+    projectId: 'kmold-ai-lecture',
+    databaseURL: 'https://kmold-ai-lecture-default-rtdb.asia-southeast1.firebasedatabase.app'
+  }
 };

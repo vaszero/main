@@ -52,6 +52,14 @@
     <button id="bStart">▶ 출발!</button>
   </div>
 
+  <div class="scr hide" id="sWait">
+    <canvas id="mascot2" width="240" height="240" style="width:120px;height:120px"></canvas>
+    <h1 id="wTitle">입장 완료!</h1>
+    <div class="sub" id="wMsg">강사님이 <b style="color:#ffc928">[출발]</b>을 누르면 시작해요</div>
+    <div class="card" style="text-align:center">지금 <b id="wN" style="color:#ffc928;font-size:28px">1</b>명 대기 중<br><span id="wNames" style="color:#aab3cc;font-size:14px"></span></div>
+    <div class="big hide" id="wCount">3</div>
+  </div>
+
   <div class="scr hide" id="sEnd">
     <div class="sub" id="eName"></div>
     <div class="big" id="eScore">0</div>
@@ -61,14 +69,46 @@
       <div class="row"><span>최대 콤보</span><b id="eCombo"></b></div>
       <div class="row"><span>AI 토큰</span><b id="eCoin"></b></div>
       <div class="row"><span>인증 코드</span><span class="code" id="eCode"></span></div>
+      <div class="row hide" id="eRankRow"><span>실시간 순위</span><b id="eRank" style="color:#7dffb0"></b></div>
       <div class="wrong" id="eWrong"></div>
     </div>
-    <div class="note">📸 이 화면을 캡처해서<br><b>단체 채팅방</b>에 올려 주세요!</div>
+    <div class="note">📺 <b>강사 화면</b>에서 내 순위를 확인하세요!<br>(이 화면을 캡처해 두면 인증용으로 좋아요)</div>
     <button class="ghost" id="bAgain">한 번 더 (최고 점수만 인정)</button>
   </div>
 </div></div>
 
+<script src="js/config.js"></script>
 <script>
+/* ================= 실시간 연결 (강사 화면 경주) ================= */
+const Live = (function () {
+  const cfg = window.LECTURE_CONFIG || {};
+  let sid = localStorage.getItem('game_sid');
+  if (!sid) { sid = 'p' + Math.random().toString(36).slice(2, 10); localStorage.setItem('game_sid', sid); }
+  let ref = null, me = null, state = {}, players = {};
+  const hooks = { state: [], players: [] };
+  function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  const ready = (async () => {
+    if (!cfg.firebase || !cfg.firebase.databaseURL) return false;
+    try {
+      const v = '10.12.2';
+      await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-app-compat.js');
+      await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-database-compat.js');
+      firebase.initializeApp(cfg.firebase);
+      ref = firebase.database().ref((cfg.roomId || 'lecture') + '/game');
+      me = ref.child('players/' + sid);
+      ref.child('state').on('value', s => { state = s.val() || {}; hooks.state.forEach(f => f(state)); });
+      ref.child('players').on('value', s => { players = s.val() || {}; hooks.players.forEach(f => f(players)); });
+      return true;
+    } catch (e) { console.warn('실시간 연결 실패', e); return false; }
+  })();
+  return {
+    ready, get on() { return !!ref; }, get state() { return state; }, get players() { return players; }, sid,
+    onState: f => hooks.state.push(f), onPlayers: f => hooks.players.push(f),
+    join(name) { if (!me) return; const prev = players[sid] || {}; me.set({ name, score: 0, round: 0, hearts: 3, right: 0, combo: 0, best: Math.max(prev.best || 0, prev.score || 0), t: Date.now() }); },
+    push(d) { if (me) me.update(Object.assign({ t: Date.now() }, d)); }
+  };
+})();
+
 /* ================= 문제 (오늘 배운 내용) ================= */
 const BANK = [
   { q:'AI에 넣으면 안 되는 것은?', a:'실제 단가·고객사', b:'가상 메모' },
@@ -224,6 +264,7 @@ function update(dt) {
       }
       S.round++;
       S.speed += 10;
+      Live.push({ round: S.round, score: S.score, right: S.right, hearts: S.hearts, combo: S.combo });
       // 문 사이에 채우기 예약
       setTimeout(() => { if (S && !S.over) { spawnFiller(); setTimeout(() => { if (S && !S.over) spawnFiller(); }, 650); } }, 250);
       setTimeout(() => { if (S && !S.over) { S.gateOut = false; S.curQ = null; S.nextSpawn = 0.2; } }, 1500);
@@ -241,6 +282,8 @@ function update(dt) {
 }
 function hurt(msg, isGate) {
   S.hearts--; S.combo = 0; S.hurt = .6; S.shake = .3; sfx.bad();
+  if (!isGate) Live.push({ hearts: S.hearts, combo: 0, score: S.score, hurtAt: Date.now() });
+  else Live.push({ hurtAt: Date.now() });
   S.flash = { c: 'rgba(255,90,90,', life: .4 };
   S.fx.push({ x: W / 2, y: PY() - 90, txt: msg, c: '#ff9a9a', life: isGate ? 1.6 : 1, big: true });
 }
@@ -358,20 +401,63 @@ function loop(ts) {
 /* ================= 시작 · 끝 ================= */
 const $ = id => document.getElementById(id);
 $('nick').value = localStorage.getItem('game_nick') || '';
-$('bStart').onclick = () => {
+$('bStart').onclick = async () => {
   const n = $('nick').value.trim();
   if (!n) { $('nick').focus(); $('nick').placeholder = '닉네임을 먼저 적어 주세요!'; return; }
   localStorage.setItem('game_nick', n);
-  start(n);
+  beep(1, .01, 'sine', .0001); // 휴대폰 소리 잠금 풀기
+  $('bStart').textContent = '연결 중…';
+  const live = await Promise.race([Live.ready, new Promise(r => setTimeout(() => r(false), 4000))]);
+  $('bStart').textContent = '▶ 출발!';
+  if (!live || !Live.state.status || Live.state.status === 'end') { start(n); return; }   // 강사 경주가 없으면 바로 연습
+  Live.join(n);
+  if (Live.state.status === 'run' && Date.now() > (Live.state.startAt || 0)) { start(n); return; }
+  waitRoom(n);
 };
 $('nick').addEventListener('keydown', e => { if (e.key === 'Enter') $('bStart').click(); });
-$('bAgain').onclick = () => start(S.name);
+$('bAgain').onclick = () => { if (Live.on && Live.state.status && Live.state.status !== 'end') Live.join(S.name); start(S.name); };
+
+/* 대기실: 강사가 [출발]을 누르면 카운트다운 후 동시에 시작 */
+let waiting = null;
+function waitRoom(n) {
+  waiting = n;
+  $('sStart').classList.add('hide'); $('sWait').classList.remove('hide');
+  const m2 = $('mascot2').getContext('2d');
+  (function anim(ts) { if (!waiting) return; m2.clearRect(0, 0, 240, 240); drawMascot(m2, 120, 130, 2.2, ts / 1000 * .5, 'ok'); requestAnimationFrame(anim); })(0);
+  showWait(Live.players); checkGo(Live.state);
+}
+function showWait(ps) {
+  if (!waiting) return;
+  const names = Object.values(ps).map(p => p.name);
+  $('wN').textContent = names.length;
+  $('wNames').textContent = names.slice(-12).join(' · ');
+}
+let goTimer = null;
+function checkGo(st) {
+  if (!waiting || st.status !== 'run') return;
+  clearInterval(goTimer);
+  $('wCount').classList.remove('hide'); $('wTitle').textContent = '곧 출발!'; $('wMsg').textContent = '준비~';
+  goTimer = setInterval(() => {
+    const left = Math.ceil(((st.startAt || 0) - Date.now()) / 1000);
+    if (left > 0) { $('wCount').textContent = left; beep(660, .08, 'square', .04); return; }
+    clearInterval(goTimer); const n = waiting; waiting = null;
+    $('sWait').classList.add('hide'); beep(1320, .2, 'square', .05); start(n);
+  }, 250);
+}
+Live.onPlayers(ps => { showWait(ps); if (S && S.over) showRank(ps); });
+Live.onState(st => checkGo(st));
 
 function start(n) {
-  beep(1, .01, 'sine', .0001); // 휴대폰 소리 잠금 풀기
   resize(); newGame(n);
-  $('sStart').classList.add('hide'); $('sEnd').classList.add('hide');
+  $('sStart').classList.add('hide'); $('sEnd').classList.add('hide'); $('sWait').classList.add('hide');
   cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop);
+}
+function showRank(ps) {
+  const list = Object.entries(ps).map(([id, p]) => ({ id, s: Math.max(p.score || 0, p.best || 0) })).sort((a, b) => b.s - a.s);
+  const i = list.findIndex(x => x.id === Live.sid);
+  if (i < 0) return;
+  $('eRankRow').classList.remove('hide');
+  $('eRank').textContent = list.length + '명 중 ' + (i + 1) + '등';
 }
 function rankTitle(sc, right) {
   if (right === ROUNDS && sc >= 2500) return '👑 AI 공장장';
@@ -387,6 +473,8 @@ function code(name, sc, right) {
 }
 function endGame() {
   S.over = true; draw();
+  const mine = Live.players[Live.sid];
+  if (mine) Live.push({ done: true, score: S.score, right: S.right, hearts: S.hearts, round: S.round, best: Math.max(S.score, mine.best || 0) });
   const best = Math.max(S.score, +localStorage.getItem('game_best') || 0);
   localStorage.setItem('game_best', best);
   $('eName').textContent = S.name + ' 님의 기록' + (best > S.score ? ' · 내 최고 ' + best.toLocaleString() + '점' : '');
@@ -397,6 +485,7 @@ function endGame() {
   $('eCoin').textContent = S.coins + '개';
   $('eCode').textContent = code(S.name, S.score, S.right);
   $('eWrong').innerHTML = S.wrongs.length ? '다시 보기<br>' + S.wrongs.slice(0, 3).map(q => '· ' + q.q + ' → <b>' + q.a + '</b>').join('<br>') : '';
+  $('eRankRow').classList.add('hide'); if (mine) setTimeout(() => showRank(Live.players), 800);
   setTimeout(() => $('sEnd').classList.remove('hide'), 600);
 }
 </script>

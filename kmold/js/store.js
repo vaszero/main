@@ -91,7 +91,9 @@ window.Store = (function () {
     onAnswers: function (f) { listeners.answers.push(f); },
     onCurrent: function (f) { listeners.current.push(f); },
     get answers() { return lastAnswers; },
-    get mode() { return mode; }
+    get mode() { return mode; },
+    get db() { return db; },
+    get room() { return room; }
   };
 })();
 
