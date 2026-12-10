@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>금형 교체 체크리스트</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: #f2f4f3; color: #1d2421;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 20px; line-height: 1.45;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10; background: #1f3a2e; color: #fff;
+    padding: 16px 18px 14px; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  h1 { margin: 0 0 10px; font-size: 24px; }
+  .row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+  #count { font-size: 20px; }
+  #pct { font-size: 32px; font-weight: 800; }
+  .bar { height: 18px; background: rgba(255,255,255,.22); border-radius: 9px; overflow: hidden; }
+  #fill { height: 100%; width: 0; background: #3ecf6e; transition: width .25s; }
+  main { padding: 12px 12px 40px; max-width: 720px; margin: 0 auto; }
+  h2 { font-size: 21px; margin: 22px 6px 10px; color: #1f3a2e; }
+  .item {
+    display: flex; align-items: center; gap: 14px; width: 100%;
+    min-height: 68px; padding: 14px 16px; margin-bottom: 10px;
+    background: #fff; border: 2px solid #d5dbd8; border-radius: 14px;
+    font: inherit; font-size: 21px; text-align: left; color: inherit; cursor: pointer;
+  }
+  .box {
+    flex: none; width: 36px; height: 36px; border: 3px solid #9aa6a0; border-radius: 9px;
+    display: grid; place-items: center; font-size: 24px; font-weight: 900; color: #fff;
+  }
+  .item.done { background: #dff6e6; border-color: #2fb35c; color: #145c2e; }
+  .item.done .box { background: #2fb35c; border-color: #2fb35c; }
+  .item.done .box::after { content: "✓"; }
+  #complete {
+    display: none; margin: 20px 4px; padding: 18px; border-radius: 14px;
+    background: #2fb35c; color: #fff; font-size: 22px; font-weight: 800; text-align: center;
+  }
+  #reset {
+    display: block; width: 100%; margin-top: 24px; padding: 16px;
+    background: #fff; border: 2px solid #c0392b; color: #c0392b; border-radius: 14px;
+    font: inherit; font-size: 20px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>금형 교체 체크리스트</h1>
+  <div class="row"><span id="count">0 / 0 완료</span><span id="pct">0%</span></div>
+  <div class="bar"><div id="fill"></div></div>
+</header>
+
+<main>
+  <div id="list"></div>
+  <div id="complete">✓ 모든 항목 완료</div>
+  <button id="reset" type="button">전체 초기화</button>
+</main>
+
+<script>
+// ▼ 항목 수정은 여기만 고치면 됩니다
+const SECTIONS = [
+  { title: "1. 작업 전 준비", items: [
+    "다음 금형 번호·품번이 작업지시서와 일치하는지 확인",
+    "공구·클램프·크레인(호이스트) 준비",
+    "안전장구 착용 (안전화·장갑·안전모)",
+    "설비 정지·전원 잠금(LOTO) 및 표지 부착",
+    "금형 온도 확인 (화상 주의)"
+  ]},
+  { title: "2. 금형 탈거", items: [
+    "냉각수·유압·전기 연결 분리",
+    "크레인 고리 체결 상태 확인",
+    "클램프 해제 후 금형 탈거",
+    "탈거 금형 손상·마모 여부 기록"
+  ]},
+  { title: "3. 금형 장착", items: [
+    "설치면·위치결정부 이물 청소",
+    "금형 장착 및 센터 맞춤",
+    "클램프 체결 (대각선 순서로)",
+    "냉각수·유압·전기 재연결 및 누수 확인"
+  ]},
+  { title: "4. 시운전", items: [
+    "형개폐·이젝터 저속 동작 확인",
+    "초품 생산 후 치수·외관 검사",
+    "초품 승인 (담당자 확인)"
+  ]},
+  { title: "5. 마무리", items: [
+    "공구 회수·주변 정리정돈",
+    "잠금 해제 후 생산 재개 보고"
+  ]}
+];
+
+const KEY = "mold-change-checklist";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+
+const list = document.getElementById("list");
+const buttons = [];
+SECTIONS.forEach((sec, s) => {
+  const h = document.createElement("h2");
+  h.textContent = sec.title;
+  list.appendChild(h);
+  sec.items.forEach((text, i) => {
+    const id = s + "-" + i;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "item" + (done[id] ? " done" : "");
+    b.innerHTML = '<span class="box"></span><span></span>';
+    b.lastChild.textContent = text;
+    b.onclick = () => {
+      done[id] = !done[id];
+      b.classList.toggle("done", done[id]);
+      save(); update();
+    };
+    list.appendChild(b);
+    buttons.push(b);
+  });
+});
+
+function update() {
+  const total = buttons.length;
+  const n = buttons.filter(b => b.classList.contains("done")).length;
+  const pct = Math.round(n / total * 100);
+  document.getElementById("count").textContent = n + " / " + total + " 완료";
+  document.getElementById("pct").textContent = pct + "%";
+  document.getElementById("fill").style.width = pct + "%";
+  document.getElementById("complete").style.display = n === total ? "block" : "none";
+}
+
+document.getElementById("reset").onclick = () => {
+  if (!buttons.some(b => b.classList.contains("done"))) return;
+  done = {}; save();
+  buttons.forEach(b => b.classList.remove("done"));
+  update();
+};
+
+update();
+</script>
+</body>
+</html>
