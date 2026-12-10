@@ -221,7 +221,12 @@ footer { text-align:center; color:#7a8699; font-size:13px; margin-top:34px; line
   let toastT;
   function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 1800); }
   function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    // 1순위: 클립보드 API, 막혀 있으면(카톡 등 앱 안 브라우저) 예전 방식으로 다시 시도
+    if (navigator.clipboard && window.isSecureContext)
+      return navigator.clipboard.writeText(text).catch(function () { return copyOld(text); });
+    return copyOld(text);
+  }
+  function copyOld(text) {
     return new Promise(function (res, rej) {
       const ta = document.createElement('textarea');
       ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
