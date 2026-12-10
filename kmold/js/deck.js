@@ -165,6 +165,7 @@
     document.querySelector('.progress').style.width = ((n + 1) / slides.length * 100) + '%';
     document.querySelector('.counter').textContent = (n + 1) + ' / ' + slides.length;
     if (window.Bg) Bg.setScene(s.dataset.scene || 'particles');
+    document.body.classList.toggle('bg-full', s.classList.contains('zoom'));   // 1부·2부 표지는 입체 배경을 화면 가득
     const t = s.querySelector('[data-timer]');
     if (t && !t.dataset.started) { t.dataset.started = '1'; startTimer(t); }
     s.querySelectorAll('.video-box:not(.missing) video').forEach(function (v) {
