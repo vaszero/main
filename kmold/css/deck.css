@@ -18,7 +18,10 @@ html, body {
   font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Malgun Gothic', sans-serif;
   word-break: keep-all;
 }
-#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .55;
+  /* 입체 배경은 화면 아래쪽 띠에만 은은하게 */
+  -webkit-mask-image: linear-gradient(to top, #000 0, #000 9%, transparent 22%);
+  mask-image: linear-gradient(to top, #000 0, #000 9%, transparent 22%); }
 
 /* ---------- 무대 (1920×1080 고정 후 화면에 맞춰 축소/확대) ---------- */
 .viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 1; }
@@ -284,6 +287,33 @@ table.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; fon
 .pm-def p { font-size: 58px; line-height: 1.4; font-weight: 600; }
 .pm-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
 .pm-row h3 { font-size: 44px; margin-bottom: 12px; }
+
+/* 쉬는 시간: 금형 공장 */
+.fac { width: 1500px; margin: 10px auto 0; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, .5); border: 2px solid rgba(255, 255, 255, .12); }
+.fac svg { display: block; width: 100%; height: auto; }
+.fac-hud { display: flex; justify-content: space-between; background: #0f1b2d; padding: 14px 30px; font-size: 30px; color: #c9d3e3; }
+.fac-hud b { color: #3ee8a0; }
+.fac * { transform-box: fill-box; }
+.fac-mold { animation: facMold 3s ease-in-out infinite; }
+@keyframes facMold { 0%, 25% { transform: translateX(0); } 40%, 70% { transform: translateX(60px); } 85%, 100% { transform: translateX(0); } }
+.fac-drop { opacity: 0; animation: facDrop 3s ease-in infinite; }
+@keyframes facDrop { 0%, 40% { opacity: 0; transform: translateY(0); } 45% { opacity: 1; } 60% { transform: translateY(40px); opacity: 1; } 62%, 100% { opacity: 0; transform: translateY(40px); } }
+.fac-part { animation: facMove 12s linear infinite; }
+@keyframes facMove { 0% { transform: translateX(0); opacity: 0; } 3% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(1110px); opacity: 0; } }
+.fac-roll { stroke-dasharray: 10 8; animation: facSpin 1s linear infinite; transform-origin: center; }
+@keyframes facSpin { to { transform: rotate(360deg); } }
+.fac-gear { animation: facSpin2 4s linear infinite; transform-box: view-box; }
+.fac-gear.rev { animation-direction: reverse; animation-duration: 2.6s; }
+@keyframes facSpin2 { to { transform: rotate(360deg); } }
+.fac-ok { opacity: 0; animation: facOk 3s ease-out infinite; animation-delay: 1.2s; }
+@keyframes facOk { 0%, 10% { opacity: 0; transform: scale(.4); } 20%, 45% { opacity: 1; transform: scale(1); } 60%, 100% { opacity: 0; } }
+.fac-lamp { animation: facLamp 3s infinite; animation-delay: 1.2s; }
+@keyframes facLamp { 10%, 30% { opacity: .9; } 0%, 50%, 100% { opacity: .2; } }
+.fac-arm { animation: facArm 3s ease-in-out infinite; animation-delay: 1.1s; transform-box: view-box; }
+@keyframes facArm { 0%, 100% { transform: rotate(0); } 20%, 35% { transform: rotate(50deg); } }
+.fac-blink { animation: blink 1.4s infinite; }
+.fac-lift { animation: facLift 9s ease-in-out infinite; }
+@keyframes facLift { 0%, 20% { transform: translateX(0); } 45%, 60% { transform: translateX(-30px); } 85%, 100% { transform: translateX(0); } }
 
 /* 따라하기 애니메이션 (가짜 화면) */
 .walk-cap { font-size: 56px; font-weight: 800; letter-spacing: -.02em; }

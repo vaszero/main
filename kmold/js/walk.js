@@ -90,6 +90,12 @@
     later(function () { play(w); }, STEPS.length * STEP_MS + 2500);   // 반복
   }
 
+  // 쉬는 시간 공장: 사출 한 번(3초)마다 생산 수량 +1
+  setInterval(function () {
+    const el = document.querySelector('.slide.active [data-fac-count]');
+    if (el) el.textContent = (+el.textContent + 1).toLocaleString();
+  }, 3000);
+
   window.Walk = {
     onSlide: function (slide) {
       clear();

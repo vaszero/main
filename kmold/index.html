@@ -571,8 +571,74 @@
 
 <section class="slide center" data-scene="particles" data-title="쉬는 시간" data-step="break">
   <div class="kicker rise">잠깐 쉬어요</div>
-  <div class="timer rise" style="--d:.2s" data-timer>5:00</div>
-  <p class="lead rise" style="--d:.4s">2부: <span class="grad" style="font-weight:800">Claude</span> · 나만의 스킬 만들기</p>
+  <div class="timer rise" style="--d:.2s; font-size:200px; margin:0" data-timer>5:00</div>
+  <div class="fac rise" style="--d:.5s">
+    <div class="fac-hud"><span>🏭 오늘의 금형 공장</span><span>생산 <b data-fac-count>0</b>개</span><span>불량 <b>0</b></span><span>가동률 <b>98%</b></span></div>
+    <svg viewBox="0 0 1600 430" xmlns="http://www.w3.org/2000/svg">
+      <!-- 벽·바닥 -->
+      <rect x="0" y="0" width="1600" height="430" fill="#1c2a44"/>
+      <g fill="#24365a"><rect x="560" y="40" width="160" height="90" rx="8"/><rect x="760" y="40" width="160" height="90" rx="8"/><rect x="960" y="40" width="160" height="90" rx="8"/></g>
+      <g fill="#3a5a8c" opacity=".5"><rect x="570" y="50" width="65" height="70"/><rect x="645" y="50" width="65" height="70"/><rect x="770" y="50" width="65" height="70"/><rect x="845" y="50" width="65" height="70"/><rect x="970" y="50" width="65" height="70"/><rect x="1045" y="50" width="65" height="70"/></g>
+      <g class="fac-gear" style="transform-origin:1300px 80px"><circle cx="1300" cy="80" r="34" fill="none" stroke="#f6b73c" stroke-width="14" stroke-dasharray="12 9"/><circle cx="1300" cy="80" r="14" fill="#f6b73c"/></g>
+      <g class="fac-gear rev" style="transform-origin:1352px 118px"><circle cx="1352" cy="118" r="22" fill="none" stroke="#f08a3c" stroke-width="10" stroke-dasharray="9 7"/><circle cx="1352" cy="118" r="8" fill="#f08a3c"/></g>
+      <text x="1470" y="95" font-size="26" font-weight="800" fill="#f6b73c" text-anchor="middle">SAFETY</text>
+      <text x="1470" y="125" font-size="26" font-weight="800" fill="#f6b73c" text-anchor="middle">FIRST</text>
+      <rect x="0" y="380" width="1600" height="50" fill="#121c2e"/>
+      <g stroke="#f6b73c" stroke-width="10"><path d="M0 385 h1600" stroke-dasharray="40 30"/></g>
+
+      <!-- 사출기 -->
+      <g>
+        <rect x="40" y="200" width="330" height="150" rx="14" fill="#2f80ed"/>
+        <rect x="60" y="220" width="110" height="60" rx="8" fill="#0f1b2d"/>
+        <text x="115" y="258" font-size="26" fill="#3ee8a0" text-anchor="middle" font-weight="800" class="fac-blink">RUN</text>
+        <rect x="90" y="120" width="70" height="80" fill="#9aa9c2"/>
+        <path d="M70 70 h110 l-25 50 h-60 Z" fill="#c9d3e3"/>
+        <g fill="#ff6b6b"><circle cx="105" cy="85" r="6"/><circle cx="125" cy="92" r="6"/><circle cx="145" cy="84" r="6"/><circle cx="118" cy="104" r="5"/></g>
+        <rect x="190" y="235" width="50" height="90" rx="6" fill="#7b8ba6"/>
+        <g class="fac-mold"><rect x="245" y="230" width="50" height="100" rx="6" fill="#c0c9d8"/><rect x="295" y="250" width="70" height="60" fill="#8a99b3"/></g>
+        <rect x="40" y="350" width="330" height="30" fill="#1d5fbf"/>
+      </g>
+      <!-- 사출품 떨어짐 -->
+      <rect class="fac-drop" x="226" y="262" width="40" height="28" rx="7" fill="#3ee8a0"/>
+
+      <!-- 컨베이어 -->
+      <rect x="230" y="330" width="1080" height="22" rx="11" fill="#47566f"/>
+      <g fill="#2b3547" stroke="#8a99b3" stroke-width="3">
+        <circle class="fac-roll" cx="250" cy="341" r="14"/><circle class="fac-roll" cx="430" cy="341" r="14"/><circle class="fac-roll" cx="610" cy="341" r="14"/><circle class="fac-roll" cx="790" cy="341" r="14"/><circle class="fac-roll" cx="970" cy="341" r="14"/><circle class="fac-roll" cx="1150" cy="341" r="14"/><circle class="fac-roll" cx="1290" cy="341" r="14"/>
+      </g>
+      <g fill="#555f70"><rect x="300" y="352" width="14" height="30"/><rect x="760" y="352" width="14" height="30"/><rect x="1230" y="352" width="14" height="30"/></g>
+      <g class="fac-parts">
+        <rect class="fac-part" x="226" y="302" width="40" height="28" rx="7" fill="#3ee8a0" style="animation-delay:0s"/>
+        <rect class="fac-part" x="226" y="302" width="40" height="28" rx="7" fill="#3ee8a0" style="animation-delay:-3s"/>
+        <rect class="fac-part" x="226" y="302" width="40" height="28" rx="7" fill="#3ee8a0" style="animation-delay:-6s"/>
+        <rect class="fac-part" x="226" y="302" width="40" height="28" rx="7" fill="#3ee8a0" style="animation-delay:-9s"/>
+      </g>
+
+      <!-- 검사하는 사람 -->
+      <g>
+        <rect x="730" y="200" width="120" height="16" rx="8" fill="#5d6b84"/>
+        <path d="M790 216 l-30 40 h60 Z" fill="#fff3b0" opacity=".25" class="fac-lamp"/>
+        <circle cx="900" cy="196" r="28" fill="#f4c7a1"/>
+        <path d="M870 190 a30 30 0 0 1 60 0 Z" fill="#f6b73c"/>
+        <rect x="874" y="226" width="52" height="80" rx="16" fill="#2f80ed"/>
+        <rect x="868" y="236" width="12" height="56" rx="6" fill="#2f80ed" class="fac-arm" style="transform-origin:874px 240px"/>
+        <rect x="878" y="306" width="16" height="74" rx="6" fill="#26344d"/><rect x="906" y="306" width="16" height="74" rx="6" fill="#26344d"/>
+        <circle class="fac-ok" cx="840" cy="150" r="26" fill="#3ee8a0"/>
+        <path class="fac-ok" d="M828 150 l9 9 l17 -18" stroke="#0f1b2d" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- 상자 -->
+      <g><rect x="1320" y="300" width="110" height="80" fill="#c98a4b"/><rect x="1320" y="300" width="110" height="14" fill="#a86f38"/><text x="1375" y="358" font-size="22" font-weight="800" fill="#5a3a1a" text-anchor="middle">출하</text></g>
+      <!-- 지게차 -->
+      <g class="fac-lift">
+        <rect x="1470" y="280" width="90" height="70" rx="10" fill="#f6b73c"/>
+        <rect x="1480" y="240" width="60" height="45" rx="6" fill="none" stroke="#f6b73c" stroke-width="8"/>
+        <rect x="1450" y="250" width="10" height="120" fill="#555f70"/><rect x="1440" y="360" width="40" height="8" fill="#555f70"/>
+        <circle cx="1490" cy="362" r="18" fill="#222"/><circle cx="1545" cy="362" r="18" fill="#222"/>
+      </g>
+    </svg>
+  </div>
+  <p class="lead rise" style="--d:.7s; margin-top:24px">2부: <span class="grad" style="font-weight:800">Claude</span> · 나만의 스킬 만들기</p>
 </section>
 
 <!-- ================= 2부 Claude ================= -->
