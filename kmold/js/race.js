@@ -7,7 +7,7 @@
 (function () {
   const box = document.querySelector('[data-race]');
   if (!box) return;
-  const ROUNDS = 10;
+  const ROUNDS = 15;
 
   const css = document.createElement('style');
   css.textContent = `
@@ -21,7 +21,9 @@
      font-weight:800; color:#e8ecff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .race .lane .rn { position:absolute; top:50%; transition:left 1.2s cubic-bezier(.3,1.4,.5,1); transform:translate(-50%,-50%); }
   .race .lane .rn svg { display:block; }
-  .race .lane .sc { position:absolute; top:50%; transform:translateY(-50%); margin-left:8px; font-weight:800; color:#ffc928; white-space:nowrap; transition:left 1.2s; }
+  .race .lane .sc { position:absolute; top:50%; transform:translateY(-50%); margin-left:6px; font-weight:900; color:#1b1e2b; background:#fff;
+     border:3px solid #ffc928; border-radius:12px; padding:1px 12px; white-space:nowrap; transition:left 1.2s; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+  .race .lane .sc i { font-style:normal; color:#c47f00; margin-left:8px; }
   .race .lane.out .rn { filter:grayscale(1) opacity(.45); }
   .race .lane.out .nm { color:#7d86a6; text-decoration:line-through; }
   .race .lane.fin .nm { color:#7dffb0; }
@@ -94,7 +96,9 @@
     emptyEl.style.display = ids.length ? 'none' : 'flex';
     ids.forEach(function (id) { if (laneOrder.indexOf(id) < 0) laneOrder.push(id); });
     laneOrder = laneOrder.filter(function (id) { return players[id]; });
-    const show = laneOrder.slice(0, 30);
+    const show = laneOrder.slice(0, 40);
+    const rankOf = {};
+    ids.slice().sort(function (a, b) { return best(players[b]) - best(players[a]); }).forEach(function (id, i) { rankOf[id] = i + 1; });
     // 줄 만들기
     while (lanesEl.children.length < show.length) {
       const d = document.createElement('div'); d.className = 'lane';
@@ -108,14 +112,15 @@
       const prog = p.done ? 1 : Math.min(1, (p.round || 0) / ROUNDS);
       const x = 20 + prog * (trackW - 20);
       row.className = 'lane' + (p.done && (p.hearts || 0) <= 0 ? ' out' : '') + (p.done && p.hearts > 0 ? ' fin' : '');
-      row.querySelector('.nm').textContent = p.name;
-      row.querySelector('.nm').style.fontSize = Math.min(30, sz * .55) + 'px';
+      const rk = rankOf[id];
+      row.querySelector('.nm').textContent = rk ? (rk <= 3 ? ['🥇', '🥈', '🥉'][rk - 1] : rk + '위') : '';
+      row.querySelector('.nm').style.fontSize = Math.min(34, sz * .6) + 'px';
       const rn = row.querySelector('.rn'); rn.style.left = x + 'px';
       const hurt = p.hurtAt && Date.now() - p.hurtAt < 1500;
       const key = sz + '|' + (hurt ? 1 : 0);
       if (rn.dataset.k !== key) { rn.innerHTML = mascot(sz, hurt); rn.dataset.k = key; }
-      const sc = row.querySelector('.sc'); sc.style.left = (x + sz / 2) + 'px'; sc.style.fontSize = Math.min(26, sz * .45) + 'px';
-      sc.textContent = (p.score || 0).toLocaleString() + (p.combo > 1 ? ' 🔥' : '');
+      const sc = row.querySelector('.sc'); sc.style.left = (x + sz / 2) + 'px'; sc.style.fontSize = Math.min(26, sz * .42) + 'px';
+      sc.innerHTML = esc(p.name) + '<i>' + (p.score || 0).toLocaleString() + (p.combo > 1 ? ' 🔥' : '') + '</i>';
     });
     // 순위표
     const rank = ids.map(function (id) { return players[id]; }).sort(function (a, b) { return best(b) - best(a) || (a.t || 0) - (b.t || 0); }).slice(0, 10);
