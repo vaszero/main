@@ -571,7 +571,7 @@
 
 <section class="slide center" data-scene="particles" data-title="쉬는 시간" data-step="break">
   <div class="kicker rise">잠깐 쉬어요</div>
-  <div class="timer rise" style="--d:.2s; font-size:200px; margin:0" data-timer>5:00</div>
+  <div class="timer rise" style="--d:.2s; font-size:200px; margin:0" data-timer>10:00</div>
   <div class="fac rise" style="--d:.5s">
     <div class="fac-hud"><span>🏭 오늘의 금형 공장</span><span>생산 <b data-fac-count>0</b>개</span><span>불량 <b>0</b></span><span>가동률 <b>98%</b></span></div>
     <svg viewBox="0 0 1600 430" xmlns="http://www.w3.org/2000/svg">
@@ -822,6 +822,7 @@
 
 <!-- 화면 고정 요소 -->
 <div class="progress"></div>
+<button class="hud lclock" id="lclock" title="강의 시간 재기">▶ 강의 시작</button>
 <div class="hud counter">1 / 1</div>
 <div class="hud mode">● 연결 중…</div>
 <div class="hud navbtns"><button data-nav="prev" title="이전">←</button><button data-nav="help" title="도움말">?</button><button data-nav="next" title="다음">→</button></div>
@@ -850,6 +851,7 @@
 <script src="js/store.js"></script>
 <script src="js/three-bg.js"></script>
 <script src="js/walk.js"></script>
+<script src="js/lecture-clock.js"></script>
 <script src="js/deck.js"></script>
 </body>
 </html>

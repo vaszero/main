@@ -18,7 +18,9 @@ window.LECTURE_CONFIG = {
   hubUrl: '',
 
   // 쉬는 시간(분)
-  breakMinutes: 5,
+  breakMinutes: 10,
+  // 전체 강의 시간(분) · 상단 시계의 "남은 시간" 계산용
+  lectureMinutes: 120,
 
   // 강의마다 바꾸면 응답이 따로 저장됩니다
   roomId: 'kmold-2026',

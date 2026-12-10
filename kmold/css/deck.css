@@ -378,6 +378,14 @@ table.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; fon
 .hud { position: fixed; z-index: 5; font-size: 14px; color: var(--muted); user-select: none; }
 .progress { position: fixed; left: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--cyan), var(--violet)); z-index: 5; transition: width .6s ease; }
 .counter { right: 22px; bottom: 16px; font-variant-numeric: tabular-nums; }
+.lclock { top: 14px; right: 18px; position: fixed; overflow: hidden; display: flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px;
+  border: 1px solid rgba(62, 232, 160, .6); background: rgba(10, 16, 40, .75); color: var(--green); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
+.lclock:hover { background: rgba(62, 232, 160, .15); }
+.lclock.run { border-color: rgba(255, 255, 255, .18); color: #dfe6ff; font-weight: 500; }
+.lclock.run b { color: #fff; font-weight: 800; }
+.lclock .lc-left { color: var(--muted); font-size: 13px; }
+.lclock.late .lc-left { color: #ffb020; font-weight: 800; }
+.lclock .lc-bar { position: absolute; left: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
 .mode { left: 22px; bottom: 14px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .06); }
 .mode.live { color: var(--green); }
 .navbtns { right: 22px; bottom: 44px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; }
