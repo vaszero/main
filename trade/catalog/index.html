@@ -25,7 +25,9 @@ header nav a { margin-left:24px; text-decoration:none; font-weight:600; opacity:
 section.block { padding:70px 6vw; }
 h2 { font-size:clamp(28px,3.4vw,42px); margin-bottom:10px; }
 .sub { color:#666; margin-bottom:36px; font-size:17px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:26px; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+@media (max-width:980px) { .grid { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:620px) { .grid { grid-template-columns:1fr; } }
 .card { background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 10px 30px rgba(60,30,20,.08); display:flex; flex-direction:column; }
 .card .pic { height:190px; display:flex; align-items:center; justify-content:center; }
 .card .pic svg { height:150px; }

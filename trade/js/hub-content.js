@@ -30,7 +30,7 @@ window.HUB_SECTIONS = [
   { id: 'welcome', part: '시작', tag: '파일', title: '실습 파일 한 번에 받기',
     desc: '전체 묶음 하나만 받아도 됩니다. 모든 회사·사람·숫자는 <b>실습용 가상 자료</b>입니다.',
     files: [
-      hubFile('📦 실습자료 전체.zip', 'files/실습자료_전체.zip', '아래 파일 전부 + 라벨 사진 + 스킬 7개'),
+      hubFile('📦 실습자료 전체.zip', 'files/실습자료_전체.zip', '아래 파일 전부 + 라벨 사진 + 스킬 8개'),
       hubFile('공문_양식_실습용.hwpx', 'files/data/공문_양식_실습용.hwpx', '2교시 한글 실습'),
       hubFile('수출실적_샘플.csv', 'files/data/수출실적_샘플.csv', '국가·품목·월별 1년치'),
       hubFile('바이어명단_샘플.csv', 'files/data/바이어명단_샘플.csv', '가상 바이어 8곳'),
@@ -108,7 +108,8 @@ window.HUB_SECTIONS = [
       hubFile('csv-data-summarizer.zip', 'files/skills/csv-data-summarizer.zip', '실적 데이터 분석'),
       hubFile('web-content-designer.zip', 'files/skills/web-content-designer.zip', '보고서 → 한 장 대시보드'),
       hubFile('official-source-check.zip', 'files/skills/official-source-check.zip', '공식 출처 팩트체크'),
-      hubFile('company-promo-video.zip', 'files/skills/company-promo-video.zip', '회사 홍보영상 기획·제작')
+      hubFile('company-promo-video.zip', 'files/skills/company-promo-video.zip', '회사 홍보영상 기획·제작'),
+      hubFile('brand-film-video.zip', 'files/skills/brand-film-video.zip', '내 사진·영상으로 2분 브랜드필름 (4교시)')
     ],
     steps: ['왼쪽 아래 <b>내 이름 → 설정 → 기능</b>에서 코드 실행 및 파일 생성 켜기', '<b>사용자 지정 → 스킬</b>', '<b>＋ → 스킬 업로드</b>', '받은 ZIP 선택 → 목록에 생기고 <b>켜짐</b>이면 끝'],
     tip: '메뉴 이름은 앱 버전에 따라 조금 다를 수 있어요.' },
@@ -200,7 +201,28 @@ window.HUB_SECTIONS = [
     ],
     tip: '강의용 예시입니다. 실제 회사 영상에는 우리 회사 영상이나 사용이 허락된 소재를 쓰세요.' },
 
-  { id: 'p4-promo', part: '4교시 · 영상과 코드', tag: '4-3', tool: 'claude', title: '내 회사로 바꾸기 (홍보영상 스킬)',
+  { id: 'p4-brand', part: '4교시 · 영상과 코드', tag: '4-3', tool: 'claude', title: '브랜드필름 스킬로 우리 회사 영상',
+    desc: '유료 AI 영상 생성기 없이, <b>내 사진·영상 + 회사 정보 몇 줄</b>로 시네마틱 홍보영상을 만듭니다. 결과는 무음 영상 + 내레이션 대본.',
+    files: [hubFile('brand-film-video.zip', 'files/skills/brand-film-video.zip', '압축 풀지 말고 그대로 올리기')],
+    steps: ['설정 → 기능에서 <b>코드 실행 및 파일 생성</b> 켜기', '<b>사용자 지정 → 스킬 → ＋ → 스킬 업로드</b>로 brand-film-video.zip 장착', '새 채팅에서 <b>내 회사 사진·영상 5~10개</b> 첨부 (휴대폰 사진도 OK)', '아래 문장의 [ ]를 바꿔 붙여넣기', '장면표 → 정지 화면 확인 → 완성 영상 받기'],
+    prompts: [
+      { label: '스킬 불러서 만들기 (실습 1분)', text: 'brand-film-video 스킬로 우리 회사 홍보영상을 만들어 줘. 유튜브용 16:9, 실습이라 1분으로.\n회사: [회사 이름] / 지역: [지역] / 대표 제품: [제품]\n강점: [강점 한두 줄]\n연락처: [메일 또는 홈페이지]\n첨부한 사진·영상을 쓰고, 먼저 장면표와 내레이션 대본을 보여 줘. 내가 확인하면 만들어 줘.' },
+      { label: '참고 영상이 있을 때', text: '이 영상의 분위기를 참고해서 brand-film-video 스킬로 만들어 줘: [유튜브 주소]\n장면 구성과 글씨 느낌만 참고하고, 화면에는 내가 첨부한 사진·영상만 써 줘.' },
+      { label: '완성 후 2분으로 늘리기', text: '좋아. 같은 구성으로 2분짜리로 늘려 줘. 공정 장을 하나 더 넣고, 마지막에 연락처를 넣어 줘.' }
+    ],
+    tip: '음악과 목소리는 받은 대본으로 캡컷 같은 편집 앱에서 넣으세요.',
+    warn: '남의 유튜브 화면을 잘라 쓴 영상은 강의용 예시까지만. 실제 홍보에는 직접 찍은 사진·영상을 쓰세요.' },
+
+  { id: 'p4-brand', part: '4교시 · 영상과 코드', tag: '4-4', tool: 'claude', title: '외국어 자막 붙이기',
+    files: [
+      hubFile('matjoeun_en.srt', 'files/results/matjoeun_en.srt', '예시 결과 · 영어 자막'),
+      hubFile('matjoeun_zh.srt', 'files/results/matjoeun_zh.srt', '예시 결과 · 중국어 자막'),
+      hubFile('matjoeun_ja.srt', 'files/results/matjoeun_ja.srt', '예시 결과 · 일본어 자막')
+    ],
+    prompts: [{ label: '3개 국어 자막 파일', text: '방금 만든 영상의 화면 글씨와 내레이션 대본을 영어·중국어(간체)·일본어 자막으로 바꿔 줘.\n직역 말고 그 나라 바이어가 자연스럽게 읽는 문장으로, 한 줄 25자 안쪽.\n먼저 표로 보여 주고, 확인하면 시간이 맞는 자막 파일(.srt) 3개로 만들어 줘.' }],
+    tip: '.srt 파일은 유튜브 업로드 때 자막으로 올리거나 캡컷에서 불러오면 됩니다.' },
+
+  { id: 'p4-promo', part: '4교시 · 영상과 코드', tag: '4-5', tool: 'claude', title: '내 회사로 바꾸기 (홍보영상 스킬)',
     files: [hubFile('company-promo-video.zip', 'files/skills/company-promo-video.zip', '장착 후 사용')],
     prompts: [{ label: '한 줄 시작', text: '우리 회사 홍보영상 만들어 줘. 먼저 필요한 걸 물어봐 줘.' }],
     tip: '스킬이 회사 정보를 인터뷰하고 대본·장면표를 먼저 보여 줍니다. 채팅에서는 90초, 코드 탭에서는 2~3분까지.' },

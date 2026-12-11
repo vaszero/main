@@ -12,8 +12,8 @@
 .cols.g4 .card h3 { font-size: 44px; margin-bottom: 12px; }
 .cols.g4 .card p { font-size: 34px; }
 .cmp-table.skills th { width: 380px; font-size: 38px; }
-.cmp-table.skills td { font-size: 36px; padding: 18px 34px; }
-.cmp-table.skills th { padding: 18px 34px; }
+.cmp-table.skills td { font-size: 32px; padding: 13px 34px; }
+.cmp-table.skills th { padding: 13px 34px; }
 
 /* 쉬는 시간: 수출 항만 */
 .port { width: 1500px; margin: 10px auto 0; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.5); border: 2px solid rgba(255,255,255,.12); }
