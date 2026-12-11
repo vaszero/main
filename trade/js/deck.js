@@ -31,6 +31,18 @@
     if (u) u.textContent = (url || '').replace(/^https?:\/\//, '');
   });
 
+
+  // 허브 주소 크게 + 복사
+  document.querySelectorAll('.hub-link').forEach(function (el) { el.textContent = hubUrl(); });
+  document.querySelectorAll('.hub-copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const t = hubUrl();
+      const ok = function () { b.textContent = '복사됨 ✓'; setTimeout(function () { b.textContent = '복사'; }, 1800); };
+      const old = function () { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); ok(); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old();
+    });
+  });
+
   // 녹화 영상: 파일이 없으면 자리 표시
   document.querySelectorAll('.vid video').forEach(function (v) {
     v.addEventListener('error', function () { v.parentNode.classList.add('missing'); }, true);
