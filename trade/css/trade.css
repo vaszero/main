@@ -1,0 +1,42 @@
+/* 무역협회 강의 추가 스타일 */
+.timeline.t4 { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.timeline.t4 .tl { padding: 36px 34px; }
+.timeline.t4 .tl h4 { font-size: 50px; }
+.timeline.t4 .tl p { font-size: 32px; }
+.tl.c1 { border-color: rgba(56,225,255,.5); background: linear-gradient(160deg, rgba(56,225,255,.13), transparent); }
+.tl.c2 { border-color: rgba(139,92,255,.55); background: linear-gradient(160deg, rgba(139,92,255,.15), transparent); }
+.tl.c3 { border-color: rgba(62,232,160,.5); background: linear-gradient(160deg, rgba(62,232,160,.12), transparent); }
+.tl.c4 { border-color: rgba(255,150,90,.55); background: linear-gradient(160deg, rgba(255,150,90,.13), transparent); }
+.cols.g4 { grid-template-columns: 1fr 1fr; gap: 28px; }
+.cols.g4 .card { padding: 34px 40px; }
+.cols.g4 .card h3 { font-size: 44px; margin-bottom: 12px; }
+.cols.g4 .card p { font-size: 34px; }
+.cmp-table.skills th { width: 380px; font-size: 38px; }
+.cmp-table.skills td { font-size: 36px; padding: 18px 34px; }
+.cmp-table.skills th { padding: 18px 34px; }
+
+/* 쉬는 시간: 수출 항만 */
+.port { width: 1500px; margin: 10px auto 0; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.5); border: 2px solid rgba(255,255,255,.12); }
+.port svg { display: block; width: 100%; height: auto; }
+.port-hud { display: flex; justify-content: space-between; background: #0f1b2d; padding: 14px 30px; font-size: 30px; color: #c9d3e3; }
+.port-hud b { color: #3ee8a0; }
+.port * { transform-box: fill-box; }
+.pt-ship { animation: ptShip 18s linear infinite; }
+@keyframes ptShip { 0% { transform: translateX(-560px); } 100% { transform: translateX(1700px); } }
+.pt-bob { animation: ptBob 2.4s ease-in-out infinite; }
+@keyframes ptBob { 50% { transform: translateY(6px) rotate(.6deg); } }
+.pt-wave { stroke-dasharray: 26 18; animation: ptWave 3s linear infinite; }
+.pt-wave.slow { animation-duration: 5s; animation-direction: reverse; }
+@keyframes ptWave { to { stroke-dashoffset: -88; } }
+.pt-hook { animation: ptHook 6s ease-in-out infinite; }
+@keyframes ptHook { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(0, 120px); } 50% { transform: translate(-170px, 0); } 70% { transform: translate(-170px, 90px); } 85% { transform: translate(-170px, 0); } }
+.pt-box { animation: ptBox 6s ease-in-out infinite; }
+@keyframes ptBox { 0%, 24% { opacity: 0; } 26%, 68% { opacity: 1; } 72%, 100% { opacity: 0; } }
+.pt-plane { animation: ptPlane 14s linear infinite; }
+@keyframes ptPlane { 0% { transform: translateX(1700px); } 100% { transform: translateX(-300px); } }
+.pt-cloud { animation: ptCloud 40s linear infinite; }
+@keyframes ptCloud { 0% { transform: translateX(0); } 100% { transform: translateX(-1800px); } }
+.pt-blink { animation: blink 1.4s infinite; }
+.pt-light { animation: ptLight 2s ease-in-out infinite; }
+@keyframes ptLight { 50% { opacity: .2; } }
+.cmp-table th { white-space: nowrap; }

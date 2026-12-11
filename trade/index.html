@@ -3,158 +3,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude 무역 실무</title>
+<title>Claude 강의</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/demo.css">
+<link rel="stylesheet" href="css/trade.css">
 </head>
 <body>
+<canvas id="bg"></canvas>
+
 <div class="viewport"><div class="stage">
 
-<div class="topbar"><span class="brand"><i></i>Claude 업무 활용</span><span class="leg">시작</span><span class="sp"></span><span class="clock"></span><span class="count"></span></div>
-<div class="progress"></div>
+<!-- ================= 오프닝 ================= -->
 
-<!-- =================== 시작 =================== -->
-
-<section class="slide" data-title="표지" data-leg="시작">
-  <div class="kicker in" data-cfg="org">한국농수산무역협회</div>
-  <h1 class="in" style="--d:.15s" data-cfg="title">Claude로<br>무역 업무 2배 빠르게</h1>
-  <p class="lead in" style="--d:.35s;margin-top:34px" data-cfg="subtitle">파일·도구·자동화·영상까지 · 4시간 실전 과정</p>
-  <p class="small in" style="--d:.5s;margin-top:60px">강사 <b style="color:var(--ink)" data-cfg="presenter">정경</b> · <span data-cfg="presenterOrg">바스제로 컨설팅</span></p>
+<section class="slide" data-scene="network" data-title="표지" data-bg="full">
+  <div class="kicker rise" data-cfg="org">한국농수산무역협회</div>
+  <h1 class="rise" style="--d:.25s" data-cfg="title">Claude로<br>무역 업무 2배 빠르게</h1>
+  <p class="lead rise" style="--d:.45s; margin-top:40px" data-cfg="subtitle">파일·도구·자동화·영상까지 · 4시간 실전 과정</p>
+  <p class="small rise" style="--d:.6s; margin-top:50px">강사 <b data-cfg="presenter" style="color:#fff">정경</b> · <span data-cfg="presenterOrg">바스제로 컨설팅</span></p>
 </section>
 
-<section class="slide" data-title="강사 소개">
-  <div class="pf">
-    <div class="photo pop"><img src="images/profile.jpg" alt=""></div>
-    <div>
-      <div class="kicker in">강사 소개</div>
-      <h2 class="in" style="--d:.1s">정경<br><span style="font-size:48px;color:var(--ink2)">바스제로 컨설팅 대표</span></h2>
-      <ul class="in" style="--d:.25s">
-        <li>바스제로 컨설팅 대표 · 한국AI평생교육협회 협회장</li>
-        <li>강의 200건+ · 컨설팅 100건+ · 기업·대학·공공기관 AI 실무교육</li>
-        <li>공저 『AI 시대, 1인 기업으로 살아남기』 『일 프로가 되는 AI』</li>
-        <li>이 강의 화면과 실습 허브도 <b>Claude로 직접 만들었습니다</b></li>
-      </ul>
+<section class="slide" data-scene="particles" data-title="강사 소개" style="padding:60px 90px">
+  <div class="profile">
+    <div class="pf-left pop" style="--d:.2s">
+      <div class="media pf-photo"><img src="images/profile.jpg" alt="" onerror="this.parentNode.classList.add('missing')"><div class="placeholder"><b>📷 강사 사진</b><code>images/profile.jpg</code></div></div>
+      <div class="pf-name">강사 정 경</div>
+      <div class="pf-role">경영컨설턴트 · AI 실무교육<br>AI 마케팅 실전 운영자</div>
+      <div class="pf-contact">W. vaszero.com<br>바스제로 컨설팅 대표<br>한국AI평생교육협회 협회장</div>
+    </div>
+    <div class="pf-right">
+      <div class="kicker rise" style="--d:.2s; margin-bottom:14px">INSTRUCTOR PROFILE</div>
+      <h2 class="rise" style="--d:.3s; font-size:66px; margin-bottom:26px">AI로 일하는 법을<br>현장에 알려주는 <span class="grad">경영컨설턴트</span></h2>
+      <div class="pf-badge rise" style="--d:.4s">실제 기업의 AI 마케팅을 매일 운영하는 실전형 강사 · <b>강의 200건+ · 컨설팅 100건+</b></div>
+      <div class="pf-grid rise" style="--d:.55s">
+        <div>
+          <h4>AI 교육·강의</h4>
+          <ul>
+            <li>[기업] 한화생명 · 사회복지법인 다하</li>
+            <li>[대학] 한국폴리텍대학 AI 강사 · 한국복지사이버대 특임교수</li>
+            <li>[서울 강남] AI 활용교육 1·2·3기 운영</li>
+            <li>[공공] 강원경제진흥원 소담스퀘어 외 다수</li>
+          </ul>
+        </div>
+        <div>
+          <h4>이력 · 저서</h4>
+          <ul>
+            <li>現 바스제로 컨설팅 대표 · 한국AI평생교육협회 협회장</li>
+            <li>경희대 경영대학원 의료경영학과 MBA</li>
+            <li>공저 『AI 시대, 1인 기업으로 살아남기』 『일 프로가 되는 AI』</li>
+            <li>네이버 블로그 누적 290만 방문</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="slide center" data-title="단톡방 QR">
-  <div class="kicker in">단체 채팅방</div>
-  <h2 class="in" style="--d:.1s;margin-bottom:40px">QR을 찍고 단톡방에 들어와 주세요</h2>
-  <div class="pop" style="--d:.25s;width:560px;height:560px;background:#fff;border-radius:28px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.08)"><img src="images/chat-qr.png" alt="단톡방 QR" style="width:100%;height:100%;display:block"></div>
-</section>
-
-<section class="slide center" data-title="실습 허브 주소">
-  <div class="kicker in">실습 허브</div>
-  <h2 class="in" style="--d:.1s">단톡방에 올려 드린 주소로 들어오세요</h2>
-  <div class="in" style="--d:.25s;margin-top:20px;display:flex;align-items:center;gap:30px;background:#fff;border:2px solid var(--ink);border-radius:24px;padding:34px 44px">
-    <span class="hub-link" style="font:800 60px/1.2 var(--sans);color:var(--ink);word-break:break-all;user-select:all"></span>
-    <button class="hub-copy" style="flex:none;font:800 32px/1 var(--sans);background:var(--red);color:#fff;border:none;border-radius:16px;padding:22px 30px;cursor:pointer">복사</button>
+<section class="slide" data-scene="particles" data-title="단체 채팅방" data-step="welcome">
+  <div class="cols l2">
+    <div>
+      <div class="kicker rise">STEP 1</div>
+      <h2 class="rise" style="--d:.2s">단체 채팅방<br>들어오기</h2>
+      <ol class="steps">
+        <li class="rise" style="--d:.4s"><b>휴대폰으로 QR 찍기</b></li>
+        <li class="rise" style="--d:.55s"><b>채팅방 입장</b></li>
+        <li class="rise" style="--d:.7s"><span>올라온 <b>허브 주소</b>를<br>노트북에서 열기</span></li>
+      </ol>
+    </div>
+    <div class="qr-wrap pop" style="--d:.3s" data-qr="chat">
+      <div class="qr big"></div>
+    </div>
   </div>
-  <p class="lead in" style="--d:.4s;margin-top:40px">프롬프트 복사 · 실습 파일 · 스킬 다운로드</p>
-  <div class="note in" style="--d:.5s;text-align:left">실습은 <b>노트북</b>에서 하세요. 스킬 업로드와 파일 다운로드는 휴대폰으로는 어렵습니다.</div>
 </section>
 
-<section class="slide" data-title="오늘의 항로">
-  <div class="kicker in">오늘 순서</div>
-  <h2 class="in" style="--d:.1s">오늘 배울 내용</h2>
-  <div class="grid g4">
-    <div class="card pop" style="--d:.2s"><div class="num">01</div><h3>파일로 받기</h3><p>한글·엑셀·PPT를<br><b>파일로</b> 받기</p></div>
-    <div class="card pop" style="--d:.3s"><div class="num">02</div><h3>스킬과 도구</h3><p>스킬 장착<br>아티팩트 앱 · 플러그인</p></div>
-    <div class="card pop" style="--d:.4s"><div class="num">03</div><h3>자동화</h3><p>예약하기 · 커넥터<br>Cowork · 확인 습관</p></div>
-    <div class="card ink pop" style="--d:.5s"><div class="num" style="color:var(--gold)">04</div><h3>영상과 코드</h3><p>홍보영상 만들기<br>코드 탭 시연 · 미션</p></div>
+<section class="slide" data-scene="particles" data-title="강의 허브" data-step="welcome">
+  <div class="kicker rise">STEP 2</div>
+  <h2 class="rise" style="--d:.2s; font-size:110px; margin-bottom:30px"><span class="grad">허브 주소</span>를<br>단톡방에 올려 드릴게요</h2>
+  <p class="lead rise" style="--d:.4s">노트북에서 그 주소를 열어 두세요. 오늘 쓸 문장·실습 파일·스킬이 <b>전부 허브에</b> 있어요.</p>
+  <div class="hub-link pop" style="--d:.6s">
+    <span class="hl-url" data-hub-url></span>
+    <button class="hl-copy" type="button" data-copy-hub>주소 복사</button>
   </div>
-  <p class="lead in" style="--d:.6s;margin-top:44px">목표: <span class="hl">내일 업무에 바로 쓸 것 하나</span> 가져가기</p>
 </section>
 
-<section class="slide" data-title="무료와 유료">
-  <div class="kicker in">무료와 유료</div>
-  <h2 class="in" style="--d:.1s">무료와 유료, <span class="red">할 수 있는 것</span></h2>
-  <table class="t in" style="--d:.25s">
-    <tr><th>기능</th><th style="width:220px">무료</th><th style="width:220px">유료(Pro 이상)</th><th>오늘 어디서</th></tr>
-    <tr><td>파일 만들기 (한글·엑셀·PPT·PDF)</td><td class="o">○</td><td class="o">○</td><td>1교시</td></tr>
-    <tr><td>스킬 업로드 · 아티팩트 앱</td><td class="o">○</td><td class="o">○</td><td>2교시</td></tr>
-    <tr><td>영상 만들기 (HyperFrames 커넥터)</td><td class="o">○ <span class="small">한도 확인</span></td><td class="o">○</td><td>4교시</td></tr>
-    <tr><td>리서치 · 예약하기 · Cowork · Chrome</td><td class="x">✕</td><td class="o">○</td><td>3교시</td></tr>
-    <tr><td>코드 탭 (Claude Code)</td><td class="x">✕</td><td class="o">○</td><td>4교시 시연</td></tr>
+<section class="slide" data-scene="particles" data-title="로그인" data-step="welcome">
+  <div class="kicker rise">STEP 3</div>
+  <h2 class="rise" style="--d:.2s; font-size:110px"><span style="color:#ff9a62">Claude</span>에 로그인해 주세요</h2>
+  <div class="login-card claude pop" style="--d:.45s">
+    <div class="lc-logo">✳</div>
+    <div><div class="lc-url">claude.ai</div><div class="lc-sub">무료 계정도 OK · <b>개인 계정</b>으로</div></div>
+  </div>
+  <p class="lead rise" style="--d:.7s; margin-top:40px">로그인 후 <b>설정 → 기능 → 코드 실행 및 파일 생성</b> 켜기</p>
+</section>
+
+<section class="slide" data-scene="network" data-title="약속 3가지" data-step="welcome">
+  <div class="kicker rise">오늘의 약속</div>
+  <div class="big3" style="margin-top:10px">
+    <div class="it rise" style="--d:.2s"><div class="n">1</div><div>실제 단가·바이어 이름은 넣지 않기<small>실습은 가상 자료로, 내 일은 “○○사”, “A바이어”로</small></div></div>
+    <div class="it rise" style="--d:.45s"><div class="n">2</div><div>AI 답은 초안<small>HS코드·관세율·검역·금액은 공식 출처로 다시 확인</small></div></div>
+    <div class="it rise" style="--d:.7s"><div class="n">3</div><div>주제가 바뀌면 새 채팅<small>무료 한도를 아끼려면 질문은 한 메시지에 묶어서</small></div></div>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="퀴즈 1" data-step="q-pre" data-quiz="pre">
+  <div class="cols l2">
+    <div>
+      <div class="kicker rise">진단 · 사전 체크</div>
+      <h2 class="rise" style="--d:.2s">나는 Claude를<br>얼마나 쓰고 있을까?</h2>
+      <p class="lead rise" style="--d:.4s">허브 <b>[시작]</b>의 진단에서<br>4문항 체크</p>
+      <div class="live rise" style="--d:.6s; margin-top:40px"><span class="dot"></span>지금 <b data-count="pre">0</b>명 응답</div>
+    </div>
+    <div class="qr-wrap pop" style="--d:.3s" data-qr="hub">
+      <div class="qr"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="퀴즈 1 결과" data-step="q-pre" data-quiz="pre">
+  <div class="row" style="justify-content:space-between; margin-bottom:30px">
+    <h2 class="rise" style="--d:.1s; margin:0">오늘 이 반의 <span class="grad">AI 지도</span></h2>
+    <div class="live rise" style="--d:.2s"><span class="dot"></span><b data-count="pre">0</b>명</div>
+  </div>
+  <div class="results rise" style="--d:.3s" data-results="pre"></div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="오늘의 여정">
+  <div class="kicker rise">오늘의 여정 · 4시간</div>
+  <h2 class="rise" style="--d:.2s; margin-bottom:36px">파일로 받고 → 장착하고 → 맡기고 → <span class="grad">만든다</span></h2>
+  <div class="timeline t4">
+    <div class="tl c1 pop" style="--d:.35s"><div class="t">1교시 · 50분</div><h4>파일로 받기</h4><p>한글 공문<br>원가 엑셀<br>바이어 메일·PPT</p></div>
+    <div class="tl c2 pop" style="--d:.5s"><div class="t">2교시 · 50분</div><h4>스킬과 도구</h4><p>스킬 7개 장착<br>아티팩트 계산기<br>플러그인</p></div>
+    <div class="tl c3 pop" style="--d:.65s"><div class="t">3교시 · 50분</div><h4>자동화</h4><p>예약하기<br>커넥터·Cowork<br>공식 출처 확인</p></div>
+    <div class="tl c4 pop" style="--d:.8s"><div class="t">4교시 · 50분</div><h4>영상과 코드</h4><p>90초 홍보영상<br>코드 탭 시연<br>최종 미션</p></div>
+  </div>
+  <p class="lead rise" style="--d:1s; margin-top:34px">☕ 교시 사이 <b>10분씩 3번</b> 쉬어요 · 마지막엔 <b>복습 게임</b></p>
+</section>
+
+<section class="slide" data-scene="particles" data-title="무료와 유료">
+  <div class="kicker rise">무료 vs 유료</div>
+  <h2 class="rise" style="--d:.2s; margin-bottom:34px">무료도 많이 됩니다</h2>
+  <table class="cmp-table rise" style="--d:.35s">
+    <thead><tr><th>기능</th><th>무료</th><th>유료(Pro 이상)</th></tr></thead>
+    <tbody>
+      <tr><th>파일 만들기</th><td>○ 한글·엑셀·PPT·PDF</td><td>○</td></tr>
+      <tr><th>스킬·아티팩트</th><td>○</td><td>○</td></tr>
+      <tr><th>영상 (커넥터)</th><td>○ 한도 확인</td><td>○</td></tr>
+      <tr><th>예약·Cowork</th><td>✕</td><td>○ 리서치·Chrome 포함</td></tr>
+      <tr><th>코드 탭</th><td>✕</td><td>○ 오늘은 강사 시연</td></tr>
+    </tbody>
   </table>
-  <p class="small in" style="--d:.4s;margin-top:22px">※ 요금제별 기능은 자주 바뀝니다. 2026년 12월 기준이며 claude.com/pricing에서 최신 내용을 확인하세요.</p>
+  <p class="small rise" style="--d:.5s; margin-top:20px">※ 2026년 12월 기준. 요금제 기능은 자주 바뀝니다.</p>
 </section>
 
-<!-- =================== 1교시 =================== -->
+<!-- ================= 1교시 ================= -->
 
-<section class="slide center" data-title="1교시" data-leg="1교시 · 파일" data-quiet>
-  <div class="kicker in">1교시 · 50분</div>
-  <h1 class="in" style="--d:.1s">파일로 받기</h1>
-  <p class="lead in" style="--d:.25s;margin-top:30px">한글 · 엑셀 · PPT · 외국어 메일</p>
+<section class="slide zoom center" data-scene="knot" data-title="1교시">
+  <div class="kicker rise" style="--d:.3s">1교시 · 50분</div>
+  <h1 class="rise" style="--d:.45s; font-size:180px"><span class="grad">파일로 받기</span></h1>
+  <p class="lead rise" style="--d:.7s; margin-top:30px">답변이 아니라, 바로 쓰는 파일</p>
 </section>
 
-<section class="slide" data-title="Claude 능력 지도">
-  <div class="kicker in">할 수 있는 것</div>
-  <h2 class="in" style="--d:.1s">잘 알려지지 않은 기능</h2>
-  <div class="grid g4">
-    <div class="card in" style="--d:.15s"><span class="tag all">모두</span><h3>한글(hwpx)</h3><p>공문·신청서를 한글 파일로. 기관 양식 채우기</p></div>
-    <div class="card in" style="--d:.2s"><span class="tag all">모두</span><h3>살아 있는 엑셀</h3><p>값이 아니라 <b>수식·서식</b>이 들어간 파일</p></div>
-    <div class="card in" style="--d:.25s"><span class="tag all">모두</span><h3>PPT·Word·PDF</h3><p>바로 다운로드. 기존 PPT 고치기</p></div>
-    <div class="card in" style="--d:.3s"><span class="tag all">모두</span><h3>AI가 든 앱</h3><p>계산기·메일 생성기를 만들어 링크로 공유</p></div>
-    <div class="card in" style="--d:.35s"><span class="tag all">모두</span><h3>스킬</h3><p>우리 회사 업무 방식을 매뉴얼로 저장</p></div>
-    <div class="card in" style="--d:.4s"><span class="tag paid">유료</span><h3>예약하기</h3><p>매일 아침 8시 환율 브리핑 자동 실행</p></div>
-    <div class="card in" style="--d:.45s"><span class="tag paid">유료</span><h3>Cowork</h3><p>내 PC 폴더의 파일 수십 개를 한 번에</p></div>
-    <div class="card ink in" style="--d:.5s"><span class="tag paid">유료</span><h3>코드 탭</h3><p>웹사이트·영상·대량 문서까지</p></div>
+<section class="slide" data-scene="particles" data-title="Claude 능력">
+  <div class="kicker rise">잘 알려지지 않은 Claude</div>
+  <div class="carousel-wrap rise" style="--d:.3s; height:760px">
+    <div class="carousel">
+      <div class="fc" style="transform:rotateY(0deg) translateZ(560px)"><div class="ic">📄</div><h4>한글 hwpx</h4><p>공문·기관 양식<br>채우기</p></div>
+      <div class="fc" style="transform:rotateY(45deg) translateZ(560px)"><div class="ic">📊</div><h4>살아 있는 엑셀</h4><p>수식·서식까지</p></div>
+      <div class="fc" style="transform:rotateY(90deg) translateZ(560px)"><div class="ic">📑</div><h4>PPT·PDF</h4><p>바로 다운로드</p></div>
+      <div class="fc" style="transform:rotateY(135deg) translateZ(560px)"><div class="ic">🧮</div><h4>내 도구</h4><p>계산기·메일<br>생성기</p></div>
+      <div class="fc" style="transform:rotateY(180deg) translateZ(560px)"><div class="ic">🧩</div><h4>스킬</h4><p>업무 매뉴얼<br>장착</p></div>
+      <div class="fc" style="transform:rotateY(225deg) translateZ(560px)"><div class="ic">⏰</div><h4>예약하기</h4><p>매일 아침<br>자동 실행</p></div>
+      <div class="fc" style="transform:rotateY(270deg) translateZ(560px)"><div class="ic">🎬</div><h4>홍보영상</h4><p>글 한 장으로<br>90초</p></div>
+      <div class="fc" style="transform:rotateY(315deg) translateZ(560px)"><div class="ic">💻</div><h4>코드 탭</h4><p>웹사이트·<br>초청장 50장</p></div>
+    </div>
   </div>
 </section>
 
-<section class="slide" data-title="못 하는 것">
-  <div class="kicker in">못 하는 것</div>
-  <h2 class="in" style="--d:.1s">Claude가 <span class="red">못 하는 것</span></h2>
-  <div class="grid g2">
-    <div class="card in" style="--d:.2s"><h3>✕ 이미지를 직접 그리기</h3><p>대신 코드로 그린 도표·디자인, 캔바 연결, 이미지 AI 연결로 해결</p></div>
-    <div class="card in" style="--d:.3s"><h3>✕ 실제 같은 영상을 새로 찍어 내기</h3><p>대신 <b>내 사진·영상을 넣으면</b> 자르고 붙이고 자막·음악을 넣어 홍보영상으로 만들어 줍니다 (4교시)</p></div>
-    <div class="card in" style="--d:.4s"><h3>✕ 구형 .hwp 직접 만들기</h3><p>.hwpx로 받아 한글에서 "다른 이름으로 저장 → HWP"</p></div>
-    <div class="card in" style="--d:.5s;border-color:var(--red)"><h3 class="red">✕ 관세율·HS코드 보증</h3><p>그럴듯하게 틀릴 수 있습니다. <b>공식 출처로 확인</b> (3교시)</p></div>
+<section class="slide" data-scene="particles" data-title="못 하는 것">
+  <figure class="pino pop" style="--d:.9s"><img src="images/pinocchio.jpg" alt="" onerror="this.parentNode.remove()"><figcaption>AI도 가끔<br><b>그럴듯하게</b> 틀려요</figcaption></figure>
+  <div class="kicker rise">정확히 알고 쓰기</div>
+  <h2 class="rise" style="--d:.2s">Claude가 <span class="grad">못 하는 것</span></h2>
+  <div class="cols top g4">
+    <div class="card pop" style="--d:.4s"><h3>✕ 이미지 직접 그리기</h3><p>도표·디자인은 코드로, 사진은 이미지 AI 연결로</p></div>
+    <div class="card pop" style="--d:.55s"><h3>✕ 실제 같은 영상 촬영</h3><p>대신 <b>내 사진·영상</b>으로 홍보영상 제작</p></div>
+    <div class="card pop" style="--d:.7s"><h3>✕ 구형 .hwp</h3><p>.hwpx로 받아 한글에서 HWP로 저장</p></div>
+    <div class="card bad pop" style="--d:.85s"><h3>✕ 관세율·HS코드 보증</h3><p>그럴듯하게 틀릴 수 있어요 → <b>공식 출처</b></p></div>
   </div>
 </section>
 
-<section class="slide" data-title="프롬프트 공식">
-  <div class="kicker in">질문 공식</div>
-  <h2 class="in" style="--d:.1s"><span class="hl">역할 · 상황 · 결과 모양</span></h2>
-  <div class="grid" style="grid-template-columns:1fr 1.25fr;gap:50px;align-items:center">
-    <ol class="steps in" style="--d:.2s">
-      <li>나는 누구인가 <span class="mute">(역할)</span></li>
-      <li>어느 나라·품목·바이어 <span class="mute">(상황)</span></li>
-      <li>표로·3줄·공문 말투 <span class="mute">(모양)</span></li>
-    </ol>
-    <div class="prompt in" style="--d:.35s"><em>나는 김치를 미국에 수출하는 회사의 해외영업 담당이야.</em>
-미국 식품 유통업체 구매담당자에게 첫 제안 메일을 쓰려고 해.
-<em>정중하지만 짧게, 영어로, 제목 3개 후보와 본문 1개.</em>
-마지막에 한국어 번역을 붙여 줘.</div>
+<section class="slide" data-scene="particles" data-title="요청 4칸" data-step="p1-prompt">
+  <div class="kicker rise">1-1 요청 잘 쓰기</div>
+  <h2 class="rise" style="--d:.1s">요청, <span class="grad">4칸만</span> 채우기</h2>
+  <div class="formula">
+    <div class="blk"><div class="k c1"><small>①</small>역할</div><p>나는<br>누구</p></div>
+    <div class="plus">+</div>
+    <div class="blk"><div class="k c3"><small>②</small>상황</div><p>나라·품목<br>·바이어</p></div>
+    <div class="plus">+</div>
+    <div class="blk"><div class="k c4"><small>③</small>할 일</div><p>무엇을<br>해 달라</p></div>
+    <div class="plus">+</div>
+    <div class="blk"><div class="k c5"><small>④</small>모양</div><p>표로·영어로<br>·3줄로</p></div>
+  </div>
+  <p class="lead rise" style="--d:1.2s; margin-top:50px">허브 <b>[조립기]</b>에 칸만 채우면 문장 완성</p>
+</section>
+
+<section class="slide" data-scene="particles" data-title="같은 질문 다른 결과" data-step="p1-prompt">
+  <div class="kicker rise">1-1 요청 잘 쓰기</div>
+  <h2 class="rise" style="--d:.2s">같은 질문, <span class="grad">다른 답</span></h2>
+  <div class="cols top">
+    <div class="card bad pop" style="--d:.4s">
+      <span class="tag bad">대충</span>
+      <div class="prompt" style="margin:14px 0 24px">바이어 메일 써 줘</div>
+      <p>→ <b>누구에게나 같은 편지</b></p>
+    </div>
+    <div class="card good pop" style="--d:.7s">
+      <span class="tag good">자세히</span>
+      <div class="prompt" style="margin:14px 0 24px; font-size:32px">김치 수출회사 해외영업이야.<br>미국 유통업체 구매담당자에게<br><b>짧고 정중한 영어</b>로 첫 제안,<br>제목 3개 + 한국어 번역</div>
+      <p>→ <b>바로 보낼 메일</b></p>
+    </div>
   </div>
 </section>
 
-<section class="slide" data-title="고급 기법 4">
-  <div class="kicker in">질문 잘하는 법</div>
-  <h2 class="in" style="--d:.1s">질문 잘하는 법 4가지</h2>
-  <div class="grid g2">
-    <div class="card in" style="--d:.15s"><h3>① "먼저 나한테 질문부터 해 줘"</h3><p>빠진 정보를 Claude가 인터뷰해서 채웁니다</p></div>
-    <div class="card in" style="--d:.25s"><h3>② 잘 쓴 예시 1개 주기</h3><p>과거 메일을 넣으면 말투·구조를 그대로 따라 합니다</p></div>
-    <div class="card in" style="--d:.35s"><h3>③ 검증 시키기</h3><p>"숫자 틀린 곳, 근거 없는 주장 찾아 줘"</p></div>
-    <div class="card in" style="--d:.45s"><h3>④ 메시지 수정(✏️)으로 갈래 만들기</h3><p>다시 묻지 말고 고쳐서 버전 A·B 비교. 한도도 아낍니다</p></div>
+<section class="slide" data-scene="network" data-title="질문 잘하는 법" data-step="p1-prompt">
+  <div class="kicker rise">1-1 한 단계 더</div>
+  <h2 class="rise" style="--d:.2s">질문 잘하는 법 <span class="grad">4가지</span></h2>
+  <div class="cols top g4">
+    <div class="card pop" style="--d:.35s"><h3>① “질문부터 해 줘”</h3><p>빠진 정보를 Claude가 물어봐요</p></div>
+    <div class="card pop" style="--d:.5s"><h3>② 잘 쓴 예시 1개</h3><p>과거 메일 말투를 그대로 따라 해요</p></div>
+    <div class="card pop" style="--d:.65s"><h3>③ 검증 시키기</h3><p>“숫자 틀린 곳, 근거 없는 말 찾아 줘”</p></div>
+    <div class="card pop" style="--d:.8s"><h3>④ ✏️ 메시지 수정</h3><p>다시 묻지 말고 고쳐서 A·B 비교</p></div>
   </div>
 </section>
 
-<section class="slide" data-title="한글은 스킬이 필요">
-  <div class="kicker in">한글 파일</div>
-  <h2 class="in" style="--d:.1s">한글 파일은 <span class="red">스킬</span>을 장착해야 제대로 나옵니다</h2>
-  <div class="grid g2">
-    <div class="card in" style="--d:.2s"><span class="tag all">기본으로 들어 있음</span><h3>Word · 엑셀 · PPT · PDF</h3><p>"PPT로 만들어 줘"만 하면 됩니다</p></div>
-    <div class="card in" style="--d:.35s;border-color:var(--red)"><span class="tag paid">스킬 필요</span><h3>한글 (hwpx)</h3><p>스킬 없이 시키면 <b>안 열리거나 서식이 깨지는</b> 경우가 많습니다</p></div>
+<section class="slide" data-scene="particles" data-title="한글은 스킬" data-step="p1-prompt">
+  <div class="kicker rise">1-2 한글 파일</div>
+  <h2 class="rise" style="--d:.2s">한글은 <span class="grad">스킬</span>을 장착해야 제대로</h2>
+  <div class="cols top">
+    <div class="card good pop" style="--d:.4s"><span class="tag good">기본으로 됨</span><h3>Word · 엑셀 · PPT · PDF</h3><p>“PPT로 만들어 줘”만 하면 끝</p></div>
+    <div class="card bad pop" style="--d:.6s"><span class="tag bad">스킬 필요</span><h3>한글 (hwpx)</h3><p>스킬 없이 시키면 <b>안 열리거나 서식이 깨지는</b> 경우가 많아요</p></div>
   </div>
-  <div class="note in" style="--d:.5s">실습: 같은 요청을 <b>스킬 없이 한 번, 장착 후 한 번</b> 해 보고 비교합니다 (2교시)</div>
 </section>
 
-<section class="slide top" data-title="시연 · 한글 공문" data-quiet>
+<section class="slide" data-scene="none" data-title="시연 · 한글 공문" data-step="p1-prompt">
   <div class="demo-wrap">
     <div class="demo-head"><div><div class="kicker">시연 · 한글</div><h2>양식 hwpx 올리고 → 공문 받기</h2></div><div class="demo-cap"></div></div>
     <div class="demo" data-steps='[
@@ -197,78 +287,122 @@
   </div>
 </section>
 
-<section class="slide" data-title="살아 있는 엑셀">
-  <div class="kicker in">엑셀</div>
-  <h2 class="in" style="--d:.1s">셀을 고치면 <span class="hl">다시 계산되는</span> 엑셀</h2>
-  <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:50px;align-items:center">
-    <div class="prompt in" style="--d:.2s">수출 원가 계산 엑셀을 만들어 줘.
-입력 칸: <em>FOB 단가(USD), 수량, 해상운임, 보험료, 환율</em>
-계산 칸: <em>CIF 가격, 원화 매출, 마진율</em>
-- 계산 칸은 꼭 <em>엑셀 수식</em>으로
-- 마진율 10% 미만이면 빨간색
-- 입력 칸은 노란색 배경</div>
-    <div class="in" style="--d:.35s">
-      <ol class="steps"><li>파일 받기</li><li>환율 셀 숫자 바꿔 보기</li><li>마진이 <b>따라 바뀌면</b> 성공</li></ol>
-    </div>
+<section class="slide" data-scene="bars" data-bg="full" data-title="엑셀 만들기" data-step="p1-excel">
+  <div style="max-width:1000px">
+    <div class="kicker rise">1-3 엑셀 만들기</div>
+    <h2 class="rise" style="--d:.2s"><span class="grad">수출 원가</span><br>엑셀로 받기</h2>
+    <ol class="steps">
+      <li class="rise" style="--d:.4s"><span>FOB·운임·환율 넣으면 <b>CIF·마진 수식</b></span></li>
+      <li class="rise" style="--d:.55s"><span>마진 10% 미만이면 <b>빨간색</b></span></li>
+      <li class="rise" style="--d:.7s"><span>환율 바꾸면 <b>마진도 따라 바뀜</b></span></li>
+    </ol>
   </div>
 </section>
 
-<section class="slide" data-title="외국어 업무">
-  <div class="kicker in">외국어 메일</div>
-  <h2 class="in" style="--d:.1s">번역보다 <span class="red">현지 바이어의 문장</span>으로</h2>
-  <div class="grid g2" style="align-items:start">
-    <div class="card in" style="--d:.2s"><h3>❌ "번역해 줘"</h3><p>직역투, 한국식 표현이 그대로</p></div>
-    <div class="card in" style="--d:.3s;border-color:var(--teal)"><h3 class="teal">○ "미국 구매담당자가 읽을 짧고 정중한 메일로"</h3><p>현지 비즈니스 말투와 길이</p></div>
+<section class="slide" data-scene="network" data-title="바이어 메일" data-step="p1-mail">
+  <div class="kicker rise">1-4 외국어 메일</div>
+  <h2 class="rise" style="--d:.2s">번역보다 <span class="grad">현지 바이어의 문장</span>으로</h2>
+  <div class="chain">
+    <div class="node"><div class="ic">📩</div><h4>바이어 메일</h4><p>가격 인하 요청<br>(허브에서 받기)</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🔍</div><h4>숨은 요구</h4><p>요구 3가지<br>+ 우리 쪽 위험</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">✉️</div><h4>영어 답장</h4><p>가격은 지키고<br>결제조건으로 양보</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🇰🇷</div><h4>다시 번역</h4><p>의도가 같은지<br>확인</p></div>
   </div>
-  <div class="prompt in" style="--d:.45s;margin-top:28px">첨부한 바이어 메일을 읽고 <em>① 숨은 요구 3가지 ② 우리 쪽 위험 ③ 답장 초안(영어)</em>을 정리해 줘.
-답장은 가격은 지키되 결제조건으로 양보하는 방향. 마지막에 <em>한국어로 다시 번역</em>해서 의도가 같은지 보여 줘.</div>
 </section>
 
-<section class="slide" data-title="1교시 실습">
-  <div class="kicker in">실습 · 20분</div>
-  <h2 class="in" style="--d:.1s">허브 <span class="hl">1교시</span> 카드를 위에서부터</h2>
-  <div class="grid g3">
-    <div class="card in" style="--d:.2s"><div class="num">1-1</div><h3>엑셀 원가표</h3><p>수식 확인까지</p></div>
-    <div class="card in" style="--d:.3s"><div class="num">1-2</div><h3>바이어 메일 답장</h3><p>바이어메일_가격인하요청.txt</p></div>
-    <div class="card in" style="--d:.4s"><div class="num">1-3</div><h3>PPT 제안서</h3><p>회사소개_하늘김치.txt로 10장</p></div>
+<section class="slide" data-scene="particles" data-title="제안 PPT" data-step="p1-ppt">
+  <div class="kicker rise">1-5 PPT</div>
+  <h2 class="rise" style="--d:.2s">회사 소개 글 → <span class="grad">영문 제안 PPT 10장</span></h2>
+  <ol class="steps">
+    <li class="rise" style="--d:.4s"><span>허브에서 <b>회사소개_하늘김치.txt</b> 받기</span></li>
+    <li class="rise" style="--d:.55s"><span>채팅창 <b>＋</b>로 첨부 → 허브 문장 붙여넣기</span></li>
+    <li class="rise" style="--d:.7s"><span>발표자 메모는 <b>한국어</b>로 달아 달라고</span></li>
+  </ol>
+</section>
+
+<section class="slide" data-scene="particles" data-title="1교시 실습" data-step="p1-excel">
+  <div class="kicker rise">1교시 실습 · 20분</div>
+  <h2 class="rise" style="--d:.2s">허브 <span class="grad">1교시</span> 카드를 위에서부터</h2>
+  <div class="row rise" style="--d:.4s; flex-wrap:wrap; gap:22px">
+    <span class="chip">✉️ 바이어 첫 제안 메일</span>
+    <span class="chip">📊 원가 계산 엑셀</span>
+    <span class="chip">📩 가격 인하 메일 답장</span>
+    <span class="chip">📑 제안 PPT 10장</span>
   </div>
-  <div class="note in" style="--d:.55s">무료 계정은 한도가 있어요. <b>주제가 바뀌면 새 채팅</b>, 질문은 한 메시지에 묶어서.</div>
+  <p class="lead rise" style="--d:.6s; margin-top:50px">다 하면 <b>단톡방</b>에 결과 캡처 한 장!</p>
 </section>
 
-<!-- =================== 2교시 =================== -->
-
-<section class="slide center" data-title="2교시" data-leg="2교시 · 도구" data-quiet>
-  <div class="kicker in">2교시 · 50분</div>
-  <h1 class="in" style="--d:.1s">스킬과 도구</h1>
-  <p class="lead in" style="--d:.25s;margin-top:30px">스킬 장착 · 아티팩트 · 플러그인</p>
-</section>
-
-<section class="slide" data-title="스킬이란">
-  <div class="kicker in">스킬</div>
-  <h2 class="in" style="--d:.1s">스킬은 <span class="hl">업무 매뉴얼</span>입니다</h2>
-  <div class="grid g2">
-    <div class="card in" style="--d:.2s"><span class="tag all">프로젝트 지침</span><h3>그 프로젝트 안에서만</h3><p>폴더 하나에 붙여 두는 메모</p></div>
-    <div class="card ink in" style="--d:.35s"><span class="tag paid" style="background:var(--gold);color:var(--ink)">스킬</span><h3>모든 대화에서, 필요할 때 스스로</h3><p>"공문 써 줘" 한마디에 양식·말투·검사까지 꺼내 씀</p></div>
+<section class="slide center" data-scene="particles" data-title="쉬는 시간 1" data-step="break1">
+  <div class="kicker rise">잠깐 쉬어요 · 1/3</div>
+  <div class="timer rise" style="--d:.2s; font-size:190px; margin:0" data-timer>10:00</div>
+  <div class="port rise" style="--d:.5s">
+    <div class="port-hud"><span>🚢 오늘의 수출 현황</span><span>선적 <b data-ship-count>0</b> 컨테이너</span><span>목적지 <b>12</b>개국</span><span>통관 <b>OK</b></span></div>
+    <svg viewBox="0 0 1600 430" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="ptSky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14213d"/><stop offset="1" stop-color="#2a3f6b"/></linearGradient>
+      <linearGradient id="ptSea1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b5e8c"/><stop offset="1" stop-color="#0d2c4a"/></linearGradient></defs>
+      <rect width="1600" height="430" fill="url(#ptSky1)"/>
+      <circle cx="200" cy="70" r="34" fill="#ffd36b" opacity=".9"/>
+      <g class="pt-cloud" fill="#ffffff" opacity=".12"><ellipse cx="400" cy="70" rx="90" ry="22"/><ellipse cx="1000" cy="110" rx="120" ry="26"/><ellipse cx="2100" cy="80" rx="100" ry="24"/><ellipse cx="2700" cy="60" rx="80" ry="20"/></g>
+      <g class="pt-plane"><path d="M0 60 l60 -6 l30 -24 l10 0 l-14 26 l40 -4 l12 -12 l8 0 l-6 16 l6 16 l-8 0 l-12 -12 l-40 -4 l14 26 l-10 0 l-30 -24 z" fill="#c9d3e3"/><text x="40" y="100" font-size="20" fill="#c9d3e3" font-weight="700">✈ 항공 샘플 발송</text></g>
+      <rect x="0" y="300" width="1600" height="130" fill="url(#ptSea1)"/>
+      <path class="pt-wave" d="M0 318 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#7fd3ff" stroke-width="4" fill="none" opacity=".6"/>
+      <path class="pt-wave slow" d="M0 370 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#7fd3ff" stroke-width="3" fill="none" opacity=".35"/>
+      <!-- 부두 -->
+      <rect x="1180" y="260" width="420" height="50" fill="#3b4a63"/>
+      <g><rect x="1200" y="222" width="70" height="38" fill="#e0562c"/><rect x="1272" y="222" width="70" height="38" fill="#15897b"/><rect x="1236" y="184" width="70" height="38" fill="#e7a33e"/><rect x="1500" y="222" width="70" height="38" fill="#2f80ed"/><rect x="1500" y="184" width="70" height="38" fill="#c8102e"/></g>
+      <!-- 크레인 -->
+      <g><rect x="1370" y="70" width="16" height="190" fill="#f6b73c"/><rect x="1450" y="70" width="16" height="190" fill="#f6b73c"/><rect x="1180" y="60" width="320" height="18" fill="#f6b73c"/><circle cx="1428" cy="52" r="7" fill="#ff4d6d" class="pt-light"/></g>
+      <g class="pt-hook"><line x1="1420" y1="78" x2="1420" y2="150" stroke="#c9d3e3" stroke-width="3"/><rect class="pt-box" x="1388" y="150" width="64" height="34" fill="#3ee8a0"/></g>
+      <!-- 배 -->
+      <g class="pt-ship"><g class="pt-bob">
+        <path d="M0 300 l40 50 h400 l40 -50 z" fill="#c8102e"/><rect x="40" y="340" width="400" height="10" fill="#7d0b1d"/>
+        <rect x="360" y="230" width="60" height="70" fill="#eef2ff"/><rect x="372" y="242" width="36" height="14" fill="#38e1ff"/><rect x="380" y="206" width="14" height="24" fill="#3b4a63"/>
+        <g><rect x="60" y="264" width="66" height="36" fill="#e0562c"/><rect x="128" y="264" width="66" height="36" fill="#15897b"/><rect x="196" y="264" width="66" height="36" fill="#2f80ed"/><rect x="264" y="264" width="66" height="36" fill="#e7a33e"/>
+        <rect x="94" y="228" width="66" height="36" fill="#8b5cff"/><rect x="162" y="228" width="66" height="36" fill="#3ee8a0"/><rect x="230" y="228" width="66" height="36" fill="#e0562c"/></g>
+        <text x="120" y="330" font-size="22" font-weight="800" fill="#fff">KOREA ▸ WORLD</text>
+      </g></g>
+    </svg>
   </div>
-  <div class="note in" style="--d:.5s">스킬 사용 조건: 설정에서 <b>코드 실행 및 파일 생성</b> 켜기. 무료 계정도 업로드할 수 있습니다(공식 도움말 기준).</div>
+  <p class="lead rise" style="--d:.7s; margin-top:24px">다음 <span class="grad" style="font-weight:800">2교시</span> · 스킬과 도구 · 허브에서 스킬 ZIP 미리 받아 두세요</p>
 </section>
 
-<section class="slide" data-title="나눠 드리는 스킬">
-  <div class="kicker in">나눠 드리는 스킬</div>
-  <h2 class="in" style="--d:.1s;margin-bottom:24px">오늘 나눠 드리는 스킬 7개</h2>
-  <table class="t in" style="--d:.2s">
-    <tr><th>스킬</th><th>이럴 때</th><th style="width:250px">어디서</th></tr>
-    <tr><td>hwpx</td><td>한글 공문·신청서, 기관 양식 채우기</td><td>웹·앱 모두</td></tr>
-    <tr><td>gongmunseo</td><td>공문 말투·구조 맞추기 (hwpx와 함께)</td><td>웹·앱 모두</td></tr>
-    <tr><td>powerpoint-keynote-presentation</td><td>바이어 상담회 제안 발표의 이야기 구조</td><td>웹·앱 모두</td></tr>
-    <tr><td>csv-data-summarizer</td><td>수출 실적 데이터 분석</td><td>웹·앱 모두</td></tr>
-    <tr><td>web-content-designer</td><td>긴 보고서 → 한 장 웹 대시보드</td><td>웹·앱 모두</td></tr>
-    <tr><td>official-source-check</td><td>지원사업·규정 공식 출처 팩트체크</td><td>웹·앱 모두</td></tr>
-    <tr><td>company-promo-video</td><td>회사 홍보영상 기획 → 제작</td><td>채팅 90초 / 코드 탭</td></tr>
+<!-- ================= 2교시 ================= -->
+
+<section class="slide zoom center" data-scene="knot" data-title="2교시">
+  <div class="kicker rise" style="--d:.3s">2교시 · 50분</div>
+  <h1 class="rise" style="--d:.45s; font-size:180px"><span class="grad">스킬과 도구</span></h1>
+  <p class="lead rise" style="--d:.7s; margin-top:30px">한 번 장착하면, 계속 쓴다</p>
+</section>
+
+<section class="slide" data-scene="network" data-title="스킬이란" data-step="p2-skill">
+  <div class="kicker rise">2-1 스킬</div>
+  <h2 class="rise" style="--d:.2s">스킬 = <span class="grad">내 업무 매뉴얼</span></h2>
+  <div class="cols top">
+    <div class="card bad pop" style="--d:.4s"><span class="tag bad">스킬 없이</span><p>“양식은 이렇고, 말투는 공문체로, 붙임은 이렇게…”<br><b>매번 길게</b></p></div>
+    <div class="card good pop" style="--d:.6s"><span class="tag good">스킬 있으면</span><p>“공문 써 줘”<br><br><b>한 줄이면 끝</b></p></div>
+  </div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="나눠 드리는 스킬" data-step="p2-skill">
+  <div class="kicker rise">2-1 오늘 나눠 드리는 스킬</div>
+  <h2 class="rise" style="--d:.2s; margin-bottom:30px">허브에서 받는 <span class="grad">스킬 7개</span></h2>
+  <table class="cmp-table rise skills" style="--d:.35s">
+    <tbody>
+      <tr><th>hwpx</th><td>한글 공문·신청서, 기관 양식 채우기</td></tr>
+      <tr><th>gongmunseo</th><td>공문 말투·구조 맞추기</td></tr>
+      <tr><th>발표 스킬</th><td>바이어 상담회 제안 발표의 이야기 구조</td></tr>
+      <tr><th>csv 분석</th><td>수출 실적 데이터 분석</td></tr>
+      <tr><th>웹 디자이너</th><td>긴 보고서 → 한 장 대시보드</td></tr>
+      <tr><th>공식자료 확인</th><td>지원사업·규정 팩트체크</td></tr>
+      <tr><th>홍보영상</th><td>회사 홍보영상 기획 → 제작</td></tr>
+    </tbody>
   </table>
 </section>
 
-<section class="slide top" data-title="시연 · 스킬 장착" data-quiet>
+<section class="slide" data-scene="none" data-title="시연 · 스킬 장착" data-step="p2-skill">
   <div class="demo-wrap">
     <div class="demo-head"><div><div class="kicker">시연 · 스킬</div><h2>ZIP 파일 하나로 스킬 장착</h2></div><div class="demo-cap"></div></div>
     <div class="demo" data-steps='[
@@ -308,38 +442,43 @@
   </div>
 </section>
 
-<section class="slide" data-title="스킬 실습">
-  <div class="kicker in">실습 · 30분</div>
-  <h2 class="in" style="--d:.1s">장착 → 비교 → 골라서 하나 더</h2>
-  <div class="grid g3">
-    <div class="card in" style="--d:.2s"><div class="num">A</div><h3>한글</h3><p>스킬 없이 → 깨짐 확인<br>장착 후 → 같은 요청<br>공문 양식 채우기</p></div>
-    <div class="card in" style="--d:.3s"><div class="num">B</div><h3>PPT</h3><p>발표 스킬 + 기본 PPT<br>"베트남 바이어 상담회<br>제안 발표 10장"</p></div>
-    <div class="card in" style="--d:.4s"><div class="num">C</div><h3>하나 선택</h3><p>수출 실적 분석<br>한 장 대시보드<br>지원사업 팩트체크</p></div>
+<section class="slide" data-scene="particles" data-title="스킬 실습" data-step="p2-hwp">
+  <div class="kicker rise">2교시 실습 · 30분</div>
+  <h2 class="rise" style="--d:.2s">장착 → 비교 → <span class="grad">골라서 하나 더</span></h2>
+  <div class="pm-row">
+    <div class="card pop" style="--d:.4s"><h3>A · 한글</h3><p>스킬 없이 → 깨짐 확인<br>장착 후 → 같은 요청</p></div>
+    <div class="card pop" style="--d:.55s"><h3>B · PPT</h3><p>발표 스킬로<br>상담회 제안 10장</p></div>
+    <div class="card pop" style="--d:.7s"><h3>C · 하나 선택</h3><p>실적 분석 · 대시보드<br>지원사업 팩트체크</p></div>
   </div>
-  <div class="note in" style="--d:.55s">ZIP은 <b>압축을 풀지 말고</b> 그대로 올립니다.</div>
+  <p class="lead rise" style="--d:.9s; margin-top:40px">ZIP은 <b>압축 풀지 말고</b> 그대로 올리기</p>
 </section>
 
-<section class="slide" data-title="아티팩트 앱">
-  <div class="kicker in">아티팩트</div>
-  <h2 class="in" style="--d:.1s">코드 몰라도 <span class="hl">내 도구</span>를 만듭니다</h2>
-  <div class="grid g2">
-    <div class="card in" style="--d:.2s"><span class="tag all">바이브 코딩 1단계</span><h3>수출 원가 계산기</h3><p>"FOB·운임·환율 넣으면 CIF와 마진이 바로 나오는 계산기 만들어 줘"<br>→ "버튼 크게", "베트남 동 추가" 대화로 고치기</p></div>
-    <div class="card ink in" style="--d:.35s"><span class="tag paid" style="background:var(--gold);color:var(--ink)">한 단계 더</span><h3>AI가 들어간 앱</h3><p>품목·국가를 고르면 <b>현지어 제안 메일</b>을 써 주는 도구 → 링크로 팀에 공유</p></div>
+<section class="slide" data-scene="network" data-title="아티팩트" data-step="p2-artifact">
+  <div class="kicker rise">2-2 아티팩트</div>
+  <h2 class="rise" style="--d:.2s">코드 몰라도 <span class="grad">내 도구</span>를 만듭니다</h2>
+  <div class="chain">
+    <div class="node"><div class="ic">💬</div><h4>말로 설명</h4><p>“FOB·환율 넣으면<br>마진 나오는 계산기”</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🧮</div><h4>계산기 완성</h4><p>오른쪽 창에서<br>바로 써 보기</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🛠</div><h4>대화로 고치기</h4><p>“베트남 동 추가”<br>“버튼 크게”</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🔗</div><h4>링크 공유</h4><p>게시 → 팀에<br>보내기</p></div>
   </div>
 </section>
 
-<section class="slide" data-title="플러그인이란">
-  <div class="kicker in">플러그인</div>
-  <h2 class="in" style="--d:.1s">플러그인은 <span class="hl">기능 묶음</span>입니다</h2>
-  <div class="grid g3">
-    <div class="card in" style="--d:.2s"><h3>스킬</h3><p>업무 매뉴얼</p></div>
-    <div class="card in" style="--d:.3s"><h3>커넥터</h3><p>다른 서비스와 연결<br>(Gmail·캔바·HeyGen…)</p></div>
-    <div class="card in" style="--d:.4s"><h3>명령어·자동 동작</h3><p>정해진 순서를 한 번에</p></div>
+<section class="slide" data-scene="network" data-title="플러그인이란" data-step="p2-plugin">
+  <div class="kicker rise">2-3 플러그인</div>
+  <h2 class="rise" style="--d:.2s">플러그인 = <span class="grad">기능 묶음</span></h2>
+  <div class="pm-row">
+    <div class="card pop" style="--d:.4s"><h3>스킬</h3><p>업무 매뉴얼</p></div>
+    <div class="card pop" style="--d:.55s"><h3>커넥터</h3><p>다른 서비스 연결<br>(Gmail·캔바·HeyGen)</p></div>
+    <div class="card pop" style="--d:.7s"><h3>명령어</h3><p>정해진 순서를<br>한 번에</p></div>
   </div>
-  <div class="note in" style="--d:.55s">✓ <b>인증 표시</b>가 있는 회사 제작 플러그인부터. "커뮤니티" 표시는 개인·소규모 개발자 제작이라 한 번 써 보고 판단하세요.</div>
+  <p class="lead rise" style="--d:.9s; margin-top:40px"><b>✓ 인증 표시</b>가 있는 회사 제작 플러그인부터</p>
 </section>
 
-<section class="slide top" data-title="화면 · 플러그인 설치" data-quiet>
+<section class="slide" data-scene="none" data-title="화면 · 플러그인 설치" data-step="p2-plugin">
   <div class="demo-wrap">
     <div class="demo-head"><div><div class="kicker">실제 화면 · 플러그인</div><h2>실제 화면으로 보는 설치 순서</h2></div><div class="demo-cap"></div></div>
     <div class="demo" style="background:#fff" data-steps='[
@@ -362,32 +501,72 @@
   </div>
 </section>
 
-<section class="slide center" data-title="쉬는 시간" data-leg="쉬는 시간" data-break>
-  <div class="kicker in">쉬는 시간</div>
-  <div class="timer in" style="--d:.1s">10:00</div>
-  <p class="lead in" style="--d:.25s;margin-top:20px">10분 쉬고 3교시를 시작합니다</p>
-</section>
-
-<!-- =================== 3교시 =================== -->
-
-<section class="slide center" data-title="3교시" data-leg="3교시 · 자동화" data-quiet>
-  <div class="kicker in">3교시 · 50분</div>
-  <h1 class="in" style="--d:.1s">자동화</h1>
-  <p class="lead in" style="--d:.25s;margin-top:30px">예약하기 · 커넥터 · Cowork · 확인 습관</p>
-</section>
-
-<section class="slide" data-title="예약하기">
-  <div class="kicker in">예약하기 · 유료</div>
-  <h2 class="in" style="--d:.1s">한 번 설정하면 <span class="hl">매일 자동으로</span></h2>
-  <div class="grid g3">
-    <div class="card in" style="--d:.2s"><div class="num">08:00</div><h3>매일 아침</h3><p>미국·중국·일본·베트남 환율 + 농수산 수출 뉴스 3줄</p></div>
-    <div class="card in" style="--d:.3s"><div class="num">MON</div><h3>매주 월요일</h3><p>지난주 바이어 메일 중 아직 답장 안 한 것</p></div>
-    <div class="card in" style="--d:.4s"><div class="num">1st</div><h3>매월 1일</h3><p>수출 실적 폴더 → 월간 보고서 초안</p></div>
+<section class="slide" data-scene="none" data-title="퀴즈 2" data-step="q-mid" data-quiz="mid">
+  <div class="kicker rise">중간 점검 · 실시간 투표</div>
+  <h2 class="rise" style="--d:.2s; margin-bottom:30px">내일 바로 <span class="grad">써먹을 것</span>은?</h2>
+  <div class="cols r2" style="align-items:center">
+    <div class="qr-wrap">
+      <div data-qr="hub" class="qr-wrap pop" style="--d:.2s"><div class="qr sm"></div></div>
+      <div class="live rise" style="--d:.4s"><span class="dot"></span><b data-count="mid">0</b>명</div>
+    </div>
+    <div class="results one rise" style="--d:.4s" data-results="mid"></div>
   </div>
-  <div class="note in" style="--d:.55s">예약 프롬프트는 <b>신입에게 주는 업무 지시서</b>처럼: 무엇을 · 어디서 가져와 · 어떤 모양으로 · 어디에 둘지</div>
 </section>
 
-<section class="slide top" data-title="시연 · 예약하기" data-quiet>
+<section class="slide center" data-scene="particles" data-title="쉬는 시간 2" data-step="break2">
+  <div class="kicker rise">잠깐 쉬어요 · 2/3</div>
+  <div class="timer rise" style="--d:.2s; font-size:190px; margin:0" data-timer>10:00</div>
+  <div class="port rise" style="--d:.5s">
+    <div class="port-hud"><span>🚢 오늘의 수출 현황</span><span>선적 <b data-ship-count>0</b> 컨테이너</span><span>목적지 <b>12</b>개국</span><span>통관 <b>OK</b></span></div>
+    <svg viewBox="0 0 1600 430" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="ptSky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14213d"/><stop offset="1" stop-color="#2a3f6b"/></linearGradient>
+      <linearGradient id="ptSea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b5e8c"/><stop offset="1" stop-color="#0d2c4a"/></linearGradient></defs>
+      <rect width="1600" height="430" fill="url(#ptSky2)"/>
+      <circle cx="200" cy="70" r="34" fill="#ffd36b" opacity=".9"/>
+      <g class="pt-cloud" fill="#ffffff" opacity=".12"><ellipse cx="400" cy="70" rx="90" ry="22"/><ellipse cx="1000" cy="110" rx="120" ry="26"/><ellipse cx="2100" cy="80" rx="100" ry="24"/><ellipse cx="2700" cy="60" rx="80" ry="20"/></g>
+      <g class="pt-plane"><path d="M0 60 l60 -6 l30 -24 l10 0 l-14 26 l40 -4 l12 -12 l8 0 l-6 16 l6 16 l-8 0 l-12 -12 l-40 -4 l14 26 l-10 0 l-30 -24 z" fill="#c9d3e3"/><text x="40" y="100" font-size="20" fill="#c9d3e3" font-weight="700">✈ 항공 샘플 발송</text></g>
+      <rect x="0" y="300" width="1600" height="130" fill="url(#ptSea2)"/>
+      <path class="pt-wave" d="M0 318 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#7fd3ff" stroke-width="4" fill="none" opacity=".6"/>
+      <path class="pt-wave slow" d="M0 370 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#7fd3ff" stroke-width="3" fill="none" opacity=".35"/>
+      <!-- 부두 -->
+      <rect x="1180" y="260" width="420" height="50" fill="#3b4a63"/>
+      <g><rect x="1200" y="222" width="70" height="38" fill="#e0562c"/><rect x="1272" y="222" width="70" height="38" fill="#15897b"/><rect x="1236" y="184" width="70" height="38" fill="#e7a33e"/><rect x="1500" y="222" width="70" height="38" fill="#2f80ed"/><rect x="1500" y="184" width="70" height="38" fill="#c8102e"/></g>
+      <!-- 크레인 -->
+      <g><rect x="1370" y="70" width="16" height="190" fill="#f6b73c"/><rect x="1450" y="70" width="16" height="190" fill="#f6b73c"/><rect x="1180" y="60" width="320" height="18" fill="#f6b73c"/><circle cx="1428" cy="52" r="7" fill="#ff4d6d" class="pt-light"/></g>
+      <g class="pt-hook"><line x1="1420" y1="78" x2="1420" y2="150" stroke="#c9d3e3" stroke-width="3"/><rect class="pt-box" x="1388" y="150" width="64" height="34" fill="#3ee8a0"/></g>
+      <!-- 배 -->
+      <g class="pt-ship"><g class="pt-bob">
+        <path d="M0 300 l40 50 h400 l40 -50 z" fill="#c8102e"/><rect x="40" y="340" width="400" height="10" fill="#7d0b1d"/>
+        <rect x="360" y="230" width="60" height="70" fill="#eef2ff"/><rect x="372" y="242" width="36" height="14" fill="#38e1ff"/><rect x="380" y="206" width="14" height="24" fill="#3b4a63"/>
+        <g><rect x="60" y="264" width="66" height="36" fill="#e0562c"/><rect x="128" y="264" width="66" height="36" fill="#15897b"/><rect x="196" y="264" width="66" height="36" fill="#2f80ed"/><rect x="264" y="264" width="66" height="36" fill="#e7a33e"/>
+        <rect x="94" y="228" width="66" height="36" fill="#8b5cff"/><rect x="162" y="228" width="66" height="36" fill="#3ee8a0"/><rect x="230" y="228" width="66" height="36" fill="#e0562c"/></g>
+        <text x="120" y="330" font-size="22" font-weight="800" fill="#fff">KOREA ▸ WORLD</text>
+      </g></g>
+    </svg>
+  </div>
+  <p class="lead rise" style="--d:.7s; margin-top:24px">다음 <span class="grad" style="font-weight:800">3교시</span> · 자동화 · 예약하기와 공식 출처 확인</p>
+</section>
+
+<!-- ================= 3교시 ================= -->
+
+<section class="slide zoom center" data-scene="knot" data-title="3교시">
+  <div class="kicker rise" style="--d:.3s">3교시 · 50분</div>
+  <h1 class="rise" style="--d:.45s; font-size:180px"><span class="grad">자동화</span></h1>
+  <p class="lead rise" style="--d:.7s; margin-top:30px">출근 전에 일이 끝나 있게</p>
+</section>
+
+<section class="slide" data-scene="network" data-title="예약하기" data-step="p3-schedule">
+  <div class="kicker rise">3-1 예약하기 · 유료</div>
+  <h2 class="rise" style="--d:.2s">한 번 설정하면 <span class="grad">매일 자동으로</span></h2>
+  <div class="pm-row">
+    <div class="card pop" style="--d:.4s"><h3>⏰ 매일 08:00</h3><p>4개국 환율 +<br>수출 뉴스 3줄</p></div>
+    <div class="card pop" style="--d:.55s"><h3>📅 매주 월요일</h3><p>답장 안 한<br>바이어 메일</p></div>
+    <div class="card pop" style="--d:.7s"><h3>🗓 매월 1일</h3><p>수출 실적 →<br>월간 보고서 초안</p></div>
+  </div>
+  <p class="lead rise" style="--d:.9s; margin-top:40px">예약 문장은 <b>신입에게 주는 업무 지시서</b>처럼</p>
+</section>
+
+<section class="slide" data-scene="none" data-title="시연 · 예약하기" data-step="p3-schedule">
   <div class="demo-wrap">
     <div class="demo-head"><div><div class="kicker">시연 · 예약하기</div><h2>매일 아침 환율 브리핑 예약</h2></div><div class="demo-cap"></div></div>
     <div class="demo" data-steps='[
@@ -420,68 +599,101 @@
   </div>
 </section>
 
-<section class="slide" data-title="커넥터 · Cowork · Chrome">
-  <div class="kicker in">커넥터 · Cowork · Chrome · 유료</div>
-  <h2 class="in" style="--d:.1s">일을 맡기는 세 가지 방법</h2>
-  <div class="grid g3">
-    <div class="card in" style="--d:.2s"><h3>커넥터</h3><p>"지난주 바이어 메일 중 견적 요청만 표로, 답장 초안은 임시보관함에"</p><p class="small">Gmail · 드라이브 · 캘린더 · 노션</p></div>
-    <div class="card in" style="--d:.3s"><h3>Cowork</h3><p>인보이스·패킹리스트 PDF 50개 → 바이어별·월별 엑셀 한 장</p><p class="small">내 PC 폴더를 직접 다룸</p></div>
-    <div class="card in" style="--d:.4s"><h3>Claude in Chrome</h3><p>박람회 참가업체 페이지 → 품목별 바이어 후보 엑셀</p><p class="small">웹사이트를 직접 클릭·조회</p></div>
+<section class="slide" data-scene="particles" data-title="커넥터 Cowork Chrome">
+  <div class="kicker rise">3-2 일을 맡기는 방법 · 유료</div>
+  <h2 class="rise" style="--d:.2s">일을 <span class="grad">통째로</span> 맡기기</h2>
+  <div class="pm-row">
+    <div class="card pop" style="--d:.4s"><h3>🔌 커넥터</h3><p>“견적 요청 메일만 표로, 답장은 임시보관함에”</p></div>
+    <div class="card pop" style="--d:.55s"><h3>🗂 Cowork</h3><p>인보이스 PDF 50개 → 바이어별 엑셀 한 장</p></div>
+    <div class="card pop" style="--d:.7s"><h3>🌐 Chrome</h3><p>박람회 참가업체 → 바이어 후보 엑셀</p></div>
   </div>
-  <div class="note warn in" style="--d:.55s">브라우저 작업은 <b>믿을 수 있는 사이트만</b> 허용. 결제·로그인·민감 정보 작업은 맡기지 않습니다.</div>
+  <p class="lead rise" style="--d:.9s; margin-top:40px">브라우저 작업은 <b>믿을 수 있는 사이트만</b>. 결제·로그인은 맡기지 않기</p>
 </section>
 
-<section class="slide" data-title="새로 나온 것">
-  <div class="kicker in">새 기능</div>
-  <h2 class="in" style="--d:.1s">요즘 새로 나온 것</h2>
-  <div class="grid g2">
-    <div class="card in" style="--d:.2s"><span class="tag paid">Pro·Max 미리보기</span><h3>Claude Duet</h3><p>매일 아침 연결된 앱에서 중요한 일을 요약하고, 신경 쓸 일이 있을 때만 알려 주는 <b>개인 비서 에이전트</b></p></div>
-    <div class="card in" style="--d:.3s"><span class="tag paid">팀·기업 베타</span><h3>Claude Meetings</h3><p>Google Meet 회의에 들어와서 <b>회의 중에 바로</b> 할 일을 시작</p></div>
-  </div>
-  <p class="small in" style="--d:.45s;margin-top:24px">※ "뮤즈(Muse)"는 Meta의 AI 제품입니다. Claude의 대응 제품이 Duet입니다. 둘 다 초기 버전이라 중요한 일은 사람이 확인하세요.</p>
-</section>
-
-<section class="slide" data-title="믿으면 안 되는 것">
-  <div class="kicker in">확인 습관</div>
-  <h2 class="in" style="--d:.1s">무역에서 AI를 <span class="red">그대로 믿으면 안 되는</span> 것</h2>
-  <div class="grid" style="grid-template-columns:1fr 1fr;gap:40px">
-    <div class="card in" style="--d:.2s;border-color:var(--red)"><h3>HS코드 · 관세율 · 검역 요건<br>수입국 라벨 규정 · 인증 기준</h3><p style="margin-top:14px">그럴듯하게 틀릴 수 있습니다.<br>Claude에게는 <b>"확인할 목록"과 "어디서 확인하는지"</b>까지만</p></div>
-    <div class="card ink in" style="--d:.35s"><h3>최종 확인은 공식 출처</h3><p style="margin-top:14px">관세청 UNI-PASS · KATI 농식품수출정보 · aT · KOTRA 해외시장뉴스 · 수입국 검역기관</p><p class="small" style="color:var(--gold);margin-top:14px">→ official-source-check 스킬</p></div>
+<section class="slide" data-scene="network" data-title="새 기능">
+  <div class="kicker rise">요즘 새로 나온 것</div>
+  <h2 class="rise" style="--d:.2s">Claude의 <span class="grad">새 기능</span></h2>
+  <div class="cols top">
+    <div class="card pop" style="--d:.4s"><span class="tag info">Pro·Max 미리보기</span><h3>Claude Duet</h3><p>매일 아침 중요한 일을 요약하고, 신경 쓸 일이 있을 때만 알려 주는 <b>개인 비서</b></p></div>
+    <div class="card pop" style="--d:.6s"><span class="tag info">팀·기업 베타</span><h3>Claude Meetings</h3><p>Google Meet 회의에 들어와 <b>회의 중에 바로</b> 할 일 시작</p></div>
   </div>
 </section>
 
-<section class="slide" data-title="계약서 검토 실습">
-  <div class="kicker in">실습 · 15분</div>
-  <h2 class="in" style="--d:.1s">영문 주문서에서 <span class="hl">불리한 조항</span> 찾기</h2>
-  <div class="prompt in" style="--d:.2s">첨부한 구매주문서(PO)를 판매자 입장에서 검토해 줘.
-<em>표로: 조항 번호 | 무엇이 불리한가 | 위험 정도(상·중·하) | 수정 제안 문구(영어)</em>
-마지막에 협상 때 먼저 꺼낼 3가지를 순서대로.
-법률 판단이 필요한 부분은 <em>[전문가 확인]</em>이라고 표시해 줘.</div>
-  <div class="note in" style="--d:.4s">파일: <b>구매주문서_PO_샘플.txt</b> (가상) · 지체상금 무제한, 일방 반품, 불가항력 배제 등을 찾아내면 성공</div>
+<section class="slide" data-scene="particles" data-title="공식 출처 확인" data-step="p3-verify">
+  <div class="kicker rise">3-3 확인 습관</div>
+  <h2 class="rise" style="--d:.2s">무역에서 <span class="grad">그대로 믿으면 안 되는</span> 것</h2>
+  <div class="cols top">
+    <div class="card bad pop" style="--d:.4s"><span class="tag bad">AI 답 그대로 ✕</span><p>HS코드 · 관세율 · 검역 요건<br>수입국 라벨 규정 · 인증 기준</p></div>
+    <div class="card good pop" style="--d:.6s"><span class="tag good">공식 출처로 ○</span><p>관세청 UNI-PASS · KATI<br>aT · KOTRA 해외시장뉴스<br>수입국 검역기관</p></div>
+  </div>
+  <p class="lead rise" style="--d:.8s; margin-top:40px">Claude에게는 <b>“확인할 목록”과 “어디서 확인하는지”</b>까지만</p>
 </section>
 
-<!-- =================== 4교시 =================== -->
-
-<section class="slide center" data-title="4교시" data-leg="4교시 · 영상과 코드" data-quiet>
-  <div class="kicker in">4교시 · 50분</div>
-  <h1 class="in" style="--d:.1s">영상과 코드</h1>
-  <p class="lead in" style="--d:.25s;margin-top:30px">홍보영상 · 코드 탭 시연 · 최종 미션</p>
+<section class="slide" data-scene="network" data-title="계약서 검토" data-step="p3-po">
+  <div class="kicker rise">3교시 실습 · 15분</div>
+  <h2 class="rise" style="--d:.2s">영문 주문서에서 <span class="grad">불리한 조항</span> 찾기</h2>
+  <div class="prompt rise" style="--d:.4s">첨부한 구매주문서(PO)를 판매자 입장에서 검토해 줘.
+표로: 조항 번호 | 무엇이 불리한가 | 위험 정도 | 수정 제안 문구(영어)
+법률 판단이 필요한 부분은 [전문가 확인]이라고 표시해 줘.</div>
+  <p class="lead rise" style="--d:.7s; margin-top:40px">지체상금 무제한 · 일방 반품 · 불가항력 배제… <b>몇 개 찾았나요?</b></p>
 </section>
 
-<section class="slide" data-title="영상 두 갈래">
-  <div class="kicker in">영상</div>
-  <h2 class="in" style="--d:.1s">영상은 <span class="hl">두 갈래</span>로 만듭니다</h2>
-  <table class="t in" style="--d:.2s">
-    <tr><th></th><th>① 채팅 + HyperFrames 커넥터</th><th>② 코드 탭 + 로컬 스킬</th></tr>
-    <tr><td>설치</td><td><b>커넥터 추가만</b></td><td>Node.js · ffmpeg · 스킬</td></tr>
-    <tr><td>길이</td><td>최대 <b>90초</b></td><td>2~3분도 가능</td></tr>
-    <tr><td>사진·영상 넣기</td><td>인터넷 주소 또는 업로드</td><td>내 PC 파일 그대로</td></tr>
-    <tr><td>오늘</td><td><b class="red">전원 실습</b></td><td>강사 시연</td></tr>
+<section class="slide center" data-scene="particles" data-title="쉬는 시간 3" data-step="break3">
+  <div class="kicker rise">잠깐 쉬어요 · 3/3</div>
+  <div class="timer rise" style="--d:.2s; font-size:190px; margin:0" data-timer>10:00</div>
+  <div class="port rise" style="--d:.5s">
+    <div class="port-hud"><span>🚢 오늘의 수출 현황</span><span>선적 <b data-ship-count>0</b> 컨테이너</span><span>목적지 <b>12</b>개국</span><span>통관 <b>OK</b></span></div>
+    <svg viewBox="0 0 1600 430" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="ptSky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14213d"/><stop offset="1" stop-color="#2a3f6b"/></linearGradient>
+      <linearGradient id="ptSea3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b5e8c"/><stop offset="1" stop-color="#0d2c4a"/></linearGradient></defs>
+      <rect width="1600" height="430" fill="url(#ptSky3)"/>
+      <circle cx="200" cy="70" r="34" fill="#ffd36b" opacity=".9"/>
+      <g class="pt-cloud" fill="#ffffff" opacity=".12"><ellipse cx="400" cy="70" rx="90" ry="22"/><ellipse cx="1000" cy="110" rx="120" ry="26"/><ellipse cx="2100" cy="80" rx="100" ry="24"/><ellipse cx="2700" cy="60" rx="80" ry="20"/></g>
+      <g class="pt-plane"><path d="M0 60 l60 -6 l30 -24 l10 0 l-14 26 l40 -4 l12 -12 l8 0 l-6 16 l6 16 l-8 0 l-12 -12 l-40 -4 l14 26 l-10 0 l-30 -24 z" fill="#c9d3e3"/><text x="40" y="100" font-size="20" fill="#c9d3e3" font-weight="700">✈ 항공 샘플 발송</text></g>
+      <rect x="0" y="300" width="1600" height="130" fill="url(#ptSea3)"/>
+      <path class="pt-wave" d="M0 318 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#7fd3ff" stroke-width="4" fill="none" opacity=".6"/>
+      <path class="pt-wave slow" d="M0 370 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#7fd3ff" stroke-width="3" fill="none" opacity=".35"/>
+      <!-- 부두 -->
+      <rect x="1180" y="260" width="420" height="50" fill="#3b4a63"/>
+      <g><rect x="1200" y="222" width="70" height="38" fill="#e0562c"/><rect x="1272" y="222" width="70" height="38" fill="#15897b"/><rect x="1236" y="184" width="70" height="38" fill="#e7a33e"/><rect x="1500" y="222" width="70" height="38" fill="#2f80ed"/><rect x="1500" y="184" width="70" height="38" fill="#c8102e"/></g>
+      <!-- 크레인 -->
+      <g><rect x="1370" y="70" width="16" height="190" fill="#f6b73c"/><rect x="1450" y="70" width="16" height="190" fill="#f6b73c"/><rect x="1180" y="60" width="320" height="18" fill="#f6b73c"/><circle cx="1428" cy="52" r="7" fill="#ff4d6d" class="pt-light"/></g>
+      <g class="pt-hook"><line x1="1420" y1="78" x2="1420" y2="150" stroke="#c9d3e3" stroke-width="3"/><rect class="pt-box" x="1388" y="150" width="64" height="34" fill="#3ee8a0"/></g>
+      <!-- 배 -->
+      <g class="pt-ship"><g class="pt-bob">
+        <path d="M0 300 l40 50 h400 l40 -50 z" fill="#c8102e"/><rect x="40" y="340" width="400" height="10" fill="#7d0b1d"/>
+        <rect x="360" y="230" width="60" height="70" fill="#eef2ff"/><rect x="372" y="242" width="36" height="14" fill="#38e1ff"/><rect x="380" y="206" width="14" height="24" fill="#3b4a63"/>
+        <g><rect x="60" y="264" width="66" height="36" fill="#e0562c"/><rect x="128" y="264" width="66" height="36" fill="#15897b"/><rect x="196" y="264" width="66" height="36" fill="#2f80ed"/><rect x="264" y="264" width="66" height="36" fill="#e7a33e"/>
+        <rect x="94" y="228" width="66" height="36" fill="#8b5cff"/><rect x="162" y="228" width="66" height="36" fill="#3ee8a0"/><rect x="230" y="228" width="66" height="36" fill="#e0562c"/></g>
+        <text x="120" y="330" font-size="22" font-weight="800" fill="#fff">KOREA ▸ WORLD</text>
+      </g></g>
+    </svg>
+  </div>
+  <p class="lead rise" style="--d:.7s; margin-top:24px">다음 <span class="grad" style="font-weight:800">4교시</span> · 영상과 코드 · 90초 홍보영상 만들기</p>
+</section>
+
+<!-- ================= 4교시 ================= -->
+
+<section class="slide zoom center" data-scene="knot" data-title="4교시">
+  <div class="kicker rise" style="--d:.3s">4교시 · 50분</div>
+  <h1 class="rise" style="--d:.45s; font-size:180px"><span class="grad">영상과 코드</span></h1>
+  <p class="lead rise" style="--d:.7s; margin-top:30px">글 한 장으로 영상과 웹사이트까지</p>
+</section>
+
+<section class="slide" data-scene="particles" data-title="영상 두 갈래" data-step="p4-video">
+  <div class="kicker rise">4-1 홍보영상</div>
+  <h2 class="rise" style="--d:.2s; margin-bottom:34px">영상은 <span class="grad">두 갈래</span>로</h2>
+  <table class="cmp-table rise" style="--d:.35s">
+    <thead><tr><th></th><th>① 채팅 + 커넥터</th><th>② 코드 탭</th></tr></thead>
+    <tbody>
+      <tr><th>설치</th><td><b style="color:#fff">커넥터 추가만</b></td><td>프로그램 설치 필요</td></tr>
+      <tr><th>길이</th><td>최대 <b style="color:#fff">90초</b></td><td>2~3분도 가능</td></tr>
+      <tr><th>오늘</th><td><b style="color:#3ee8a0">전원 실습</b></td><td>강사 시연</td></tr>
+    </tbody>
   </table>
-  <p class="small in" style="--d:.35s;margin-top:22px">※ 커넥터는 채팅 탭 전용입니다. 코드 탭에서 실행하면 "로컬 스킬을 쓰라"고 거절됩니다 (강의 준비 중 직접 확인).</p>
 </section>
 
-<section class="slide top" data-title="예시 · 유튜브 참고 영상" data-quiet>
+<section class="slide" data-scene="none" data-title="예시 · 유튜브 참고 영상" data-step="p4-ref">
   <div class="demo-wrap">
     <div class="demo-head"><div><div class="kicker">예시 영상</div><h2>유튜브 영상을 참고해 만든 홍보영상</h2></div><div class="demo-cap" style="font-size:28px">강의용 예시</div></div>
     <div class="vid"><video src="videos/05-youtube-reference.mp4" controls playsinline preload="metadata"></video>
@@ -489,7 +701,7 @@
   </div>
 </section>
 
-<section class="slide top" data-title="시연 · 채팅으로 영상" data-quiet>
+<section class="slide" data-scene="none" data-title="시연 · 채팅으로 영상" data-step="p4-video">
   <div class="demo-wrap">
     <div class="demo-head"><div><div class="kicker">시연 · HyperFrames</div><h2>채팅 한 번으로 90초 홍보영상</h2></div><div class="demo-cap"></div></div>
     <div class="demo" data-steps='[
@@ -519,35 +731,36 @@
   </div>
 </section>
 
-<section class="slide" data-title="홍보영상 스킬">
-  <div class="kicker in">홍보영상 스킬</div>
-  <h2 class="in" style="--d:.1s">"우리 회사 홍보영상 만들어 줘" <span class="red">한 줄</span>로</h2>
-  <div class="grid g3" style="grid-template-columns:repeat(6,1fr);gap:16px">
-    <div class="card in" style="--d:.15s;padding:24px"><div class="num" style="font-size:44px">0:00</div><h3 style="font-size:28px">첫인상</h3></div>
-    <div class="card in" style="--d:.2s;padding:24px"><div class="num" style="font-size:44px">0:08</div><h3 style="font-size:28px">우리는 누구</h3></div>
-    <div class="card in" style="--d:.25s;padding:24px"><div class="num" style="font-size:44px">0:30</div><h3 style="font-size:28px">제품</h3></div>
-    <div class="card in" style="--d:.3s;padding:24px"><div class="num" style="font-size:44px">1:05</div><h3 style="font-size:28px">품질·생산</h3></div>
-    <div class="card in" style="--d:.35s;padding:24px"><div class="num" style="font-size:44px">1:30</div><h3 style="font-size:28px">수출국 지도</h3></div>
-    <div class="card ink in" style="--d:.4s;padding:24px"><div class="num" style="font-size:44px;color:var(--gold)">1:48</div><h3 style="font-size:28px">연락처</h3></div>
+<section class="slide" data-scene="network" data-title="홍보영상 스킬" data-step="p4-promo">
+  <div class="kicker rise">4-2 홍보영상 스킬</div>
+  <h2 class="rise" style="--d:.2s">“우리 회사 홍보영상 만들어 줘” <span class="grad">한 줄</span></h2>
+  <div class="chain">
+    <div class="node"><div class="ic">🎤</div><h4>짧은 인터뷰</h4><p>회사·제품·<br>수출국</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">📝</div><h4>기획안 먼저</h4><p>대본·장면표<br>확인</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🎬</div><h4>영상 제작</h4><p>지도·숫자<br>애니메이션</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🌏</div><h4>자막판</h4><p>영어·중국어·<br>일본어</p></div>
   </div>
-  <ol class="steps in" style="--d:.5s;margin-top:36px">
-    <li>짧은 인터뷰 → <b>기획안(대본·장면표)</b> 먼저 확인</li>
-    <li>HyperFrames로 제작 · 지도·카운트업·로고 리빌 같은 기법 메뉴</li>
-    <li>숫자 검수 → <b>영어·중국어·일본어 자막판</b></li>
-  </ol>
 </section>
 
-<section class="slide" data-title="코드 탭이란">
-  <div class="kicker in">코드 탭 · 유료</div>
-  <h2 class="in" style="--d:.1s">코드 탭 = <span class="hl">터미널을 몰라도 쓰는</span> Claude Code</h2>
-  <div class="grid g2">
-    <div class="card in" style="--d:.2s"><h3>채팅</h3><p>대화하고 파일 하나를 받는 곳</p></div>
-    <div class="card ink in" style="--d:.3s"><h3>코드 탭</h3><p>내 PC 폴더에서 <b>파일 수십 개를 만들고, 프로그램을 실행하고, 웹에 올리는</b> 곳</p></div>
+<section class="slide" data-scene="network" data-title="이 화면의 비밀">
+  <div class="kicker rise">4-3 코드 탭 · 유료</div>
+  <h2 class="rise" style="--d:.2s">이 화면은 <span class="grad">어떻게?</span></h2>
+  <div class="chain">
+    <div class="node"><div class="ic">💬</div><h4>말로 설명</h4><p>코드 탭에서</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🖥</div><h4>웹앱 완성</h4><p>슬라이드·허브</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">📤</div><h4>인터넷에 올리기</h4><p>링크 만들기</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">📱</div><h4>링크·QR</h4><p>휴대폰으로 접속</p></div>
   </div>
-  <p class="lead in" style="--d:.45s;margin-top:40px">지금 보시는 이 강의 화면과 실습 허브도 <b class="red">코드 탭으로 만들었습니다.</b></p>
+  <p class="lead rise" style="--d:1.2s; margin-top:40px">코드 탭 = 내 PC 폴더에서 <b>파일 수십 개를 만들고, 실행하고, 올리는</b> 곳</p>
 </section>
 
-<section class="slide top" data-title="시연 · 초청장 50장" data-quiet>
+<section class="slide" data-scene="none" data-title="시연 · 초청장 50장" data-step="p4-promo">
   <div class="demo-wrap">
     <div class="demo-head"><div><div class="kicker">시연 · 코드 탭</div><h2>바이어 명단 → 한글 초청장 50장</h2></div><div class="demo-cap"></div></div>
     <div class="demo" data-steps='[
@@ -577,32 +790,28 @@
     <div class="dots"></div>
   </div>
 </section>
-
-<section class="slide top" data-title="녹화 · 카탈로그 웹사이트" data-quiet>
+<section class="slide" data-scene="none" data-title="녹화 · 카탈로그 웹사이트">
   <div class="demo-wrap">
     <div class="demo-head"><div><div class="kicker">녹화 시연 1 · 코드 탭</div><h2>영문 카탈로그 웹사이트 → 인터넷 공개 → QR</h2></div><div class="demo-cap" style="font-size:30px">박람회 부스에 QR 한 장</div></div>
     <div class="vid"><video src="videos/01-catalog-site.mp4" controls playsinline preload="metadata"></video>
       <div class="ph"><b>🎬 녹화 영상 자리</b><span>제품 사진·설명 → 사이트 제작 → GitHub Pages 배포 → QR</span><code>videos/01-catalog-site.mp4</code></div></div>
   </div>
 </section>
-
-<section class="slide top" data-title="녹화 · 3개 국어 자막" data-quiet>
+<section class="slide" data-scene="none" data-title="녹화 · 3개 국어 자막">
   <div class="demo-wrap">
     <div class="demo-head"><div><div class="kicker">녹화 시연 2 · 코드 탭</div><h2>홍보영상 하나 → 영어·중국어·일본어 자막판</h2></div><div class="demo-cap" style="font-size:30px">받아쓰기 → 번역 → 자막 입히기</div></div>
     <div class="vid"><video src="videos/02-subtitles.mp4" controls playsinline preload="metadata"></video>
       <div class="ph"><b>🎬 녹화 영상 자리</b><span>한국어 영상 → 자막 3개 언어 → 영상에 입히기</span><code>videos/02-subtitles.mp4</code></div></div>
   </div>
 </section>
-
-<section class="slide top" data-title="녹화 · 바이어 발굴" data-quiet>
+<section class="slide" data-scene="none" data-title="녹화 · 바이어 발굴">
   <div class="demo-wrap">
     <div class="demo-head"><div><div class="kicker">녹화 시연 3 · 브라우저 자동화</div><h2>박람회 참가업체 페이지 → 바이어 후보 엑셀</h2></div><div class="demo-cap" style="font-size:30px">Claude in Chrome / 에고 브라우저</div></div>
     <div class="vid"><video src="videos/03-buyer-scrape.mp4" controls playsinline preload="metadata"></video>
       <div class="ph"><b>🎬 녹화 영상 자리</b><span>참가업체 목록 페이지 → 품목별 정리 → 엑셀</span><code>videos/03-buyer-scrape.mp4</code></div></div>
   </div>
 </section>
-
-<section class="slide top" data-title="녹화 · 스킬 직접 만들기" data-quiet>
+<section class="slide" data-scene="none" data-title="녹화 · 스킬 직접 만들기">
   <div class="demo-wrap">
     <div class="demo-head"><div><div class="kicker">녹화 시연 4 · 스킬 만들기</div><h2>대화로 "우리 회사 바이어 메일 스킬" 만들기</h2></div><div class="demo-cap" style="font-size:30px">말투·서명·나라별 인사말·금지 표현</div></div>
     <div class="vid"><video src="videos/04-make-skill.mp4" controls playsinline preload="metadata"></video>
@@ -610,51 +819,143 @@
   </div>
 </section>
 
-<section class="slide" data-title="에고 브라우저 주의">
-  <div class="kicker in">주의</div>
-  <h2 class="in" style="--d:.1s">AI 전용 브라우저 <span class="red">주의할 점</span></h2>
-  <div class="grid g2">
-    <div class="card in" style="--d:.2s"><h3>장점</h3><p>내 로그인 상태 그대로 AI가 웹 작업. 내 탭은 건드리지 않음</p></div>
-    <div class="card in" style="--d:.3s;border-color:var(--red)"><h3 class="red">위험</h3><p>AI가 <b>내 모든 로그인</b>을 쓸 수 있다는 뜻. 은행·회사 메일·거래처 시스템 주의</p></div>
+<section class="slide" data-scene="particles" data-title="AI 브라우저 주의">
+  <div class="kicker rise">주의</div>
+  <h2 class="rise" style="--d:.2s">AI 전용 브라우저, <span class="grad">이것만은</span></h2>
+  <div class="cols top">
+    <div class="card good pop" style="--d:.4s"><span class="tag good">장점</span><p>내 로그인 그대로 AI가 웹 작업<br>내 탭은 건드리지 않음</p></div>
+    <div class="card bad pop" style="--d:.6s"><span class="tag bad">위험</span><p>AI가 <b>내 모든 로그인</b>을 쓸 수 있음<br>은행·회사 메일 주의</p></div>
   </div>
-  <div class="note warn in" style="--d:.45s"><b>업무용 공간(Space)을 따로</b> 만들고, 필요한 사이트만 로그인. 외부 회사의 무료 프로그램이라 회사 PC는 IT 담당과 상의 후 설치.</div>
+  <p class="lead rise" style="--d:.8s; margin-top:40px"><b>업무용 공간을 따로</b> · 회사 PC는 IT 담당과 상의 후 설치</p>
 </section>
 
-<section class="slide" data-title="미션">
-  <div class="kicker in">최종 미션 · 20분</div>
-  <h2 class="in" style="--d:.1s">내일 출근해서 바로 쓸 것 <span class="hl">하나</span></h2>
-  <div class="grid g3">
-    <div class="card in" style="--d:.2s"><span class="tag free">기본</span><h3>한글 공문 또는<br>원가 계산 엑셀</h3><p>내 회사 정보로</p></div>
-    <div class="card in" style="--d:.3s"><span class="tag all">중급</span><h3>바이어 메일 스킬 또는<br>AI가 든 앱</h3><p>만들어서 링크 공유</p></div>
-    <div class="card ink in" style="--d:.4s"><span class="tag paid" style="background:var(--gold);color:var(--ink)">도전</span><h3>내 회사 90초<br>홍보영상</h3><p>홍보영상 스킬 + 커넥터</p></div>
+<section class="slide" data-scene="network" data-title="최종 미션" data-step="mission">
+  <div class="kicker rise">최종 미션 · 20분</div>
+  <h2 class="rise" style="--d:.2s">내일 출근해서 바로 쓸 것 <span class="grad">하나</span></h2>
+  <div class="big3">
+    <div class="it rise" style="--d:.3s"><div class="n">1</div><div>기본 · 한글 공문 또는 원가 엑셀<small>내 회사 정보로</small></div></div>
+    <div class="it rise" style="--d:.5s"><div class="n">2</div><div>중급 · 바이어 메일 스킬 또는 계산기 앱<small>만들어서 링크 공유</small></div></div>
+    <div class="it rise" style="--d:.7s"><div class="n">3</div><div>도전 · 내 회사 90초 홍보영상<small>홍보영상 스킬 + 커넥터</small></div></div>
   </div>
-  <div class="note in" style="--d:.55s">완성하면 <b>단체 채팅방</b>에 캡처 한 장. 오늘 받은 스킬 ZIP은 회사 PC에도 그대로 올리면 됩니다.</div>
 </section>
 
-<section class="slide" data-title="마무리">
-  <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:80px;align-items:center">
+<!-- ================= 마무리 ================= -->
+
+<section class="slide" data-scene="particles" data-title="퀴즈 3" data-step="q-post" data-quiz="post">
+  <div class="cols l2">
     <div>
-      <div class="kicker in">마무리</div>
-      <h2 class="in" style="--d:.1s">오늘 가져가는 것</h2>
-      <ol class="steps in" style="--d:.2s">
-        <li>스킬 7개 (허브에서 언제든 다시 받기)</li>
-        <li>실습 파일과 프롬프트 모음</li>
-        <li>파일로 받기 · 스킬 장착 · 자동화 · 공식 출처 확인</li>
-      </ol>
-      <p class="lead in" style="--d:.35s;margin-top:40px">감사합니다. <span class="small">강사 <span data-cfg="presenter">정경</span></span></p>
+      <div class="kicker rise">진단 · 사후 체크</div>
+      <h2 class="rise" style="--d:.2s">4시간 전과<br><span class="grad">비교해 볼까요?</span></h2>
+      <p class="lead rise" style="--d:.4s">처음과 <b>같은 4문항</b></p>
+      <div class="live rise" style="--d:.6s; margin-top:40px"><span class="dot"></span>지금 <b data-count="post">0</b>명 응답</div>
     </div>
-    <div class="in" style="--d:.3s;text-align:center" data-qr="hub"><div class="qrbox" style="margin:0 auto"></div><div class="qr-url" style="font-size:20px"></div></div>
+    <div class="qr-wrap pop" style="--d:.3s" data-qr="hub">
+      <div class="qr"></div>
+    </div>
   </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="전후 비교" data-step="q-post" data-quiz="compare">
+  <h2 class="rise" style="--d:.1s; margin-bottom:30px">강의 전 → <span class="grad">강의 후</span></h2>
+  <div class="legend rise" style="--d:.2s"><span><i style="background:rgba(160,175,220,.55)"></i>강의 전</span><span><i style="background:linear-gradient(90deg,#38e1ff,#3ee8a0)"></i>강의 후</span><span>(100점 만점)</span></div>
+  <div class="compare rise" style="--d:.3s" data-compare></div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="복습 게임" data-step="game">
+  <div class="cols l2">
+    <div>
+      <div class="kicker rise">마지막 미션 · 3분</div>
+      <h2 class="rise" style="--d:.2s; font-size:76px">무역이의<br><span class="grad">AI 수출 달리기</span></h2>
+      <ol class="steps">
+        <li class="rise" style="--d:.4s"><span>QR 찍고 <b>닉네임</b> 넣기</span></li>
+        <li class="rise" style="--d:.55s"><span>[출발] 누르면 <b>바로 혼자</b> 시작</span></li>
+        <li class="rise" style="--d:.7s"><span>왼쪽·오른쪽 눌러 <b>정답 문</b>으로!</span></li>
+      </ol>
+      <p class="lead rise" style="--d:.85s; margin-top:24px">🏆 다 끝나면 <b>1·2·3등 시상!</b></p>
+    </div>
+    <div class="qr-wrap pop" style="--d:.3s" data-qr="game">
+      <div class="qr"></div>
+      <div class="qr-url"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="none" data-title="실시간 경주" data-step="game">
+  <h2 style="margin:0 0 16px; font-size:48px">🏁 무역이 <span class="grad">실시간 경주</span> <small style="font-size:26px;color:#aab3cc">· 모두의 게임 화면</small></h2>
+  <div data-race></div>
+</section>
+
+<section class="slide" data-scene="particles" data-title="결과물 챙기기" data-step="end">
+  <div class="cols l2" style="align-items:center">
+  <div>
+  <div class="kicker rise">끝내기 전에</div>
+  <h2 class="rise" style="--d:.2s">결과물 챙기고, <span class="grad">로그아웃</span></h2>
+  <ol class="steps">
+    <li class="rise" style="--d:.35s"><span>만든 파일·스킬 → <b>내 메일·카톡</b>으로</span></li>
+    <li class="rise" style="--d:.5s"><span>스킬 ZIP은 <b>회사 PC에도</b> 그대로</span></li>
+    <li class="rise" style="--d:.65s"><span>공용 PC라면 <b>로그아웃</b></span></li>
+  </ol>
+  </div>
+  <div class="minime pop" style="--d:.5s">
+    <div class="mm-bubble">강의 너무 <b>재미있고</b><br><b>유익</b>했죠? 😊</div>
+    <img class="mm" src="images/minime.jpg" alt="강사 미니미">
+  </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="network" data-title="마무리" data-step="end">
+  <div class="kicker rise">오늘의 핵심 3줄</div>
+  <div class="big3" style="margin:10px 0 60px">
+    <div class="it rise" style="--d:.2s"><div class="n">1</div><div>답변 말고 파일로 받아라<small>한글 · 엑셀 · PPT</small></div></div>
+    <div class="it rise" style="--d:.45s"><div class="n">2</div><div>반복되는 일은 스킬과 예약으로<small>한 번 장착하면 계속 쓴다</small></div></div>
+    <div class="it rise" style="--d:.7s"><div class="n">3</div><div>숫자·규정은 공식 출처로<small>AI 답은 초안</small></div></div>
+  </div>
+  <h2 class="rise" style="--d:1s; margin:0">감사합니다 <span class="grad">· Q&amp;A</span></h2>
 </section>
 
 </div></div>
 
-<div id="black"></div>
-<div id="overview"></div>
-<div id="help">→ Space 다음 · ← 이전 · F 전체화면 · B 검게<br>P 시연 처음부터 / 영상 재생 · [ ] 시연 한 단계<br>O 전체 목록 · H 도움말 닫기</div>
+<!-- 화면 고정 요소 -->
+<div class="progress"></div>
+<button class="hud lclock" id="lclock" title="강의 시간 재기">▶ 강의 시작</button>
+<div class="hud counter">1 / 1</div>
+<div class="hud mode">● 연결 중…</div>
+<div class="hud navbtns"><button data-nav="prev" title="이전">←</button><button data-nav="help" title="도움말">?</button><button data-nav="next" title="다음">→</button></div>
+<div class="toast"></div>
+<div class="blackout"></div>
+<div class="help"><div class="box">
+  <h3>⌨️ 강사용 단축키</h3>
+  <table>
+    <tr><td><kbd>→</kbd> <kbd>Space</kbd> <kbd>PageDown</kbd></td><td>다음 장 (프레젠터 리모컨도 동작)</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>PageUp</kbd></td><td>이전 장</td></tr>
+    <tr><td><kbd>F</kbd></td><td>전체화면 켜기/끄기</td></tr>
+    <tr><td><kbd>B</kbd> 또는 <kbd>.</kbd></td><td>화면 검게</td></tr>
+    <tr><td><kbd>P</kbd></td><td>영상 재생/일시정지 · 시연 처음부터</td></tr>
+    <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>시연 한 단계 앞/뒤</td></tr>
+    <tr><td><kbd>T</kbd></td><td>쉬는 시간 타이머 다시 시작</td></tr>
+    <tr><td><kbd>D</kbd></td><td>퀴즈·결과 장에서 가짜 응답 넣기 (리허설용)</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>R</kbd></td><td>모든 응답 지우기 (실제 강의 직전에)</td></tr>
+    <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>처음 / 마지막 장</td></tr>
+  </table>
+  <p class="small" style="margin-top:18px; font-size:16px">아무 곳이나 누르면 닫힙니다.</p>
+</div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="js/config.js"></script>
+<script src="js/quizzes.js"></script>
+<script src="js/store.js"></script>
+<script src="js/three-bg.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/lecture-clock.js"></script>
 <script src="js/deck.js"></script>
+<script src="js/race.js"></script>
+<script>
+/* 쉬는 시간: 3초마다 선적 컨테이너 +1 */
+setInterval(function () {
+  const el = document.querySelector('.slide.active [data-ship-count]');
+  if (el) el.textContent = (+el.textContent + 1).toLocaleString();
+}, 3000);
+</script>
 </body>
 </html>

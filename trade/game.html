@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>무역이의 AI 수출 달리기</title>
+<style>
+  :root { --y:#ffc928; --ink:#1b1e2b; --g:#2ecc71; --r:#ff5a5a; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:#141826; color:#fff; font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; }
+  #wrap { position:fixed; inset:0; display:flex; justify-content:center; }
+  #stage { position:relative; width:100%; max-width:480px; height:100%; }
+  canvas { display:block; width:100%; height:100%; }
+  .scr { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; background:rgba(20,24,38,.92); }
+  .hide { display:none !important; }
+  h1 { font-size:30px; margin:6px 0 2px; line-height:1.25; }
+  h1 em { font-style:normal; color:var(--y); }
+  .sub { color:#aab3cc; font-size:15px; margin-bottom:14px; }
+  .how { background:#232a40; border-radius:16px; padding:14px 16px; font-size:15px; line-height:1.65; text-align:left; width:100%; max-width:340px; margin:10px 0 16px; }
+  .how b { color:var(--y); }
+  input { font:inherit; font-size:20px; padding:14px 16px; border-radius:14px; border:2px solid #39425f; background:#0f1320; color:#fff; width:100%; max-width:340px; text-align:center; outline:none; }
+  input:focus { border-color:var(--y); }
+  button { font:inherit; font-weight:800; font-size:22px; padding:16px 20px; border:0; border-radius:16px; background:var(--y); color:var(--ink); width:100%; max-width:340px; margin-top:12px; cursor:pointer; box-shadow:0 5px 0 #c99500; }
+  button:active { transform:translateY(3px); box-shadow:0 2px 0 #c99500; }
+  button.ghost { background:#2b3350; color:#fff; box-shadow:0 5px 0 #1a2036; font-size:18px; }
+  #mascot { width:120px; height:120px; }
+  .big { font-size:64px; font-weight:900; color:var(--y); line-height:1; margin:6px 0; }
+  .title { font-size:24px; font-weight:800; margin:4px 0 10px; }
+  .card { background:#232a40; border-radius:18px; padding:16px 18px; width:100%; max-width:340px; font-size:16px; line-height:1.8; }
+  .card .row { display:flex; justify-content:space-between; }
+  .code { font-family:Consolas,monospace; font-size:26px; letter-spacing:4px; color:var(--g); font-weight:800; }
+  .note { color:#ffd76a; font-size:15px; margin-top:12px; line-height:1.5; }
+  .wrong { font-size:14px; color:#aab3cc; text-align:left; margin-top:8px; line-height:1.6; }
+  .wrong b { color:#ff9a9a; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <canvas id="cv"></canvas>
+
+  <div class="scr" id="sStart">
+    <canvas id="mascot" width="240" height="240"></canvas>
+    <h1>무역이의<br><em>AI 수출 달리기</em></h1>
+    <div class="sub">오늘 배운 것, 몸으로 복습!</div>
+    <div class="how">
+      👈👉 화면 <b>왼쪽·오른쪽</b>을 눌러 줄 바꾸기<br>
+      ⌨️ 컴퓨터는 키보드 <b>← →</b> 키 (마우스 클릭도 돼요)<br>
+      🚪 위에 나온 문제의 <b>정답 문</b>으로 달리기<br>
+      🪙 AI 토큰 줍고, 📦 불량품 상자는 피하기<br>
+      ❤️ 3번 부딪히면 끝! 연속 정답은 <b>콤보 점수</b>
+    </div>
+    <input id="nick" maxlength="8" placeholder="닉네임 (8자까지)" autocomplete="off">
+    <button id="bStart">▶ 출발!</button>
+  </div>
+
+  <div class="scr hide" id="sWait">
+    <canvas id="mascot2" width="240" height="240" style="width:120px;height:120px"></canvas>
+    <h1 id="wTitle">입장 완료!</h1>
+    <div class="sub" id="wMsg">강사님이 <b style="color:#ffc928">[출발]</b>을 누르면 시작해요</div>
+    <div class="card" style="text-align:center">지금 <b id="wN" style="color:#ffc928;font-size:28px">1</b>명 대기 중<br><span id="wNames" style="color:#aab3cc;font-size:14px"></span></div>
+    <div class="big hide" id="wCount">3</div>
+  </div>
+
+  <div class="scr hide" id="sEnd">
+    <div class="sub" id="eName"></div>
+    <div class="big" id="eScore">0</div>
+    <div class="title" id="eTitle"></div>
+    <div class="card">
+      <div class="row"><span>정답</span><b id="eRight"></b></div>
+      <div class="row"><span>최대 콤보</span><b id="eCombo"></b></div>
+      <div class="row"><span>AI 토큰</span><b id="eCoin"></b></div>
+      <div class="row"><span>인증 코드</span><span class="code" id="eCode"></span></div>
+      <div class="row hide" id="eRankRow"><span>실시간 순위</span><b id="eRank" style="color:#7dffb0"></b></div>
+      <div class="wrong" id="eWrong"></div>
+    </div>
+    <div class="note">📺 <b>강사 화면</b>을 보세요!<br>모두 끝나면 1·2·3등이 시상대에 올라가요</div>
+    <button class="ghost" id="bAgain">한 번 더 (최고 점수만 인정)</button>
+  </div>
+</div></div>
+
+<script src="js/config.js"></script>
+<script>
+/* ================= 실시간 연결 (강사 화면 경주) ================= */
+const Live = (function () {
+  const cfg = window.LECTURE_CONFIG || {};
+  let sid = localStorage.getItem('game_sid');
+  if (!sid) { sid = 'p' + Math.random().toString(36).slice(2, 10); localStorage.setItem('game_sid', sid); }
+  let ref = null, me = null, state = {}, players = {};
+  const hooks = { state: [], players: [] };
+  function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  const ready = (async () => {
+    if (!cfg.firebase || !cfg.firebase.databaseURL) return false;
+    try {
+      const v = '10.12.2';
+      await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-app-compat.js');
+      await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-database-compat.js');
+      firebase.initializeApp(cfg.firebase);
+      ref = firebase.database().ref((cfg.roomId || 'lecture') + '/game');
+      me = ref.child('players/' + sid);
+      ref.child('state').on('value', s => { state = s.val() || {}; hooks.state.forEach(f => f(state)); });
+      ref.child('players').on('value', s => { players = s.val() || {}; hooks.players.forEach(f => f(players)); });
+      return true;
+    } catch (e) { console.warn('실시간 연결 실패', e); return false; }
+  })();
+  return {
+    ready, get on() { return !!ref; }, get state() { return state; }, get players() { return players; }, sid,
+    onState: f => hooks.state.push(f), onPlayers: f => hooks.players.push(f),
+    join(name) { if (!me) return; const prev = players[sid] || {}; me.set({ name, score: 0, round: 0, hearts: 3, right: 0, combo: 0, best: Math.max(prev.best || 0, prev.score || 0), t: Date.now() }); },
+    push(d) { if (me) me.update(Object.assign({ t: Date.now() }, d)); },
+    view(d) { if (ref) ref.child('view/' + sid).set(d); }
+  };
+})();
+
+/* ================= 문제 (오늘 배운 내용) ================= */
+const BANK = [
+  { q:'AI에 넣으면 안 되는 것은?', a:'실제 단가·바이어 이름', b:'가상 회사 자료' },
+  { q:'AI의 답은 무엇일까?', a:'초안', b:'정답' },
+  { q:'답이 마음에 안 들면?', a:'내 메시지 ✏️ 수정', b:'계정 새로 만들기' },
+  { q:'한 번 장착하면 계속 쓰는 업무 매뉴얼은?', a:'스킬', b:'즐겨찾기' },
+  { q:'한글 파일을 제대로 받으려면?', a:'hwpx 스킬 장착', b:'그냥 "한글로" 말하기' },
+  { q:'Claude가 만드는 한글 파일 형식은?', a:'.hwpx', b:'.mp3' },
+  { q:'스킬 ZIP 파일은 어떻게 올릴까?', a:'압축 풀지 말고 그대로', b:'압축 풀어서 하나씩' },
+  { q:'스킬·파일 만들기에 켜야 하는 설정은?', a:'코드 실행 및 파일 생성', b:'다크 모드' },
+  { q:'HS코드·관세율은 어디서 최종 확인?', a:'UNI-PASS 등 공식 출처', b:'AI 답 그대로' },
+  { q:'수식이 살아 있는 엑셀이면?', a:'환율 바꾸면 마진도 바뀜', b:'숫자가 고정됨' },
+  { q:'바이어 메일은 어떻게 부탁할까?', a:'누가 읽을 어떤 문장으로', b:'그냥 번역해 줘' },
+  { q:'매일 아침 8시 환율 브리핑은?', a:'예약하기', b:'알람 시계' },
+  { q:'채팅에서 HyperFrames 영상 최대 길이는?', a:'90초', b:'2시간' },
+  { q:'플러그인은 어떤 것부터 고를까?', a:'✓ 인증 표시', b:'아무거나' },
+  { q:'영문 주문서(PO) 검토 때 꼭 붙일 말은?', a:'[전문가 확인] 표시', b:'무조건 서명' },
+  { q:'계산기 같은 내 도구를 만드는 곳은?', a:'아티팩트', b:'휴지통' },
+  { q:'내 PC 폴더 파일 수십 개를 한 번에?', a:'Cowork', b:'메모장' },
+  { q:'바이어 명단 → 초청장 50장, 어디서?', a:'코드 탭', b:'손으로 50번' },
+  { q:'주제가 바뀌면?', a:'새 채팅', b:'같은 채팅에 계속' },
+  { q:'"먼저 나한테 질문부터 해 줘"의 효과는?', a:'빠진 정보를 채움', b:'답이 느려지기만 함' },
+  { q:'좋은 요청 공식은?', a:'역할 · 상황 · 결과 모양', b:'짧을수록 좋다' },
+  { q:'남의 유튜브 영상을 홍보영상에 넣으면?', a:'저작권 위험', b:'아무 문제 없음' },
+  { q:'숫자·회사명·연락처가 들어간 영상은?', a:'한 글자씩 검수', b:'바로 공개' },
+  { q:'AI 전용 브라우저를 쓸 때는?', a:'업무용 공간 따로', b:'은행까지 다 로그인' },
+  { q:'Claude가 못 하는 것은?', a:'관세율 보증', b:'엑셀 만들기' }
+];
+const ROUNDS = 15;
+
+/* ================= 기본 설정 ================= */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+  cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+addEventListener('resize', resize); resize();
+const laneX = l => W * (l === 0 ? 0.28 : 0.72);
+const PY = () => H * 0.80;
+
+/* ================= 소리 ================= */
+let ac = null;
+function beep(f, d, type, vol) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'square'; o.frequency.value = f; g.gain.value = vol || 0.05;
+    o.connect(g); g.connect(ac.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d); o.stop(ac.currentTime + d);
+  } catch (e) {}
+}
+const sfx = {
+  coin: () => beep(1320, .08, 'square', .04),
+  good: () => { beep(660, .1); setTimeout(() => beep(990, .15), 90); },
+  bad:  () => beep(140, .35, 'sawtooth', .07),
+  move: () => beep(440, .04, 'triangle', .03)
+};
+
+/* ================= 캐릭터: 금형이 ================= */
+function drawMascot(c, x, y, s, t, mood) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  const bob = Math.sin(t * 18) * 3;
+  // 그림자
+  c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(0, 46, 30, 8, 0, 0, 7); c.fill();
+  // 다리
+  const lg = Math.sin(t * 18) * 9;
+  c.strokeStyle = '#3a4260'; c.lineWidth = 8; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(-12, 26); c.lineTo(-12 + lg, 42); c.moveTo(12, 26); c.lineTo(12 - lg, 42); c.stroke();
+  c.translate(0, bob);
+  // 몸 (금형 블록)
+  c.fillStyle = '#9aa6bf'; rr(c, -30, -22, 60, 50, 12); c.fill();
+  c.fillStyle = '#b8c3da'; rr(c, -30, -22, 60, 22, 12); c.fill();
+  c.strokeStyle = '#6c7794'; c.lineWidth = 2; c.beginPath(); c.moveTo(-30, 2); c.lineTo(30, 2); c.stroke(); // 파팅라인
+  // 볼트
+  c.fillStyle = '#6c7794'; [[-22, 18], [22, 18]].forEach(p => { c.beginPath(); c.arc(p[0], p[1], 3.5, 0, 7); c.fill(); });
+  // 얼굴 화면
+  c.fillStyle = '#1b2236'; rr(c, -20, -16, 40, 24, 7); c.fill();
+  const blink = (Math.floor(t * 10) % 37) === 0;
+  c.fillStyle = mood === 'bad' ? '#ff6b6b' : '#5ff0ff';
+  if (mood === 'bad') { c.font = 'bold 14px sans-serif'; c.textAlign = 'center'; c.fillText('× ×', 0, 0); }
+  else if (blink) { c.fillRect(-11, -5, 8, 2); c.fillRect(3, -5, 8, 2); }
+  else { c.beginPath(); c.arc(-7, -4, 3.6, 0, 7); c.arc(7, -4, 3.6, 0, 7); c.fill(); }
+  if (mood !== 'bad') { c.strokeStyle = '#5ff0ff'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 5, 0.2, Math.PI - 0.2); c.stroke(); }
+  // 볼 터치
+  c.fillStyle = 'rgba(255,120,150,.5)'; c.beginPath(); c.arc(-15, 2, 3, 0, 7); c.arc(15, 2, 3, 0, 7); c.fill();
+  // 안전모
+  c.fillStyle = '#ffc928'; c.beginPath(); c.ellipse(0, -24, 30, 18, 0, Math.PI, 0); c.fill();
+  c.fillRect(-36, -26, 72, 6);
+  c.fillStyle = '#e0a800'; c.fillRect(-4, -41, 8, 16);
+  // 팔
+  c.strokeStyle = '#9aa6bf'; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(-30, 6); c.lineTo(-40, 12 - lg * .6); c.moveTo(30, 6); c.lineTo(40, 12 + lg * .6); c.stroke();
+  c.restore();
+}
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+
+// 시작 화면 캐릭터
+const mc = document.getElementById('mascot'), mctx = mc.getContext('2d');
+(function idle(ts) { if (!document.getElementById('sStart').classList.contains('hide')) { mctx.clearRect(0, 0, 240, 240); drawMascot(mctx, 120, 130, 2.2, ts / 1000 * .4, 'ok'); } requestAnimationFrame(idle); })(0);
+
+/* ================= 게임 상태 ================= */
+let S = null;
+function newGame(name) {
+  const qs = BANK.slice().sort(() => Math.random() - .5).slice(0, ROUNDS);
+  S = { name, qs, round: 0, lane: 0, px: 0, t: 0, speed: 230, dist: 0, hearts: 3, score: 0, combo: 0, maxCombo: 0,
+        right: 0, coins: 0, objs: [], fx: [], nextSpawn: 1.0, gateOut: false, curQ: null, hurt: 0, flash: null, over: false, wrongs: [], shake: 0 };
+  S.px = laneX(0);
+}
+
+function spawnGate() {
+  const q = S.qs[S.round];
+  const correctLane = Math.random() < .5 ? 0 : 1;
+  S.curQ = q;
+  S.objs.push({ type: 'gate', y: -60, q, correctLane, labels: correctLane === 0 ? [q.a, q.b] : [q.b, q.a] });
+  S.gateOut = true;
+}
+function spawnFiller() {
+  const lane = Math.random() < .5 ? 0 : 1;
+  const r = Math.random();
+  if (r < .4) { for (let i = 0; i < 3; i++) S.objs.push({ type: 'coin', lane, y: -30 - i * 46 }); }
+  else if (r < .8) S.objs.push({ type: 'box', lane, y: -40 });
+  else { S.objs.push({ type: 'box', lane, y: -40 }); for (let i = 0; i < 2; i++) S.objs.push({ type: 'coin', lane: 1 - lane, y: -30 - i * 46 }); }
+}
+
+/* ================= 입력 ================= */
+function setLane(l) { if (!S || S.over) return; if (S.lane !== l) { S.lane = l; sfx.move(); } }
+cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); setLane(e.clientX - r.left < r.width / 2 ? 0 : 1); });
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'a') setLane(0); if (e.key === 'ArrowRight' || e.key === 'd') setLane(1); });
+
+/* ================= 업데이트 ================= */
+function update(dt) {
+  S.t += dt;
+  S.px += (laneX(S.lane) - S.px) * Math.min(1, dt * 16);
+  S.hurt = Math.max(0, S.hurt - dt); S.shake = Math.max(0, S.shake - dt);
+  const v = S.speed * (H / 700);
+  S.dist += v * dt;
+
+  // 생성: 문이 화면에 없으면 잠시 뒤 새 문, 사이사이 토큰/상자
+  S.nextSpawn -= dt;
+  if (S.nextSpawn <= 0) {
+    if (!S.gateOut && S.round < ROUNDS) { spawnGate(); S.nextSpawn = 1.2; }
+    else if (S.gateOut) { S.nextSpawn = 99; }
+    else { S.nextSpawn = 99; }
+  }
+  // 문이 지나간 뒤 채우기
+  if (!S.gateOut && S.nextSpawn > 50) S.nextSpawn = 0.9;
+
+  const py = PY();
+  for (const o of S.objs) {
+    o.y += v * dt;
+    if (o.type === 'coin' && !o.got && o.lane === S.lane && Math.abs(o.y - py) < 30) { o.got = true; S.coins++; S.score += 10; sfx.coin(); S.fx.push({ x: laneX(o.lane), y: o.y, txt: '+10', c: '#ffd76a', life: .6 }); }
+    if (o.type === 'box' && !o.hit && o.lane === S.lane && Math.abs(o.y - py) < 34) { o.hit = true; hurt('불량품 상자에 쿵!'); }
+    if (o.type === 'gate' && !o.done && o.y >= py - 10) {
+      o.done = true;
+      if (S.lane === o.correctLane) {
+        S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo); S.right++;
+        const pts = 100 * Math.min(5, S.combo); S.score += pts; sfx.good();
+        S.flash = { c: 'rgba(46,204,113,', life: .35 };
+        S.fx.push({ x: S.px, y: py - 70, txt: '정답! +' + pts + (S.combo > 1 ? '  🔥x' + Math.min(5, S.combo) : ''), c: '#7dffb0', life: 1.1, big: true });
+      } else {
+        S.wrongs.push(o.q); hurt('정답은 「' + o.q.a + '」', true);
+      }
+      S.round++;
+      S.speed += 10;
+      Live.push({ round: S.round, score: S.score, right: S.right, hearts: S.hearts, combo: S.combo });
+      // 문 사이에 채우기 예약
+      [250, 800, 1350].forEach(ms => setTimeout(() => { if (S && !S.over) spawnFiller(); }, ms));
+      setTimeout(() => { if (S && !S.over) { S.gateOut = false; S.curQ = null; S.nextSpawn = 0.2; } }, 2000);
+    }
+  }
+  S.objs = S.objs.filter(o => o.y < H + 80);
+  for (const f of S.fx) { f.life -= dt; f.y -= 50 * dt; }
+  S.fx = S.fx.filter(f => f.life > 0);
+  if (S.flash) { S.flash.life -= dt; if (S.flash.life <= 0) S.flash = null; }
+
+  if (S.hearts <= 0 || (S.round >= ROUNDS && !S.objs.some(o => o.type === 'gate' && !o.done))) {
+    if (S.round >= ROUNDS && S.hearts > 0) S.score += S.hearts * 50;
+    endGame();
+  }
+}
+function hurt(msg, isGate) {
+  S.hearts--; S.combo = 0; S.hurt = .6; S.shake = .3; sfx.bad();
+  if (!isGate) Live.push({ hearts: S.hearts, combo: 0, score: S.score, hurtAt: Date.now() });
+  else Live.push({ hurtAt: Date.now() });
+  S.flash = { c: 'rgba(255,90,90,', life: .4 };
+  S.fx.push({ x: W / 2, y: PY() - 90, txt: msg, c: '#ff9a9a', life: isGate ? 1.6 : 1, big: true });
+}
+
+/* ================= 그리기 ================= */
+function draw() {
+  ctx.save();
+  if (S.shake > 0) ctx.translate((Math.random() - .5) * 10, (Math.random() - .5) * 6);
+  // 공장 바닥
+  ctx.fillStyle = '#2a3044'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#323a52'; ctx.fillRect(W * .06, 0, W * .88, H);
+  // 레인 구분 점선
+  const off = S.dist % 60;
+  ctx.fillStyle = '#ffc928';
+  for (let y = -60 + off; y < H; y += 60) ctx.fillRect(W / 2 - 3, y, 6, 30);
+  // 양옆 안전 띠
+  for (let y = -40 + (S.dist % 40); y < H; y += 40) {
+    ctx.fillStyle = (Math.floor((y - S.dist) / 40) % 2) ? '#111' : '#ffc928';
+    ctx.fillRect(0, y, W * .06, 20); ctx.fillRect(W * .94, y, W * .06, 20);
+  }
+  // 바닥 볼트 무늬
+  ctx.fillStyle = 'rgba(255,255,255,.05)';
+  for (let y = -80 + (S.dist % 80); y < H; y += 80) { ctx.beginPath(); ctx.arc(W * .15, y, 4, 0, 7); ctx.arc(W * .85, y + 40, 4, 0, 7); ctx.fill(); }
+
+  for (const o of S.objs) {
+    if (o.type === 'coin' && !o.got) drawCoin(laneX(o.lane), o.y);
+    if (o.type === 'box' && !o.hit) drawBox(laneX(o.lane), o.y);
+    if (o.type === 'gate') drawGate(o);
+  }
+  const mood = S.hurt > 0 ? 'bad' : 'ok';
+  if (!(S.hurt > 0 && Math.floor(S.t * 20) % 2)) drawMascot(ctx, S.px, PY(), Math.min(1.15, W / 360), S.t, mood);
+
+  for (const f of S.fx) {
+    ctx.globalAlpha = Math.min(1, f.life * 2); ctx.fillStyle = f.c; ctx.textAlign = 'center';
+    ctx.font = (f.big ? 'bold 22px ' : 'bold 18px ') + 'Malgun Gothic, sans-serif';
+    ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 4; ctx.strokeText(f.txt, f.x, f.y); ctx.fillText(f.txt, f.x, f.y);
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  if (S.flash) { ctx.fillStyle = S.flash.c + (S.flash.life * .8) + ')'; ctx.fillRect(0, 0, W, H); }
+  drawHUD();
+}
+function drawCoin(x, y) {
+  const sx = Math.abs(Math.sin(S.t * 6)) * .7 + .3;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sx, 1);
+  ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#d99b00'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#a86f00'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('AI', 0, 1);
+  ctx.restore(); ctx.textBaseline = 'alphabetic';
+}
+function drawBox(x, y) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = '#b07a3c'; rr(ctx, -30, -26, 60, 52, 6); ctx.fill();
+  ctx.fillStyle = '#c99355'; ctx.fillRect(-30, -8, 60, 10);
+  ctx.fillStyle = '#ff5a5a'; ctx.font = 'bold 15px Malgun Gothic, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('불량', 0, 20);
+  ctx.strokeStyle = '#7a4f1f'; ctx.lineWidth = 2; ctx.strokeRect(-30, -26, 60, 52);
+  ctx.restore();
+}
+function drawGate(o) {
+  const y = o.y, h = 74;
+  for (let l = 0; l < 2; l++) {
+    const x0 = l === 0 ? W * .07 : W * .51, w = W * .42;
+    let col = '#3d5afe';
+    if (o.done) col = l === o.correctLane ? '#2ecc71' : '#ff5a5a';
+    ctx.fillStyle = col; rr(ctx, x0, y - h / 2, w, h, 14); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    fitText(o.labels[l], x0 + w / 2, y, w - 16, 22);
+  }
+  ctx.textBaseline = 'alphabetic';
+}
+function fitText(t, x, y, maxW, size) {
+  let s = size;
+  do { ctx.font = 'bold ' + s + 'px Malgun Gothic, sans-serif'; s--; } while (ctx.measureText(t).width > maxW && s > 11);
+  if (ctx.measureText(t).width > maxW) { // 두 줄
+    const mid = Math.ceil(t.length / 2); ctx.fillText(t.slice(0, mid), x, y - s * .6); ctx.fillText(t.slice(mid), x, y + s * .6);
+  } else ctx.fillText(t, x, y);
+}
+function drawHUD() {
+  // 위 상태줄
+  ctx.fillStyle = 'rgba(10,12,22,.75)'; ctx.fillRect(0, 0, W, 46);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Malgun Gothic, sans-serif';
+  ctx.fillText('❤️'.repeat(Math.max(0, S.hearts)) + '🖤'.repeat(3 - Math.max(0, S.hearts)), 12, 30);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#aab3cc'; ctx.font = 'bold 15px Malgun Gothic, sans-serif';
+  ctx.fillText(Math.min(S.round + (S.gateOut ? 1 : 0), ROUNDS) + ' / ' + ROUNDS + ' 문제', W / 2, 29);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#ffc928'; ctx.font = 'bold 22px Malgun Gothic, sans-serif';
+  ctx.fillText(S.score.toLocaleString(), W - 12, 31);
+  if (S.combo > 1) { ctx.fillStyle = '#ff9f43'; ctx.font = 'bold 14px Malgun Gothic, sans-serif'; ctx.fillText('🔥 콤보 x' + Math.min(5, S.combo), W - 12, 64); }
+  // 문제 배너
+  if (S.curQ) {
+    const bh = 70, by = 54;
+    ctx.fillStyle = 'rgba(255,201,40,.96)'; rr(ctx, 10, by, W - 20, bh, 14); ctx.fill();
+    ctx.fillStyle = '#1b1e2b'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    wrapText(S.curQ.q, W / 2, by + bh / 2, W - 40, 21);
+    ctx.textBaseline = 'alphabetic';
+  }
+}
+function wrapText(t, x, y, maxW, size) {
+  ctx.font = 'bold ' + size + 'px Malgun Gothic, sans-serif';
+  if (ctx.measureText(t).width <= maxW) { ctx.fillText(t, x, y); return; }
+  const words = t.split(' '); let l1 = '', i = 0;
+  while (i < words.length && ctx.measureText(l1 + words[i] + ' ').width < maxW) l1 += words[i++] + ' ';
+  ctx.font = 'bold ' + (size - 2) + 'px Malgun Gothic, sans-serif';
+  ctx.fillText(l1.trim(), x, y - 12); ctx.fillText(words.slice(i).join(' '), x, y + 13);
+}
+
+/* ================= 루프 ================= */
+let last = 0, raf = 0;
+/* 강사 화면 중계용: 내 화면 상태를 0.2초마다 보냄 */
+let lastView = 0;
+function snap(done) {
+  const r = y => Math.round(y / H * 1000) / 1000;
+  return { l: S.lane, h: S.hearts, s: S.score, c: S.combo, r: S.round, q: S.curQ ? S.curQ.q : '',
+    v: Math.round(S.speed / 700 * 1000) / 1000, u: S.hurt > 0 ? 1 : 0, d: done ? 1 : 0,
+    o: S.objs.filter(o => o.y > -80 && o.y < H + 40 && !o.got && !o.hit).slice(0, 14)
+      .map(o => o.type === 'gate' ? ['g', o.correctLane, r(o.y), o.done ? 1 : 0, o.labels[0], o.labels[1]] : [o.type === 'coin' ? 'c' : 'b', o.lane, r(o.y)]),
+    t: Date.now() };
+}
+function loop(ts) {
+  const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
+  if (S && !S.over) { update(dt); if (!S.over) draw(); }
+  if (S && !S.over && Live.on && ts - lastView > 200) { lastView = ts; Live.view(snap()); }
+  raf = requestAnimationFrame(loop);
+}
+
+/* ================= 시작 · 끝 ================= */
+const $ = id => document.getElementById(id);
+$('nick').value = localStorage.getItem('game_nick') || '';
+$('bStart').onclick = async () => {
+  const n = $('nick').value.trim();
+  if (!n) { $('nick').focus(); $('nick').placeholder = '닉네임을 먼저 적어 주세요!'; return; }
+  localStorage.setItem('game_nick', n);
+  beep(1, .01, 'sine', .0001); // 휴대폰 소리 잠금 풀기
+  $('bStart').textContent = '연결 중…';
+  const live = await Promise.race([Live.ready, new Promise(r => setTimeout(() => r(false), 4000))]);
+  $('bStart').textContent = '▶ 출발!';
+  if (live) Live.join(n);   // 강사 화면에 내 캐릭터 등장
+  start(n);                 // 기다리지 않고 바로 혼자 시작
+};
+$('nick').addEventListener('keydown', e => { if (e.key === 'Enter') $('bStart').click(); });
+$('bAgain').onclick = () => { if (Live.on) Live.join(S.name); start(S.name); };
+
+/* 대기실: 강사가 [출발]을 누르면 카운트다운 후 동시에 시작 */
+let waiting = null;
+function waitRoom(n) {
+  waiting = n;
+  $('sStart').classList.add('hide'); $('sWait').classList.remove('hide');
+  const m2 = $('mascot2').getContext('2d');
+  (function anim(ts) { if (!waiting) return; m2.clearRect(0, 0, 240, 240); drawMascot(m2, 120, 130, 2.2, ts / 1000 * .5, 'ok'); requestAnimationFrame(anim); })(0);
+  showWait(Live.players); checkGo(Live.state);
+}
+function showWait(ps) {
+  if (!waiting) return;
+  const names = Object.values(ps).map(p => p.name);
+  $('wN').textContent = names.length;
+  $('wNames').textContent = names.slice(-12).join(' · ');
+}
+let goTimer = null;
+function checkGo(st) {
+  if (!waiting || st.status !== 'run') return;
+  clearInterval(goTimer);
+  $('wCount').classList.remove('hide'); $('wTitle').textContent = '곧 출발!'; $('wMsg').textContent = '준비~';
+  goTimer = setInterval(() => {
+    const left = Math.ceil(((st.startAt || 0) - Date.now()) / 1000);
+    if (left > 0) { $('wCount').textContent = left; beep(660, .08, 'square', .04); return; }
+    clearInterval(goTimer); const n = waiting; waiting = null;
+    $('sWait').classList.add('hide'); beep(1320, .2, 'square', .05); start(n);
+  }, 250);
+}
+Live.onPlayers(ps => { showWait(ps); if (S && S.over) showRank(ps); });
+Live.onState(st => checkGo(st));
+
+function start(n) {
+  resize(); newGame(n);
+  $('sStart').classList.add('hide'); $('sEnd').classList.add('hide'); $('sWait').classList.add('hide');
+  cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop);
+}
+function showRank(ps) {
+  const list = Object.entries(ps).map(([id, p]) => ({ id, s: Math.max(p.score || 0, p.best || 0) })).sort((a, b) => b.s - a.s);
+  const i = list.findIndex(x => x.id === Live.sid);
+  if (i < 0) return;
+  $('eRankRow').classList.remove('hide');
+  $('eRank').textContent = list.length + '명 중 ' + (i + 1) + '등';
+}
+function rankTitle(sc, right) {
+  if (right >= 14) return '👑 AI 수출왕';
+  if (right >= 11) return '🥇 AI 반장';
+  if (right >= 8) return '🥈 AI 기술자';
+  if (right >= 5) return '🥉 AI 견습생';
+  return '🌱 AI 새싹 (한 번 더!)';
+}
+function code(name, sc, right) {
+  const s = name + '|' + sc + '|' + right + '|kmold';
+  let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36).toUpperCase().slice(-4).padStart(4, '0');
+}
+function endGame() {
+  S.over = true; draw();
+  const mine = Live.players[Live.sid];
+  if (Live.on) Live.view(snap(true));
+  if (mine) Live.push({ done: true, score: S.score, right: S.right, hearts: S.hearts, round: S.round, best: Math.max(S.score, mine.best || 0) });
+  const best = Math.max(S.score, +localStorage.getItem('game_best') || 0);
+  localStorage.setItem('game_best', best);
+  $('eName').textContent = S.name + ' 님의 기록' + (best > S.score ? ' · 내 최고 ' + best.toLocaleString() + '점' : '');
+  $('eScore').textContent = S.score.toLocaleString();
+  $('eTitle').textContent = rankTitle(S.score, S.right);
+  $('eRight').textContent = S.right + ' / ' + ROUNDS;
+  $('eCombo').textContent = S.maxCombo + '연속';
+  $('eCoin').textContent = S.coins + '개';
+  $('eCode').textContent = code(S.name, S.score, S.right);
+  $('eWrong').innerHTML = S.wrongs.length ? '다시 보기<br>' + S.wrongs.slice(0, 3).map(q => '· ' + q.q + ' → <b>' + q.a + '</b>').join('<br>') : '';
+  $('eRankRow').classList.add('hide'); if (mine) setTimeout(() => showRank(Live.players), 800);
+  setTimeout(() => $('sEnd').classList.remove('hide'), 600);
+}
+</script>
+</body>
+</html>

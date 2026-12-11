@@ -1,152 +1,172 @@
 /* =========================================================
-   실습 허브 내용 — 이 파일만 고치면 허브가 바뀝니다
-   part   : 탭 이름        tag  : 카드 번호      tool: 'chat' | 'code' | 'any'
-   steps  : 순서 안내      prompts: 복사 버튼이 붙는 문장
-   files  : 다운로드 [이름, 경로, 설명]      tip / warn / check
+   허브 내용 — 수강생 화면
+   id      : 슬라이드 data-step 과 같아야 "강사 화면 따라가기"가 동작
+   tag     : 카드 왼쪽 위 번호   tool: 'claude' | 'excel'
+   steps   : 번호 순서 안내      prompts: 복사 버튼이 붙는 문장
+   files   : 내려받기 {name, href, note}
+   check   : ✔ 확인   tip: 💡   warn: ⚠
+   special : 'login' | 'rules' | 'builder'   quiz: quizzes.js 이름
    ========================================================= */
 window.HUB_PARTS = [
-  { key: '준비', desc: '로그인하고, 실습 파일과 스킬을 한 번에 받아 두세요.' },
-  { key: '1교시', desc: '파일로 받기 · 한글·엑셀·PPT·외국어 메일' },
-  { key: '2교시', desc: '스킬과 도구 · 스킬 장착, 아티팩트 앱, 플러그인' },
-  { key: '3교시', desc: '자동화 · 예약하기, 확인 습관, 계약서 검토' },
-  { key: '4교시', desc: '영상과 코드 · 90초 홍보영상과 최종 미션' }
+  { key: '시작', desc: 'Claude에 로그인하고, 실습 파일을 받고, 진단에 답해 주세요.' },
+  { key: '1교시 · 파일로 받기', desc: '한글·엑셀·PPT·외국어 메일을 파일로 받기 (50분)' },
+  { key: '2교시 · 스킬과 도구', desc: '스킬 장착, 아티팩트 앱, 플러그인 (50분)' },
+  { key: '3교시 · 자동화', desc: '예약하기, 공식 출처 확인, 계약서 검토 (50분)' },
+  { key: '4교시 · 영상과 코드', desc: '90초 홍보영상, 최종 미션 (50분)' },
+  { key: '마무리', desc: '4시간 전과 비교해 보고, 결과물을 챙겨요.' }
 ];
 
-window.HUB_SECTIONS = [
-  /* ================= 준비 ================= */
-  { part: '준비', tag: '0-1', tool: 'any', title: 'Claude 로그인과 설정 한 가지',
-    steps: ['claude.ai 접속 → <b>개인 계정</b>으로 로그인 (무료도 됩니다)', '왼쪽 아래 <b>내 이름 → 설정 → 기능</b>', '<b>코드 실행 및 파일 생성</b> 켜기 (파일 만들기·스킬에 필요)'],
-    tip: '노트북으로 하세요. 스킬 업로드와 파일 다운로드는 휴대폰으로 어렵습니다.',
-    check: '설정 화면에서 "코드 실행 및 파일 생성"이 켜져 있으면 성공' },
+const hubFile = function (name, href, note) { return { name: name, href: href, note: note }; };
 
-  { part: '준비', tag: '0-2', tool: 'any', title: '실습 파일 한 번에 받기',
-    desc: '아래 전체 묶음 하나만 받아도 됩니다. 모든 회사·사람·숫자는 <b>실습용 가상 자료</b>입니다.',
+window.HUB_SECTIONS = [
+  /* ================= 시작 ================= */
+  { id: 'welcome', part: '시작', tag: '계정', tool: 'claude', title: 'Claude 로그인', special: 'login', ai: 'claude',
+    desc: '무료 계정도 됩니다. 회사 계정 말고 <b>개인 계정</b>으로.',
+    steps: ['로그인 후 왼쪽 아래 <b>내 이름 → 설정 → 기능</b>', '<b>코드 실행 및 파일 생성</b> 켜기 (파일 만들기·스킬에 필요)'],
+    tip: '노트북으로 하세요. 스킬 업로드와 파일 다운로드는 휴대폰으로 어렵습니다.' },
+
+  { id: 'welcome', part: '시작', tag: '약속', title: '오늘 지킬 약속 3가지', special: 'rules' },
+
+  { id: 'welcome', part: '시작', tag: '파일', title: '실습 파일 한 번에 받기',
+    desc: '전체 묶음 하나만 받아도 됩니다. 모든 회사·사람·숫자는 <b>실습용 가상 자료</b>입니다.',
     files: [
-      ['📦 실습자료 전체 (ZIP)', 'files/실습자료_전체.zip', '아래 파일 전부 + 스킬 7개'],
-      ['공문 양식 (한글)', 'files/data/공문_양식_실습용.hwpx', '2교시 한글 실습'],
-      ['수출 실적 (CSV)', 'files/data/수출실적_샘플.csv', '국가·품목·월별 1년치'],
-      ['바이어 명단 (CSV)', 'files/data/바이어명단_샘플.csv', '가상 바이어 8곳'],
-      ['바이어 메일 (영문)', 'files/data/바이어메일_가격인하요청.txt', '가격 인하·결제조건 요구'],
-      ['구매주문서 PO (영문)', 'files/data/구매주문서_PO_샘플.txt', '불리한 조항이 숨어 있음'],
-      ['회사 소개 · 하늘김치', 'files/data/회사소개_하늘김치.txt', '가상 수출회사 자료']
+      hubFile('📦 실습자료 전체.zip', 'files/실습자료_전체.zip', '아래 파일 전부 + 스킬 7개'),
+      hubFile('공문_양식_실습용.hwpx', 'files/data/공문_양식_실습용.hwpx', '2교시 한글 실습'),
+      hubFile('수출실적_샘플.csv', 'files/data/수출실적_샘플.csv', '국가·품목·월별 1년치'),
+      hubFile('바이어명단_샘플.csv', 'files/data/바이어명단_샘플.csv', '가상 바이어 8곳'),
+      hubFile('바이어메일_가격인하요청.txt', 'files/data/바이어메일_가격인하요청.txt', '1교시 메일 답장'),
+      hubFile('구매주문서_PO_샘플.txt', 'files/data/구매주문서_PO_샘플.txt', '3교시 계약서 검토'),
+      hubFile('회사소개_하늘김치.txt', 'files/data/회사소개_하늘김치.txt', '가상 수출회사 자료')
     ] },
 
+  { id: 'q-pre', part: '시작', tag: '진단', title: '나는 Claude를 얼마나 쓰고 있을까?', quiz: 'pre',
+    desc: '정답은 없습니다. 지금의 나에 가장 가까운 것을 골라 주세요. 결과는 강사 화면에 모여서 보입니다.' },
+
   /* ================= 1교시 ================= */
-  { part: '1교시', tag: '1-0', tool: 'chat', title: '프롬프트 공식 · 역할 · 상황 · 결과 모양',
+  { id: 'p1-prompt', part: '1교시 · 파일로 받기', tag: '1-1', tool: 'claude', title: '요청 4칸 · 바이어 첫 제안 메일',
     prompts: [{ label: '바이어 첫 제안 메일', text:
 '나는 [김치]를 [미국]에 수출하는 회사의 해외영업 담당이야.\n[미국 식품 유통업체] 구매담당자에게 첫 제안 메일을 쓰려고 해.\n정중하지만 짧게, 영어로, 제목 후보 3개와 본문 1개.\n마지막에 한국어 번역을 붙여 줘.' }],
     tip: '[ ] 안은 내 품목·나라로 바꾸세요. 답이 마음에 안 들면 다시 묻지 말고 내 메시지를 <b>✏️ 수정</b>하세요.' },
 
-  { part: '1교시', tag: '1-1', tool: 'chat', title: '수식이 살아 있는 수출 원가 엑셀',
+  { id: 'p1-prompt', part: '1교시 · 파일로 받기', tag: '조립기', title: '요청 4칸 조립기', special: 'builder',
+    desc: '칸만 채우면 요청 문장이 완성됩니다.' },
+
+  { id: 'p1-excel', part: '1교시 · 파일로 받기', tag: '1-2', tool: 'excel', title: '수식이 살아 있는 수출 원가 엑셀',
     prompts: [{ label: '원가 계산 엑셀', text:
 '수출 원가 계산 엑셀 파일을 만들어 줘.\n입력 칸: FOB 단가(USD), 수량, 해상운임(USD), 보험료(USD), 환율(원/달러)\n계산 칸: CIF 가격, 원화 매출, 원가 대비 마진율\n- 계산 칸은 반드시 엑셀 수식으로\n- 마진율 10% 미만이면 빨간색\n- 입력 칸은 노란색 배경, 예시 값 3줄' }],
     check: '받은 파일에서 환율 숫자를 바꿨을 때 마진율이 따라 바뀌면 성공' },
 
-  { part: '1교시', tag: '1-2', tool: 'chat', title: '바이어 메일 읽고 답장하기',
-    files: [['바이어 메일 (영문)', 'files/data/바이어메일_가격인하요청.txt', '파일을 채팅창에 첨부']],
+  { id: 'p1-mail', part: '1교시 · 파일로 받기', tag: '1-3', tool: 'claude', title: '바이어 메일 읽고 답장하기',
+    files: [hubFile('바이어메일_가격인하요청.txt', 'files/data/바이어메일_가격인하요청.txt', '받아서 채팅창에 첨부')],
     prompts: [{ label: '숨은 요구 + 답장', text:
 '첨부한 바이어 메일을 읽고 정리해 줘.\n① 바이어의 숨은 요구 3가지\n② 우리 쪽 위험\n③ 답장 초안(영어): 가격은 지키되 결제조건으로 양보하는 방향, 미국 구매담당자가 읽을 짧고 정중한 문장으로\n마지막에 답장을 한국어로 다시 번역해서 의도가 같은지 보여 줘.' }],
     tip: '"번역해 줘" 대신 "누가 읽을 어떤 문장으로"를 말하면 현지 문장이 나옵니다.' },
 
-  { part: '1교시', tag: '1-3', tool: 'chat', title: '제안 PPT 10장',
-    files: [['회사 소개 · 하늘김치', 'files/data/회사소개_하늘김치.txt', '첨부']],
+  { id: 'p1-ppt', part: '1교시 · 파일로 받기', tag: '1-4', tool: 'claude', title: '제안 PPT 10장',
+    files: [hubFile('회사소개_하늘김치.txt', 'files/data/회사소개_하늘김치.txt', '받아서 첨부')],
     prompts: [{ label: '바이어 상담회 PPT', text:
 '첨부한 회사 자료로 베트남 식품 수입 바이어 상담회에서 쓸 영문 제안 발표 PPT 10장을 만들어 줘.\n흐름: 문제 → 우리 회사 → 제품 3종 → 품질 → 실적 → 거래 조건 → 다음 단계\n장마다 핵심 문장 1개, 발표자 메모는 한국어로.\n색은 김치 레드 #C8102E, 배추 그린 #4A7C3A.' }],
     warn: '실제 회사 자료를 넣을 때 단가·거래처 이름은 가리고 넣으세요.' },
 
   /* ================= 2교시 ================= */
-  { part: '2교시', tag: '2-0', tool: 'any', title: '스킬 받기',
+  { id: 'p2-skill', part: '2교시 · 스킬과 도구', tag: '2-1', tool: 'claude', title: '스킬 받고 장착하기',
     desc: 'ZIP은 <b>압축을 풀지 말고</b> 그대로 올립니다.',
     files: [
-      ['hwpx · 한글 문서', 'files/skills/hwpx.zip', '공문·신청서, 기관 양식 채우기'],
-      ['gongmunseo · 공문서 말투', 'files/skills/gongmunseo.zip', 'hwpx와 함께 쓰기'],
-      ['powerpoint-keynote-presentation', 'files/skills/powerpoint-keynote-presentation.zip', '설득형 발표 구조'],
-      ['csv-data-summarizer', 'files/skills/csv-data-summarizer.zip', '실적 데이터 분석'],
-      ['web-content-designer', 'files/skills/web-content-designer.zip', '보고서 → 한 장 대시보드'],
-      ['official-source-check', 'files/skills/official-source-check.zip', '공식 출처 팩트체크'],
-      ['company-promo-video', 'files/skills/company-promo-video.zip', '회사 홍보영상 기획·제작']
-    ] },
+      hubFile('hwpx.zip', 'files/skills/hwpx.zip', '한글 공문·신청서, 기관 양식 채우기'),
+      hubFile('gongmunseo.zip', 'files/skills/gongmunseo.zip', '공문서 말투 (hwpx와 함께)'),
+      hubFile('powerpoint-keynote-presentation.zip', 'files/skills/powerpoint-keynote-presentation.zip', '설득형 발표 구조'),
+      hubFile('csv-data-summarizer.zip', 'files/skills/csv-data-summarizer.zip', '실적 데이터 분석'),
+      hubFile('web-content-designer.zip', 'files/skills/web-content-designer.zip', '보고서 → 한 장 대시보드'),
+      hubFile('official-source-check.zip', 'files/skills/official-source-check.zip', '공식 출처 팩트체크'),
+      hubFile('company-promo-video.zip', 'files/skills/company-promo-video.zip', '회사 홍보영상 기획·제작')
+    ],
+    steps: ['왼쪽 아래 <b>내 이름 → 설정 → 기능</b>에서 코드 실행 및 파일 생성 켜기', '<b>사용자 지정 → 스킬</b>', '<b>＋ → 스킬 업로드</b>', '받은 ZIP 선택 → 목록에 생기고 <b>켜짐</b>이면 끝'],
+    tip: '메뉴 이름은 앱 버전에 따라 조금 다를 수 있어요.' },
 
-  { part: '2교시', tag: '2-1', tool: 'any', title: '스킬 장착하기',
-    steps: ['왼쪽 아래 <b>내 이름 → 설정 → 기능</b>에서 코드 실행 및 파일 생성이 켜져 있는지 확인', '<b>사용자 지정 → 스킬</b>', '<b>＋ → 스킬 업로드</b>', '받은 ZIP 파일 선택 → 목록에 생기고 <b>켜짐</b>이면 끝'],
-    tip: '메뉴 이름은 앱 버전에 따라 조금 다를 수 있어요. 안 보이면 설정에서 "스킬"을 찾아보세요.',
-    check: '스킬 목록에 hwpx가 켜져 있으면 성공' },
-
-  { part: '2교시', tag: '2-A', tool: 'chat', title: '실습 A · 한글 공문 (스킬 없이 vs 장착 후)',
-    files: [['공문 양식 (한글)', 'files/data/공문_양식_실습용.hwpx', '채팅창에 첨부']],
+  { id: 'p2-hwp', part: '2교시 · 스킬과 도구', tag: '2-2', tool: 'claude', title: '실습 A · 한글 공문 (스킬 없이 vs 장착 후)',
+    files: [hubFile('공문_양식_실습용.hwpx', 'files/data/공문_양식_실습용.hwpx', '받아서 채팅창에 첨부')],
     steps: ['스킬을 <b>끈 상태</b>로 아래 문장 실행 → 결과 확인', '스킬을 <b>켜고 새 채팅</b>에서 같은 문장 실행', '받은 hwpx를 한글에서 열어 비교'],
     prompts: [{ label: '공문 채우기', text:
 '첨부한 공문 양식에 맞춰 "베트남 바이어 초청 상담회 참가 협조 요청" 공문을 한글 파일로 만들어 줘.\n수신: 회원사 대표\n일시: 2027년 3월 12일(금) 14시, 장소: 협회 대회의실\n참가 바이어: 베트남 식품 수입사 8개사, 회신 기한: 3월 5일\n양식의 서식은 그대로 두고 내용만 채워 줘.' }],
     check: '한글에서 파일이 열리고 서식이 양식 그대로면 성공' },
 
-  { part: '2교시', tag: '2-B', tool: 'chat', title: '실습 B · 설득형 발표',
+  { id: 'p2-hwp', part: '2교시 · 스킬과 도구', tag: '2-3', tool: 'claude', title: '실습 B · 설득형 발표',
     prompts: [{ label: '발표 구조 + PPT', text:
-'베트남 식품 수입 바이어 상담회에서 우리 김치를 제안하는 발표를 준비해 줘.\n먼저 설득 흐름(스토리라인)을 표로 보여 주고, 내가 확인하면 PPT 10장으로 만들어 줘.\n청중: 수입사 구매 책임자, 발표 시간 10분.' }],
-    tip: '발표 스킬이 이야기 구조를 짜고, 기본 PPT 기능이 파일을 만듭니다.' },
+'베트남 식품 수입 바이어 상담회에서 우리 김치를 제안하는 발표를 준비해 줘.\n먼저 설득 흐름(스토리라인)을 표로 보여 주고, 내가 확인하면 PPT 10장으로 만들어 줘.\n청중: 수입사 구매 책임자, 발표 시간 10분.' }] },
 
-  { part: '2교시', tag: '2-C', tool: 'chat', title: '실습 C · 하나 골라서',
-    files: [['수출 실적 (CSV)', 'files/data/수출실적_샘플.csv', 'C-1에 첨부']],
+  { id: 'p2-hwp', part: '2교시 · 스킬과 도구', tag: '2-4', tool: 'claude', title: '실습 C · 하나 골라서',
+    files: [hubFile('수출실적_샘플.csv', 'files/data/수출실적_샘플.csv', 'C-1에 첨부')],
     prompts: [
       { label: 'C-1 수출 실적 분석', text: '첨부한 수출 실적 데이터를 분석해 줘.\n국가별·품목별 추세, 성장이 가장 빠른 시장, 계절성, 다음 분기에 집중할 국가 2곳과 이유를 표와 그래프로.' },
       { label: 'C-2 한 장 대시보드', text: '방금 분석한 내용을 경영진이 1분 안에 읽을 수 있는 한 장짜리 웹 대시보드로 만들어 줘.' },
       { label: 'C-3 지원사업 팩트체크', text: '2027년 농식품 수출기업이 신청할 수 있는 해외 마케팅 지원사업을 공식 자료로 확인해 줘.\n자료명 · 기관 · 날짜 · 핵심 3줄 · 원문 링크 표로, 기사와 공식 발표는 구분해서.' }
     ] },
 
-  { part: '2교시', tag: '2-2', tool: 'chat', title: '아티팩트로 내 도구 만들기',
+  { id: 'p2-artifact', part: '2교시 · 스킬과 도구', tag: '2-5', tool: 'claude', title: '아티팩트로 내 도구 만들기',
     prompts: [
       { label: '원가 계산기', text: 'FOB 단가, 수량, 해상운임, 보험료, 환율을 넣으면 CIF 가격과 원화 매출, 마진율이 바로 나오는 계산기를 만들어 줘.\n큰 글씨, 휴대폰에서도 보기 좋게.' },
       { label: '고치기 예시', text: '버튼을 더 크게 하고, 통화에 베트남 동(VND)과 일본 엔(JPY)도 추가해 줘.' }
     ],
     tip: '오른쪽 창의 <b>게시/공유</b>로 팀에 링크를 보낼 수 있어요.' },
 
-  { part: '2교시', tag: '2-3', tool: 'any', title: '플러그인 설치 (영상용 커넥터)',
-    steps: ['<b>사용자 지정 → 플러그인</b>', '검색창에 <b>hyperframes</b>', '<b>✓ 인증 표시</b>가 있는 <b>HyperFrames by HeyGen</b> 선택 → <b>추가</b>', '연결·권한 내용을 읽고 허용'],
-    warn: '같은 이름에 "직접 만듦"이라고 적힌 항목이 있으면 끄세요. 공식이 아닌 것이 먼저 잡힐 수 있어요.' },
+  { id: 'p2-plugin', part: '2교시 · 스킬과 도구', tag: '2-6', tool: 'claude', title: '플러그인 설치 (영상용 커넥터)',
+    steps: ['<b>사용자 지정 → 플러그인</b>', '검색창에 <b>hyperframes</b>', '<b>✓ 인증 표시</b>가 있는 <b>HyperFrames by HeyGen</b> → <b>추가</b>', '연결·권한 내용을 읽고 허용'],
+    warn: '같은 이름에 "직접 만듦"이라고 적힌 항목이 있으면 끄세요.' },
+
+  { id: 'q-mid', part: '2교시 · 스킬과 도구', tag: '투표', title: '내일 바로 써먹을 것은?', quiz: 'mid' },
 
   /* ================= 3교시 ================= */
-  { part: '3교시', tag: '3-1', tool: 'any', title: '예약하기 (유료 · 데스크톱 앱)',
+  { id: 'p3-schedule', part: '3교시 · 자동화', tag: '3-1', tool: 'claude', title: '예약하기 (유료 · 데스크톱 앱)',
     steps: ['데스크톱 앱 왼쪽 메뉴 <b>예약</b>', '<b>＋ 새 예약 작업</b>', '아래 문장 붙여넣기', '반복: <b>매일 오전 8시</b>'],
     prompts: [{ label: '아침 브리핑', text:
 '매일 아침 미국 달러·중국 위안·일본 엔·베트남 동 환율을 확인해서 어제와 비교한 표를 만들어 줘.\n농수산식품 수출 관련 뉴스 3건을 공식 출처 링크와 함께 3줄씩 요약해 줘.\n결과는 "아침 브리핑" 제목으로 정리해 줘.' }],
     tip: '무료 계정은 같은 문장을 매일 아침 직접 붙여넣어 쓰면 됩니다.' },
 
-  { part: '3교시', tag: '3-2', tool: 'chat', title: 'AI 답을 공식 출처로 확인하기',
+  { id: 'p3-verify', part: '3교시 · 자동화', tag: '3-2', tool: 'claude', title: 'AI 답을 공식 출처로 확인하기',
     prompts: [{ label: '확인 목록 받기', text:
 '[김치]를 [베트남]에 처음 수출하려고 해.\n내가 확인해야 할 것(HS코드, 관세, 검역, 라벨, 인증)을 목록으로 만들고,\n각 항목을 어느 공식 기관·사이트에서 확인하는지 적어 줘.\n확실하지 않은 숫자는 쓰지 말고 [공식 확인 필요]라고 표시해 줘.' }],
     warn: 'HS코드·관세율·검역 요건은 AI가 그럴듯하게 틀릴 수 있어요. 관세청 UNI-PASS, KATI, aT, KOTRA에서 최종 확인!' },
 
-  { part: '3교시', tag: '3-3', tool: 'chat', title: '영문 주문서(PO) 검토',
-    files: [['구매주문서 PO (영문)', 'files/data/구매주문서_PO_샘플.txt', '첨부']],
+  { id: 'p3-po', part: '3교시 · 자동화', tag: '3-3', tool: 'claude', title: '영문 주문서(PO) 검토',
+    files: [hubFile('구매주문서_PO_샘플.txt', 'files/data/구매주문서_PO_샘플.txt', '받아서 첨부')],
     prompts: [{ label: '불리한 조항 찾기', text:
 '첨부한 구매주문서(PO)를 판매자 입장에서 검토해 줘.\n표로: 조항 번호 | 무엇이 불리한가 | 위험 정도(상·중·하) | 수정 제안 문구(영어)\n마지막에 협상 때 먼저 꺼낼 3가지를 순서대로.\n법률 판단이 필요한 부분은 [전문가 확인]이라고 표시해 줘.' }],
     check: '지체상금 무제한, 일방적 반품, 불가항력 배제, 3년 독점, 결제 60일을 찾아내면 성공' },
 
   /* ================= 4교시 ================= */
-  { part: '4교시', tag: '4-1', tool: 'chat', title: '채팅으로 90초 홍보영상',
+  { id: 'p4-video', part: '4교시 · 영상과 코드', tag: '4-1', tool: 'claude', title: '채팅으로 90초 홍보영상',
     steps: ['<b>채팅</b> 탭에서 새 대화 (코드 탭 아님)', '<b>도구</b>에서 HyperFrames by HeyGen 켜기', '아래 문장 붙여넣기 → 몇 분 기다리기', '완성되면 숫자·회사명·연락처 검수'],
     prompts: [{ label: '하늘김치 90초 (가상 회사)', text:
 'HyperFrames로 회사 홍보영상을 만들어 줘. 90초, 가로 16:9.\n\n회사: 하늘김치 HANEUL KIMCHI (강의 실습용 가상 회사)\n대상: 미국·일본·동남아 식품 수입 바이어\n핵심 메시지: "20년 정성으로 담근 한국 김치, 12개국 식탁에 갑니다"\n소리: 내레이션 없이 따뜻하고 잔잔한 어쿠스틱 배경음악만\n글자: 한국어 제목 + 아래 작은 영어 문장. 한글이 깨지지 않는 글꼴(Pretendard 또는 Noto Sans KR). 한 화면 2줄 이내. 오른쪽 아래에 계속 "가상 예시 · Fictional example" 표시.\n색: 김치 레드 #C8102E, 배추 그린 #4A7C3A, 크림 #F5EFE3, 먹색 #1E1E1E\n\n장면:\n1. (0-7초) 붉은 질감 배경 위로 제목: "20년 정성으로 담근 한국 김치" / "Authentic Korean Kimchi, since 2005"\n2. (7-15초) "하늘김치 HANEUL KIMCHI" 큰 글자 안으로 카메라가 통과\n3. (15-24초) 위치 핀 "전라북도 · 자체 배추밭과 공장", 연도 2005 → 2025 롤링\n4. (24-45초) 제품 카드 3장: 포기김치 · 전통 방식 그대로 / 비건 김치 · 젓갈 없이 깊은 맛 / 볶음김치 캔 · 상온 24개월\n5. (45-60초) 가로 띠 3개: 하나 수확 / 둘 절임 / 셋 매일 염도·산도 검사\n6. (60-66초) 인증 배지: HACCP · HALAL\n7. (66-80초) 세계지도에서 한국 → 12개국 선(미국, 캐나다, 일본, 대만, 홍콩, 싱가포르, 베트남, 호주, 영국, 독일, 프랑스, 아랍에미리트) + "12개국 수출 · 연 3,000톤" 카운트업\n8. (80-90초) 로고 + "샘플·상담 요청 / Request samples" export@haneulkimchi.example\n\n이름과 숫자는 위에 쓴 그대로 쓰고, 다른 실적·수상·거래처는 만들어 넣지 마.' }],
-    tip: '커넥터는 영상 한 편을 최대 90초로 만듭니다. 사진을 넣으려면 인터넷에서 바로 열리는 이미지 주소가 필요해요.',
+    tip: '커넥터는 영상 한 편을 최대 90초로 만듭니다.',
     warn: '결제 안내가 나오면 무료 한도를 넘은 것입니다. 진행 여부는 직접 판단하세요.' },
 
-  { part: '4교시', tag: '4-2', tool: 'chat', title: '참고 영상으로 만들기 (강의용 예시)',
+  { id: 'p4-ref', part: '4교시 · 영상과 코드', tag: '4-2', tool: 'claude', title: '참고 영상으로 만들기 (강의용 예시)',
     steps: ['참고할 홍보영상의 <b>유튜브 주소</b> 복사', '① 문장으로 장면 흐름을 표로 받기', '② 문장으로 같은 흐름의 영상 만들기'],
     prompts: [
-      { label: '① 참고 영상 흐름 분석', text: '이 유튜브 영상의 장면 구성을 표로 정리해 줘: [유튜브 주소]
-표: 시간 | 화면에 나오는 것 | 자막·문구 | 장면 전환 방식' },
-      { label: '② 같은 흐름으로 90초 영상', text: '위 흐름을 참고해서 HyperFrames로 하늘김치 90초 홍보영상을 만들어 줘. 가로 16:9.
-장면은 글자와 그래픽으로 만들고, 오른쪽 아래에 "가상 예시 · Fictional example" 표시.' }
+      { label: '① 참고 영상 흐름 분석', text: '이 유튜브 영상의 장면 구성을 표로 정리해 줘: [유튜브 주소]\n표: 시간 | 화면에 나오는 것 | 자막·문구 | 장면 전환 방식' },
+      { label: '② 같은 흐름으로 90초 영상', text: '위 흐름을 참고해서 HyperFrames로 하늘김치 90초 홍보영상을 만들어 줘. 가로 16:9.\n장면은 글자와 그래픽으로 만들고, 오른쪽 아래에 "가상 예시 · Fictional example" 표시.' }
     ],
     tip: '강의용 예시입니다. 실제 회사 영상에는 우리 회사 영상이나 사용이 허락된 소재를 쓰세요.' },
 
-  { part: '4교시', tag: '4-3', tool: 'chat', title: '내 회사로 바꾸기 (홍보영상 스킬)',
-    files: [['company-promo-video', 'files/skills/company-promo-video.zip', '장착 후 사용']],
+  { id: 'p4-promo', part: '4교시 · 영상과 코드', tag: '4-3', tool: 'claude', title: '내 회사로 바꾸기 (홍보영상 스킬)',
+    files: [hubFile('company-promo-video.zip', 'files/skills/company-promo-video.zip', '장착 후 사용')],
     prompts: [{ label: '한 줄 시작', text: '우리 회사 홍보영상 만들어 줘. 먼저 필요한 걸 물어봐 줘.' }],
     tip: '스킬이 회사 정보를 인터뷰하고 대본·장면표를 먼저 보여 줍니다. 채팅에서는 90초, 코드 탭에서는 2~3분까지.' },
 
-  { part: '4교시', tag: '미션', tool: 'any', title: '최종 미션 · 내일 바로 쓸 것 하나',
+  { id: 'mission', part: '4교시 · 영상과 코드', tag: '미션', tool: 'claude', title: '최종 미션 · 내일 바로 쓸 것 하나',
     steps: ['<b>기본</b>: 내 회사 정보로 한글 공문 또는 원가 계산 엑셀', '<b>중급</b>: 바이어 메일 스킬 또는 AI가 든 앱 만들어 공유', '<b>도전</b>: 내 회사 90초 홍보영상'],
     prompts: [{ label: '나만의 바이어 메일 스킬 만들기', text:
 '우리 회사 바이어 메일 스킬을 만들고 싶어. 먼저 나한테 필요한 걸 하나씩 물어봐 줘.\n(회사 소개, 말투, 서명, 나라별 인사말, 쓰면 안 되는 표현, 자주 쓰는 메일 종류)\n다 모이면 스킬 파일(ZIP)로 만들어 줘.' }],
-    check: '완성하면 단체 채팅방에 캡처 한 장!' }
+    check: '완성하면 단체 채팅방에 캡처 한 장!' },
+
+  /* ================= 마무리 ================= */
+  { id: 'q-post', part: '마무리', tag: '진단', title: '4시간 전과 비교해 볼까요?', quiz: 'post',
+    desc: '처음과 같은 4문항이에요.' },
+
+  { id: 'game', part: '마무리', tag: '게임', title: '복습 게임 · 무역이의 수출 달리기',
+    files: [{ name: '▶ 게임 열기', href: 'game.html', note: '닉네임 넣고 출발!', open: true }] },
+
+  { id: 'end', part: '마무리', tag: '정리', title: '결과물 챙기고 로그아웃',
+    steps: ['만든 파일·스킬 → <b>내 메일·카톡</b>으로', '받은 스킬 ZIP은 회사 PC에도 그대로 올리면 됩니다', '공용 PC라면 Claude <b>로그아웃</b>'] }
 ];

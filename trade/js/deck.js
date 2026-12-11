@@ -1,218 +1,278 @@
 /* =========================================================
-   강사용 슬라이드 + 큰 화면 따라하기 시연
-   단축키: → Space PgDn 다음 · ← PgUp 이전 · F 전체화면 · B 검게
-           P 시연 처음부터 · [ ] 시연 한 단계 · O 전체 목록 · H 도움말
+   강사용 슬라이드 제어
    ========================================================= */
 (function () {
   const cfg = window.LECTURE_CONFIG || {};
+  const QUIZZES = window.QUIZZES || {};
   const stage = document.querySelector('.stage');
   const slides = Array.from(document.querySelectorAll('.slide'));
-  let cur = -1, scale = 1;
+  let cur = -1;
 
+  /* ---------- 화면 크기 맞추기 ---------- */
   function fit() {
-    scale = Math.min(innerWidth / 1920, innerHeight / 1080);
-    stage.style.transform = 'scale(' + scale + ')';
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ')';
   }
-  addEventListener('resize', fit); fit();
+  window.addEventListener('resize', fit);
+  fit();
 
-  // 설정값 채우기
+  /* ---------- 설정값 채우기 ---------- */
   document.querySelectorAll('[data-cfg]').forEach(function (el) {
-    const v = cfg[el.dataset.cfg]; if (v) el.innerHTML = v;
+    const v = cfg[el.dataset.cfg];
+    if (v != null && v !== '') el.innerHTML = v;
   });
-  document.title = (cfg.title || '강의').replace(/<[^>]+>/g, ' ');
+  document.title = (cfg.title || '강의').replace(/<br\s*\/?>/g, ' ');
 
-  // 허브 QR
-  function hubUrl() { return cfg.hubUrl || new URL('hub.html', location.href.split('#')[0]).href; }
-  document.querySelectorAll('[data-qr]').forEach(function (w) {
-    const box = w.querySelector('.qrbox'), u = w.querySelector('.qr-url');
-    let url = w.dataset.qr === 'chat' ? cfg.chatUrl : hubUrl();
-    if (w.dataset.qr === 'chat' && !url && cfg.chatQrImage) { box.innerHTML = '<img src="' + cfg.chatQrImage + '" alt="">'; if (u) u.textContent = cfg.chatName || ''; return; }
-    if (window.qrcode && url) { const q = qrcode(0, 'M'); q.addData(url); q.make(); box.innerHTML = q.createSvgTag({ cellSize: 8, margin: 1, scalable: true }); }
-    if (u) u.textContent = (url || '').replace(/^https?:\/\//, '');
-  });
-
-
-  // 허브 주소 크게 + 복사
-  document.querySelectorAll('.hub-link').forEach(function (el) { el.textContent = hubUrl(); });
-  document.querySelectorAll('.hub-copy').forEach(function (b) {
-    b.addEventListener('click', function () {
-      const t = hubUrl();
-      const ok = function () { b.textContent = '복사됨 ✓'; setTimeout(function () { b.textContent = '복사'; }, 1800); };
-      const old = function () { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); ok(); };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old();
+  /* ---------- QR ---------- */
+  function hubUrl() {
+    if (cfg.hubUrl) return cfg.hubUrl;
+    return new URL('hub.html', location.href.split('#')[0]).href;
+  }
+  // 허브 주소 표시 + 강사용 복사 버튼
+  document.querySelectorAll('[data-hub-url]').forEach(function (e) { e.textContent = hubUrl(); });
+  document.querySelectorAll('[data-copy-hub]').forEach(function (b) {
+    b.addEventListener('click', function (ev) {
+      ev.stopPropagation(); b.blur();
+      const text = hubUrl();
+      const done = function () { b.textContent = '✓ 복사됨'; b.classList.add('ok'); setTimeout(function () { b.textContent = '주소 복사'; b.classList.remove('ok'); }, 2000); };
+      const legacy = function () { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy);
+      else legacy();
     });
   });
-
-  // 녹화 영상: 파일이 없으면 자리 표시
-  document.querySelectorAll('.vid video').forEach(function (v) {
-    v.addEventListener('error', function () { v.parentNode.classList.add('missing'); }, true);
-    const src = v.querySelector('source') || v;
-    fetch(src.getAttribute('src'), { method: 'HEAD' }).then(function (r) { if (!r.ok) v.parentNode.classList.add('missing'); })
-      .catch(function () { v.parentNode.classList.add('missing'); });
+  function qrSvg(text) {
+    if (!window.qrcode) return '<div class="qr-empty">QR 생성 도구를<br>불러오지 못했습니다<br>(인터넷 연결 확인)</div>';
+    const q = qrcode(0, 'M');
+    q.addData(text);
+    q.make();
+    return q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+  }
+  const isLocalFile = location.protocol === 'file:';
+  document.querySelectorAll('[data-qr]').forEach(function (wrap) {
+    const kind = wrap.dataset.qr;
+    const box = wrap.querySelector('.qr');
+    const urlEl = wrap.querySelector('.qr-url');
+    const warn = wrap.querySelector('.qr-warn');
+    let url = '';
+    if (kind === 'chat') {
+      url = cfg.chatUrl;
+      if (!url && cfg.chatQrImage) {
+        box.innerHTML = '<img src="' + cfg.chatQrImage + '" alt="채팅방 QR" style="width:100%;height:100%;object-fit:contain;display:block" ' +
+          'onerror="this.parentNode.innerHTML=\'<div class=qr-empty>채팅방 QR 그림을<br><b>' + cfg.chatQrImage + '</b><br>에 넣어주세요</div>\'">';
+        return;
+      }
+      if (!url) { box.innerHTML = '<div class="qr-empty">채팅방 링크를<br><b>js/config.js</b>의<br>chatUrl에 넣어주세요</div>'; return; }
+    } else {
+      url = hubUrl();
+      if (kind === 'game') url = url.replace(/hub\.html.*$/, 'game.html');
+      if (isLocalFile && warn) warn.textContent = '※ 지금은 내 컴퓨터 미리보기라 휴대폰에서는 열리지 않습니다. GitHub에 올리면 실제 주소 QR로 바뀝니다.';
+    }
+    box.innerHTML = qrSvg(url);
+    if (urlEl) urlEl.textContent = url.replace(/^https?:\/\//, '');
   });
 
-  // 교시 표시
-  const legEl = document.querySelector('.topbar .leg');
-  const countEl = document.querySelector('.topbar .count');
-  const bar = document.querySelector('.progress');
+  /* ---------- 결과 그리기 ---------- */
+  function buildBars(el, quiz) {
+    el.innerHTML = '';
+    quiz.questions.forEach(function (q, qi) {
+      const box = document.createElement('div');
+      box.className = 'rq';
+      let html = el.classList.contains('one') ? '' : '<h4>' + q.q + '</h4>';
+      q.options.forEach(function (o, oi) {
+        html += '<div class="bar" data-q="' + qi + '" data-o="' + oi + '"><span>' + o + '</span>' +
+          '<div class="track"><div class="fill"></div></div><span class="num">0%</span></div>';
+      });
+      box.innerHTML = html;
+      el.appendChild(box);
+    });
+    el.dataset.built = '1';
+  }
+  function renderResults(el, all) {
+    const qid = el.dataset.results;
+    const quiz = QUIZZES[qid];
+    if (!quiz) return;
+    if (!el.dataset.built) buildBars(el, quiz);
+    const r = window.tallyQuiz(quiz, all[qid]);
+    r.counts.forEach(function (arr, qi) {
+      const total = arr.reduce(function (a, b) { return a + b; }, 0);
+      const max = Math.max.apply(null, arr);
+      arr.forEach(function (c, oi) {
+        const bar = el.querySelector('.bar[data-q="' + qi + '"][data-o="' + oi + '"]');
+        const pct = total ? Math.round(c / total * 100) : 0;
+        bar.querySelector('.fill').style.width = pct + '%';
+        bar.querySelector('.num').textContent = pct + '% · ' + c;
+        bar.classList.toggle('top', total > 0 && c === max);
+      });
+    });
+  }
+  function score(quiz, byUser) {
+    const r = window.tallyQuiz(quiz, byUser);
+    return r.counts.map(function (arr, qi) {
+      const n = arr.reduce(function (a, b) { return a + b; }, 0);
+      const maxV = quiz.questions[qi].options.length - 1;
+      const sum = arr.reduce(function (a, c, i) { return a + c * i; }, 0);
+      return n ? Math.round(sum / (n * maxV) * 100) : 0;
+    });
+  }
+  function renderCompare(el, all) {
+    const pre = QUIZZES.pre, post = QUIZZES.post;
+    if (!el.dataset.built) {
+      el.innerHTML = pre.questions.map(function (q, i) {
+        return '<div class="cmp"><h4>' + (q.short || q.q) + '</h4><div class="pair">' +
+          '<div class="ln pre"><span>강의 전</span><div class="track"><div class="fill" data-pre="' + i + '"></div></div><span class="v" data-prev="' + i + '">0</span></div>' +
+          '<div class="ln post"><span>강의 후</span><div class="track"><div class="fill" data-post="' + i + '"></div></div><span class="v" data-postv="' + i + '">0</span></div>' +
+          '</div></div>';
+      }).join('');
+      el.dataset.built = '1';
+    }
+    const a = score(pre, all.pre), b = score(post, all.post);
+    a.forEach(function (v, i) {
+      el.querySelector('[data-pre="' + i + '"]').style.width = v + '%';
+      el.querySelector('[data-prev="' + i + '"]').textContent = v + '점';
+      el.querySelector('[data-post="' + i + '"]').style.width = b[i] + '%';
+      el.querySelector('[data-postv="' + i + '"]').textContent = b[i] + '점';
+    });
+  }
+  function renderAll(all) {
+    all = all || {};
+    document.querySelectorAll('[data-results]').forEach(function (el) { renderResults(el, all); });
+    document.querySelectorAll('[data-compare]').forEach(function (el) { renderCompare(el, all); });
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      el.textContent = Object.keys(all[el.dataset.count] || {}).length;
+    });
+  }
 
+  /* ---------- 타이머 ---------- */
+  let timerId = null;
+  function startTimer(el) {
+    clearInterval(timerId);
+    let left = (cfg.breakMinutes || 10) * 60;
+    el.classList.remove('done');
+    function tick() {
+      if (left <= 0) { clearInterval(timerId); el.textContent = '다시 시작합니다!'; el.classList.add('done'); return; }
+      const m = Math.floor(left / 60), s = left % 60;
+      el.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+      left--;
+    }
+    tick();
+    timerId = setInterval(tick, 1000);
+  }
+
+  /* ---------- 장 이동 ---------- */
+  function stepFor(n) {
+    for (let i = n; i >= 0; i--) if (slides[i].dataset.step) return slides[i].dataset.step;
+    return '';
+  }
   function go(n) {
     n = Math.max(0, Math.min(slides.length - 1, n));
     if (n === cur) return;
-    if (cur >= 0) { slides[cur].classList.remove('on'); stopDemo(slides[cur]); pauseVideos(slides[cur]); }
-    cur = n;
-    const s = slides[cur];
-    s.classList.add('on');
-    stage.classList.toggle('quiet', s.dataset.quiet !== undefined);
-    if (legEl) legEl.textContent = s.dataset.leg || legOf(cur);
-    if (countEl) countEl.textContent = String(cur + 1).padStart(2, '0') + ' / ' + slides.length;
-    if (bar) bar.style.width = ((cur + 1) / slides.length * 100) + '%';
-    history.replaceState(null, '', '#' + (cur + 1));
-    startDemo(s);
-    if (s.dataset.break !== undefined) startBreak(s);
-  }
-  function legOf(i) { for (let k = i; k >= 0; k--) if (slides[k].dataset.leg) return slides[k].dataset.leg; return '출항'; }
-  function pauseVideos(s) { s.querySelectorAll('video').forEach(function (v) { v.pause(); }); }
-
-  /* ---------- 큰 화면 시연 ---------- */
-  const CUR = '<svg viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L9.6 19z" fill="#fff" stroke="#13233F" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-  function setupDemo(d) {
-    if (d._steps) return;
-    d._steps = JSON.parse(d.dataset.steps);
-    d._ring = document.createElement('div'); d._ring.className = 'ring'; d.appendChild(d._ring);
-    d._cur = document.createElement('div'); d._cur.className = 'cursor'; d._cur.innerHTML = CUR; d.appendChild(d._cur);
-    const wrap = d.closest('.demo-wrap');
-    d._cap = wrap.querySelector('.demo-cap');
-    d._dots = wrap.querySelector('.dots');
-    d._dots.innerHTML = d._steps.map(function () { return '<i></i>'; }).join('');
-    d._orig = {};
-    d.querySelectorAll('[data-type]').forEach(function (el, i) { el.dataset.tid = i; d._orig[i] = el.textContent; });
-  }
-  function rectOf(d, el) {
-    const a = d.getBoundingClientRect(), b = el.getBoundingClientRect();
-    return { x: (b.left - a.left) / scale, y: (b.top - a.top) / scale, w: b.width / scale, h: b.height / scale };
-  }
-  function resetDemo(d) {
-    d.querySelectorAll('.scene').forEach(function (s) { s.classList.remove('on'); });
-    d.querySelectorAll('[data-add]').forEach(function (el) { el.dataset.add.split(' ').forEach(function (c) { el.classList.remove(c); }); });
-    d.querySelectorAll('[data-show]').forEach(function (el) { el.style.visibility = 'hidden'; });
-    d.querySelectorAll('[data-type]').forEach(function (el) { el.textContent = ''; });
-    d._ring.classList.remove('on'); d._cur.classList.remove('on');
-  }
-  function stepDemo(d, i) {
-    const st = d._steps[i];
-    d._i = i;
-    d.querySelectorAll('.scene').forEach(function (s) { s.classList.toggle('on', s.dataset.s == st.s); });
-    (st.add || []).forEach(function (sel) { const el = d.querySelector(sel); if (el) el.dataset.add.split(' ').forEach(function (c) { el.classList.add(c); }); });
-    (st.show || []).forEach(function (sel) { d.querySelectorAll(sel).forEach(function (el) { el.style.visibility = 'visible'; }); });
-    if (d._cap) d._cap.innerHTML = '<small>STEP ' + (i + 1) + ' / ' + d._steps.length + '</small>' + st.cap;
-    Array.from(d._dots.children).forEach(function (dot, k) { dot.className = k < i ? 'done' : k === i ? 'on' : ''; });
-    let ms = st.ms || 3200;
-    clearInterval(d._typer);
-    if (st.type) {
-      const el = d.querySelector(st.type);
-      const full = d._orig[el.dataset.tid]; let k = 0; el.textContent = '';
-      d._typer = setInterval(function () { k += 2; el.textContent = full.slice(0, k); if (k >= full.length) clearInterval(d._typer); }, 28);
-      ms = Math.max(ms, full.length * 14 + 2200);
-    }
-    // 강조·커서는 장면이 그려진 다음 위치 계산
-    requestAnimationFrame(function () {
-      if (st.ring) {
-        const el = d.querySelector(st.ring);
-        if (el) { const r = rectOf(d, el), p = st.pad || 10;
-          Object.assign(d._ring.style, { left: r.x - p + 'px', top: r.y - p + 'px', width: r.w + p * 2 + 'px', height: r.h + p * 2 + 'px' });
-          d._ring.classList.add('on'); }
-      } else if (st.box) {
-        const W = d.clientWidth, H = d.clientHeight, b = st.box;
-        Object.assign(d._ring.style, { left: b[0] * W + 'px', top: b[1] * H + 'px', width: b[2] * W + 'px', height: b[3] * H + 'px' });
-        d._ring.classList.add('on');
-      } else d._ring.classList.remove('on');
-      if (st.click || st.point) {
-        let x, y;
-        if (st.box) { x = (st.box[0] + st.box[2] * .5) * d.clientWidth; y = (st.box[1] + st.box[3] * .6) * d.clientHeight; }
-        else { const el = d.querySelector(st.ring || st.point); if (el) { const r = rectOf(d, el); x = r.x + r.w * .55; y = r.y + r.h * .6; } }
-        if (x != null) {
-          Object.assign(d._cur.style, { left: x + 'px', top: y + 'px' });
-          d._cur.classList.add('on');
-          if (st.click) setTimeout(function () { d._cur.classList.remove('click'); void d._cur.offsetWidth; d._cur.classList.add('click'); }, 700);
-        }
-      } else d._cur.classList.remove('on');
+    const prev = slides[cur];
+    if (prev) prev.querySelectorAll('video').forEach(function (v) { v.pause(); });
+    slides.forEach(function (s, i) {
+      s.classList.toggle('active', i === n);
+      s.classList.toggle('past', i < n);
     });
-    clearTimeout(d._t);
-    d._t = setTimeout(function () {
-      if (i + 1 < d._steps.length) stepDemo(d, i + 1);
-      else d._t = setTimeout(function () { resetDemo(d); stepDemo(d, 0); }, 2600);
-    }, ms);
+    cur = n;
+    const s = slides[n];
+    history.replaceState(null, '', '#' + (n + 1));
+    document.querySelector('.progress').style.width = ((n + 1) / slides.length * 100) + '%';
+    document.querySelector('.counter').textContent = (n + 1) + ' / ' + slides.length;
+    if (window.Bg) Bg.setScene(s.dataset.scene || 'particles');
+    document.body.classList.toggle('bg-full', s.classList.contains('zoom') || s.dataset.bg === 'full');   // 메인 표지·1부·2부 표지는 입체 배경을 화면 가득
+    const t = s.querySelector('[data-timer]');
+    if (t && !t.dataset.started) { t.dataset.started = '1'; startTimer(t); }
+    s.querySelectorAll('.video-box:not(.missing) video').forEach(function (v) {
+      const p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+    if (window.Walk) Walk.onSlide(s);
+    if (window.Demo) Demo.onSlide(s);
+    // 결과 막대가 장에 들어올 때 다시 차오르게
+    s.querySelectorAll('.fill').forEach(function (f) {
+      const w = f.style.width; f.style.transition = 'none'; f.style.width = '0';
+      void f.offsetWidth; f.style.transition = ''; f.style.width = w;
+    });
+    Store.setCurrent({ slide: n + 1, step: stepFor(n), title: s.dataset.title || '' });
   }
-  function startDemo(s) {
-    s.querySelectorAll('.demo[data-steps]').forEach(function (d) { setupDemo(d); resetDemo(d); setTimeout(function () { stepDemo(d, 0); }, 500); });
+  const next = function () { go(cur + 1); };
+  const prev = function () { go(cur - 1); };
+
+  /* ---------- 데모 응답 ---------- */
+  function inject(qid, k, up) {
+    const quiz = QUIZZES[qid];
+    if (!quiz) return;
+    for (let i = 0; i < k; i++) {
+      const a = quiz.questions.map(function (q) {
+        const L = q.options.length;
+        let v = Math.floor(Math.random() * L);
+        if (up === 1) v = Math.min(L - 1, v + (Math.random() < 0.75 ? 1 : 0));
+        if (up === -1) v = Math.max(0, v - (Math.random() < 0.5 ? 1 : 0));
+        return v;
+      });
+      Store.submit(qid, 'demo-' + Math.random().toString(36).slice(2, 9), a);
+    }
   }
-  function stopDemo(s) {
-    s.querySelectorAll('.demo[data-steps]').forEach(function (d) { clearTimeout(d._t); clearInterval(d._typer); });
-  }
-  function nudge(dir) {
-    const d = slides[cur].querySelector('.demo[data-steps]'); if (!d) return false;
-    clearTimeout(d._t);
-    const n = Math.max(0, Math.min(d._steps.length - 1, (d._i || 0) + dir));
-    resetDemo(d);
-    for (let k = 0; k < n; k++) { const st = d._steps[k]; (st.add || []).forEach(function (sel) { const el = d.querySelector(sel); if (el) el.dataset.add.split(' ').forEach(function (c) { el.classList.add(c); }); });
-      (st.show || []).forEach(function (sel) { d.querySelectorAll(sel).forEach(function (el) { el.style.visibility = 'visible'; }); });
-      if (st.type) { const el = d.querySelector(st.type); el.textContent = d._orig[el.dataset.tid]; } }
-    stepDemo(d, n);
-    return true;
+  function demo() {
+    const q = slides[cur].dataset.quiz;
+    if (!q) { toast('퀴즈·결과 장에서 D를 누르면 가짜 응답이 들어갑니다'); return; }
+    if (q === 'compare') { inject('pre', 10, -1); inject('post', 10, 1); }
+    else inject(q, 8, q === 'pre' ? -1 : q === 'post' ? 1 : 0);
+    toast('데모 응답을 추가했습니다');
   }
 
-  /* ---------- 쉬는 시간 ---------- */
-  let breakT;
-  function startBreak(s) {
-    const el = s.querySelector('.timer'); if (!el) return;
-    let left = (cfg.breakMinutes || 10) * 60;
-    clearInterval(breakT);
-    const draw = function () { el.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); };
-    draw();
-    breakT = setInterval(function () { left = Math.max(0, left - 1); draw(); if (!left) clearInterval(breakT); }, 1000);
+  /* ---------- 알림·도움말 ---------- */
+  let toastT;
+  function toast(msg) {
+    const t = document.querySelector('.toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2200);
   }
+  const help = document.querySelector('.help');
+  const black = document.querySelector('.blackout');
 
-  /* ---------- 시계 ---------- */
-  const clock = document.querySelector('.topbar .clock');
-  const t0 = Date.now();
-  setInterval(function () {
-    if (!clock) return;
-    const d = new Date(); const m = Math.floor((Date.now() - t0) / 60000);
-    clock.innerHTML = '<b>' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + '</b> · 진행 ' + m + '분';
-  }, 1000);
-
-  /* ---------- 목록 ---------- */
-  const ov = document.getElementById('overview');
-  function openOverview() {
-    ov.innerHTML = '<div class="ov">' + slides.map(function (s, i) {
-      return '<button data-i="' + i + '" class="' + (i === cur ? 'cur' : '') + '"><small>' + String(i + 1).padStart(2, '0') + ' · ' + legOf(i) + '</small>' + (s.dataset.title || '') + '</button>';
-    }).join('') + '</div>';
-    ov.style.display = 'block';
-  }
-  ov.addEventListener('click', function (e) { const b = e.target.closest('button'); if (b) go(+b.dataset.i); ov.style.display = 'none'; });
-
-  /* ---------- 키 ---------- */
-  addEventListener('keydown', function (e) {
-    if (e.target.closest && e.target.closest('input,textarea,video')) return;
+  /* ---------- 키보드 (프레젠터 리모컨 포함) ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
     const k = e.key;
-    if (ov.style.display === 'block' && k === 'Escape') { ov.style.display = 'none'; return; }
-    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(k)) { e.preventDefault(); go(cur + 1); }
-    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(cur - 1); }
+    if (help.classList.contains('on') && k !== 'h' && k !== 'H' && k !== '?') { help.classList.remove('on'); return; }
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(k) > -1) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(k) > -1) { e.preventDefault(); prev(); }
     else if (k === 'Home') go(0);
     else if (k === 'End') go(slides.length - 1);
-    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
-    else if (k === 'b' || k === 'B') { const b = document.getElementById('black'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
-    else if (k === 'p' || k === 'P') { const v = slides[cur].querySelector('.vid:not(.missing) video'); if (v) { v.paused ? v.play() : v.pause(); } else { stopDemo(slides[cur]); startDemo(slides[cur]); } }
-    else if (k === ']') nudge(1);
-    else if (k === '[') nudge(-1);
-    else if (k === 'o' || k === 'O') ov.style.display === 'block' ? (ov.style.display = 'none') : openOverview();
-    else if (k === 'h' || k === 'H') { const h = document.getElementById('help'); h.style.display = h.style.display === 'block' ? 'none' : 'block'; }
+    else if (k === 'f' || k === 'F' || k === 'F5') {
+      e.preventDefault();
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
+      else document.exitFullscreen();
+    }
+    else if (k === 'b' || k === 'B' || k === '.') black.classList.toggle('on');
+    else if (k === 'd' || k === 'D') demo();
+    else if (k === 'R' && e.shiftKey) {
+      if (confirm('모든 퀴즈 응답을 지울까요? (리허설 후 실제 강의 전에 사용)')) { Store.resetAnswers(); toast('응답을 모두 지웠습니다'); }
+    }
+    else if (k === 'p' || k === 'P') {
+      const v = slides[cur].querySelector('.video-box:not(.missing) video, .vid:not(.missing) video');
+      if (v) { if (v.paused) v.play(); else v.pause(); }
+      else if (slides[cur].querySelector('.walk') && window.Walk) { Walk.replay(); toast('따라하기를 처음부터 다시 보여 줍니다'); }
+      else if (window.Demo && Demo.has()) { Demo.replay(); toast('시연을 처음부터 다시 보여 줍니다'); }
+    }
+    else if (k === 't' || k === 'T') {
+      const t = slides[cur].querySelector('[data-timer]');
+      if (t) { startTimer(t); toast('타이머를 다시 시작했습니다'); }
+    }
+    else if (k === 'h' || k === 'H' || k === '?') help.classList.toggle('on');
   });
-  stage.addEventListener('click', function (e) {
-    if (e.target.closest('video,a,button')) return;
-    go(cur + (e.clientX > innerWidth * 0.25 ? 1 : -1));
-  });
+  document.querySelector('[data-nav=prev]').addEventListener('click', prev);
+  document.querySelector('[data-nav=next]').addEventListener('click', next);
+  document.querySelector('[data-nav=help]').addEventListener('click', function () { help.classList.toggle('on'); });
+  help.addEventListener('click', function () { help.classList.remove('on'); });
 
-  go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+  /* ---------- 시작 ---------- */
+  Store.onAnswers(renderAll);
+  Store.init().then(function () {
+    const m = document.querySelector('.mode');
+    if (Store.mode === 'firebase') { m.textContent = '● 실시간 연결됨'; m.classList.add('live'); }
+    else m.textContent = '● 데모 모드 (이 컴퓨터 안에서만 공유) · H: 도움말';
+    renderAll(Store.answers);
+    const h = parseInt(location.hash.slice(1), 10);
+    go(isNaN(h) ? 0 : h - 1);
+  });
 })();

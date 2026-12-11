@@ -8,14 +8,23 @@ window.LECTURE_CONFIG = {
   presenter: '정경',
   presenterOrg: '바스제로 컨설팅',
 
-  // 단체 채팅방 링크(넣으면 QR 자동 생성). 비우고 QR 그림을 쓰려면 chatQrImage
+  // 단체 채팅방 QR 그림
   chatUrl: '',
   chatQrImage: 'images/chat-qr.png',
   chatName: '강의 단체 채팅방',
 
-  // 허브 주소. 비워두면 지금 슬라이드 주소 기준으로 자동 계산합니다.
-  hubUrl: '',
+  // 허브 주소
+  hubUrl: 'https://vaszero.github.io/main/trade/hub.html',
 
+  // 쉬는 시간(분) · 전체 강의 시간(분)
   breakMinutes: 10,
-  lectureMinutes: 240
+  lectureMinutes: 240,
+
+  // 강의마다 바꾸면 응답이 따로 저장됩니다
+  roomId: 'trade-2026',
+
+  firebase: {
+    projectId: 'kmold-ai-lecture',
+    databaseURL: 'https://kmold-ai-lecture-default-rtdb.asia-southeast1.firebasedatabase.app'
+  }
 };
