@@ -1,7 +1,7 @@
 # 한국농수산무역협회 Claude 강의 (4시간)
 
 ## 파일
-- `index.html` : 강사용 강의 화면 (44장)
+- `index.html` : 강사용 강의 화면 (45장)
 - `hub.html` : 수강생용 실습 허브 (프롬프트 복사 + 파일 다운로드)
 - `js/config.js` : 제목·강사명·쉬는 시간 등 기본 설정
 - `js/hub-data.js` : 허브 내용 (프롬프트·파일 목록). 이 파일만 고치면 허브가 바뀜
@@ -18,6 +18,7 @@ P 시연 처음부터(영상이면 재생) · [ ] 시연 한 단계씩 · O 전�
 - `02-subtitles.mp4` 3개 국어 자막
 - `03-buyer-scrape.mp4` 바이어 발굴
 - `04-make-skill.mp4` 스킬 직접 만들기
+- `05-youtube-reference.mp4` 유튜브 참고 예시 영상
 
 ## 미리 보기
 폴더에서 `python -m http.server 8767` 실행 후 http://localhost:8767

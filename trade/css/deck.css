@@ -1,6 +1,4 @@
-/* =========================================================
-   무역 항로 테마 — 종이 위 잉크, 바닷길 점선
-   ========================================================= */
+/* 강의 화면 스타일 */
 :root{
   --paper:#F3EEE4; --paper2:#E9E2D4; --card:#FFFDF8;
   --ink:#13233F; --ink2:#3A4A66; --mute:#7A8399;
@@ -234,3 +232,18 @@ ol.steps li::before{content:counter(s);flex:none;width:58px;height:58px;border-r
 #overview button{all:unset;cursor:pointer;background:#F3EEE4;color:#13233F;border-radius:10px;padding:14px;font:600 15px/1.4 var(--sans)}
 #overview button.cur{outline:4px solid var(--red)}
 #overview button small{display:block;font:700 12px/1 var(--mono);color:#E0562C;margin-bottom:6px}
+
+/* ===== 담백한 스타일 (위 설정 덮어쓰기) ===== */
+:root{--paper:#F7F7F5;--card:#fff;--serif:var(--sans)}
+.stage::before{display:none}
+.kicker{font:700 26px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--red)}
+.kicker::before{display:none}
+h1{font-weight:800;letter-spacing:-.03em}
+h2{font-weight:800;font-size:72px;letter-spacing:-.025em}
+.topbar{font-family:var(--sans);letter-spacing:0;font-size:18px}
+.topbar .brand i{display:none}
+.topbar .leg{border:none;background:#ECEBE7}
+.demo{border:1.5px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.prompt{font-family:var(--sans)}
+.tag{font-family:var(--sans);letter-spacing:0}
+.app .hello,.app .side .logo{font-family:'Noto Serif KR',serif}
