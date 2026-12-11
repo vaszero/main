@@ -59,6 +59,16 @@ window.HUB_SECTIONS = [
     ],
     tip: '"수출·무역 교육 PPT" 자리에 내가 만들 것을 넣으면 어떤 일에도 쓸 수 있어요.' },
 
+  { id: 'p1-hwp', part: '1교시 · 파일로 받기', tag: '1-2', tool: 'claude', title: '한글 파일은 스킬부터 받기',
+    desc: '한글(hwpx)은 스킬을 장착해야 제대로 만들어집니다. <b>지금 받아 두세요.</b> 압축은 풀지 않습니다.',
+    files: [
+      hubFile('hwpx.zip', 'files/skills/hwpx.zip', '한글 공문·신청서, 기관 양식 채우기'),
+      hubFile('gongmunseo.zip', 'files/skills/gongmunseo.zip', '공문서 말투 (hwpx와 함께)'),
+      hubFile('공문_양식_실습용.hwpx', 'files/data/공문_양식_실습용.hwpx', '실습용 공문 양식')
+    ],
+    steps: ['설정 → 기능에서 <b>코드 실행 및 파일 생성</b> 켜기', '<b>사용자 지정 → 스킬 → ＋ → 스킬 업로드</b>', '받은 ZIP 선택 → <b>켜짐</b>이면 끝'],
+    tip: '장착과 비교 실습은 2교시에 함께 해요. 지금은 받아만 두어도 됩니다.' },
+
   { id: 'p1-excel', part: '1교시 · 파일로 받기', tag: '1-2', tool: 'excel', title: '수식이 살아 있는 수출 원가 엑셀',
     prompts: [{ label: '원가 계산 엑셀', text:
 '수출 원가 계산 엑셀 파일을 만들어 줘.\n입력 칸: FOB 단가(USD), 수량, 해상운임(USD), 보험료(USD), 환율(원/달러)\n계산 칸: CIF 가격, 원화 매출, 원가 대비 마진율\n- 계산 칸은 반드시 엑셀 수식으로\n- 마진율 10% 미만이면 빨간색\n- 입력 칸은 노란색 배경, 예시 값 3줄' }],
