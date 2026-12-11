@@ -40,3 +40,18 @@
 .pt-light { animation: ptLight 2s ease-in-out infinite; }
 @keyframes ptLight { 50% { opacity: .2; } }
 .cmp-table th { white-space: nowrap; }
+
+/* ---------- 메인 첫 장: Claude 느낌 밝은 배경 ---------- */
+#claudeBg { position: fixed; inset: 0; z-index: 0; opacity: 0; pointer-events: none; transition: opacity .7s ease;
+  background: radial-gradient(ellipse at 78% 30%, #F3DED2 0%, rgba(243,222,210,0) 55%), radial-gradient(ellipse at 10% 95%, #EDE6D9 0%, rgba(237,230,217,0) 50%), #F5F0E8; overflow: hidden; }
+#claudeBg .cb-spark { position: absolute; right: -13vw; top: 50%; width: 56vh; height: 56vh; transform: translateY(-50%); opacity: .8; animation: cbspin 90s linear infinite; }
+@keyframes cbspin { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+body.claude-cover #claudeBg { opacity: 1; }
+body.claude-cover #bg { opacity: 0 !important; }
+.slide.cover-claude { color: #1F1E1D; }
+.slide.cover-claude .kicker { color: #C15F3C; }
+.slide.cover-claude h1 { color: #1F1E1D; font-family: 'Noto Serif KR', 'Nanum Myeongjo', Georgia, serif; font-weight: 700; letter-spacing: -1px; }
+.slide.cover-claude .lead { color: #5E5D59; }
+.slide.cover-claude .small { color: #73726C; }
+.slide.cover-claude .small b { color: #C15F3C !important; }
+body.claude-cover .counter, body.claude-cover .live-dot { color: #73726C; }

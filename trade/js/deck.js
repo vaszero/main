@@ -178,7 +178,8 @@
     document.querySelector('.progress').style.width = ((n + 1) / slides.length * 100) + '%';
     document.querySelector('.counter').textContent = (n + 1) + ' / ' + slides.length;
     if (window.Bg) Bg.setScene(s.dataset.scene || 'particles');
-    document.body.classList.toggle('bg-full', s.classList.contains('zoom') || s.dataset.bg === 'full');   // 메인 표지·1부·2부 표지는 입체 배경을 화면 가득
+    document.body.classList.toggle('bg-full', s.classList.contains('zoom') || s.dataset.bg === 'full');
+    document.body.classList.toggle('claude-cover', s.dataset.bg === 'claude');   // 메인 첫 장만 Claude 느낌 밝은 배경   // 메인 표지·1부·2부 표지는 입체 배경을 화면 가득
     const t = s.querySelector('[data-timer]');
     if (t && !t.dataset.started) { t.dataset.started = '1'; startTimer(t); }
     s.querySelectorAll('.video-box:not(.missing) video').forEach(function (v) {
