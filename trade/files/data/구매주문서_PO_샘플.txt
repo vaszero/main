@@ -1,0 +1,19 @@
+PURCHASE ORDER No. GVF-2026-0312   (FICTIONAL SAMPLE FOR TRAINING)
+
+Buyer: Green Valley Foods Inc., Los Angeles, USA
+Seller: Haneul Kimchi Co., Ltd., Korea
+
+1. Goods: Vegan Kimchi 500g x 24 pcs/carton, 1,600 cartons
+2. Price: USD 9.40/kg FOB Busan
+3. Payment: T/T 60 days after the Buyer's receipt and acceptance of goods
+4. Delivery: Shipment no later than March 20, 2026. For each day of delay,
+   Seller shall pay a penalty of 2% of the total order value, without limit.
+5. Quality: Buyer may reject the goods at its sole discretion within 90 days
+   after arrival. All return and disposal costs shall be borne by Seller.
+6. Labeling: Seller is responsible for compliance with all US labeling and
+   import regulations, including any changes after this order.
+7. Exclusivity: Seller shall not sell any kimchi products to other buyers
+   in the State of California for 3 years.
+8. Governing law: Laws of the State of California. Disputes shall be settled
+   exclusively in Los Angeles courts.
+9. Force majeure: Not applicable to Seller.

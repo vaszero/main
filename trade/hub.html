@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습 허브</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=JetBrains+Mono:wght@600;800&display=swap">
+<style>
+:root{--paper:#F3EEE4;--paper2:#E9E2D4;--card:#FFFDF8;--ink:#13233F;--ink2:#3A4A66;--mute:#7A8399;--red:#E0562C;--teal:#15897B;--gold:#E7A33E;--line:rgba(19,35,63,.14);
+  --serif:'Noto Serif KR',serif;--sans:'Pretendard Variable',Pretendard,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:500 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(0deg,transparent 0 59px,rgba(19,35,63,.04) 59px 60px),repeating-linear-gradient(90deg,transparent 0 59px,rgba(19,35,63,.04) 59px 60px)}
+header{padding:28px 16px 8px;max-width:860px;margin:0 auto}
+.brand{font:800 12px/1 var(--mono);letter-spacing:.14em;color:var(--red)}
+.brand i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px}
+h1{font:900 30px/1.25 var(--serif);margin:10px 0 6px}
+.sub{color:var(--ink2);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:rgba(243,238,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:860px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav button{all:unset;cursor:pointer;flex:none;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);font:700 14px/1 var(--sans);white-space:nowrap}
+nav button.on{background:var(--ink);color:#fff}
+nav button small{font:700 11px/1 var(--mono);color:var(--red);margin-left:6px}
+nav button.on small{color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:18px 16px 80px}
+.pdesc{font:700 15px/1.5 var(--sans);color:var(--ink2);margin:6px 2px 16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:16px;box-shadow:4px 5px 0 rgba(19,35,63,.08)}
+.card.done{opacity:.62}
+.ch{display:flex;gap:10px;align-items:flex-start}
+.tag{flex:none;font:800 12px/1 var(--mono);background:var(--ink);color:#fff;padding:7px 9px;border-radius:7px;margin-top:3px}
+.tool{font:700 11px/1 var(--mono);padding:5px 8px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.tool.chat{background:#E3E9F5;color:#2F6FB3}.tool.code{background:#FCE3D9;color:var(--red)}.tool.any{background:#DDF2EE;color:var(--teal)}
+.ch h2{font:800 18px/1.4 var(--sans);flex:1}
+.ck{all:unset;cursor:pointer;flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900}
+.card.done .ck{background:var(--teal);border-color:var(--teal);color:#fff}
+.desc{margin-top:10px;color:var(--ink2)}
+ol.st{margin:12px 0 0 0;padding:0;list-style:none;counter-reset:s}
+ol.st li{counter-increment:s;display:flex;gap:10px;margin:8px 0}
+ol.st li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:800 12px/24px var(--mono);text-align:center;margin-top:1px}
+.pr{margin-top:14px;border-radius:14px;background:var(--ink);color:#F3EEE4;overflow:hidden}
+.pr .ph{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,.06);font:700 13px/1 var(--sans);color:var(--gold)}
+.pr pre{margin:0;padding:14px;white-space:pre-wrap;word-break:break-word;font:500 14px/1.65 var(--sans);max-height:260px;overflow:auto}
+.cp{all:unset;cursor:pointer;background:var(--red);color:#fff;padding:7px 12px;border-radius:8px;font:800 13px/1 var(--sans)}
+.cp.ok{background:var(--teal)}
+.files{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.files a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+.files a:hover{border-color:var(--ink)}
+.files a b{display:block;font-size:15px}.files a small{color:var(--mute);font-size:13px}
+.files a .dl{margin-left:auto;font:800 12px/1 var(--mono);color:var(--red)}
+.files a.big{background:var(--ink);color:#fff;border-color:var(--ink)}.files a.big small{color:#C9D3E6}.files a.big .dl{color:var(--gold)}
+.fi{flex:none;width:36px;height:42px;border-radius:6px;background:var(--paper2);font:800 10px/42px var(--mono);text-align:center;color:var(--ink)}
+.fi.hwpx{background:#2B8FE0;color:#fff}.fi.csv{background:#1E7B45;color:#fff}.fi.zip{background:var(--gold)}.fi.txt{background:#ddd}
+.box{margin-top:12px;padding:11px 14px;border-radius:0 10px 10px 0;font-size:14.5px}
+.tip{border-left:4px solid var(--gold);background:rgba(231,163,62,.13)}
+.warn{border-left:4px solid var(--red);background:rgba(224,86,44,.09)}
+.check{border-left:4px solid var(--teal);background:rgba(21,137,123,.1)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i></i>CLAUDE TRADE CLASS · 실습 허브</div>
+  <h1 id="ttl">Claude로 무역 업무 2배 빠르게</h1>
+  <div class="sub" id="org"></div>
+</header>
+<nav><div class="in" id="tabs"></div></nav>
+<main id="main"></main>
+<footer>모든 회사·사람·숫자는 실습용 가상 자료입니다 · 진행 체크는 이 기기에만 저장됩니다</footer>
+
+<script src="js/config.js"></script>
+<script src="js/hub-data.js"></script>
+<script>
+(function () {
+  const cfg = window.LECTURE_CONFIG || {};
+  document.getElementById('ttl').innerHTML = (cfg.title || '').replace(/<br\s*\/?>/g, ' ');
+  document.getElementById('org').textContent = [cfg.org, cfg.subtitle].filter(Boolean).join(' · ');
+  const parts = window.HUB_PARTS, secs = window.HUB_SECTIONS;
+  const KEY = 'trade-hub-done';
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = function () { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+  const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  const TOOL = { chat: '채팅', code: '코드 탭', any: '어디서나' };
+  const ext = function (p) { return (p.split('.').pop() || '').toLowerCase(); };
+
+  let curPart = parts[0].key;
+  try { curPart = sessionStorage.getItem('trade-hub-part') || curPart; } catch (e) {}
+
+  function tabs() {
+    document.getElementById('tabs').innerHTML = parts.map(function (p) {
+      const list = secs.filter(function (s) { return s.part === p.key; });
+      const n = list.filter(function (s) { return done[s.part + s.tag]; }).length;
+      return '<button data-p="' + esc(p.key) + '" class="' + (p.key === curPart ? 'on' : '') + '">' + esc(p.key) + '<small>' + n + '/' + list.length + '</small></button>';
+    }).join('');
+  }
+  function render() {
+    tabs();
+    const p = parts.find(function (x) { return x.key === curPart; }) || parts[0];
+    let h = '<div class="pdesc">' + esc(p.desc) + '</div>';
+    secs.forEach(function (s, i) {
+      if (s.part !== p.key) return;
+      const id = s.part + s.tag;
+      h += '<section class="card' + (done[id] ? ' done' : '') + '"><div class="ch"><span class="tag">' + esc(s.tag) + '</span><h2>' + esc(s.title) +
+        (s.tool ? '<span class="tool ' + s.tool + '">' + TOOL[s.tool] + '</span>' : '') + '</h2><button class="ck" data-done="' + esc(id) + '" aria-label="완료 표시">' + (done[id] ? '✓' : '') + '</button></div>';
+      if (s.desc) h += '<div class="desc">' + s.desc + '</div>';
+      if (s.steps) h += '<ol class="st">' + s.steps.map(function (t) { return '<li><span>' + t + '</span></li>'; }).join('') + '</ol>';
+      if (s.files) h += '<div class="files">' + s.files.map(function (f) {
+        const e = ext(f[1]);
+        return '<a href="' + encodeURI(f[1]) + '" download class="' + (e === 'zip' && /전체/.test(f[0]) ? 'big' : '') + '"><span class="fi ' + e + '">' + e.toUpperCase() + '</span><span><b>' + esc(f[0]) + '</b><small>' + esc(f[2] || '') + '</small></span><span class="dl">받기 ↓</span></a>';
+      }).join('') + '</div>';
+      (s.prompts || []).forEach(function (pr, k) {
+        h += '<div class="pr"><div class="ph"><span>' + esc(pr.label) + '</span><button class="cp" data-cp="' + i + ':' + k + '">복사</button></div><pre>' + esc(pr.text) + '</pre></div>';
+      });
+      if (s.tip) h += '<div class="box tip">💡 ' + s.tip + '</div>';
+      if (s.warn) h += '<div class="box warn">⚠ ' + s.warn + '</div>';
+      if (s.check) h += '<div class="box check">✔ ' + s.check + '</div>';
+      h += '</section>';
+    });
+    document.getElementById('main').innerHTML = h;
+  }
+  document.addEventListener('click', function (e) {
+    const t = e.target.closest('[data-p]');
+    if (t) { curPart = t.dataset.p; try { sessionStorage.setItem('trade-hub-part', curPart); } catch (er) {} render(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const c = e.target.closest('[data-cp]');
+    if (c) {
+      const ij = c.dataset.cp.split(':'); const text = secs[+ij[0]].prompts[+ij[1]].text;
+      const ok = function () { c.textContent = '✓ 복사됨'; c.classList.add('ok'); setTimeout(function () { c.textContent = '복사'; c.classList.remove('ok'); }, 1800); };
+      const legacy = function () { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (er) {} ta.remove(); ok(); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, legacy); else legacy();
+      return;
+    }
+    const d = e.target.closest('[data-done]');
+    if (d) { const id = d.dataset.done; done[id] = !done[id]; save(); render(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
