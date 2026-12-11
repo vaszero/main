@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HANEUL KIMCHI · QR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#F5EFE3; font-family:'Pretendard Variable',sans-serif; }
+.box { background:#fff; border-radius:24px; padding:40px 50px; text-align:center; box-shadow:0 14px 40px rgba(0,0,0,.08); }
+.box b { display:block; color:#C8102E; font-size:30px; letter-spacing:.06em; }
+.box span { color:#666; font-size:17px; }
+#qr { margin:24px auto 16px; width:300px; height:300px; }
+#qr svg { width:100%; height:100%; }
+code { font-size:16px; color:#2D6BD2; }
+</style>
+</head>
+<body>
+<div class="box">
+  <b>HANEUL KIMCHI</b><span>Scan to see our product catalog</span>
+  <div id="qr"></div>
+  <code id="url"></code>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+const url = location.href.replace(/qr\.html.*$/, '');
+const q = qrcode(0, 'M'); q.addData(url); q.make();
+document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+document.getElementById('url').textContent = url;
+</script>
+</body>
+</html>

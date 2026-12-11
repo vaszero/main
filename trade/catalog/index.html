@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HANEUL KIMCHI · Product Catalog (Fictional example)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root { --red:#C8102E; --green:#4A7C3A; --cream:#F5EFE3; --ink:#1E1E1E; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Pretendard Variable',Pretendard,sans-serif; color:var(--ink); background:var(--cream); line-height:1.55; }
+a { color:inherit; }
+.note { background:#1E1E1E; color:#ddd; text-align:center; font-size:13px; padding:6px; letter-spacing:.02em; }
+header { position:sticky; top:0; z-index:5; background:var(--red); color:#fff; display:flex; justify-content:space-between; align-items:center; padding:16px 6vw; }
+header b { font-size:24px; letter-spacing:.06em; }
+header nav a { margin-left:24px; text-decoration:none; font-weight:600; opacity:.92; }
+.hero { padding:80px 6vw 70px; display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center; }
+.hero small { color:var(--red); font-weight:800; letter-spacing:.14em; }
+.hero h1 { font-size:clamp(36px,5vw,64px); line-height:1.12; margin:14px 0 20px; }
+.hero p { font-size:19px; color:#4a4a4a; max-width:560px; }
+.stats { display:flex; gap:34px; margin-top:34px; }
+.stats div b { display:block; font-size:34px; color:var(--red); }
+.stats div span { font-size:14px; color:#666; }
+.jar { justify-self:center; width:min(380px,80vw); }
+section.block { padding:70px 6vw; }
+h2 { font-size:clamp(28px,3.4vw,42px); margin-bottom:10px; }
+.sub { color:#666; margin-bottom:36px; font-size:17px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:26px; }
+.card { background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 10px 30px rgba(60,30,20,.08); display:flex; flex-direction:column; }
+.card .pic { height:190px; display:flex; align-items:center; justify-content:center; }
+.card .pic svg { height:150px; }
+.card .body { padding:20px 22px 24px; flex:1; }
+.card h3 { font-size:21px; margin-bottom:4px; }
+.card .kr { color:#999; font-size:14px; margin-bottom:12px; }
+.card ul { list-style:none; font-size:15px; color:#444; }
+.card li { padding:5px 0; border-top:1px solid #f0ebe2; display:flex; justify-content:space-between; gap:10px; }
+.card li span:first-child { color:#888; }
+.tag { display:inline-block; font-size:12px; font-weight:800; padding:4px 10px; border-radius:20px; background:#FBE6E9; color:var(--red); margin-bottom:10px; }
+.tag.g { background:#E7F0E2; color:var(--green); }
+.quality { background:#fff; }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+.steps div { background:var(--cream); border-radius:18px; padding:28px; }
+.steps b { font-size:40px; color:var(--red); }
+.steps h4 { font-size:20px; margin:6px 0 8px; }
+.badges { display:flex; gap:16px; margin-top:30px; flex-wrap:wrap; }
+.badges span { border:2px solid var(--green); color:var(--green); font-weight:800; padding:10px 20px; border-radius:40px; }
+.map { display:flex; flex-wrap:wrap; gap:12px; }
+.map span { background:#fff; padding:10px 18px; border-radius:30px; font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,.05); }
+.contact { background:var(--red); color:#fff; text-align:center; }
+.contact .sub { color:#ffe1e5; }
+.btn { display:inline-block; background:#fff; color:var(--red); font-weight:800; font-size:18px; padding:16px 40px; border-radius:40px; text-decoration:none; margin:6px; }
+.btn.o { background:transparent; color:#fff; border:2px solid #fff; }
+footer { text-align:center; font-size:13px; color:#888; padding:24px; }
+@media (max-width:760px) { .hero { grid-template-columns:1fr; padding-top:40px; } .steps { grid-template-columns:1fr; } header nav { display:none; } }
+</style>
+</head>
+<body>
+<div class="note">Fictional example made for a lecture · 강의 실습용 가상 회사</div>
+<header><b>HANEUL KIMCHI</b><nav><a href="#products">Products</a><a href="#quality">Quality</a><a href="#contact">Contact</a></nav></header>
+
+<section class="hero">
+  <div>
+    <small>KOREAN KIMCHI MAKER · SINCE 2005</small>
+    <h1>Authentic Korean Kimchi,<br>made with 20 years of care</h1>
+    <p>Grown on our own cabbage fields in Jeollabuk-do, salted and seasoned by hand, and checked every day for salt and acidity. Now served in 12 countries.</p>
+    <div class="stats"><div><b>12</b><span>export countries</span></div><div><b>3,000t</b><span>yearly output</span></div><div><b>HACCP</b><span>certified plant</span></div></div>
+  </div>
+  <svg class="jar" viewBox="0 0 300 320" aria-hidden="true">
+    <rect x="70" y="30" width="160" height="34" rx="10" fill="#7d0b1d"/>
+    <path d="M60 70h180q20 0 20 24v170q0 36-36 36H76q-36 0-36-36V94q0-24 20-24z" fill="#fff" stroke="#e8dccb" stroke-width="4"/>
+    <path d="M58 150q92-40 184 0v100q0 30-30 30H88q-30 0-30-30z" fill="#C8102E"/>
+    <path d="M90 160q30-30 60 0t60 0" stroke="#4A7C3A" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <rect x="95" y="200" width="110" height="46" rx="8" fill="#F5EFE3"/>
+    <text x="150" y="230" text-anchor="middle" font-size="20" font-weight="800" fill="#C8102E" font-family="sans-serif">HANEUL</text>
+  </svg>
+</section>
+
+<section class="block" id="products">
+  <h2>Our Products</h2>
+  <p class="sub">Retail and food-service packs. Private label available on request.</p>
+  <div class="grid">
+    <div class="card"><div class="pic" style="background:linear-gradient(135deg,#C8102E,#e8573c)"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="70" rx="44" ry="34" fill="#f3d9a8"/><path d="M20 70q40-60 80 0" fill="#d63a2a"/><path d="M30 64q30-30 60 0" stroke="#5f9a3f" stroke-width="8" fill="none"/></svg></div>
+      <div class="body"><span class="tag">BEST SELLER</span><h3>Whole Cabbage Kimchi</h3><div class="kr">포기김치</div>
+      <ul><li><span>Pack</span><span>1kg · 3kg · 10kg</span></li><li><span>Storage</span><span>0–5℃ chilled</span></li><li><span>Shelf life</span><span>90 days</span></li></ul></div></div>
+    <div class="card"><div class="pic" style="background:linear-gradient(135deg,#4A7C3A,#8cb86b)"><svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="40" fill="#fff"/><path d="M38 62q22-30 44 0q-22 30-44 0z" fill="#4A7C3A"/><path d="M60 40v44" stroke="#fff" stroke-width="3"/></svg></div>
+      <div class="body"><span class="tag g">VEGAN</span><h3>Vegan Kimchi</h3><div class="kr">비건김치</div>
+      <ul><li><span>Pack</span><span>500g · 1kg</span></li><li><span>Note</span><span>No fish sauce</span></li><li><span>Shelf life</span><span>60 days</span></li></ul></div></div>
+    <div class="card"><div class="pic" style="background:linear-gradient(135deg,#9b4a1c,#d98b3a)"><svg viewBox="0 0 120 120"><rect x="28" y="30" width="64" height="70" rx="8" fill="#e9e4dc"/><rect x="28" y="48" width="64" height="34" fill="#C8102E"/><ellipse cx="60" cy="30" rx="32" ry="8" fill="#cfc8bd"/></svg></div>
+      <div class="body"><span class="tag">SHELF-STABLE</span><h3>Stir-fried Kimchi Can</h3><div class="kr">볶음김치 캔</div>
+      <ul><li><span>Pack</span><span>160g × 24</span></li><li><span>Storage</span><span>Room temp.</span></li><li><span>Shelf life</span><span>24 months</span></li></ul></div></div>
+    <div class="card"><div class="pic" style="background:linear-gradient(135deg,#e2a23a,#f2cf6b)"><svg viewBox="0 0 120 120"><g fill="#fff8ea" stroke="#d63a2a" stroke-width="3"><rect x="22" y="40" width="22" height="22" rx="3"/><rect x="50" y="34" width="22" height="22" rx="3"/><rect x="78" y="42" width="22" height="22" rx="3"/><rect x="36" y="66" width="22" height="22" rx="3"/><rect x="64" y="68" width="22" height="22" rx="3"/></g></svg></div>
+      <div class="body"><span class="tag">NEW</span><h3>Radish Cube Kimchi</h3><div class="kr">깍두기</div>
+      <ul><li><span>Pack</span><span>500g · 1kg</span></li><li><span>Storage</span><span>0–5℃ chilled</span></li><li><span>Shelf life</span><span>60 days</span></li></ul></div></div>
+    <div class="card"><div class="pic" style="background:linear-gradient(135deg,#7d0b1d,#C8102E)"><svg viewBox="0 0 120 120"><path d="M40 26h40l6 74H34z" fill="#fff"/><rect x="40" y="16" width="40" height="12" rx="3" fill="#333"/><path d="M36 60h48l-3 40H39z" fill="#b5121b"/></svg></div>
+      <div class="body"><span class="tag">FOOD SERVICE</span><h3>Kimchi Sauce</h3><div class="kr">김치 양념</div>
+      <ul><li><span>Pack</span><span>300g · 2kg</span></li><li><span>Use</span><span>Restaurants</span></li><li><span>Shelf life</span><span>12 months</span></li></ul></div></div>
+    <div class="card"><div class="pic" style="background:linear-gradient(135deg,#2f5d27,#4A7C3A)"><svg viewBox="0 0 120 120"><ellipse cx="60" cy="66" rx="40" ry="30" fill="#e9f2d9"/><path d="M28 64q32-40 64 0" fill="#7fb05a"/></svg></div>
+      <div class="body"><span class="tag g">MILD</span><h3>White Kimchi</h3><div class="kr">백김치 (not spicy)</div>
+      <ul><li><span>Pack</span><span>1kg</span></li><li><span>Storage</span><span>0–5℃ chilled</span></li><li><span>Shelf life</span><span>60 days</span></li></ul></div></div>
+  </div>
+</section>
+
+<section class="block quality" id="quality">
+  <h2>How We Make It</h2>
+  <p class="sub">Three simple steps, the same way for 20 years.</p>
+  <div class="steps">
+    <div><b>01</b><h4>Harvest</h4><p>Cabbage from our own fields, picked at the right season.</p></div>
+    <div><b>02</b><h4>Salt &amp; Season</h4><p>Salted for 12 hours and seasoned by hand with Korean chili.</p></div>
+    <div><b>03</b><h4>Daily Check</h4><p>Salt and acidity tested every day before packing.</p></div>
+  </div>
+  <div class="badges"><span>HACCP</span><span>HALAL</span><span>Made in Korea</span></div>
+</section>
+
+<section class="block">
+  <h2>Where You Can Find Us</h2>
+  <p class="sub">Exported to 12 countries.</p>
+  <div class="map"><span>USA</span><span>Canada</span><span>Japan</span><span>Taiwan</span><span>Hong Kong</span><span>Singapore</span><span>Vietnam</span><span>Australia</span><span>UK</span><span>Germany</span><span>France</span><span>UAE</span></div>
+</section>
+
+<section class="block contact" id="contact">
+  <h2>Request Samples</h2>
+  <p class="sub">Tell us your market and volume. We reply within 2 business days.</p>
+  <a class="btn" href="mailto:export@haneulkimchi.example?subject=Sample%20request">✉ Request Samples</a>
+  <a class="btn o" href="qr.html">QR for this page</a>
+</section>
+
+<footer>HANEUL KIMCHI is a fictional company created for a lecture. All names, numbers and contacts are examples.</footer>
+</body>
+</html>
