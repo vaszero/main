@@ -44,8 +44,20 @@
 /* ---------- 메인 첫 장: Claude 느낌 밝은 배경 ---------- */
 #claudeBg { position: fixed; inset: 0; z-index: 0; opacity: 0; pointer-events: none; transition: opacity .7s ease;
   background: radial-gradient(ellipse at 78% 30%, #F3DED2 0%, rgba(243,222,210,0) 55%), radial-gradient(ellipse at 10% 95%, #EDE6D9 0%, rgba(237,230,217,0) 50%), #F5F0E8; overflow: hidden; }
-#claudeBg .cb-spark { position: absolute; right: -13vw; top: 50%; width: 56vh; height: 56vh; transform: translateY(-50%); opacity: .8; animation: cbspin 90s linear infinite; }
-@keyframes cbspin { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+#claudeBg .cb-spark-wrap { position: absolute; right: -13vw; top: 50%; width: 56vh; height: 56vh; transform: translateY(-50%); }
+#claudeBg .cb-spark { width: 100%; height: 100%; opacity: .85; animation: cbspin 60s linear infinite, cbbreath 6s ease-in-out infinite; transform-origin: 50% 50%; }
+#claudeBg .arm { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); }
+body.claude-cover #claudeBg .arm { animation: cbarm 1.1s cubic-bezier(.2, 1.3, .4, 1) both, cbwave 4s ease-in-out infinite; animation-delay: calc(var(--i) * 70ms + .3s), calc(var(--i) * 330ms + 1.6s); }
+@keyframes cbspin { to { rotate: 360deg; } }
+@keyframes cbbreath { 0%, 100% { scale: 1; } 50% { scale: 1.06; } }
+@keyframes cbarm { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes cbwave { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.82); } }
+#claudeBg .cb-glow { position: absolute; border-radius: 50%; filter: blur(60px); }
+#claudeBg .g1 { width: 55vw; height: 55vw; right: -10vw; top: -20vw; background: rgba(217, 119, 87, .22); animation: cbfloat 14s ease-in-out infinite; }
+#claudeBg .g2 { width: 45vw; height: 45vw; left: -15vw; bottom: -20vw; background: rgba(196, 168, 130, .25); animation: cbfloat 18s ease-in-out infinite reverse; }
+@keyframes cbfloat { 0%, 100% { translate: 0 0; } 50% { translate: 4vw 3vh; } }
+#claudeBg .cb-dots i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #D97757; opacity: .0; animation: cbdot var(--t) ease-in-out infinite; animation-delay: var(--d); }
+@keyframes cbdot { 0% { opacity: 0; translate: 0 20px; } 30% { opacity: .35; } 70% { opacity: .25; } 100% { opacity: 0; translate: 0 -60px; } }
 body.claude-cover #claudeBg { opacity: 1; }
 body.claude-cover #bg { opacity: 0 !important; }
 .slide.cover-claude { color: #1F1E1D; }
