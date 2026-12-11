@@ -20,8 +20,8 @@ window.LECTURE_CONFIG = {
   breakMinutes: 10,
   lectureMinutes: 240,
 
-  // 강의마다 바꾸면 응답이 따로 저장됩니다
-  roomId: 'trade-2026',
+  // 실시간 저장 위치 (데이터베이스 규칙이 kmold-2026 아래만 허용해서 그 안에 trade 칸을 씀)
+  roomId: 'kmold-2026/trade',
 
   firebase: {
     projectId: 'kmold-ai-lecture',
