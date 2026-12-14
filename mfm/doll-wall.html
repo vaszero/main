@@ -69,8 +69,9 @@ body.embed .empty{inset:150px 0 40px}
 #podium .pl{display:flex;flex-direction:column;align-items:center;width:24vw;max-width:340px;opacity:0;transform:translateY(60px);transition:opacity .5s,transform .8s cubic-bezier(.2,1.5,.4,1)}
 #podium .pl.show{opacity:1;transform:none}
 #podium .md{font-size:7vh;line-height:1;margin-bottom:.6vh}
-#podium .fb{position:relative;height:34vh;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35));transform-origin:50% 100%}
-#podium .p1 .fb{height:42vh;animation:sway 2.4s ease-in-out infinite}
+#podium .wv{display:block;height:36vh;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35));transform-origin:50% 100%;animation:hi 1.6s ease-in-out infinite;position:relative;z-index:1}
+#podium .p1 .wv{height:46vh}
+#podium .p3 .wv{animation-delay:-.8s}
 #podium .spot{position:absolute;inset:-8vh -2vw 0;background:radial-gradient(ellipse at 50% 100%,rgba(255,236,170,.45),transparent 65%);z-index:-1}
 #podium .blk{position:relative;width:100%;background:linear-gradient(#fffaf2,#efe3cf);border-top:6px solid #e6c46a;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:1.2vh;box-shadow:inset 0 -12px 20px rgba(110,80,50,.15)}
 #podium .p1 .blk{height:24vh}#podium .p2 .blk{height:16vh}#podium .p3 .blk{height:11vh}
@@ -209,10 +210,9 @@ $('vend').onclick = () => {
   const order = [1, 0, 2].filter(i => top[i]);
   pod.innerHTML = '<h2>🏆 오늘의 베스트 코디</h2><button class="x" id="pclose">닫기</button><div class="row">' + order.map(i => {
     const d = dolls[top[i].k];
-    return `<div class="pl p${i + 1}" data-i="${i}"><div class="md">${M[i]}</div><div class="fb"></div><div class="rib">${esc(d.name)}</div>` +
+    return `<div class="pl p${i + 1}" data-i="${i}"><div class="md">${M[i]}</div><img class="wv" src="${D.wave(d)}" alt=""><div class="rib">${esc(d.name)}</div>` +
       `<div class="blk">${i ? '' : '<div class="spot"></div>'}<div class="no">${i + 1}</div><div class="pt">${top[i].p}점</div></div></div>`;
   }).join('') + '</div>';
-  fill(pod, order.map(i => dolls[top[i].k]));
   pod.classList.remove('hide');
   $('pclose').onclick = () => pod.classList.add('hide');
   [2, 1, 0].forEach((i, n) => setTimeout(() => {
