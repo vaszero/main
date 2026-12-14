@@ -248,16 +248,20 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band sec" id="council">
  <div class="wrap">
   <span class="num">STEP 7</span>
-  <h2>AI 회의실: 셋에게 묻고 서로 따지게 하기</h2>
-  <p class="lead">설치할 건 없어요. 브라우저 탭 3개에 <a href="https://chatgpt.com">ChatGPT</a>·<a href="https://gemini.google.com">Gemini</a>·<a href="https://claude.ai">Claude</a>를 열고, 아래 문장을 순서대로 복사해 붙여넣으세요. 무료 계정으로 돼요.</p>
-  <ol class="steps">
-   <li><b>같은 질문 세 번:</b> 세 창에 똑같은 1라운드 문장을 붙여넣어요.</li>
-   <li><b>남의 답 보여 주기:</b> 각 창에 나머지 두 AI의 답을 복사해 넣고 2라운드 문장을 붙여넣어요.</li>
-   <li><b>한 창에 모아 정리:</b> 세 최종안을 Claude 창 하나에 붙여넣고 3라운드 문장을 넣어요.</li>
+  <h2>AI 회의: 하나에게 시키면 GPT·제미나이에게도 물어 와요</h2>
+  <p class="lead">창을 세 개 열고 복사·붙여넣기 할 필요 없어요. 에고 브라우저가 연결된 Claude Code 탭에 한 문장만 말하면, 에고가 내 로그인 그대로 ChatGPT·제미나이 사이트에 물어보고 Claude가 비교해서 최상의 답을 줘요.</p>
+  <div class="prompt" style="margin-top:14px"><h3>이렇게 말해요</h3><pre>에고 브라우저로 ChatGPT와 제미나이에도 각각 물어봐서, 세 답을 비교해 최상의 답을 가져와.
+결과는 합의한 점 · 갈린 점 · 실행안 순서로 정리해 줘.
+질문: 주간 업무보고를 2시간에서 30분으로 줄이는 방법</pre></div>
+  <ol class="steps" style="margin-top:14px">
+   <li>준비물: Claude 데스크톱 Code 탭 + 에고 브라우저(STEP 6).</li>
+   <li>에고 브라우저에서 chatgpt.com, gemini.google.com에 한 번씩 로그인해 두세요.</li>
+   <li>위 문장의 '질문:' 뒤만 내 업무 고민으로 바꿔서 시키면 돼요. 몇 분 걸려요.</li>
   </ol>
-  <p class="note">AI끼리 직접 대화하는 게 아니라, 내가 답을 옮겨 주는 심부름꾼이에요. 서로의 답을 보면 놓친 점을 짚어 줘서 한 AI보다 답이 좋아져요.</p>
-  <div class="two" id="prompts"></div>
-  <p class="note">참고: 유료 Claude Code에서는 이 복사·붙여넣기를 AI가 대신 해 주는 방법도 있어요. 오늘은 손으로 해 보는 것만으로 충분해요.</p>
+  <p class="note">프로그램(Gemini CLI)으로 연결하는 방법도 있지만, 12/15 강사 컴퓨터에서 해 보니 설치 후 구글 개인 계정 로그인이 거절되고 API 키가 필요했어요. 처음 하는 분께는 에고 브라우저 방법이 가장 쉬워요.</p>
+  <details style="margin-top:14px"><summary><b>유료가 없다면: 창 세 개로 직접 하는 방법</b></summary>
+  <p class="note">ChatGPT·Gemini·Claude 창을 열고 아래 문장을 순서대로 붙여넣으세요. 무료 계정으로 돼요.</p>
+  <div class="two" id="prompts"></div></details>
  </div>
 </section>
 
