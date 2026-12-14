@@ -352,8 +352,9 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
 
   <section id="capcut" class="d2s">
     <h2>🎬 영상 편집 앱 · 캡컷(CapCut)</h2>
-    <p class="sub">5교시 편집에 써요. 휴대폰 기본 편집기로 해도 괜찮아요. <b>원하는 친구만</b> 설치해요.</p>
+    <p class="sub">5교시 편집에 써요. 설치하고 <b>[Google로 계속하기]</b>로 로그인해요. 휴대폰 기본 편집기로 해도 괜찮아요.</p>
     <div class="apps">
+      <a href="https://www.capcut.com/ko-kr/tools/desktop-video-editor" rel="noopener" id="capP" style="grid-column:1/-1">컴퓨터 (윈도우·맥)<small>캡컷 공식 홈페이지 → [다운로드]</small></a>
       <a href="https://play.google.com/store/apps/details?id=com.lemon.lvoverseas" rel="noopener" id="capA">안드로이드<small>Google Play · 갤럭시 등</small></a>
       <a href="https://apps.apple.com/kr/app/id1500855883" rel="noopener" id="capI">아이폰<small>App Store</small></a>
     </div>
@@ -460,6 +461,7 @@ if (isDay2) {
   const ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/.test(ua)) document.getElementById("capI").classList.add("me");
   else if (/Android/.test(ua)) document.getElementById("capA").classList.add("me");
+  else document.getElementById("capP").classList.add("me");
   document.getElementById("mtitle").textContent = "오늘의 미션";
   document.getElementById("msub").textContent = "오늘 할 미션 ⑩~⑭예요. 시간마다 여기서 확인해요.";
 }
