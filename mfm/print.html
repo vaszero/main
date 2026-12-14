@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>활동지 · 평범한 나, 콘텐츠가 되다</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Gowun Dodum', 'Malgun Gothic', sans-serif; color: #222; font-size: 11.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #ddd; }
+.page { width: 210mm; height: 297mm; padding: 10mm 12mm 8mm; background: #fff; margin: 0 auto 8mm; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 2.6mm; }
+@media print { body { background: #fff; } .page { margin: 0; page-break-after: always; } }
+h1, h2, h3, .j { font-family: Jua, sans-serif; font-weight: 400; }
+.top { display: flex; align-items: center; gap: 3mm; border-bottom: 2.5px solid #222; padding-bottom: 2.5mm; }
+.top h1 { font-size: 16pt; white-space: nowrap; margin: 0; flex: 1; line-height: 1.1; }
+.top h1 small { display: block; font-family: 'Gowun Dodum'; font-size: 9pt; color: #777; }
+.idbox { white-space: nowrap; display: flex; gap: 3mm; align-items: center; font-size: 10pt; }
+.idbox .nm { border-bottom: 1.5px solid #222; width: 26mm; height: 7mm; }
+.trk span { display: inline-block; width: 7mm; height: 7mm; border: 1.5px solid #222; border-radius: 50%; text-align: center; line-height: 6.5mm; font-family: Jua; margin-left: 1mm; }
+.box { border: 2px solid #222; border-radius: 4mm; padding: 2.6mm 4mm 3mm; position: relative; }
+.tag { display: inline-block; font-family: Jua; font-size: 12.5pt; color: #fff; border-radius: 99px; padding: 0.6mm 3.5mm; margin-right: 2mm; }
+.g { background: #2f9e5b; } .o { background: #e0602e; } .p { background: #5b4bc4; } .r { background: #c8372d; } .b { background: #2d5b8c; }
+.hd { display: flex; align-items: center; margin-bottom: 1.8mm; }
+.hd h2 { font-size: 13.5pt; margin: 0; }
+.hd .tm { margin-left: auto; font-size: 9pt; color: #888; }
+.hint { font-size: 9pt; color: #666; margin: 0 0 1.5mm; }
+.ln { border-bottom: 1.3px dashed #aaa; height: 7.2mm; }
+.ln.lab { display: flex; align-items: flex-end; padding-bottom: .8mm; font-size: 10pt; color: #444; }
+.ln.lab b { font-weight: 400; font-family: Jua; color: #222; min-width: 22mm; }
+.row { display: flex; gap: 3mm; } .row > * { flex: 1; }
+/* DNA */
+.dna { display: flex; gap: 4mm; align-items: center; }
+.dna svg { width: 92mm; height: 70mm; flex: none; }
+.dna .side { flex: 1; font-size: 9.5pt; line-height: 1.55; }
+.nick { display: flex; gap: 3mm; margin: 1mm 0; }
+.nick div { flex: 1; border: 1.5px solid #222; border-radius: 99px; height: 10mm; position: relative; }
+.nick div::before { content: attr(data-n); position: absolute; left: 3mm; top: 2mm; font-family: Jua; color: #bbb; }
+.ab { display: flex; gap: 4mm; align-items: center; font-size: 10.5pt; }
+.ab span { display: inline-block; width: 9mm; height: 9mm; border: 1.8px solid #222; border-radius: 50%; text-align: center; line-height: 8.5mm; font-family: Jua; font-size: 13pt; }
+/* 햄버거 */
+.bun { border: 2px solid #222; border-radius: 9mm 9mm 2mm 2mm; background: #f6d79a; padding: 1.8mm 5mm; font-size: 10pt; }
+.bun.bot { border-radius: 2mm 2mm 9mm 9mm; }
+.layer { border: 2px solid #222; border-radius: 2mm; padding: 1.4mm 4mm 1mm; }
+.layer .lt { font-family: Jua; font-size: 10.5pt; }
+.l1 { background: #f4fbef; } .l2 { background: #fff7ef; } .l3 { background: #f6f3ff; }
+.chk { list-style: none; padding: 0; margin: 0; font-size: 10pt; line-height: 1.75; }
+.chk li::before { content: '☐  '; font-size: 12pt; }
+.sign { display: flex; justify-content: flex-end; align-items: center; gap: 2mm; font-size: 10pt; margin-top: 1mm; }
+.sign i { display: inline-block; width: 30mm; border-bottom: 1.5px solid #222; height: 6mm; }
+.bubble { border: 2px solid #222; border-radius: 6mm; padding: 2mm 5mm; position: relative; font-size: 10.5pt; line-height: 1.85; }
+.bubble::after { display:none; content: ''; position: absolute; left: 14mm; bottom: -4mm; border: 4mm solid transparent; border-top-color: #222; border-bottom: 0; }
+.foot { margin-top: auto; font-size: 8.5pt; color: #888; display: flex; justify-content: space-between; }
+.kri { height: 15mm; }
+</style>
+</head>
+<body>
+
+<!-- ===== 앞면 ===== -->
+<div class="page">
+  <div class="top">
+    <img class="kri" src="images/kri/p1.gif" onerror="this.remove()">
+    <h1>평범한 나, 콘텐츠가 되다 <small>1일차 활동지 · 앞면 (①·②) — 실명·학교는 쓰지 않아요</small></h1>
+    <div class="idbox">크리에이터 이름 <div class="nm"></div></div>
+    <div class="idbox trk">트랙 <span>A</span><span>B</span><span>C</span></div>
+  </div>
+
+  <div class="box">
+    <div class="hd"><span class="tag g">활동지 ①</span><h2>세 개의 원으로 콘텐츠 DNA 찾기</h2><span class="tm">13:50 · 5분</span></div>
+    <div class="dna">
+      <svg viewBox="0 0 300 228">
+        <circle cx="105" cy="82" r="72" fill="#2f9e5b" fill-opacity=".09" stroke="#222" stroke-width="2"/>
+        <circle cx="195" cy="82" r="72" fill="#e0602e" fill-opacity=".09" stroke="#222" stroke-width="2"/>
+        <circle cx="150" cy="150" r="72" fill="#5b4bc4" fill-opacity=".09" stroke="#222" stroke-width="2"/>
+        <circle cx="150" cy="108" r="17" fill="#fff" stroke="#c8372d" stroke-width="3"/>
+        <text x="150" y="112" text-anchor="middle" font-family="Jua" font-size="10" fill="#c8372d">내 주제</text>
+        <text x="78" y="30" text-anchor="middle" font-family="Jua" font-size="10.5">시간 가는 줄 모르고</text>
+        <text x="78" y="43" text-anchor="middle" font-family="Jua" font-size="10.5">하는 것</text>
+        <text x="222" y="30" text-anchor="middle" font-family="Jua" font-size="10.5">친구에게</text>
+        <text x="222" y="43" text-anchor="middle" font-family="Jua" font-size="10.5">알려 주고 싶은 것</text>
+        <text x="150" y="207" text-anchor="middle" font-family="Jua" font-size="10.5">최근에 해 보거나 배운 것</text>
+      </svg>
+      <div class="side">
+        원마다 떠오르는 <b>단어 3개 이상</b>을 써요.<br>
+        두 원에 다 해당하면 <b>겹치는 곳</b>에!<br>
+        제일 할 말이 많은 것 → 가운데 <b style="color:#c8372d">빨간 원</b>
+        <div class="ln lab" style="margin-top:3mm"><b>내 주제</b></div>
+        <div class="ln lab"><b>블로그 제목</b></div>
+        <div class="ln lab"><b>티스토리 제목</b></div>
+        <div class="ln lab"><b>클립 제목</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="hd"><span class="tag o">활동지 ①</span><h2>크리에이터 이름 + 한 줄 소개</h2><span class="tm">14:05 · 10분</span></div>
+    <p class="hint">후보 3개를 쓰고 마음에 드는 하나에 ○ — 실명·학교·나이가 드러나지 않게! (예: 필기덕후 — 평범한 문구류의 숨은 매력을 발견합니다)</p>
+    <div class="nick"><div data-n="1"></div><div data-n="2"></div><div data-n="3"></div></div>
+    <div class="ln lab">나는&nbsp;<span style="flex:1"></span>를(을)&nbsp;<span style="flex:1"></span>하는 사람</div>
+    <div class="ln lab" style="margin-top:1mm"><b>짝의 질문</b> 짝이 궁금해한 점 하나 = 내 첫 글의 소재!</div>
+    <div class="ln"></div>
+  </div>
+
+  <div class="box">
+    <div class="hd"><span class="tag b">활동지 ①</span><h2>내 블로그 설정</h2><span class="tm">B·C트랙은 여기에 · 14:45</span></div>
+    <div class="ln lab"><b>블로그 이름</b> = 내 크리에이터 이름</div>
+    <div class="ln lab"><b>소개글</b> = 내 한 줄 소개</div>
+    <div class="ln lab"><b>프로필 사진</b> 내 얼굴 말고, 내 주제를 보여 주는 사진·그림은?</div>
+  </div>
+
+  <div class="box">
+    <div class="hd"><span class="tag p">활동지 ②</span><h2>콘텐츠 탐정 → 내 글 제목 3개</h2><span class="tm">14:30 · 14:55</span></div>
+    <div class="ab">끝까지 읽고 싶은 글은? <span>A</span><span>B</span>&nbsp;&nbsp;왜냐하면 <div class="ln" style="flex:1"></div></div>
+    <p class="hint" style="margin-top:2.5mm">제목은 독자를 초대하는 첫 번째 문! 세 가지 방법으로 하나씩 써 보고, 짝에게 하나 골라 달라고 해요.</p>
+    <div class="ln lab"><b>① 숫자 넣기</b></div>
+    <div class="ln lab"><b>② 내 경험</b></div>
+    <div class="ln lab"><b>③ 궁금증</b></div>
+  </div>
+
+  <div class="foot"><span>📱 허브: vaszero.github.io/main/mfm/hub.html</span><span>뒷면에 이어서 →</span></div>
+</div>
+
+<!-- ===== 뒷면 ===== -->
+<div class="page">
+  <div class="top">
+    <h1>내 첫 원고 <small>1일차 활동지 · 뒷면 (③·④) — 내일도 이 종이를 꼭 가져와요!</small></h1>
+    <div class="idbox">크리에이터 이름 <div class="nm"></div></div>
+  </div>
+
+  <div class="box" style="padding-bottom:2.4mm">
+    <div class="hd"><span class="tag r">활동지 ③</span><h2>햄버거처럼 쌓는 첫 원고</h2><span class="tm">15:05 · 15분 · AI 없이, 내 말로 300자 안팎</span></div>
+    <div style="display:flex;flex-direction:column;gap:1.6mm">
+      <div class="bun"><span class="j">위 빵 · 제목</span><div class="ln" style="height:7mm;border-color:#8a6a2a"></div></div>
+      <div class="layer l1"><div class="lt">① 처음 — 왜 이 이야기를 하냐면</div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+      <div class="layer l2"><div class="lt">② 가운데 — 내가 해 본 것 (경험)</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+      <div class="layer l3"><div class="lt">③ 끝 — 그래서 알게 된 것 (생각·정보)</div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+      <div class="bun bot"><span class="j">아래 빵 · 한 줄 마무리</span><div class="ln" style="height:7mm;border-color:#8a6a2a"></div></div>
+    </div>
+    <div class="ln lab" style="margin-top:1.5mm"><b>📷 사진 계획</b> 직접 찍은 사진·그림·손과 물건만 (퍼 온 사진 ✕, 얼굴·교복·학교 ✕)</div>
+  </div>
+
+  <div class="row">
+    <div class="box">
+      <div class="hd"><span class="tag p">활동지 ④</span><h2>내가 편집자</h2><span class="tm">15:45</span></div>
+      <ul class="chk">
+        <li>소리 내어 읽고 맞춤법·띄어쓰기 고침</li>
+        <li>제목 3개 중 가장 읽고 싶은 것으로</li>
+        <li>짝이 읽다 멈칫한 문장 고침</li>
+        <li>경험·생각·정보 중 빠진 것 하나 더함</li>
+        <li>이름·학교·사는 곳이 안 보임</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="hd"><span class="tag g">활동지 ④</span><h2>안전 3체크</h2><span class="tm">16:05 · 짝 검수</span></div>
+      <ul class="chk">
+        <li>내 얼굴·교복·학교 이름·집 위치가 안 보인다</li>
+        <li>남의 사진·음악·그림을 허락 없이 안 썼다</li>
+        <li>친구의 실명·얼굴·사진이 안 들어갔다</li>
+      </ul>
+      <div class="sign">확인한 짝의 크리에이터 이름 <i></i></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="hd"><span class="tag o">활동지 ④</span><h2>첫 번째 독자의 말풍선</h2><span class="tm">16:18 · 짝이 써 줘요 · "잘했어"로 끝내기 금지!</span></div>
+    <div class="bubble">
+      셋 중 하나를 골라 완성해요. <span style="float:right;font-size:9.5pt">첫 번째 독자: <span style="display:inline-block;width:28mm;border-bottom:1.5px solid #222"></span></span><br>
+      □ 이 글을 읽고 새로 알게 된 것은 <span style="display:inline-block;width:70mm;border-bottom:1.5px solid #222"></span> 입니다.<br>
+      □ 가장 공감한 부분은 <span style="display:inline-block;width:85mm;border-bottom:1.5px solid #222"></span> 입니다.<br>
+      □ 다음에는 <span style="display:inline-block;width:70mm;border-bottom:1.5px solid #222"></span> 에 관한 이야기도 보고 싶습니다.
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
