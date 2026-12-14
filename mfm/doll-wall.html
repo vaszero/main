@@ -54,6 +54,35 @@ h1 small{font-family:"Gaegu";font-size:26px;color:var(--soft);margin-left:12px}
 body.embed header{padding:46px 150px 0 30px}
 body.embed #wall{top:150px;bottom:50px}
 body.embed .empty{inset:150px 0 40px}
+
+/* 코디 투표 */
+#vbar{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:8;display:flex;align-items:center;gap:16px;background:#fffaf2;border-radius:999px;padding:10px 12px 10px 26px;box-shadow:0 3px 0 var(--line),0 12px 30px rgba(110,80,50,.25);font-family:Jua;font-size:30px}
+#vbar b{color:var(--red);font-weight:400}
+#vbar button,#podium .x{border:0;border-radius:999px;background:var(--red);color:#fff;font-family:Jua;font-size:26px;padding:10px 22px;cursor:pointer;box-shadow:0 3px 0 #9b3029}
+.ctl #vstart{background:var(--red);color:#fff;box-shadow:0 2px 0 #9b3029;font-family:Jua}
+#podium{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 30%,rgba(255,240,200,.55),transparent 55%),linear-gradient(#7a2f35,#4a2328 70%,#3a1d20)}
+#podium::before,#podium::after{content:"";position:absolute;top:0;bottom:0;width:9vw;background:repeating-linear-gradient(90deg,#a8323b 0 2vw,#8c2830 2vw 4vw);box-shadow:inset -10px 0 20px rgba(0,0,0,.3)}
+#podium::before{left:0}#podium::after{right:0;transform:scaleX(-1)}
+#podium h2{position:absolute;top:4vh;left:0;right:0;text-align:center;font-family:Jua;font-weight:400;color:#ffe9b0;font-size:6vh;margin:0;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+#podium .row{display:flex;align-items:flex-end;justify-content:center;gap:0;position:relative;z-index:1}
+#podium .pl{display:flex;flex-direction:column;align-items:center;width:24vw;max-width:340px;opacity:0;transform:translateY(60px);transition:opacity .5s,transform .8s cubic-bezier(.2,1.5,.4,1)}
+#podium .pl.show{opacity:1;transform:none}
+#podium .md{font-size:7vh;line-height:1;margin-bottom:.6vh}
+#podium .fb{position:relative;height:34vh;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35));transform-origin:50% 100%}
+#podium .p1 .fb{height:42vh;animation:sway 2.4s ease-in-out infinite}
+#podium .spot{position:absolute;inset:-8vh -2vw 0;background:radial-gradient(ellipse at 50% 100%,rgba(255,236,170,.45),transparent 65%);z-index:-1}
+#podium .blk{position:relative;width:100%;background:linear-gradient(#fffaf2,#efe3cf);border-top:6px solid #e6c46a;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:1.2vh;box-shadow:inset 0 -12px 20px rgba(110,80,50,.15)}
+#podium .p1 .blk{height:24vh}#podium .p2 .blk{height:16vh}#podium .p3 .blk{height:11vh}
+#podium .p2 .blk{border-top-color:#c9ccd4}#podium .p3 .blk{border-top-color:#d39a6a}
+#podium .blk .no{font-family:Jua;font-size:6vh;line-height:1;color:var(--red)}
+#podium .p3 .blk .no{font-size:4.6vh}
+#podium .rib{margin-top:-1.4vh;margin-bottom:1.2vh;background:var(--red);color:#fff;font-family:Jua;font-size:3.4vh;padding:.4vh 2.2vw;border-radius:8px;box-shadow:0 3px 0 #9b3029;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:2}
+#podium .pt{font-family:Jua;color:var(--soft);font-size:2.6vh;margin-top:.4vh}
+#podium .x{position:absolute;top:3vh;right:11vw;margin:0;background:rgba(255,250,242,.9);color:var(--ink);box-shadow:none;font-size:20px;z-index:3}
+.cf{position:fixed;top:-40px;z-index:13;font-size:30px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.hide{display:none!important}
 </style>
 </head>
 <body>
@@ -62,11 +91,13 @@ body.embed .empty{inset:150px 0 40px}
   <div class="right">
     <div class="count">지금 <b id="n">0</b>명</div>
     <div class="qr"><div id="qr"></div><span>QR 찍고<br>내 인형 꾸미기</span></div>
-    <div class="ctl"><button id="demo" title="리허설용 가짜 인형">🧪 연습</button> <button id="clr">🔄 지우기</button></div>
+    <div class="ctl"><button id="vstart">🗳️ 코디 투표</button> <button id="demo" title="리허설용 가짜 인형">🧪 연습</button> <button id="clr">🔄 지우기</button></div>
   </div>
 </header>
 <div class="empty" id="empty"><img src="images/doll/wave/d1_t4_h1.webp" alt="" onerror="this.remove()">친구들의 인형을 기다리고 있어요…</div>
 <div id="wall"></div>
+<div id="vbar" class="hide">🗳️ 코디 투표 중 · <b id="vn">0</b>명 투표했어요 <button id="vend">🏆 결과 발표</button></div>
+<div id="podium" class="hide"></div>
 <div id="spot"><div class="new">✨ 새 친구 도착! ✨</div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -125,7 +156,7 @@ function spotlight() {
 
 function onData(v) {
   v = v || {};
-  if (seen) Object.keys(v).forEach(k => { if (!seen[k] || seen[k].t !== v[k].t) queue.push(v[k]); });
+  if (seen && !VOTE.open) Object.keys(v).forEach(k => { if (!seen[k] || seen[k].t !== v[k].t) queue.push(v[k]); });
   seen = v; dolls = v; layout(); spotlight();
 }
 
@@ -140,10 +171,63 @@ function load(src) { return new Promise((res, rej) => { const s = document.creat
     if (!firebase.apps.length) firebase.initializeApp(cfg.firebase);
     ref = firebase.database().ref((cfg.roomId || 'lecture') + '/dolls');
     ref.on('value', s => onData(s.val()));
+    hookVote();
   } catch (e) { $('empty').lastChild.textContent = '인터넷 연결을 확인해 주세요.'; }
 })();
 
-$('clr').onclick = () => { if (ref && confirm('보낸 인형을 모두 지울까요? (되돌릴 수 없어요)')) ref.remove(); };
+$('clr').onclick = () => { if (ref && confirm('보낸 인형과 투표를 모두 지울까요? (되돌릴 수 없어요)')) { ref.remove(); ref.parent.child('dollvotes').remove(); ref.parent.child('dollvote').remove(); } };
+
+/* 코디 투표: 1등 3점 · 2등 2점 · 3등 1점 */
+let VOTE = { open: false, round: 0 }, votes = {};
+function hookVote() {
+  ref.parent.child('dollvote').on('value', s => { VOTE = s.val() || { open: false, round: 0 }; showVoteBar(); });
+  ref.parent.child('dollvotes').on('value', s => { votes = s.val() || {}; showVoteBar(); });
+}
+function myVotes() { return Object.values(votes).filter(v => v.round === VOTE.round); }
+function showVoteBar() {
+  $('vbar').classList.toggle('hide', !VOTE.open);
+  $('vn').textContent = myVotes().length;
+  $('vstart').textContent = VOTE.open ? '🗳️ 투표 중' : '🗳️ 코디 투표';
+}
+$('vstart').onclick = () => {
+  if (!ref || VOTE.open) return;
+  if (Object.keys(dolls).length < 2) { alert('인형이 2개 이상 있어야 투표할 수 있어요.'); return; }
+  $('podium').classList.add('hide');
+  ref.parent.child('dollvotes').remove();
+  ref.parent.child('dollvote').set({ open: true, round: Date.now() });
+};
+function tally() {
+  const sc = {};
+  Object.keys(dolls).forEach(k => sc[k] = { k, p: 0, g: 0 });
+  myVotes().forEach(v => [v.r1, v.r2, v.r3].forEach((k, i) => { if (sc[k]) { sc[k].p += 3 - i; if (!i) sc[k].g++; } }));
+  return Object.values(sc).sort((a, b) => b.p - a.p || b.g - a.g || (dolls[a.k].t || 0) - (dolls[b.k].t || 0));
+}
+$('vend').onclick = () => {
+  const top = tally().slice(0, 3);
+  ref.parent.child('dollvote').update({ open: false });
+  const pod = $('podium'), M = ['🥇', '🥈', '🥉'];
+  const order = [1, 0, 2].filter(i => top[i]);
+  pod.innerHTML = '<h2>🏆 오늘의 베스트 코디</h2><button class="x" id="pclose">닫기</button><div class="row">' + order.map(i => {
+    const d = dolls[top[i].k];
+    return `<div class="pl p${i + 1}" data-i="${i}"><div class="md">${M[i]}</div><div class="fb"></div><div class="rib">${esc(d.name)}</div>` +
+      `<div class="blk">${i ? '' : '<div class="spot"></div>'}<div class="no">${i + 1}</div><div class="pt">${top[i].p}점</div></div></div>`;
+  }).join('') + '</div>';
+  fill(pod, order.map(i => dolls[top[i].k]));
+  pod.classList.remove('hide');
+  $('pclose').onclick = () => pod.classList.add('hide');
+  [2, 1, 0].forEach((i, n) => setTimeout(() => {
+    const el = pod.querySelector(`.pl[data-i="${i}"]`); if (el) el.classList.add('show');
+    if (i === 0) confetti();
+  }, 700 + n * 1600));
+};
+function confetti() {
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div'); c.className = 'cf';
+    c.textContent = ['🎉', '✨', '⭐', '💛', '🎀'][i % 5];
+    c.style.left = Math.random() * 100 + 'vw'; c.style.animationDuration = 2.5 + Math.random() * 2.5 + 's'; c.style.animationDelay = Math.random() * 1.2 + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 6500);
+  }
+}
 $('demo').onclick = () => {
   if (!ref) return;
   const N = ['필기덕후', '라면장인', '산책러', '고양이집사', '별빛', '초코', '눈사람', '딸기우유'];
