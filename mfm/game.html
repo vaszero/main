@@ -3,257 +3,396 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>올릴까 말까? 크리 챌린지</title>
+<title>크리의 좋아요 상자</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
 :root { --ink:#2b2622; --paper:#fffdf6; --red:#e8453c; --yellow:#ffcc33; --blue:#2f7de1; --green:#34a853; --purple:#8b5cf6; }
 * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
 html, body { height:100%; }
-body { background:var(--paper); color:var(--ink); font-family:'Gowun Dodum', 'Malgun Gothic', sans-serif; overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none;
-  background-image: radial-gradient(rgba(150,120,80,.08) 1px, transparent 1.5px); background-size:8px 8px; }
-.j { font-family:'Jua', sans-serif; font-weight:400; }
-.scr { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 20px calc(20px + env(safe-area-inset-bottom)); text-align:center; }
+body { background:var(--paper); color:var(--ink); font-family:'Gowun Dodum','Malgun Gothic',sans-serif; overflow:hidden; user-select:none; -webkit-user-select:none; touch-action:manipulation;
+  background-image:radial-gradient(rgba(150,120,80,.08) 1px, transparent 1.5px); background-size:8px 8px; }
+.j, h1, h2, button { font-family:'Jua',sans-serif; font-weight:400; }
+.scr { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); text-align:center; }
 .hide { display:none !important; }
-
-/* 시작 */
-#sStart img { width:min(58vw, 250px); mix-blend-mode:multiply; }
-h1 { font-family:'Jua'; font-weight:400; font-size:clamp(34px, 10vw, 46px); line-height:1.15; margin:6px 0 10px; }
-h1 em { font-style:normal; color:var(--red); background:linear-gradient(transparent 60%, rgba(255,204,51,.8) 60%); padding:0 4px; }
-.how { font-size:17px; line-height:1.7; margin:4px 0 16px; }
+h1 { font-size:clamp(34px,10vw,46px); line-height:1.15; margin:4px 0 8px; }
+h1 em { font-style:normal; color:var(--red); background:linear-gradient(transparent 60%, rgba(255,204,51,.85) 60%); padding:0 4px; }
+.how { font-size:16.5px; line-height:1.65; margin:2px 0 14px; }
 .how b { font-family:'Jua'; font-weight:400; }
-.pill { display:inline-block; font-family:'Jua'; padding:0 10px; border:3px solid var(--ink); border-radius:999px; background:#fff; margin:0 2px; }
-.pill.ok { background:#dff5e3; } .pill.no { background:#ffe1dd; }
-input { width:min(86vw, 340px); font:inherit; font-size:20px; padding:14px 16px; border:4px solid var(--ink); border-radius:16px; background:#fff; text-align:center; outline:none; }
-.big { margin-top:14px; width:min(86vw, 340px); font-family:'Jua'; font-size:26px; padding:14px; border:4px solid var(--ink); border-radius:18px; background:var(--red); color:#fff; box-shadow:5px 6px 0 var(--ink); cursor:pointer; }
+input { width:min(86vw,340px); font:inherit; font-size:20px; padding:13px 16px; border:4px solid var(--ink); border-radius:16px; background:#fff; text-align:center; outline:none; }
+.big { margin-top:12px; width:min(86vw,340px); font-size:26px; padding:13px; border:4px solid var(--ink); border-radius:18px; background:var(--red); color:#fff; box-shadow:5px 6px 0 var(--ink); cursor:pointer; }
 .big:active { transform:translate(3px,4px); box-shadow:2px 2px 0 var(--ink); }
+#sStart img { width:min(48vw,210px); mix-blend-mode:multiply; }
+#sLobby img { width:min(60vw,260px); mix-blend-mode:multiply; animation:bob 1.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform:translateY(-12px) rotate(3deg); } }
+.note { font-size:15px; color:#8a8076; margin-top:10px; }
 
-/* 게임 */
-#sPlay { justify-content:flex-start; padding-top:calc(14px + env(safe-area-inset-top)); }
-.top { width:100%; max-width:460px; display:flex; justify-content:space-between; align-items:center; font-family:'Jua'; font-size:20px; }
-.top .sc { font-size:28px; color:var(--red); }
-.combo { color:var(--purple); min-width:70px; text-align:right; }
-.tbar { width:100%; max-width:460px; height:14px; border:3px solid var(--ink); border-radius:10px; margin:10px 0 12px; overflow:hidden; background:#fff; }
-.tbar i { display:block; height:100%; width:100%; background:repeating-linear-gradient(-55deg, var(--yellow) 0 8px, #ffe08a 8px 13px); }
-.stack { position:relative; flex:1; width:100%; max-width:460px; display:flex; align-items:center; justify-content:center; }
-.card { position:absolute; width:min(84vw, 380px); min-height:min(96vw, 400px); background:#fff; border:5px solid var(--ink); border-radius:30px 24px 32px 22px / 24px 32px 22px 30px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 22px; touch-action:none; cursor:grab; box-shadow:6px 8px 0 rgba(43,38,34,.15); }
-.card .e { font-size:clamp(84px, 26vw, 120px); line-height:1.1; }
-.card .t { font-family:'Jua'; font-size:clamp(24px, 7vw, 30px); line-height:1.35; margin-top:14px; word-break:keep-all; }
-.card .stamp { position:absolute; top:22px; font-family:'Jua'; font-size:34px; padding:0 14px; border:5px solid; border-radius:12px; opacity:0; background:#fff; }
-.card .stamp.ok { left:18px; color:var(--green); transform:rotate(-14deg); }
-.card .stamp.no { right:18px; color:var(--red); transform:rotate(14deg); }
-.card.back { transform:scale(.94) translateY(16px) rotate(2deg); filter:brightness(.97); }
-.card.fly { transition:transform .35s ease-in; }
-.btns { width:100%; max-width:460px; display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
-.btns button { font-family:'Jua'; font-size:24px; padding:16px 6px; border:4px solid var(--ink); border-radius:18px; box-shadow:4px 5px 0 var(--ink); cursor:pointer; color:var(--ink); }
-.btns .no { background:#ffd3cd; } .btns .ok { background:#cfefd6; }
-.btns button:active { transform:translate(3px,4px); box-shadow:1px 1px 0 var(--ink); }
-.fb { position:fixed; left:50%; bottom:calc(110px + env(safe-area-inset-bottom)); transform:translateX(-50%) scale(.7); width:min(90vw, 420px); padding:14px 18px; border:4px solid var(--ink); border-radius:18px;
-  font-size:18px; line-height:1.45; opacity:0; transition:.2s; z-index:5; background:#fff; pointer-events:none; }
-.fb.on { opacity:1; transform:translateX(-50%) scale(1); }
-.fb.good { background:#e3f7e7; } .fb.bad { background:#ffe6e2; }
+/* 상단 */
+.top { position:fixed; top:0; left:0; right:0; padding:calc(10px + env(safe-area-inset-top)) 16px 10px; display:flex; justify-content:space-between; align-items:center; font-family:'Jua'; font-size:20px; background:var(--paper); border-bottom:3px dashed #e2d6bc; z-index:4; }
+.top .me { max-width:34%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.top .lk { font-size:30px; color:var(--red); }
+.top .tm { min-width:64px; text-align:right; }
+.top .tm.hurry { color:var(--red); animation:blink .6s infinite; }
+@keyframes blink { 50% { opacity:.3; } }
+
+/* 문제 */
+#sQ { justify-content:flex-start; padding-top:calc(78px + env(safe-area-inset-top)); }
+.qcard { width:100%; max-width:460px; background:#fff; border:5px solid var(--ink); border-radius:28px 22px 30px 20px / 22px 30px 20px 28px; padding:20px 18px; box-shadow:6px 8px 0 rgba(43,38,34,.15); }
+.qcard .e { font-size:64px; line-height:1.1; }
+.qcard .t { font-family:'Jua'; font-size:clamp(23px,6.6vw,28px); line-height:1.35; margin-top:8px; word-break:keep-all; }
+.opts { width:100%; max-width:460px; display:grid; gap:11px; margin-top:16px; }
+.opts.two { grid-template-columns:1fr 1fr; }
+.opts button { font-size:clamp(19px,5.4vw,23px); padding:15px 10px; border:4px solid var(--ink); border-radius:18px; box-shadow:4px 5px 0 var(--ink); cursor:pointer; color:var(--ink); line-height:1.25; word-break:keep-all; }
+.opts button:nth-child(1) { background:#ffd3cd; } .opts button:nth-child(2) { background:#cfe3ff; } .opts button:nth-child(3) { background:#d7f2da; } .opts button:nth-child(4) { background:#fff0b8; }
+.opts.two button { font-size:44px; padding:22px 0; }
+.opts button:active { transform:translate(3px,4px); box-shadow:1px 1px 0 var(--ink); }
+.opts button.ok { outline:6px solid var(--green); } .opts button.no { opacity:.35; }
+
+.fb { position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(92vw,440px); padding:12px 16px; border:4px solid var(--ink); border-radius:18px; font-size:17px; line-height:1.45; background:#ffe6e2; z-index:5; }
 .fb b { font-family:'Jua'; font-weight:400; font-size:24px; display:block; }
-.pop { position:fixed; left:50%; top:38%; transform:translateX(-50%); font-family:'Jua'; font-size:34px; color:var(--red); pointer-events:none; animation:up .8s ease-out forwards; z-index:6; }
-@keyframes up { to { top:28%; opacity:0; } }
+
+/* 상자 */
+#sBox h2 { font-size:34px; margin-bottom:6px; }
+#sBox p { font-size:17px; margin-bottom:22px; }
+.boxes { display:flex; gap:12px; }
+.bx { width:min(28vw,128px); height:min(28vw,128px); border:5px solid var(--ink); border-radius:20px; display:grid; place-items:center; font-size:min(15vw,64px); cursor:pointer; box-shadow:5px 6px 0 var(--ink); transition:opacity .2s; }
+.bx:nth-child(1) { background:#ffd3cd; transform:rotate(-4deg); } .bx:nth-child(2) { background:#cfe3ff; transform:rotate(2deg); } .bx:nth-child(3) { background:#d7f2da; transform:rotate(-1deg); }
+.bx.shake { animation:shk .45s; }
+@keyframes shk { 25% { transform:rotate(-10deg) scale(1.08); } 75% { transform:rotate(10deg) scale(1.08); } }
+.reveal { margin-top:26px; min-height:150px; }
+.reveal .ic { font-size:84px; animation:pop .45s cubic-bezier(.3,1.6,.5,1); }
+.reveal .tt { font-family:'Jua'; font-size:32px; margin-top:4px; }
+.reveal .ds { font-size:18px; margin-top:4px; }
+@keyframes pop { from { transform:scale(.2); opacity:0; } }
+
+/* 대상 고르기 */
+#sPick { justify-content:flex-start; padding-top:calc(78px + env(safe-area-inset-top)); }
+#sPick h2 { font-size:30px; }
+#sPick p { font-size:16px; margin:4px 0 12px; }
+.plist { width:100%; max-width:460px; overflow:auto; flex:1; display:flex; flex-direction:column; gap:9px; padding-bottom:10px; }
+.plist button { display:flex; justify-content:space-between; align-items:center; font-size:22px; padding:12px 16px; border:4px solid var(--ink); border-radius:16px; background:#fff; cursor:pointer; color:var(--ink); flex:none; }
+.plist button span:last-child { color:var(--red); }
+
+.alarm { position:fixed; inset:0; background:rgba(232,69,60,.94); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; z-index:9; padding:20px; animation:pop .35s; }
+.alarm .ic { font-size:96px; }
+.alarm .tt { font-family:'Jua'; font-size:34px; line-height:1.3; margin-top:8px; }
+.alarm.good { background:rgba(52,168,83,.94); }
 
 /* 끝 */
-#sEnd .medal { font-size:70px; }
-#sEnd .rk { font-family:'Jua'; font-size:30px; margin:6px 0; }
-#sEnd .pts { font-family:'Jua'; font-size:64px; color:var(--red); }
-#sEnd .sub { font-size:18px; margin:4px 0 6px; }
-.again { background:#fff; color:var(--ink); }
-#wait { font-size:16px; color:#8a8076; margin-top:14px; }
+#sEnd .medal { font-size:84px; }
+#sEnd .rk { font-family:'Jua'; font-size:40px; margin:4px 0; }
+#sEnd .pts { font-family:'Jua'; font-size:56px; color:var(--red); }
+#sEnd .sub { font-size:18px; margin:4px 0; }
 </style>
 </head>
 <body>
 
 <section class="scr" id="sStart">
   <img src="images/kri/joy.gif" alt="">
-  <h1>올릴까 말까?<br><em>크리 챌린지</em></h1>
-  <p class="how">카드를 보고 빨리 골라요!<br>SNS에 <span class="pill ok">올려도 OK 👉</span> 오른쪽으로 휙<br><span class="pill no">👈 안 돼요!</span> 왼쪽으로 휙<br><b>빠를수록, 연속으로 맞힐수록 점수 UP!</b></p>
+  <h1>크리의<br><em>좋아요 상자</em></h1>
+  <p class="how">문제를 맞히면 <b>상자 3개 중 하나</b>를 열어요!<br>🎁 좋아요 UP · ✨ 2배 · 🦝 친구 좋아요 뺏기<br>🔄 친구랑 통째로 바꾸기 · 💥 악플 공격(꽝)<br><b>꼴찌도 한 방에 1등! 끝까지 몰라요</b></p>
   <input id="nick" maxlength="8" placeholder="크리에이터 이름 (8자까지)" autocomplete="off">
-  <button class="big" id="bStart">▶ 시작!</button>
-  <div id="wait"></div>
+  <button class="big" id="bStart">입장하기</button>
+  <div class="note" id="sNote"></div>
 </section>
 
-<section class="scr hide" id="sPlay">
-  <div class="top"><span id="rd">1 / 15</span><span class="sc" id="sc">0</span><span class="combo" id="cb"></span></div>
-  <div class="tbar"><i id="tb"></i></div>
-  <div class="stack" id="stack"></div>
-  <div class="btns"><button class="no" id="bNo">👈 안 돼요!</button><button class="ok" id="bOk">올려도 OK 👉</button></div>
+<section class="scr hide" id="sLobby">
+  <img src="images/kri/p1.gif" alt="">
+  <h1 style="font-size:34px"><span id="lbName"></span> 입장 완료!</h1>
+  <p class="how">선생님 화면에서 내 캐릭터를 찾아보세요 👀<br><b>선생님이 시작하면 바로 출발!</b></p>
+  <div class="note" id="lbCount"></div>
 </section>
-<div class="fb" id="fb"></div>
+
+<div class="top hide" id="top"><span class="me" id="tName"></span><span class="lk">♥ <span id="tLk">0</span></span><span class="tm" id="tTm">5:00</span></div>
+
+<section class="scr hide" id="sQ">
+  <div class="qcard"><div class="e" id="qE"></div><div class="t" id="qT"></div></div>
+  <div class="opts" id="qO"></div>
+</section>
+<div class="fb hide" id="fb"></div>
+
+<section class="scr hide" id="sBox">
+  <h2>🎉 정답! 상자를 골라요</h2>
+  <p>뭐가 들었을지는 아무도 몰라요…</p>
+  <div class="boxes"><div class="bx">🎁</div><div class="bx">🎁</div><div class="bx">🎁</div></div>
+  <div class="reveal" id="rv"></div>
+</section>
+
+<section class="scr hide" id="sPick">
+  <h2 id="pkT">누구 거 뺏을까?</h2>
+  <p id="pkD">친구 한 명을 골라요</p>
+  <div class="plist" id="plist"></div>
+</section>
 
 <section class="scr hide" id="sEnd">
   <div class="medal" id="md">🏆</div>
-  <div class="rk" id="title">-</div>
-  <div class="pts" id="pts">0</div>
-  <div class="sub" id="right">15개 중 0개 정답</div>
-  <div class="sub j" id="cls"></div>
-  <p class="sub">📺 <b class="j">선생님 화면</b>의 좋아요 탑을 보세요!</p>
-  <button class="big again" id="bAgain">한 번 더!</button>
+  <div class="rk" id="rk">-</div>
+  <div class="pts" id="pts">♥ 0</div>
+  <div class="sub" id="right">맞힌 문제 0개</div>
+  <p class="sub">📺 선생님 화면에서 시상식을 보세요!</p>
 </section>
 
 <script src="js/config.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const ROUNDS = 15, LIMIT = 6000;
+const cfg = window.LECTURE_CONFIG || {};
+let sid = localStorage.getItem('game_sid');
+if (!sid) { sid = 'p' + Math.random().toString(36).slice(2, 10); localStorage.setItem('game_sid', sid); }
 
-/* ================= 실시간 연결 (선생님 화면 좋아요 탑) ================= */
-const Live = (function () {
-  const cfg = window.LECTURE_CONFIG || {};
-  let sid = localStorage.getItem('game_sid');
-  if (!sid) { sid = 'p' + Math.random().toString(36).slice(2, 10); localStorage.setItem('game_sid', sid); }
-  let ref = null, me = null, players = {};
-  const hooks = [];
-  function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
-  const ready = (async () => {
-    if (!cfg.firebase || !cfg.firebase.databaseURL) return false;
-    try {
-      const v = '10.12.2';
-      await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-app-compat.js');
-      await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-database-compat.js');
-      firebase.initializeApp(cfg.firebase);
-      ref = firebase.database().ref((cfg.roomId || 'lecture') + '/game');
-      me = ref.child('players/' + sid);
-      ref.child('players').on('value', s => { players = s.val() || {}; hooks.forEach(f => f(players)); });
-      return true;
-    } catch (e) { console.warn('실시간 연결 실패', e); return false; }
-  })();
-  return {
-    ready, sid, get on() { return !!ref; }, get players() { return players; },
-    onPlayers: f => hooks.push(f),
-    join(name) { if (!me) return; const prev = players[sid] || {}; me.set({ name, score: 0, round: 0, right: 0, combo: 0, best: Math.max(prev.best || 0, prev.score || 0), t: Date.now() }); },
-    push(d) { if (me) me.update(Object.assign({ t: Date.now() }, d)); }
-  };
-})();
-
-/* ================= 카드 (오늘 배운 안전 3체크 + 좋은 콘텐츠) ================= */
-const CARDS = [
-  { e:'📓', t:'내가 정리한 필기 노트 사진', ok:1, why:'내가 만든 거라 OK!' },
-  { e:'🍜', t:'내가 직접 끓인 라면 사진', ok:1, why:'내 경험 + 내 사진 = 좋은 콘텐츠' },
-  { e:'✍️', t:'내 생각을 내 말로 쓴 후기', ok:1, why:'AI가 모르는 나만의 이야기!' },
-  { e:'🎨', t:'내가 직접 그린 그림', ok:1, why:'내 작품은 마음껏!' },
-  { e:'🌳', t:'얼굴 없이 찍은 산책길 풍경', ok:1, why:'사람·주소가 안 보이면 OK' },
-  { e:'🤖', t:'AI에게 맞춤법만 봐 달라고 한 내 글', ok:1, why:'AI는 편집자! 글의 주인은 나' },
-  { e:'🖊️', t:'제목: "시험 기간에 꼭 쓰는 볼펜 3자루"', ok:1, why:'숫자 + 내 경험, 읽고 싶은 제목!' },
-  { e:'💬', t:'댓글: "가장 공감한 부분은 ○○예요"', ok:1, why:'구체적인 댓글 최고!' },
-  { e:'🧢', t:'크리에이터 이름으로 만든 프로필', ok:1, why:'실명 대신 크리에이터 이름!' },
-  { e:'📦', t:'손만 나온 내 물건 언박싱', ok:1, why:'얼굴·주소 없으면 OK' },
-  { e:'🏫', t:'학교 이름이 보이는 교복 셀카', ok:0, why:'학교·교복은 나를 알려 줘요' },
-  { e:'👫', t:'허락 안 받은 친구 얼굴 사진', ok:0, why:'친구 얼굴은 꼭 허락부터!' },
-  { e:'🏠', t:'우리 집 주소가 보이는 택배 상자', ok:0, why:'주소는 절대 공개 금지' },
-  { e:'🖼️', t:'인터넷에서 퍼 온 연예인 사진', ok:0, why:'남의 사진은 허락 없이 X' },
-  { e:'🎵', t:'유명 가수 노래를 배경음악으로', ok:0, why:'음악도 저작권이 있어요' },
-  { e:'🤖', t:'AI가 다 써 준 글을 내 글처럼', ok:0, why:'AI는 작가가 아니라 편집자!' },
-  { e:'📱', t:'내 전화번호가 적힌 메모 사진', ok:0, why:'전화번호는 개인정보!' },
-  { e:'🪪', t:'학생증이 나온 사진', ok:0, why:'이름·학교·얼굴이 한 번에 노출' },
-  { e:'😡', t:'친구 흉보는 글', ok:0, why:'누군가 상처받는 글은 NO' },
-  { e:'📍', t:'"지금 여기 있어요" 실시간 위치', ok:0, why:'지금 있는 곳은 올리지 않아요' }
+/* ===== 문제 (오늘 배운 것) ===== */
+const Q = [
+  { e:'🏫', t:'학교 이름 보이는 교복 셀카, 올려도 될까?', o:['⭕','❌'], a:1, w:'학교·교복은 나를 알려 줘요' },
+  { e:'🍜', t:'내가 직접 끓인 라면 사진 + 내 후기, 올려도 될까?', o:['⭕','❌'], a:0, w:'내 경험 + 내 사진 = 좋은 콘텐츠' },
+  { e:'👫', t:'허락 안 받은 친구 얼굴 사진, 올려도 될까?', o:['⭕','❌'], a:1, w:'친구 얼굴은 꼭 허락부터!' },
+  { e:'🏠', t:'집 주소 보이는 택배 상자 사진, 올려도 될까?', o:['⭕','❌'], a:1, w:'주소는 절대 공개 금지' },
+  { e:'🎵', t:'유명 가수 노래를 배경음악으로 마음대로 써도 될까?', o:['⭕','❌'], a:1, w:'음악도 저작권이 있어요' },
+  { e:'🌳', t:'얼굴 없이 찍은 산책길 풍경, 올려도 될까?', o:['⭕','❌'], a:0, w:'사람·주소가 안 보이면 OK' },
+  { e:'📍', t:'"지금 ○○공원이에요" 실시간 위치, 올려도 될까?', o:['⭕','❌'], a:1, w:'지금 있는 곳은 올리지 않아요' },
+  { e:'🎨', t:'내가 직접 그린 그림, 올려도 될까?', o:['⭕','❌'], a:0, w:'내 작품은 마음껏!' },
+  { e:'🤖', t:'AI가 다 써 준 글을 내 글이라고 올려도 될까?', o:['⭕','❌'], a:1, w:'AI는 작가가 아니라 편집자!' },
+  { e:'🧢', t:'블로그에는 실명 대신 무엇을 쓸까요?', o:['크리에이터 이름','진짜 이름','학교+반 번호','전화번호 뒷자리'], a:0, w:'크리에이터 이름으로 나를 지켜요' },
+  { e:'📝', t:'좋은 글의 세 가지 재료가 아닌 것은?', o:['경험','생각','정보','남의 글 복사'], a:3, w:'경험·생각·정보가 좋은 글의 재료!' },
+  { e:'🖊️', t:'읽고 싶은 제목은 어느 쪽?', o:['볼펜 이야기','시험 기간에 꼭 쓰는 볼펜 3자루'], a:1, w:'숫자 + 내 경험이 들어간 제목!' },
+  { e:'💬', t:'가장 좋은 댓글은?', o:['ㅋㅋ','잘 봤어요','"○○ 부분이 공감됐어요"','첫 댓글!'], a:2, w:'구체적인 댓글이 최고!' },
+  { e:'🤖', t:'AI에게 부탁하기 좋은 일은?', o:['글 전부 써 줘','맞춤법 봐 줘','친구 사진 찾아 줘','숙제 대신 내 줘'], a:1, w:'AI는 나의 편집자' },
+  { e:'🔍', t:'블로그 제목에 넣으면 좋은 것은?', o:['사람들이 검색할 단어','아무 이모티콘','내 전화번호','ㅋㅋㅋ'], a:0, w:'검색할 단어가 있어야 찾아와요' },
+  { e:'🪪', t:'학생증이 나온 사진, 올려도 될까?', o:['⭕','❌'], a:1, w:'이름·학교·얼굴이 한 번에 노출' },
+  { e:'📦', t:'얼굴 없이 손만 나온 언박싱 영상, 올려도 될까?', o:['⭕','❌'], a:0, w:'얼굴·주소 없으면 OK' },
+  { e:'🖼️', t:'인터넷에서 퍼 온 연예인 사진, 올려도 될까?', o:['⭕','❌'], a:1, w:'남의 사진은 허락 없이 X' },
+  { e:'📷', t:'블로그 사진 규칙이 아닌 것은?', o:['내가 찍은 사진','얼굴·이름표 안 보이게','남의 사진 퍼 오기','글 내용과 맞는 사진'], a:2, w:'사진도 내가 찍은 것만!' },
+  { e:'😡', t:'친구 흉보는 글, 재미있으면 올려도 될까?', o:['⭕','❌'], a:1, w:'누군가 상처받는 글은 NO' },
+  { e:'🎯', t:'콘텐츠 DNA = 좋아하는 것 + 잘 아는 것 + ?', o:['남이 궁금해하는 것','유행하는 것','돈 되는 것','어려운 것'], a:0, w:'세 원이 겹치는 곳이 내 주제!' },
+  { e:'📱', t:'전화번호가 적힌 메모 사진, 올려도 될까?', o:['⭕','❌'], a:1, w:'전화번호는 개인정보!' }
 ];
 
-/* ================= 소리 ================= */
+/* ===== 상자 (확률) ===== */
+const BOX = [
+  { k:'add', n:20,  w:14, ic:'🎁', tt:'좋아요 +20' },
+  { k:'add', n:40,  w:14, ic:'🎁', tt:'좋아요 +40' },
+  { k:'add', n:60,  w:10, ic:'🎁', tt:'좋아요 +60' },
+  { k:'add', n:100, w:7,  ic:'🌟', tt:'좋아요 +100!' },
+  { k:'mul', n:2,   w:6,  ic:'✨', tt:'좋아요 2배!!' },
+  { k:'mul', n:3,   w:2,  ic:'🔥', tt:'좋아요 3배!!!' },
+  { k:'steal', n:10, w:8, ic:'🦝', tt:'10% 뺏기!' },
+  { k:'steal', n:25, w:5, ic:'🦝', tt:'25% 뺏기!!' },
+  { k:'swap', n:0,  w:4,  ic:'🔄', tt:'통째로 바꾸기!' },
+  { k:'lose', n:25, w:8,  ic:'💥', tt:'악플 공격 -25%' },
+  { k:'lose', n:50, w:3,  ic:'💣', tt:'악플 폭탄 -50%' },
+  { k:'none', n:0,  w:9,  ic:'🌫️', tt:'텅~ 꽝!' }
+];
+function roll() { const tot = BOX.reduce((s, b) => s + b.w, 0); let r = Math.random() * tot; for (const b of BOX) { if ((r -= b.w) < 0) return b; } return BOX[0]; }
+
+/* ===== 소리 ===== */
 let actx = null;
 function beep(f, d, type, v) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.value = v || .05; g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d); o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + d); } catch (e) {} }
+function buzz(p) { if (navigator.vibrate) navigator.vibrate(p); }
 
-/* ================= 게임 ================= */
-let S = null, tick = null;
-function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function deck() { const ok = shuffle(CARDS.filter(c => c.ok)), no = shuffle(CARDS.filter(c => !c.ok)); return shuffle(ok.slice(0, 7).concat(no.slice(0, 8))); }
-function show(id) { ['sStart', 'sPlay', 'sEnd'].forEach(s => $(s).classList.toggle('hide', s !== id)); }
+/* ===== 상태 ===== */
+let db = null, G = null, me = null, players = {}, state = {}, off = 0;
+let name = '', myScore = 0, right = 0, qOrder = [], qi = 0, busy = false, phase = 'start', lastHitT = 0;
+const show = id => ['sStart','sLobby','sQ','sBox','sPick','sEnd'].forEach(s => $(s).classList.toggle('hide', s !== id));
+const now = () => Date.now() + off;
+const fmt = n => Math.round(n).toLocaleString();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 
-function start(name) {
-  S = { name, cards: deck(), i: 0, score: 0, right: 0, combo: 0, busy: false };
-  show('sPlay'); draw();
+function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+async function connect() {
+  if (db) return true;
+  if (!cfg.firebase || !cfg.firebase.databaseURL) return false;
+  try {
+    const v = '10.12.2';
+    await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-app-compat.js');
+    await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-database-compat.js');
+    if (!firebase.apps.length) firebase.initializeApp(cfg.firebase);
+    db = firebase.database();
+    db.ref('.info/serverTimeOffset').on('value', s => off = s.val() || 0);
+    G = db.ref((cfg.roomId || 'lecture') + '/game');
+    me = G.child('players/' + sid);
+    await G.child('state').get().then(s => state = s.val() || {});
+    G.child('players').on('value', s => { players = s.val() || {}; onPlayers(); });
+    G.child('state').on('value', s => { state = s.val() || {}; onState(); });
+    return true;
+  } catch (e) { console.warn(e); return false; }
 }
-function cardEl(c, cls) {
-  const d = document.createElement('div'); d.className = 'card ' + cls;
-  d.innerHTML = '<span class="stamp ok">OK!</span><span class="stamp no">안 돼!</span><div class="e">' + c.e + '</div><div class="t">' + c.t + '</div>';
-  return d;
-}
-function draw() {
-  const st = $('stack'); st.innerHTML = '';
-  if (S.cards[S.i + 1]) st.appendChild(cardEl(S.cards[S.i + 1], 'back'));
-  const f = cardEl(S.cards[S.i], 'front'); st.appendChild(f); drag(f);
-  $('rd').textContent = (S.i + 1) + ' / ' + ROUNDS; $('sc').textContent = S.score.toLocaleString();
-  $('cb').textContent = S.combo >= 2 ? S.combo + '연속!' : '';
-  S.t0 = performance.now(); S.busy = false;
-  cancelAnimationFrame(tick);
-  (function run() { const left = 1 - (performance.now() - S.t0) / LIMIT; $('tb').style.width = Math.max(0, left * 100) + '%'; if (left <= 0) { answer(null); return; } tick = requestAnimationFrame(run); })();
-}
-function drag(el) {
-  let x0 = null, dx = 0;
-  el.addEventListener('pointerdown', e => { if (S.busy) return; x0 = e.clientX; dx = 0; el.setPointerCapture(e.pointerId); el.style.transition = 'none'; });
-  el.addEventListener('pointermove', e => {
-    if (x0 === null) return; dx = e.clientX - x0;
-    el.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 14 + 'deg)';
-    el.querySelector('.stamp.ok').style.opacity = Math.max(0, dx / 90); el.querySelector('.stamp.no').style.opacity = Math.max(0, -dx / 90);
-  });
-  const up = () => { if (x0 === null) return; x0 = null; if (Math.abs(dx) > 80) answer(dx > 0 ? 1 : 0); else { el.style.transition = 'transform .2s'; el.style.transform = ''; el.querySelectorAll('.stamp').forEach(s => s.style.opacity = 0); } dx = 0; };
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-}
-function answer(pick) {
-  if (!S || S.busy) return; S.busy = true; cancelAnimationFrame(tick);
-  const c = S.cards[S.i], good = pick === c.ok, el = document.querySelector('.card:not(.back)');
-  const dir = pick === null ? (c.ok ? 1 : -1) : (pick ? 1 : -1);
-  if (el) {
-    el.querySelector('.stamp.' + (dir > 0 ? 'ok' : 'no')).style.opacity = 1;
-    el.classList.add('fly'); el.style.transform = 'translateX(' + dir * 130 + 'vw) rotate(' + dir * 30 + 'deg)';
+
+function onPlayers() {
+  const mine = players[sid];
+  if (mine) {
+    myScore = mine.score || 0; $('tLk').textContent = fmt(myScore);
+    const h = mine.hit;
+    if (h && h.t > lastHitT && phase !== 'start') { lastHitT = h.t; hitAlarm(h); }
+  } else if (phase !== 'start' && phase !== 'joining') {   // 선생님이 기록을 지움 → 처음으로
+    location.reload();
   }
-  let gain = 0;
-  if (good) {
-    S.combo++; S.right++;
-    const speed = Math.max(0, 1 - (performance.now() - S.t0) / LIMIT);
-    gain = 100 + Math.round(speed * 100) + Math.min(S.combo - 1, 10) * 20;
-    S.score += gain; beep(880, .12, 'square', .04); setTimeout(() => beep(1320, .15, 'square', .04), 90);
-    const p = document.createElement('div'); p.className = 'pop'; p.textContent = '♥ +' + gain; document.body.appendChild(p); setTimeout(() => p.remove(), 900);
-    if (navigator.vibrate) navigator.vibrate(30);
-  } else { S.combo = 0; beep(180, .3, 'sawtooth', .05); if (navigator.vibrate) navigator.vibrate([60, 40, 60]); }
-  const fb = $('fb');
-  fb.className = 'fb on ' + (good ? 'good' : 'bad');
-  fb.innerHTML = '<b>' + (good ? '정답! ♥ +' + gain : pick === null ? '시간 초과! 정답은 ' + (c.ok ? 'OK 👉' : '👈 안 돼요') : '앗! 정답은 ' + (c.ok ? 'OK 👉' : '👈 안 돼요')) + '</b>' + c.why;
-  S.i++;
-  Live.push({ score: S.score, right: S.right, round: S.i, combo: S.combo });
-  setTimeout(() => { fb.className = 'fb'; if (S.i >= ROUNDS) finish(); else draw(); }, good ? 900 : 1700);
+  $('lbCount').textContent = '지금 ' + Object.keys(players).length + '명 입장';
 }
-document.addEventListener('keydown', e => { if (!S || $('sPlay').classList.contains('hide')) return; if (e.key === 'ArrowRight') answer(1); if (e.key === 'ArrowLeft') answer(0); });
-$('bOk').onclick = () => answer(1); $('bNo').onclick = () => answer(0);
+function onState() {
+  if ((phase === 'lobby' || phase === 'end') && state.status === 'play' && state.endAt > now()) { phase = 'lobby'; begin(); }
+  if (['q','box','pick','lobby'].includes(phase) && state.status === 'end') finish();
+}
 
-function title(r) {
-  if (r >= 15) return ['👑', '안전 크리에이터 왕'];
-  if (r >= 12) return ['🥇', '인기 크리에이터'];
-  if (r >= 9) return ['🥈', '성장 크리에이터'];
-  if (r >= 6) return ['🥉', '새내기 크리에이터'];
-  return ['🌱', '크리에이터 새싹 (한 번 더!)'];
-}
-function finish() {
-  show('sEnd'); const t = title(S.right);
-  $('md').textContent = t[0]; $('title').textContent = t[1];
-  $('pts').textContent = S.score.toLocaleString() + '점'; $('right').textContent = ROUNDS + '개 중 ' + S.right + '개 정답';
-  Live.push({ done: 1, best: Math.max(S.score, (Live.players[Live.sid] || {}).best || 0) });
-  rankLine(); beep(660, .15); setTimeout(() => beep(990, .3), 150);
-}
-function rankLine() {
-  if (!S || $('sEnd').classList.contains('hide')) return;
-  const list = Object.entries(Live.players).filter(([, p]) => p && p.name).map(([id, p]) => ({ id, s: Math.max(p.score || 0, p.best || 0) })).sort((a, b) => b.s - a.s);
-  const i = list.findIndex(x => x.id === Live.sid);
-  $('cls').textContent = i >= 0 ? '우리 반 ' + list.length + '명 중 ' + (i + 1) + '등!' : '';
-}
-Live.onPlayers(rankLine);
-
+/* ===== 입장 ===== */
 $('nick').value = (localStorage.getItem('game_nick') || localStorage.getItem('mfm-nick') || '').slice(0, 8);
 $('bStart').onclick = async () => {
   const n = $('nick').value.trim();
   if (!n) { $('nick').focus(); $('nick').placeholder = '크리에이터 이름을 먼저!'; return; }
-  localStorage.setItem('game_nick', n); beep(1, .01, 'sine', .0001);
+  beep(1, .01, 'sine', .0001);
+  name = n; localStorage.setItem('game_nick', n);
   $('bStart').textContent = '연결 중…';
-  const live = await Promise.race([Live.ready, new Promise(r => setTimeout(() => r(false), 4000))]);
-  $('bStart').textContent = '▶ 시작!';
-  if (live) Live.join(n); else $('wait').textContent = '(인터넷 연결이 약해서 혼자 하기로 시작해요)';
-  start(n);
+  const ok = await Promise.race([connect(), new Promise(r => setTimeout(() => r(false), 6000))]);
+  $('bStart').textContent = '입장하기';
+  if (!ok) { $('sNote').textContent = '인터넷 연결이 약해요. 와이파이를 확인하고 다시 눌러 주세요.'; return; }
+  phase = 'joining';
+  const prev = players[sid], keep = prev && state.status === 'play';
+  lastHitT = now();
+  await me.set({ name, score: keep ? prev.score || 0 : 0, right: keep ? prev.right || 0 : 0, t: now() });
+  $('lbName').textContent = name; $('tName').textContent = name;
+  phase = 'lobby'; show('sLobby');
+  if (state.status === 'play') begin(); else if (state.status === 'end') finish();
 };
 $('nick').addEventListener('keydown', e => { if (e.key === 'Enter') $('bStart').click(); });
-$('bAgain').onclick = () => { if (Live.on) Live.join(S.name); start(S.name); };
+
+/* ===== 진행 ===== */
+let timerId = null;
+function begin() {
+  right = (players[sid] && players[sid].right) || 0;
+  qOrder = Q.map((_, i) => i).sort(() => Math.random() - .5); qi = 0;
+  $('top').classList.remove('hide');
+  clearInterval(timerId); timerId = setInterval(tick, 250); tick();
+  beep(523, .12); setTimeout(() => beep(784, .2), 120);
+  ask();
+}
+function tick() {
+  if (!state.endAt) return;
+  const left = Math.max(0, state.endAt - now()), s = Math.ceil(left / 1000);
+  $('tTm').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  $('tTm').classList.toggle('hurry', s <= 30);
+  if (left <= 0 && phase !== 'end') finish();
+}
+function ask() {
+  if (phase === 'end') return;
+  phase = 'q'; busy = false; show('sQ');
+  if (qi >= qOrder.length) { qOrder.sort(() => Math.random() - .5); qi = 0; }
+  const q = Q[qOrder[qi++]];
+  $('qE').textContent = q.e; $('qT').textContent = q.t;
+  const o = $('qO'); o.className = 'opts' + (q.o[0] === '⭕' ? ' two' : ''); o.innerHTML = '';
+  q.o.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => answer(q, i, b); o.appendChild(b); });
+}
+function answer(q, i, btn) {
+  if (busy || phase !== 'q') return; busy = true;
+  const btns = [...$('qO').children];
+  if (i === q.a) {
+    right++; me.update({ right });
+    beep(880, .1, 'square', .04); setTimeout(() => beep(1320, .14, 'square', .04), 90); buzz(25);
+    btn.classList.add('ok'); setTimeout(openBoxes, 350);
+  } else {
+    beep(180, .3, 'sawtooth', .05); buzz([60, 40, 60]);
+    btns.forEach((b, k) => b.classList.add(k === q.a ? 'ok' : 'no'));
+    const fb = $('fb'); fb.innerHTML = '<b>앗! 상자 기회 놓침</b>' + q.w; fb.classList.remove('hide');
+    setTimeout(() => { fb.classList.add('hide'); ask(); }, 1900);
+  }
+}
+
+/* ===== 상자 ===== */
+function openBoxes() {
+  if (phase === 'end') return;
+  phase = 'box'; show('sBox'); $('rv').innerHTML = '';
+  document.querySelectorAll('.bx').forEach(b => { b.textContent = '🎁'; b.style.opacity = 1; b.onclick = () => pickBox(b); });
+}
+function pickBox(el) {
+  if (phase !== 'box') return;
+  phase = 'opening';
+  document.querySelectorAll('.bx').forEach(b => { b.onclick = null; if (b !== el) b.style.opacity = .35; });
+  el.classList.add('shake'); beep(400, .08); setTimeout(() => beep(600, .08), 140);
+  setTimeout(() => {
+    el.classList.remove('shake');
+    let r = roll();
+    const others = Object.keys(players).filter(id => id !== sid && players[id] && players[id].name);
+    if ((r.k === 'steal' || r.k === 'swap') && !others.length) r = BOX[1];
+    el.textContent = r.ic; reveal(r);
+  }, 520);
+}
+function reveal(r) {
+  let ds = '';
+  if (r.k === 'add') { change(s => s + r.n); ds = '♥ 좋아요가 늘었어요'; }
+  if (r.k === 'mul') { change(s => Math.max(s, 10) * r.n); ds = '내 좋아요가 ' + r.n + '배로!'; }
+  if (r.k === 'lose') { change(s => Math.floor(s * (1 - r.n / 100))); ds = '악플 때문에 좋아요가 줄었어요 😢'; }
+  if (r.k === 'none') ds = '다음 상자를 노려요!';
+  if (r.k === 'steal') ds = '누구 거 뺏을지 골라요!';
+  if (r.k === 'swap') ds = '누구랑 바꿀지 골라요!';
+  $('rv').innerHTML = '<div class="ic">' + r.ic + '</div><div class="tt">' + r.tt + '</div><div class="ds">' + ds + '</div>';
+  if (r.k === 'add' || r.k === 'mul') { beep(1046, .15); setTimeout(() => beep(1568, .25), 120); buzz(40); }
+  if (r.k === 'lose') { beep(140, .5, 'sawtooth', .06); buzz([100, 50, 100]); }
+  if (r.k === 'mul' || (r.k === 'add' && r.n >= 100)) feed('big', name, '', r.tt);
+  if (r.k === 'lose' && r.n >= 50) feed('lose', name, '', r.tt);
+  if (r.k === 'steal' || r.k === 'swap') setTimeout(() => pickTarget(r), 900);
+  else setTimeout(() => { phase = 'q'; ask(); }, 1500);
+}
+function change(fn) { return me.child('score').transaction(s => Math.max(0, Math.round(fn(s || 0)))); }
+function feed(kind, a, b, txt, amt) { G.child('feed').push({ kind, a, b: b || '', txt: txt || '', amt: amt || 0, t: firebase.database.ServerValue.TIMESTAMP }); }
+
+function pickTarget(r) {
+  if (phase === 'end') return;
+  phase = 'pick'; show('sPick');
+  $('pkT').textContent = r.k === 'swap' ? '🔄 누구랑 바꿀까?' : '🦝 누구 거 ' + r.n + '% 뺏을까?';
+  $('pkD').textContent = r.k === 'swap' ? '고른 친구와 좋아요를 통째로 바꿔요' : '많이 가진 친구일수록 대박!';
+  const list = Object.entries(players).filter(([id, p]) => id !== sid && p && p.name).sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
+  $('plist').innerHTML = '';
+  list.forEach(([id, p]) => {
+    const b = document.createElement('button');
+    b.innerHTML = '<span>' + esc(p.name) + '</span><span>♥ ' + fmt(p.score || 0) + '</span>';
+    b.onclick = () => act(r, id, p.name);
+    $('plist').appendChild(b);
+  });
+}
+async function act(r, id, tname) {
+  if (phase !== 'pick') return; phase = 'acting';
+  const tRef = G.child('players/' + id);
+  if (r.k === 'steal') {
+    let took = 0;
+    await tRef.child('score').transaction(s => { s = s || 0; took = Math.floor(s * r.n / 100); return s - took; });
+    await change(s => s + took);
+    tRef.child('hit').set({ by: name, kind: 'steal', amt: took, t: now() });
+    feed('steal', name, tname, '', took);
+    flash('🦝 ' + esc(tname) + '에게서<br>♥ ' + fmt(took) + ' 뺏기 성공!', true);
+  } else {
+    let theirs = 0; const mine = myScore;
+    await tRef.child('score').transaction(s => { theirs = s || 0; return mine; });
+    await me.child('score').set(theirs);
+    tRef.child('hit').set({ by: name, kind: 'swap', amt: theirs - mine, t: now() });
+    feed('swap', name, tname, '', theirs - mine);
+    flash('🔄 ' + esc(tname) + '랑 바꿨다!<br>♥ ' + fmt(mine) + ' → ♥ ' + fmt(theirs), theirs >= mine);
+  }
+  beep(988, .12, 'square', .04); setTimeout(() => beep(1318, .2, 'square', .04), 110);
+  setTimeout(() => { if (phase !== 'end') { phase = 'q'; ask(); } }, 1700);
+}
+function flash(html, good) {
+  const d = document.createElement('div'); d.className = 'alarm' + (good ? ' good' : '');
+  d.innerHTML = '<div class="tt">' + html + '</div>'; document.body.appendChild(d);
+  setTimeout(() => d.remove(), 1600);
+}
+function hitAlarm(h) {
+  const d = document.createElement('div'); d.className = 'alarm';
+  d.innerHTML = h.kind === 'steal'
+    ? '<div class="ic">😱</div><div class="tt">' + esc(h.by) + '가<br>내 좋아요 ♥' + fmt(h.amt) + '를 뺏어 갔어!</div>'
+    : '<div class="ic">🔄</div><div class="tt">' + esc(h.by) + '가<br>내 좋아요랑 통째로 바꿨어!</div>';
+  document.body.appendChild(d); beep(220, .4, 'sawtooth', .06); buzz([200, 80, 200]);
+  setTimeout(() => d.remove(), 2000);
+}
+
+/* ===== 끝 ===== */
+function finish() {
+  if (phase === 'end') return;
+  phase = 'end'; clearInterval(timerId); $('top').classList.add('hide'); $('fb').classList.add('hide'); show('sEnd');
+  const draw = () => {
+    const list = Object.entries(players).filter(([, p]) => p && p.name).sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
+    const i = list.findIndex(([id]) => id === sid);
+    $('md').textContent = i === 0 ? '👑' : i === 1 ? '🥈' : i === 2 ? '🥉' : '🎉';
+    $('rk').textContent = i >= 0 ? list.length + '명 중 ' + (i + 1) + '등!' : '수고했어요!';
+    $('pts').textContent = '♥ ' + fmt(myScore); $('right').textContent = '맞힌 문제 ' + right + '개';
+  };
+  draw(); setTimeout(draw, 1500);
+  beep(660, .15); setTimeout(() => beep(990, .3), 150);
+}
 </script>
 </body>
 </html>
