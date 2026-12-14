@@ -65,6 +65,7 @@
     } else {
       url = hubUrl();
       if (kind === 'game') url = url.replace(/hub\.html.*$/, 'game.html');
+      if (kind === 'doll') url = url.replace(/hub\.html.*$/, 'doll.html');
       if (isLocalFile && warn) warn.textContent = '※ 지금은 내 컴퓨터 미리보기라 휴대폰에서는 열리지 않습니다. GitHub에 올리면 실제 주소 QR로 바뀝니다.';
     }
     box.innerHTML = qrSvg(url);

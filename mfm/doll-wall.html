@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 반 종이 인형 전시회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7efe2;--ink:#4a3a33;--soft:#8c7a6e;--red:#c8463c;--line:#e4d6c3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Gaegu",sans-serif;color:var(--ink);overflow:hidden;
+  background:var(--paper) radial-gradient(circle at 15% 0%,rgba(255,255,255,.75),transparent 45%),
+  repeating-linear-gradient(0deg,rgba(140,110,80,.035) 0 1px,transparent 1px 4px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 32px 6px}
+h1{font-family:"Jua",sans-serif;font-weight:400;font-size:44px;margin:0;letter-spacing:-1px}
+h1 small{font-family:"Gaegu";font-size:26px;color:var(--soft);margin-left:12px}
+.right{display:flex;align-items:center;gap:14px}
+.count{font-family:Jua;font-size:30px}
+.count b{color:var(--red);font-size:44px;font-weight:400}
+.qr{display:flex;align-items:center;gap:10px;background:#fffaf2;border-radius:14px;padding:6px 12px;box-shadow:0 2px 0 var(--line)}
+.qr div{width:84px;height:84px}
+.qr span{font-size:20px;line-height:1.1}
+.ctl button{border:0;background:#fffaf2;border-radius:10px;padding:6px 10px;font:inherit;font-size:18px;color:var(--soft);cursor:pointer;box-shadow:0 2px 0 var(--line)}
+#wall{position:absolute;left:24px;right:24px;top:118px;bottom:20px;display:grid;gap:16px;align-content:center;justify-content:center}
+.empty{position:absolute;inset:118px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;color:var(--soft);gap:10px}
+.empty img{height:46vh;opacity:.92}
+
+.cd{position:relative;border-radius:16px;overflow:hidden;background:#efe3cf center/cover;box-shadow:0 2px 0 var(--line),0 10px 22px rgba(110,80,50,.16);aspect-ratio:3/4;animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+.cd:nth-child(4n+1){transform:rotate(-1deg)}.cd:nth-child(4n+3){transform:rotate(1deg)}
+.cd .fb{position:absolute;left:50%;bottom:3%;height:73%;translate:-50% 0;transform-origin:50% 100%;animation:sway 2.6s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(60,40,20,.25))}
+.cd:nth-child(2n) .fb{animation-delay:-1.3s}
+.cd .fb img{pointer-events:none}
+.cd.big{aspect-ratio:4/3}
+.cd.big .fb{left:72%;height:80%}
+.cd.big .wv{position:absolute;left:3%;bottom:0;width:50%;transform-origin:50% 100%;animation:hi 1.2s ease-in-out infinite}
+.cd.big .bb{left:8%;right:8%}
+@keyframes hi{0%,100%{rotate:-2deg}50%{rotate:2.5deg}}
+.cd .bb{position:absolute;left:5%;right:5%;top:4%;background:#fff;border-radius:14px;padding:.35em .6em;text-align:center;line-height:1.2;box-shadow:0 2px 0 rgba(0,0,0,.06);z-index:2}
+.cd .bb b{font-family:Jua;font-weight:400;color:var(--red)}
+.cd .bb::after{content:"";position:absolute;left:50%;bottom:-.55em;border:.6em solid transparent;border-top-color:#fff;border-bottom:0;transform:translateX(-50%)}
+.cd .tape{position:absolute;width:30%;height:7%;top:-1%;left:35%;background:rgba(233,164,168,.55);transform:rotate(-4deg);z-index:3}
+@keyframes sway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+@keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+
+/* 새 친구 크게 */
+#spot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(74,58,51,.35);z-index:10;opacity:0;pointer-events:none;transition:opacity .3s}
+#spot.on{opacity:1}
+#spot .cd{margin-top:8vh;width:min(110vh,1100px);font-size:34px;animation:hop .7s cubic-bezier(.2,1.6,.4,1) both}
+#spot .new{position:absolute;top:2.5vh;left:0;right:0;text-align:center;font-family:Jua;font-size:46px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+@keyframes hop{0%{transform:translateY(60vh) rotate(-8deg)}100%{transform:translateY(0) rotate(0)}}
+body.embed header{padding:46px 150px 0 30px}
+body.embed #wall{top:150px;bottom:50px}
+body.embed .empty{inset:150px 0 40px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎀 우리 반 종이 인형 친구들 <small>다 꾸미면 [보내기]!</small></h1>
+  <div class="right">
+    <div class="count">지금 <b id="n">0</b>명</div>
+    <div class="qr"><div id="qr"></div><span>QR 찍고<br>내 인형 꾸미기</span></div>
+    <div class="ctl"><button id="demo" title="리허설용 가짜 인형">🧪 연습</button> <button id="clr">🔄 지우기</button></div>
+  </div>
+</header>
+<div class="empty" id="empty"><img src="images/doll/wave/d1_t4_h1.webp" alt="" onerror="this.remove()">친구들의 인형을 기다리고 있어요…</div>
+<div id="wall"></div>
+<div id="spot"><div class="new">✨ 새 친구 도착! ✨</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/doll.js?v=2"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const D = window.DOLL, cfg = window.LECTURE_CONFIG || {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if (/embed/.test(location.search)) document.body.classList.add('embed');
+
+/* QR: 이 페이지와 같은 폴더의 doll.html */
+const url = (cfg.hubUrl || location.href).replace(/[^/]*$/, 'doll.html');
+try { const q = qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
+
+let dolls = {}, seen = null, queue = [], showing = false;
+function card(d, big) {
+  return `<div class="cd${big ? ' big' : ''}" style="background-image:url(${D.IMG + (d.bg || 'bg1')}.webp)"><div class="tape"></div>` +
+    `<div class="bb"><b>${esc(D.hello(d.name))}</b>${d.msg ? '<br>' + esc(d.msg) : ''}</div>` +
+    (big ? `<img class="wv" src="${D.wave(d)}" alt="" onerror="this.remove()">` : '') +
+    `<div class="fb"></div></div>`;
+}
+const norm = d => Object.assign({}, d, { acc: String(d.acc || '').split(',').filter(Boolean) });
+function fill(root, list) { root.querySelectorAll('.fb').forEach((el, i) => D.stage(el, norm(list[i]))); }
+function layout() {
+  const list = Object.values(dolls).sort((a, b) => (a.t || 0) - (b.t || 0));
+  $('n').textContent = list.length;
+  $('empty').style.display = list.length ? 'none' : 'flex';
+  const W = $('wall').clientWidth, H = $('wall').clientHeight, n = Math.max(1, list.length), gap = 16;
+  // 카드(3:4)가 가장 크게 들어가는 열 수 찾기
+  let best = { w: 0, c: 1 };
+  for (let c = 1; c <= n; c++) {
+    const r = Math.ceil(n / c);
+    const w = Math.min((W - gap * (c - 1)) / c, ((H - gap * (r - 1)) / r) * 3 / 4);
+    if (w > best.w) best = { w, c };
+  }
+  $('wall').style.gridTemplateColumns = `repeat(${best.c}, ${Math.floor(best.w)}px)`;
+  $('wall').style.fontSize = Math.max(12, Math.min(30, best.w / 13)) + 'px';
+  $('wall').innerHTML = list.map(d => card(d)).join('');
+  fill($('wall'), list);
+}
+addEventListener('resize', layout);
+
+function spotlight() {
+  if (showing || !queue.length) return;
+  showing = true;
+  const d = queue.shift();
+  const sp = $('spot');
+  sp.querySelectorAll('.cd').forEach(x => x.remove());
+  sp.insertAdjacentHTML('beforeend', card(d, true));
+  fill(sp, [d]);
+  sp.classList.add('on');
+  setTimeout(() => { sp.classList.remove('on'); setTimeout(() => { showing = false; spotlight(); }, 350); }, queue.length > 2 ? 1800 : 3200);
+}
+
+function onData(v) {
+  v = v || {};
+  if (seen) Object.keys(v).forEach(k => { if (!seen[k] || seen[k].t !== v[k].t) queue.push(v[k]); });
+  seen = v; dolls = v; layout(); spotlight();
+}
+
+/* 연결 */
+let ref = null;
+function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+(async () => {
+  try {
+    const v = '10.12.2';
+    await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-app-compat.js');
+    await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-database-compat.js');
+    if (!firebase.apps.length) firebase.initializeApp(cfg.firebase);
+    ref = firebase.database().ref((cfg.roomId || 'lecture') + '/dolls');
+    ref.on('value', s => onData(s.val()));
+  } catch (e) { $('empty').lastChild.textContent = '인터넷 연결을 확인해 주세요.'; }
+})();
+
+$('clr').onclick = () => { if (ref && confirm('보낸 인형을 모두 지울까요? (되돌릴 수 없어요)')) ref.remove(); };
+$('demo').onclick = () => {
+  if (!ref) return;
+  const N = ['필기덕후', '라면장인', '산책러', '고양이집사', '별빛', '초코', '눈사람', '딸기우유'];
+  const M = ['좋은 연말 보내~', '메리 크리스마스! 🎄', '새해 복 많이 받아!', '우리 반 최고 💛', '방학 때 놀자!', '', '눈 오면 눈사람 만들자', '내년에도 잘 부탁해'];
+  const pick = a => a[Math.floor(Math.random() * a.length)][0];
+  N.forEach((name, i) => setTimeout(() => ref.child('demo' + i).set({
+    name, msg: M[i], doll: pick(D.ITEMS.doll), top: pick(D.ITEMS.top), bot: pick(D.ITEMS.bot), shoe: pick(D.ITEMS.shoe),
+    head: Math.random() < .25 ? '' : pick(D.ITEMS.head), acc: '', bg: pick(D.ITEMS.bg), t: Date.now()
+  }), i * 700));
+};
+</script>
+</body>
+</html>

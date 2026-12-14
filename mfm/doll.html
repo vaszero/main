@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>종이 인형 옷 입히기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7efe2;--ink:#4a3a33;--soft:#8c7a6e;--red:#c8463c;--pink:#e9a4a8;--line:#e4d6c3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:"Gaegu",sans-serif;color:var(--ink);font-size:20px;min-height:100vh;
+  background:var(--paper) radial-gradient(circle at 20% 10%,rgba(255,255,255,.7),transparent 40%),
+  repeating-linear-gradient(0deg,rgba(140,110,80,.035) 0 1px,transparent 1px 4px)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+h1{font-family:"Jua",sans-serif;font-weight:400;font-size:30px;margin:6px 0 2px;text-align:center;letter-spacing:-.5px}
+.sub{text-align:center;color:var(--soft);margin:0 0 14px;font-size:19px}
+.step{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+.step i{width:38px;height:6px;border-radius:3px;background:var(--line)}
+.step i.on{background:var(--red)}
+.hide{display:none!important}
+
+/* 인형 고르기 */
+.dolls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dolls button{border:0;background:#fffaf2;border-radius:14px;padding:10px 4px 6px;box-shadow:0 2px 0 var(--line),0 6px 14px rgba(110,80,50,.08);cursor:pointer;font:inherit;color:inherit;position:relative}
+.dolls button img{width:100%;display:block}
+.dolls button span{display:block;font-size:15px;line-height:1.1;margin-top:4px}
+.dolls button.on{outline:3px solid var(--red);transform:translateY(-3px)}
+
+/* 무대 */
+.stagebox{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(110,80,50,.14);background:#efe3cf center/cover no-repeat;aspect-ratio:1/1.08}
+.stagebox .doll{position:absolute;left:50%;bottom:3%;height:84%;transform:translateX(-50%)}
+.stagebox .doll .pd{height:100%;aspect-ratio:auto}
+.tape{position:absolute;width:86px;height:24px;background:rgba(233,164,168,.55);top:8px;left:-14px;transform:rotate(-24deg);z-index:3}
+.tape.r{left:auto;right:-14px;transform:rotate(24deg);background:rgba(170,200,226,.6)}
+
+.tabs{display:flex;gap:6px;margin:14px 0 8px;overflow-x:auto;padding-bottom:2px}
+.tabs button{flex:0 0 auto;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:19px;background:#fffaf2;color:var(--ink);box-shadow:0 2px 0 var(--line);cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.grid button{border:0;border-radius:14px;background:#fffaf2;padding:8px 6px 6px;font:inherit;color:inherit;cursor:pointer;box-shadow:0 2px 0 var(--line);position:relative}
+.grid button .th{height:78px;display:flex;align-items:center;justify-content:center}
+.grid button .th img{max-height:100%;max-width:100%}
+.grid button.bgb .th{height:92px}
+.grid button.bgb .th img{height:100%;width:100%;object-fit:cover;border-radius:9px}
+.grid button span{display:block;font-size:16px;line-height:1.1;margin-top:3px}
+.grid button.on{outline:3px solid var(--red)}
+.grid button.on::after{content:"✓";position:absolute;top:4px;right:8px;color:var(--red);font-family:Jua;font-size:18px}
+.hint{font-size:16px;color:var(--soft);text-align:center;margin:6px 0 0}
+
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:14px;margin-top:16px;font-family:"Jua",sans-serif;font-size:22px;color:#fff;background:var(--red);box-shadow:0 4px 0 #9b3029;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9b3029}
+.btn.ghost{background:#fffaf2;color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.btn[disabled]{opacity:.6}
+
+/* 이름·인사말 */
+label{display:block;font-family:"Jua";font-size:19px;margin:14px 0 6px}
+input{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:22px;background:#fffdf8;color:var(--ink)}
+input:focus{outline:none;border-color:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:1.5px dashed var(--pink);background:#fff6f4;border-radius:999px;padding:5px 11px;font:inherit;font-size:17px;color:var(--ink);cursor:pointer}
+.small{font-size:16px;color:var(--soft);margin:6px 0 0}
+
+/* 말풍선 미리보기 */
+.card{position:relative;border-radius:18px;overflow:hidden;background:#efe3cf center/cover;aspect-ratio:3/4;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(110,80,50,.14)}
+.card .fb{position:absolute;left:50%;bottom:3%;height:68%;translate:-50% 0;transform-origin:50% 100%;animation:sway 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(60,40,20,.25))}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-1.5deg)}50%{transform:translateX(-50%) rotate(1.5deg)}}
+.bubble{position:absolute;left:6%;right:6%;top:5%;background:#fff;border-radius:18px;padding:10px 14px;font-size:22px;line-height:1.25;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.06);z-index:2}
+.bubble b{font-family:"Jua";font-weight:400;color:var(--red)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0;transform:translateX(-50%)}
+.done{text-align:center;font-family:Jua;font-size:22px;margin:14px 0 0}
+.err{color:var(--red);text-align:center;font-size:18px;min-height:22px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>✂️ 종이 인형 옷 입히기</h1>
+  <p class="sub" id="sub">내 인형을 골라 꾸미고, 인사말을 적어 선생님 화면에 보내요!</p>
+  <div class="step"><i class="on"></i><i></i><i></i><i></i></div>
+
+  <!-- 1. 인형 고르기 -->
+  <section id="s1">
+    <div class="dolls" id="dolls"></div>
+    <button class="btn" id="go2" disabled>이 인형으로 할래요</button>
+  </section>
+
+  <!-- 2. 옷 입히기 -->
+  <section id="s2" class="hide">
+    <div class="stagebox" id="stage"><div class="tape"></div><div class="tape r"></div><div class="doll"><div class="pd" id="pd"></div></div></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+    <p class="hint" id="hint"></p>
+    <button class="btn" id="go3">다 입혔어요 →</button>
+    <button class="btn ghost" id="back1">인형 다시 고르기</button>
+  </section>
+
+  <!-- 3. 이름과 인사말 -->
+  <section id="s3" class="hide">
+    <label for="nm">내 이름 (크리에이터 이름)</label>
+    <input id="nm" maxlength="10" placeholder="예: 필기덕후" autocomplete="off">
+    <p class="small">실명·학교는 쓰지 않아요.</p>
+    <label for="msg">인형이 하는 말</label>
+    <input id="msg" maxlength="30" placeholder="예: 좋은 연말 보내~" autocomplete="off">
+    <div class="chips" id="chips"></div>
+    <label>이렇게 보여요</label>
+    <div class="card" id="prev"><div class="bubble" id="pbub"></div><div class="fb" id="pwv"></div></div>
+    <div class="err" id="err"></div>
+    <button class="btn" id="send">선생님 화면에 보내기 💌</button>
+    <button class="btn ghost" id="back2">옷 다시 고르기</button>
+  </section>
+
+  <!-- 4. 보냄 -->
+  <section id="s4" class="hide">
+    <div class="card" id="fin"><div class="bubble" id="fbub"></div><div class="fb" id="fwv"></div></div>
+    <p class="done">선생님 화면을 봐요! 👀</p>
+    <button class="btn ghost" id="again">다시 꾸미기</button>
+  </section>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/doll.js?v=2"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const D = window.DOLL, cfg = window.LECTURE_CONFIG || {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sid = localStorage.getItem('doll_sid');
+if (!sid) { sid = 'd' + Math.random().toString(36).slice(2, 10); localStorage.setItem('doll_sid', sid); }
+
+const S = Object.assign({ doll: '', top: 'top1', bot: 'bot1', shoe: 'shoe1', head: '', acc: [], bg: 'bg1' },
+  JSON.parse(localStorage.getItem('doll_state') || '{}'));
+const save = () => localStorage.setItem('doll_state', JSON.stringify(S));
+
+function step(n) {
+  ['s1','s2','s3','s4'].forEach((s, i) => $(s).classList.toggle('hide', i !== n - 1));
+  document.querySelectorAll('.step i').forEach((el, i) => el.classList.toggle('on', i < n));
+  scrollTo(0, 0);
+}
+
+/* 1. 인형 */
+$('dolls').innerHTML = D.ITEMS.doll.map(([id, n]) => `<button data-id="${id}"><img src="${D.IMG + id}.webp" alt=""><span>${n}</span></button>`).join('');
+function markDoll() { document.querySelectorAll('#dolls button').forEach(b => b.classList.toggle('on', b.dataset.id === S.doll)); $('go2').disabled = !S.doll; }
+$('dolls').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.doll = b.dataset.id; save(); markDoll(); };
+$('go2').onclick = () => { step(2); draw(); };
+markDoll();
+
+/* 2. 옷 */
+const TABS = [['top','상의'],['bot','하의'],['shoe','신발'],['head','머리'],['acc','소품'],['bg','배경']];
+let tab = 'top';
+$('tabs').innerHTML = TABS.map(([k, n]) => `<button data-k="${k}">${n}</button>`).join('');
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.k; drawGrid(); };
+const HINT = { head: '한 번 더 누르면 벗어요', acc: '여러 개 골라도 돼요 · 한 번 더 누르면 빼요', bg: '선생님 화면에도 이 배경이 나와요' };
+function drawGrid() {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === tab));
+  $('grid').innerHTML = D.ITEMS[tab].map(([id, n]) => {
+    const on = tab === 'acc' ? S.acc.includes(id) : S[tab] === id;
+    return `<button data-id="${id}" class="${on ? 'on' : ''} ${tab === 'bg' ? 'bgb' : ''}"><div class="th"><img src="${D.IMG + id}.webp" alt="" loading="lazy"></div><span>${n}</span></button>`;
+  }).join('');
+  $('hint').textContent = HINT[tab] || '';
+}
+$('grid').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const id = b.dataset.id;
+  if (tab === 'acc') S.acc = S.acc.includes(id) ? S.acc.filter(x => x !== id) : S.acc.concat(id);
+  else if (tab === 'head') S.head = S.head === id ? '' : id;
+  else S[tab] = id;
+  save(); drawGrid(); draw();
+};
+function draw() {
+  D.stage($('pd'), S);
+  $('stage').style.backgroundImage = `url(${D.IMG + S.bg}.webp)`;
+}
+$('go3').onclick = () => { step(3); preview(); };
+$('back1').onclick = () => step(1);
+
+/* 3. 이름·인사말 */
+$('nm').value = (localStorage.getItem('doll_nick') || localStorage.getItem('mfm-nick') || '').slice(0, 10);
+$('msg').value = localStorage.getItem('doll_msg') || '';
+const CH = ['좋은 연말 보내~', '메리 크리스마스! 🎄', '새해 복 많이 받아!', '우리 반 최고 💛', '방학 때 놀자!'];
+$('chips').innerHTML = CH.map(c => `<button type="button">${c}</button>`).join('');
+$('chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('msg').value = b.textContent; preview(); };
+['nm', 'msg'].forEach(id => $(id).addEventListener('input', preview));
+function bubbleHTML(name, msg) {
+  return `<b>${esc(D.hello(name || '○○'))}</b>${msg ? '<br>' + esc(msg) : ''}`;
+}
+function preview() {
+  $('pbub').innerHTML = bubbleHTML($('nm').value.trim(), $('msg').value.trim());
+  D.stage($('pwv'), S);
+  $('prev').style.backgroundImage = `url(${D.IMG + S.bg}.webp)`;
+}
+$('back2').onclick = () => { step(2); draw(); };
+
+/* 4. 보내기 (Firebase) */
+let db = null;
+function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+async function connect() {
+  if (db) return db;
+  const v = '10.12.2';
+  await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-app-compat.js');
+  await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-database-compat.js');
+  if (!firebase.apps.length) firebase.initializeApp(cfg.firebase);
+  return (db = firebase.database());
+}
+$('send').onclick = async () => {
+  const name = $('nm').value.trim(), msg = $('msg').value.trim();
+  if (!name) { $('err').textContent = '이름을 먼저 써 주세요!'; $('nm').focus(); return; }
+  $('err').textContent = ''; $('send').disabled = true; $('send').textContent = '보내는 중…';
+  localStorage.setItem('doll_nick', name); localStorage.setItem('doll_msg', msg);
+  try {
+    const ok = await Promise.race([connect(), new Promise(r => setTimeout(() => r(null), 7000))]);
+    if (!ok) throw new Error('timeout');
+    await db.ref((cfg.roomId || 'lecture') + '/dolls/' + sid).set({
+      name: name, msg: msg, doll: S.doll, top: S.top, bot: S.bot, shoe: S.shoe, head: S.head || '', acc: S.acc.join(','), bg: S.bg,
+      t: firebase.database.ServerValue.TIMESTAMP
+    });
+    $('fbub').innerHTML = bubbleHTML(name, msg);
+    D.stage($('fwv'), S);
+    $('fin').style.backgroundImage = `url(${D.IMG + S.bg}.webp)`;
+    step(4);
+  } catch (e) {
+    $('err').textContent = '인터넷 연결이 약해요. 와이파이를 확인하고 다시 눌러 주세요.';
+  }
+  $('send').disabled = false; $('send').textContent = '선생님 화면에 보내기 💌';
+};
+$('again').onclick = () => { step(2); draw(); drawGrid(); };
+
+drawGrid();
+if (S.doll && location.hash === '#dress') { step(2); draw(); }
+</script>
+</body>
+</html>
