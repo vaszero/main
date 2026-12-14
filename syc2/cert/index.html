@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수료증 만들기</title>
+<style>
+  :root {
+    --navy: #1f3556;
+    --gold: #b08d3c;
+    --gold-soft: #d9c38a;
+    --paper: #fffdf7;
+    --bg: #eef1f5;
+    --text: #222;
+    --serif: "Nanum Myeongjo", "NanumMyeongjo", "Batang", "바탕", "AppleMyungjo", "Noto Serif KR", serif;
+    --sans: "Pretendard", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 18px 28px;
+  }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: -0.3px; }
+  header p { margin: 4px 0 0; font-size: 14px; opacity: .8; }
+
+  main {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+    padding: 24px 28px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  /* 입력 영역 */
+  .panel {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 2px 10px rgba(20, 40, 80, .08);
+  }
+  .panel h2 { margin: 0 0 16px; font-size: 17px; color: var(--navy); }
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+  }
+  .field input {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 16px; /* 휴대폰에서 자동 확대 방지 */
+    font-family: inherit;
+    border: 1px solid #cfd6e0;
+    border-radius: 8px;
+    background: #fafbfc;
+  }
+  .field input:focus {
+    outline: none;
+    border-color: var(--navy);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(31, 53, 86, .12);
+  }
+  .range { display: flex; align-items: center; gap: 6px; }
+  .range input { min-width: 0; flex: 1; padding: 11px 8px; }
+  .range span { color: #777; }
+  .issuer {
+    font-size: 14px;
+    background: #f4f6f9;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #444;
+    margin-bottom: 18px;
+  }
+  .issuer b { color: var(--navy); }
+  .btn-print {
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: inherit;
+    color: #fff;
+    background: var(--navy);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .btn-print:hover { background: #2a4670; }
+  .hint { font-size: 13px; color: #777; margin: 10px 0 0; line-height: 1.5; }
+
+  /* 미리보기 영역 */
+  .preview-wrap { min-width: 0; }
+  .preview-label { font-size: 14px; color: #556; margin: 0 0 10px; font-weight: 600; }
+
+  /* 수료증: 가로세로 비율 A4 가로(297:210), 크기는 container 너비(cqw)에 맞춰 늘고 줄어듦 */
+  .cert-box { container-type: inline-size; width: 100%; }
+  .cert {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 297 / 210;
+    background: var(--paper);
+    box-shadow: 0 6px 24px rgba(20, 40, 80, .15);
+    font-family: var(--serif);
+    color: #1d1d1d;
+    overflow: hidden;
+  }
+  .cert .frame-outer {
+    position: absolute;
+    inset: 2.2cqw;
+    border: 0.45cqw solid var(--navy);
+  }
+  .cert .frame-inner {
+    position: absolute;
+    inset: 3.2cqw;
+    border: 0.15cqw solid var(--gold);
+  }
+  .cert .corner {
+    position: absolute;
+    width: 4cqw; height: 4cqw;
+    border: 0.35cqw solid var(--gold);
+  }
+  .corner.tl { top: 3.9cqw; left: 3.9cqw; border-right: none; border-bottom: none; }
+  .corner.tr { top: 3.9cqw; right: 3.9cqw; border-left: none; border-bottom: none; }
+  .corner.bl { bottom: 3.9cqw; left: 3.9cqw; border-right: none; border-top: none; }
+  .corner.br { bottom: 3.9cqw; right: 3.9cqw; border-left: none; border-top: none; }
+
+  .cert .content {
+    position: absolute;
+    inset: 6cqw 9cqw 5.5cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .cert .no {
+    align-self: flex-start;
+    font-family: var(--sans);
+    font-size: 1.25cqw;
+    color: #666;
+  }
+  .cert .title {
+    margin: 1.4cqw 0 0;
+    font-size: 6cqw;
+    font-weight: 800;
+    letter-spacing: 2.2cqw;
+    padding-left: 2.2cqw; /* 자간 때문에 생기는 오른쪽 치우침 보정 */
+    color: var(--navy);
+  }
+  .cert .subtitle {
+    font-family: var(--sans);
+    font-size: 1.3cqw;
+    letter-spacing: 0.6cqw;
+    color: var(--gold);
+    margin-top: 0.3cqw;
+  }
+  .cert .info {
+    margin-top: 3.4cqw;
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 2cqw;
+    row-gap: 0.9cqw;
+    font-size: 2.2cqw;
+    text-align: left;
+  }
+  .cert .info dt { color: #555; letter-spacing: 0.5cqw; }
+  .cert .info dd { margin: 0; font-weight: 700; }
+  .cert .info dd.name { font-size: 3.1cqw; letter-spacing: 0.4cqw; }
+  .cert .body {
+    margin-top: 3.2cqw;
+    font-size: 2.35cqw;
+    line-height: 1.75;
+  }
+  .cert .date {
+    margin-top: auto;
+    font-size: 2.3cqw;
+    letter-spacing: 0.15cqw;
+  }
+  .cert .issuer-line {
+    position: relative;
+    margin-top: 1.6cqw;
+    font-size: 3cqw;
+    font-weight: 800;
+    letter-spacing: 0.4cqw;
+    color: #111;
+    padding-right: 10cqw;
+  }
+  .cert .seal {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    width: 7.4cqw; height: 7.4cqw;
+    border: 0.4cqw solid rgba(200, 30, 30, .85);
+    border-radius: 0.8cqw;
+    color: rgba(200, 30, 30, .85);
+    font-size: 1.35cqw;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.3cqw;
+  }
+  .placeholder { color: #aaa; font-weight: 400; }
+
+  /* 휴대폰·태블릿: 위아래로 쌓기 */
+  @media (max-width: 860px) {
+    header { padding: 14px 18px; }
+    header h1 { font-size: 19px; }
+    main { grid-template-columns: 1fr; padding: 16px; gap: 18px; }
+    .panel { padding: 18px; }
+    .range { flex-direction: column; align-items: stretch; gap: 6px; }
+    .range span { display: none; }
+  }
+
+  /* 인쇄: A4 가로 한 장에 수료증만 */
+  @page { size: A4 landscape; margin: 0; }
+  @media print {
+    html, body { background: #fff; margin: 0; padding: 0; }
+    header, .panel, .preview-label { display: none !important; }
+    main { display: block; padding: 0; margin: 0; max-width: none; }
+    .cert-box { width: 297mm; height: 210mm; overflow: hidden; }
+    .cert { width: 297mm; height: 210mm; aspect-ratio: auto; box-shadow: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>수료증 만들기</h1>
+  <p>내용을 입력하면 오른쪽에 수료증이 바로 만들어집니다. 입력한 정보는 이 화면 밖으로 전송되지 않습니다.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="수료증 정보 입력">
+    <h2>수료증 정보</h2>
+    <div class="field">
+      <label for="name">이름</label>
+      <input id="name" type="text" placeholder="예: 홍길동" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="course">과정명</label>
+      <input id="course" type="text" placeholder="예: 나만의 AI 업무비서 만들기" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="start">교육 기간</label>
+      <div class="range">
+        <input id="start" type="date" aria-label="교육 시작일">
+        <span>~</span>
+        <input id="end" type="date" aria-label="교육 종료일">
+      </div>
+    </div>
+    <div class="field">
+      <label for="issued">발급일</label>
+      <input id="issued" type="date">
+    </div>
+    <div class="issuer">발급 기관: <b>한국AI평생교육협회</b></div>
+    <button class="btn-print" type="button" onclick="window.print()">🖨 인쇄하기</button>
+    <p class="hint">A4 가로 한 장으로 인쇄됩니다. 인쇄 창에서 '배경 그래픽'을 켜면 색이 더 선명하게 나옵니다.</p>
+  </section>
+
+  <section class="preview-wrap" aria-label="수료증 미리보기">
+    <p class="preview-label">미리보기</p>
+    <div class="cert-box">
+      <div class="cert">
+        <div class="frame-outer"></div>
+        <div class="frame-inner"></div>
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+
+        <div class="content">
+          <div class="no" id="c-no"></div>
+          <div class="title">수 료 증</div>
+          <div class="subtitle">CERTIFICATE OF COMPLETION</div>
+
+          <dl class="info">
+            <dt>성 명</dt><dd class="name" id="c-name"></dd>
+            <dt>과정명</dt><dd id="c-course"></dd>
+            <dt>교육기간</dt><dd id="c-period"></dd>
+          </dl>
+
+          <p class="body">위 사람은 본 협회에서 실시한 위 교육과정을<br>성실히 이수하였으므로 이 증서를 수여합니다.</p>
+
+          <div class="date" id="c-issued"></div>
+          <div class="issuer-line">
+            한국AI평생교육협회장
+            <span class="seal">한국AI<br>평생교육<br>협회인</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // 모든 처리는 이 브라우저 안에서만 이루어집니다. (서버 전송·저장 없음)
+  const $ = (id) => document.getElementById(id);
+
+  function toKoreanDate(v) {
+    if (!v) return "";
+    const [y, m, d] = v.split("-").map(Number);
+    return `${y}년 ${m}월 ${d}일`;
+  }
+  function toDotDate(v) {
+    if (!v) return "";
+    const [y, m, d] = v.split("-");
+    return `${y}. ${m}. ${d}.`;
+  }
+  function setText(el, value, fallback) {
+    if (value) {
+      el.textContent = value;
+    } else {
+      el.innerHTML = `<span class="placeholder">${fallback}</span>`;
+    }
+  }
+
+  function render() {
+    const name = $("name").value.trim();
+    const course = $("course").value.trim();
+    const start = $("start").value;
+    const end = $("end").value;
+    const issued = $("issued").value;
+
+    setText($("c-name"), name, "이름을 입력하세요");
+    setText($("c-course"), course, "과정명을 입력하세요");
+
+    let period = "";
+    if (start && end) period = `${toDotDate(start)} ~ ${toDotDate(end)}`;
+    else if (start || end) period = toDotDate(start || end);
+    setText($("c-period"), period, "교육 기간을 선택하세요");
+
+    setText($("c-issued"), toKoreanDate(issued), "발급일을 선택하세요");
+
+    const year = (issued || "").slice(0, 4) || new Date().getFullYear();
+    $("c-no").textContent = `제 ${year} - 001 호`;
+  }
+
+  // 기본값: 발급일은 오늘
+  const today = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  $("issued").value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+  document.querySelectorAll("input").forEach((el) => el.addEventListener("input", render));
+  render();
+</script>
+</body>
+</html>
