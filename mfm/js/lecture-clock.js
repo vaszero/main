@@ -9,7 +9,7 @@
   if (!btn) return;
   const cfg = window.LECTURE_CONFIG || {};
   const total = (cfg.lectureMinutes || 120) * 60;
-  const KEY = 'lec_start_' + (cfg.roomId || 'default');
+  const KEY = 'lec_start_' + (cfg.clockKey || cfg.roomId || 'default');
   let start = +localStorage.getItem(KEY) || 0;
 
   const pad = function (n) { return String(n).padStart(2, '0'); };

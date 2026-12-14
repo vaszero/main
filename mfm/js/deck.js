@@ -118,23 +118,29 @@
     });
   }
   function renderCompare(el, all) {
-    const pre = QUIZZES.pre, post = QUIZZES.post;
-    // post 문항마다 pre에서 short가 같은 문항을 찾아 비교
+    // data-from="pre,pre2" data-to="post2" 처럼 바꿔 쓸 수 있어요 (기본: pre → post)
+    const froms = (el.dataset.from || 'pre').split(','), toId = el.dataset.to || 'post', post = QUIZZES[toId];
+    // post 문항마다 from 퀴즈들에서 short가 같은 문항을 찾아 비교
     const pairs = post.questions.map(function (q, i) {
-      let j = pre.questions.findIndex(function (p) { return (p.short || p.q) === (q.short || q.q); });
-      return { label: q.short || q.q, pre: j, post: i };
+      for (let f = 0; f < froms.length; f++) {
+        const pq = QUIZZES[froms[f]]; if (!pq) continue;
+        const j = pq.questions.findIndex(function (p) { return (p.short || p.q) === (q.short || q.q); });
+        if (j > -1) return { label: q.short || q.q, from: froms[f], pre: j, post: i };
+      }
+      return { pre: -1 };
     }).filter(function (p) { return p.pre > -1; });
     if (!el.dataset.built) {
       el.innerHTML = pairs.map(function (p, i) {
         return '<div class="cmp"><h4>' + p.label + '</h4><div class="pair">' +
           '<div class="ln pre"><span>수업 전</span><div class="track"><div class="fill" data-pre="' + i + '"></div></div><span class="v" data-prev="' + i + '">0</span></div>' +
-          '<div class="ln post"><span>수업 후</span><div class="track"><div class="fill" data-post="' + i + '"></div></div><span class="v" data-postv="' + i + '">0</span></div>' +
+          '<div class="ln post"><span>' + (el.dataset.after || '수업 후') + '</span><div class="track"><div class="fill" data-post="' + i + '"></div></div><span class="v" data-postv="' + i + '">0</span></div>' +
           '</div></div>';
       }).join('');
       el.dataset.built = '1';
     }
-    const a = score(pre, all.pre), b = score(post, all.post);
+    const b = score(post, all[toId]);
     pairs.forEach(function (p, i) {
+      const a = score(QUIZZES[p.from], all[p.from]);
       el.querySelector('[data-pre="' + i + '"]').style.width = a[p.pre] + '%';
       el.querySelector('[data-prev="' + i + '"]').textContent = a[p.pre] + '점';
       el.querySelector('[data-post="' + i + '"]').style.width = b[p.post] + '%';
@@ -221,8 +227,12 @@
   function demo() {
     const q = slides[cur].dataset.quiz;
     if (!q) { toast('퀴즈·결과 장에서 D를 누르면 가짜 응답이 들어갑니다'); return; }
-    if (q === 'compare') { inject('pre', 10, -1); inject('post', 10, 1); }
-    else inject(q, 8, q === 'pre' ? -1 : q === 'post' ? 1 : 0);
+    const cmp = slides[cur].querySelector('[data-compare]');
+    if (q === 'compare' && cmp) {
+      (cmp.dataset.from || 'pre').split(',').forEach(function (f) { inject(f, 10, -1); });
+      inject(cmp.dataset.to || 'post', 10, 1);
+    }
+    else inject(q, 8, /^pre/.test(q) ? -1 : /^post/.test(q) ? 1 : 0);
     toast('데모 응답을 추가했습니다');
   }
 

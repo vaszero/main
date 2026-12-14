@@ -91,7 +91,12 @@
     ['④', 'DETECTIVE', '콘텐츠 탐정', '#5B4BC4', 12], ['⑤', 'WRITER', '첫 원고', '#C8372D', -10], ['⑥', 'EDITOR', '편집 완료', '#2D5B8C', 7],
     ['⑦', 'SAFETY', '안전 검수', '#2F7A4F', -12], ['⑧', 'LAUNCH', '첫 콘텐츠', '#E0602E', 10], ['⑨', 'FIRST READER', '첫 독자', '#C8372D', -8]
   ];
-  const TOMORROW = ['EXPERT', 'DIRECTOR', 'CLIP', 'PORTFOLIO', 'LAUNCH'];
+  let TOMORROW = ['EXPERT', 'DIRECTOR', 'CLIP', 'PORTFOLIO', 'LAUNCH'];
+  if ((window.LECTURE_CONFIG || {}).day === 2) {   // 2일차: 내일 칸 대신 진짜 도장 5개
+    STAMPS.push(['⑩', 'EXPERT', '정보글', '#E0602E', 8], ['⑪', 'DIRECTOR', '영상 감독', '#5B4BC4', -11], ['⑫', 'CLIP', '클립 등록', '#2F7A4F', 6],
+      ['⑬', 'PORTFOLIO', '포트폴리오', '#2D5B8C', -7], ['⑭', 'LAUNCH', '미디어 전시', '#C8372D', 12]);
+    TOMORROW = [];
+  }
   const slotsEl = document.getElementById('slots');
   if (slotsEl) {
     STAMPS.forEach(function (s) {

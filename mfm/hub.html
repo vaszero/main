@@ -89,6 +89,8 @@ h2{font-size:28px;margin:0 0 6px}
 @media(max-width:420px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .slot{aspect-ratio:1/1.12;border:1.5px dashed #C8B993;border-radius:10px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:11px;color:#A3967C;text-align:center;line-height:1.2}
 .slot.d2{opacity:.55}
+.dayhd{font-family:Jua,sans-serif;font-weight:400;font-size:22px;margin:22px 0 10px;padding:4px 14px;border:2.5px solid #222;border-radius:99px;display:inline-block;background:#fff}
+body:not(.day2) .d2n,body:not(.day2) .d2s{display:none}
 .st{position:absolute;left:50%;top:44%;width:84%;aspect-ratio:1;border-radius:50%;border:3px solid currentColor;box-shadow:inset 0 0 0 4px #F4ECDC,inset 0 0 0 6px currentColor;
   display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Black Han Sans",sans-serif;line-height:1.05;text-align:center;
   opacity:0;transform:translate(-50%,-50%) scale(3) rotate(var(--r));mix-blend-mode:multiply}
@@ -138,7 +140,7 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
       <div class="emb">MY<br>FIRST<br>MEDIA</div>
       <div>
         <h1>평범한 나,<br>콘텐츠가 되다</h1>
-        <p>1일차 · 12월 14일(월) 13:30 – 16:30</p>
+        <p id="dayline">1일차 · 12월 14일(월) 13:30 – 16:30<br>2일차 · 12월 15일(화) 09:00 – 12:00</p>
       </div>
     </div>
     <div class="namebox">
@@ -150,7 +152,7 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
 </header>
 
 <nav><div class="wrap">
-  <a href="#check">수업 전 체크</a><a href="#missions">오늘의 미션</a><a href="#vote">탐정 투표</a><a href="#after">수업 후 체크</a><a href="#game">게임</a><a href="#teacher">선생님 예시</a><a href="#passport" class="pp">크리에이터 여권</a>
+  <a href="#check2" class="d2n">2일차 아침 체크</a><a href="#check">수업 전 체크</a><a href="#missions">미션 도장</a><a href="#vote">탐정 투표</a><a href="#vote2" class="d2n">검색 투표</a><a href="#after">수업 후 체크</a><a href="#after2" class="d2n">마지막 체크</a><a href="#game">게임</a><a href="#teacher">선생님 예시</a><a href="#passport" class="pp">크리에이터 여권</a>
 </div></nav>
 
 <main class="wrap">
@@ -161,6 +163,12 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
     <div class="tip" id="kakaoTip">단톡방 프로필 이름은 <b>크리에이터 이름</b>으로! 실명·학교·얼굴 사진은 올리지 않아요.</div>
   </section>
 
+  <section id="check2" class="d2s">
+    <h2>☀️ 2일차 아침 1분 체크</h2>
+    <p class="sub">어제 글은 어디 있는지, 오늘 쓸 카카오 계정과 휴대폰 배터리를 알려 주세요. 선생님이 오늘의 트랙을 정해요.</p>
+    <div class="qz" data-quiz="pre2"></div>
+  </section>
+
   <section id="check">
     <h2>수업 전 1분 체크 ✅</h2>
     <p class="sub">AI·블로그·티스토리·클립, 얼마나 써 봤는지 솔직하게 눌러 주세요. 정답은 없어요! 선생님 화면에 우리 반 결과가 떠요.</p>
@@ -168,8 +176,8 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
   </section>
 
   <section id="missions">
-    <h2>오늘의 미션 9개</h2>
-    <p class="sub">미션을 끝내면 <b style="color:var(--red)">도장 받기</b>를 눌러요. 9개를 모으면 여권이 완성돼요.</p>
+    <h2 id="mtitle">오늘의 미션 9개</h2>
+    <p class="sub" id="msub">미션을 끝내면 <b style="color:var(--red)">도장 받기</b>를 눌러요. 9개를 모으면 1일차 여권이 완성돼요.</p>
     <div class="progress" id="prog"></div>
     <div id="mlist"></div>
   </section>
@@ -180,10 +188,22 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
     <div class="qz" data-quiz="detect"></div>
   </section>
 
+  <section id="vote2" class="d2s">
+    <h2>🔎 검색한 사람의 마음</h2>
+    <p class="sub">2일차 4교시에 선생님 화면의 글 A와 B를 읽고, '볼펜 고르는 법'을 검색한 친구가 끝까지 읽을 글을 골라요.</p>
+    <div class="qz" data-quiz="info"></div>
+  </section>
+
   <section id="after">
     <h2>수업 후 체크 ✅</h2>
     <p class="sub">마지막에 처음과 같은 질문 3개를 다시 눌러요. 3시간 전과 비교해 봐요!</p>
     <div class="qz" data-quiz="post"></div>
+  </section>
+
+  <section id="after2" class="d2s">
+    <h2>🏁 마지막 체크 (2일차)</h2>
+    <p class="sub">수업이 끝날 때 첫날과 같은 질문에 영상 질문 하나를 더해 다시 눌러요. 이틀 전과 비교해 봐요!</p>
+    <div class="qz" data-quiz="post2"></div>
   </section>
 
   <section id="teacher">
@@ -227,7 +247,7 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
     <div class="msg" id="msg"></div>
   </div>
 </section>
-<footer><div class="wrap">내일(12/15 화 09:00) 준비물: 오늘 쓴 활동지 · 충전된 스마트폰 · 이 허브 링크. 도장 기록은 이 휴대폰의 이 브라우저에만 남아요.</div></footer>
+<footer><div class="wrap">2일차(12/15 화 09:00) 준비물: 어제 쓴 활동지 · 충전된 스마트폰 · 이 허브 링크. 도장 기록은 이 휴대폰의 이 브라우저에만 남아요.</div></footer>
 
 <script>
 {
@@ -253,9 +273,19 @@ const M = [
   {n:"⑧",en:"LAUNCH",t:"첫 콘텐츠 발사",tm:"16:15",c:"#E0602E",r:10,
    b:`<p>3, 2, 1! 다 같이 발행해요.</p><div class="box">공개 발행 · 비공개 저장 · 활동지 완성 → <b>모두 똑같은 성공</b><br>발행했다면 내 글 주소를 단톡방에 올려요.</div>`},
   {n:"⑨",en:"FIRST READER",t:"첫 번째 독자",tm:"16:23",c:"#C8372D",r:-8,
-   b:`<p>짝의 글에 말풍선 댓글을 남겨요. "잘했어"로 끝내기 금지!</p><div class="box">새로 알게 된 것은 ___ / 가장 공감한 부분은 ___ / 다음엔 ___ 이야기도 보고 싶어</div>`}
+   b:`<p>짝의 글에 말풍선 댓글을 남겨요. "잘했어"로 끝내기 금지!</p><div class="box">새로 알게 된 것은 ___ / 가장 공감한 부분은 ___ / 다음엔 ___ 이야기도 보고 싶어</div>`},
+  {n:"⑩",en:"EXPERT",t:"정보글 발행",tm:"2일차 09:40",c:"#E0602E",r:8,
+   b:`<p>어제 글을 <b>검색한 사람이 원하는 정보글</b>로 바꿔요. 활동지 ⑤의 정리 서랍!</p><div class="box">한 줄 요약 → 포인트 1·2·3 → 체크리스트 · 제목은 검색창에 치는 말로</div><a class="go" href="https://www.tistory.com" rel="noopener">티스토리 열기 (A트랙)</a> <a class="go" href="https://blog.naver.com" rel="noopener">네이버 블로그 (B트랙)</a>`},
+  {n:"⑪",en:"DIRECTOR",t:"20초 영상 감독",tm:"2일차 10:35",c:"#5B4BC4",r:-11,
+   b:`<p>3칸 스토리보드대로 <b>얼굴 없이</b> 찍고, 자르기 + 자막 한 줄로 편집해요.</p><div class="box">0~3초 궁금증 → 3~15초 보여주기 → 15~20초 결과<br>얼굴·교복·명찰·친구 목소리 X</div>`},
+  {n:"⑫",en:"CLIP",t:"클립 등록",tm:"2일차 11:00",c:"#2F7A4F",r:6,
+   b:`<p>영상을 네이버 클립에 올려요. 설명 한 줄은 첫 장면처럼 궁금하게, 태그는 2~3개.</p><div class="box">등록이 안 되면 <b>갤러리 저장</b>까지가 똑같은 성공!</div>`},
+  {n:"⑬",en:"PORTFOLIO",t:"세 채널 포트폴리오",tm:"2일차 11:15",c:"#2D5B8C",r:-7,
+   b:`<p>활동지 ⑦에 블로그·티스토리·클립 세 제목을 모아요. 블로그 글 끝에 "더 알고 싶다면 → 티스토리" 한 줄!</p><div class="box">마지막 검수: 세 채널 모두 실명·학교·얼굴이 없나요?</div>`},
+  {n:"⑭",en:"LAUNCH",t:"미디어 전시회",tm:"2일차 11:25",c:"#C8372D",r:12,
+   b:`<p>내 자리에 작품을 펼치고, 친구 작품 3개 이상에 피드백 카드를 남겨요.</p><div class="box">📌 저장하고 싶어요 · 💗 공감했어요 · 💡 아이디어가 좋아요<br>"잘했어" 대신 이유를 한 줄!</div>`}
 ];
-const D2 = ["EXPERT","DIRECTOR","CLIP","PORTFOLIO","LAUNCH"];
+const isDay2 = /[?&]day=2/.test(location.search) || Date.now() >= new Date("2026-12-15T00:00:00+09:00").getTime();
 const KEY = "mfm-day1-stamps", NKEY = "mfm-nick";
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let done = new Set(JSON.parse(store.get(KEY) || "[]"));
@@ -284,7 +314,8 @@ document.getElementById("trio").innerHTML = [
 ].map(([k,l,c,t]) => `<a ${LINKS[k] ? `href="${esc(LINKS[k])}" rel="noopener"` : ""}><span style="background:${c}">${l}</span><br><b>${t}</b><br><small>${LINKS[k] ? "눌러서 보기" : "수업 시간에 공개돼요"}</small></a>`).join("");
 
 function renderMissions(){
-  document.getElementById("mlist").innerHTML = M.map((m,i) => `
+  const order = isDay2 ? [9,10,11,12,13,0,1,2,3,4,5,6,7,8] : [0,1,2,3,4,5,6,7,8];
+  document.getElementById("mlist").innerHTML = order.map(i => [M[i], i]).map(([m,i]) => (i === 9 ? `<h3 class="dayhd">2일차 · 12월 15일(화)</h3>` : i === 0 ? `<h3 class="dayhd">1일차 · 12월 14일(월)${isDay2 ? " ✓ 어제" : ""}</h3>` : "") + `
     <article class="mission ${done.has(i) ? "done" : ""}" id="m${i}">
       <div class="mstamp">${m.n}<br>${m.en}</div>
       <div class="mhead"><div class="mno">${m.n}</div><div><h3>${m.t}</h3><div class="tm">${m.tm}</div></div></div>
@@ -302,15 +333,22 @@ document.getElementById("mlist").addEventListener("click", e => {
   if (done.has(i)) { const a = document.getElementById("m" + i); a.classList.add("just"); }
 });
 
+const day1Done = () => [0,1,2,3,4,5,6,7,8].every(i => done.has(i));
+const sealOn = () => done.size === M.length || day1Done();
+function setSeal(){
+  const all = done.size === M.length;
+  document.getElementById("seal").innerHTML = all ? "<small>DAY 02</small><b>나만의<br>미디어 완성</b><small>CERTIFIED</small>" : "<small>DAY 01</small><b>첫 콘텐츠<br>탄생</b><small>CERTIFIED</small>";
+}
 function renderSlots(){
   document.getElementById("slots").innerHTML =
-    M.map((m,i) => `<div class="slot">${m.t}<div class="st" data-i="${i}" style="color:${m.c};--r:${m.r}deg"><div class="n">${m.n}</div><div class="e">${m.en}</div></div></div>`).join("") +
-    D2.map(d => `<div class="slot d2">DAY 02<br>${d}</div>`).join("");
-  document.getElementById("count").textContent = `${done.size} / 9`;
+    M.map((m,i) => `<div class="slot${!isDay2 && i > 8 ? " d2" : ""}">${!isDay2 && i > 8 ? "DAY 02<br>" + m.en : m.t}<div class="st" data-i="${i}" style="color:${m.c};--r:${m.r}deg"><div class="n">${m.n}</div><div class="e">${m.en}</div></div></div>`).join("");
+  document.getElementById("count").textContent = isDay2 ? `${done.size} / ${M.length}` : `${[...done].filter(i => i < 9).length} / 9`;
   document.querySelectorAll(".st").forEach(s => { if (done.has(+s.dataset.i)) { s.style.animation = "none"; s.style.opacity = ".9"; s.style.transform = "translate(-50%,-50%) scale(1) rotate(var(--r))"; } });
   const seal = document.getElementById("seal");
-  seal.classList.remove("hit"); seal.style.cssText = done.size === 9 ? "opacity:.95;transform:scale(1) rotate(-12deg)" : "";
-  document.getElementById("msg").textContent = done.size === 9 ? "나는 오늘 콘텐츠 소비자에서, 콘텐츠 생산자가 되었습니다." : (done.size ? `도장 ${9 - done.size}개만 더 모으면 여권 완성!` : "미션을 끝내고 도장을 받아 보세요.");
+  setSeal();
+  seal.classList.remove("hit"); seal.style.cssText = sealOn() ? "opacity:.95;transform:scale(1) rotate(-12deg)" : "";
+  const left1 = 9 - [...done].filter(i => i < 9).length;
+  document.getElementById("msg").textContent = done.size === M.length ? "나는 기록하고, 알려 주고, 보여 주는 크리에이터입니다." : left1 === 0 ? (isDay2 ? `2일차 도장 ${M.length - done.size}개만 더 모으면 여권 완성!` : "나는 오늘 콘텐츠 소비자에서, 콘텐츠 생산자가 되었습니다.") : (done.size ? `도장 ${isDay2 ? M.length - done.size : left1}개만 더 모으면 여권 완성!` : "미션을 끝내고 도장을 받아 보세요.");
 }
 
 let timers = [];
@@ -325,7 +363,7 @@ function slamAll(){
     s.classList.add("hit");
     timers.push(setTimeout(() => { thump(false); book.classList.remove("shake"); void book.offsetWidth; book.classList.add("shake"); }, 250));
   }, 300 + k * 430)));
-  if (done.size === 9) timers.push(setTimeout(() => {
+  if (sealOn()) timers.push(setTimeout(() => {
     seal.classList.add("hit");
     timers.push(setTimeout(() => { thump(true); book.classList.remove("shake"); void book.offsetWidth; book.classList.add("shake"); }, 380));
   }, 300 + list.length * 430 + 400));
@@ -338,6 +376,19 @@ const syncName = () => { ppName.textContent = nick.value.trim(); store.set(NKEY,
 nick.addEventListener("input", syncName); syncName();
 
 renderMissions(); renderSlots();
+
+/* 2일차(12/15)부터는 2일차 칸을 위로 */
+document.body.classList.toggle("day2", isDay2);
+if (isDay2) {
+  const main = document.querySelector("main"), kakao = document.getElementById("kakao");
+  kakao.after(document.getElementById("check2"));
+  document.getElementById("check2").after(document.getElementById("missions"));
+  document.getElementById("missions").after(document.getElementById("vote2"));
+  document.getElementById("vote2").after(document.getElementById("after2"));
+  document.getElementById("nick").placeholder = "어제 정한 이름 (예: 필기덕후)";
+  document.getElementById("mtitle").textContent = "미션 도장 14개";
+  document.getElementById("msub").innerHTML = '오늘 미션 ⑩~⑭를 끝내면 <b style="color:var(--red)">도장 받기</b>! 어제 9개 + 오늘 5개로 여권이 완성돼요.';
+}
 }
 </script>
 <script src="js/config.js"></script>

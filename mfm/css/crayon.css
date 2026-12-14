@@ -192,3 +192,31 @@ table.t { outline: 5px solid var(--ink); outline-offset: -2px; border-radius: 22
 .dp-script { font-size: 30px; background: #f1ecff; border-radius: 16px; padding: 16px 20px; margin-top: 20px; }
 .demo-phone { width: 450px; height: 800px; border: 10px solid var(--ink); border-radius: 46px; overflow: hidden; background: #111; box-shadow: 12px 14px 0 rgba(43,38,34,.2); }
 .demo-phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ===== 2일차 ===== */
+.sb { display: flex; gap: 46px; justify-content: center; margin-top: 26px; }
+.sb .fr { width: 400px; text-align: center; }
+.sb .ph { height: 470px; border: 7px solid var(--ink); border-radius: 36px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-size: 96px; box-shadow: 9px 10px 0 rgba(43,38,34,.15); position: relative; }
+.sb .ph small { font-size: 30px; font-family: 'Gowun Dodum', sans-serif; color: var(--sub); padding: 0 20px; line-height: 1.4; }
+.sb .ph .cap { position: absolute; bottom: 40px; left: 24px; right: 24px; background: rgba(30,27,24,.85); color: #fff; font-size: 26px; border-radius: 10px; padding: 6px 10px; font-family: 'Gowun Dodum', sans-serif; }
+.sb .sec { display: inline-block; margin-top: 18px; font-family: Jua, sans-serif; font-size: 40px; color: #fff; border: 4px solid var(--ink); border-radius: 99px; padding: 2px 24px; transform: rotate(-2deg); }
+.sb .fr:nth-child(1) .sec { background: var(--red); } .sb .fr:nth-child(2) .sec { background: var(--blue); } .sb .fr:nth-child(3) .sec { background: var(--green); }
+.sb .fr p { font-size: 34px; margin: 10px 0 0; color: var(--sub); }
+.six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 40px; margin-top: 24px; }
+.six .card { padding: 26px 32px; }
+.six .card h3 { font-size: 46px; margin: 0 0 6px; } .six .card p { font-size: 32px; margin: 0; }
+.six .em { font-size: 64px; float: right; line-height: 1; }
+.conv { width: 100%; border-collapse: collapse; }
+.fbc { display: flex; gap: 46px; justify-content: center; margin-top: 30px; }
+.fbc > div { width: 470px; border: 6px solid var(--ink); border-radius: 26px; padding: 30px; text-align: center; background: #fff; box-shadow: 9px 10px 0 rgba(43,38,34,.15); }
+.fbc > div:nth-child(1) { background: #fff4ea; transform: rotate(-2deg); } .fbc > div:nth-child(2) { background: #ffeef4; transform: rotate(1.5deg); } .fbc > div:nth-child(3) { background: #eef6ff; transform: rotate(-1deg); }
+.fbc .em { font-size: 110px; line-height: 1.1; }
+.fbc h3 { font-size: 52px; margin: 6px 0; } .fbc p { font-size: 32px; color: var(--sub); margin: 0; }
+.pfolio { width: 1500px; margin: 26px auto 0; background: #fff; border: 6px solid var(--ink); border-radius: 30px; padding: 34px 50px; box-shadow: 10px 12px 0 rgba(43,38,34,.15); }
+.pfolio .who { display: flex; align-items: baseline; gap: 26px; border-bottom: 4px dashed var(--ink); padding-bottom: 16px; margin-bottom: 18px; }
+.pfolio .who b { font-family: Jua, sans-serif; font-size: 70px; font-weight: 400; }
+.pfolio .who span { font-size: 34px; color: var(--sub); }
+.pfolio .rowc { display: flex; align-items: center; gap: 26px; font-size: 40px; padding: 12px 0; }
+.pfolio .rowc .ch { min-width: 250px; text-align: center; }
+/* 어두운 테마용 흰 글씨 강조를 크레용(밝은) 배경에서도 보이게 */
+.slide b[style*="color:#fff"], .slide strong[style*="color:#fff"] { color: var(--ink) !important; background: linear-gradient(transparent 58%, rgba(255,204,51,.75) 58%); }
