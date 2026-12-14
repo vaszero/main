@@ -220,3 +220,11 @@ table.t { outline: 5px solid var(--ink); outline-offset: -2px; border-radius: 22
 .pfolio .rowc .ch { min-width: 250px; text-align: center; }
 /* 어두운 테마용 흰 글씨 강조를 크레용(밝은) 배경에서도 보이게 */
 .slide b[style*="color:#fff"], .slide strong[style*="color:#fff"] { color: var(--ink) !important; background: linear-gradient(transparent 58%, rgba(255,204,51,.75) 58%); }
+
+/* 2일차 아침 · 화면 녹화 영상(가로) */
+.demo-screen { width: 1080px; border: 8px solid var(--ink); border-radius: 22px; overflow: hidden; background: #111; box-shadow: 12px 14px 0 rgba(43,38,34,.2); flex: none; }
+.demo-screen video { width: 100%; display: block; aspect-ratio: 1280 / 726; }
+.demo-row.screen { gap: 40px; align-items: center; }
+.demo-row.screen .demo-side { width: 600px; font-size: 32px; }
+.morning3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 30px; }
+.morning3 .card h3 { font-size: 46px; }
