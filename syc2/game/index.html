@@ -68,9 +68,10 @@ input{width:100%;font:inherit;font-size:22px;font-weight:700;padding:15px;border
     <div>🔫 오답은 쏘고 · 💎 정답은 <b>몸으로 부딪쳐 먹기</b></div>
   </div>
   <div style="margin-top:auto">
+    <input id="rm" maxlength="4" inputmode="numeric" placeholder="방 번호 4자리 (강사 화면에 있어요)" autocomplete="off" style="margin-bottom:10px">
     <input id="nm" maxlength="8" placeholder="닉네임 (8자)" autocomplete="off">
     <button class="go" id="joinBtn">탑승하기</button>
-    <div class="msg" id="jMsg">강사 화면과 연결 중…</div>
+    <div class="msg" id="jMsg">강사 화면의 방 번호와 닉네임을 넣어 주세요</div>
   </div>
 </section>
 
@@ -94,8 +95,9 @@ input{width:100%;font:inherit;font-size:22px;font-weight:700;padding:15px;border
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ROOM = new URLSearchParams(location.search).get('room');
-const HOST_ID = 'vaszero-syc-1215-shoot' + (ROOM ? '-' + ROOM.replace(/[^a-z0-9]/gi, '') : '');
+let ROOM = (new URLSearchParams(location.search).get('room') || '').replace(/[^a-z0-9]/gi, '');
+const hostIdOf = r => 'vaszero-syc-1215-shoot-' + r;
+let peerObj = null, connRoom = '';
 let token = localStorage.getItem('shootToken');
 if (!token) { token = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('shootToken', token); }
 let conn = null, joined = false, name = localStorage.getItem('shootName') || '';
@@ -106,18 +108,30 @@ const tx = m => { try { conn && conn.open && conn.send(m); } catch (e) {} };
 
 function connect() {
   if (typeof Peer === 'undefined') { $('jMsg').textContent = '인터넷 연결을 확인하고 새로고침해 주세요'; return; }
-  const peer = new Peer();
-  peer.on('error', () => { $('jMsg').textContent = '강사 화면이 아직 안 열렸어요. 잠시만요…'; peer.destroy(); setTimeout(connect, 3000); });
+  if (!ROOM) return;
+  if (peerObj) { try { peerObj.destroy(); } catch (e) {} }
+  const room = ROOM; connRoom = room; conn = null;
+  const peer = peerObj = new Peer();
+  peer.on('error', e => {
+    if (room !== ROOM) return;
+    $('jMsg').textContent = e.type === 'peer-unavailable' ? `방 ${room}을(를) 못 찾았어요. 강사 화면의 방 번호를 확인해 주세요` : '연결 다시 시도 중…';
+    peer.destroy(); setTimeout(() => { if (room === ROOM) connect(); }, 3000);
+  });
   peer.on('open', () => {
-    conn = peer.connect(HOST_ID, { reliable: true });
-    conn.on('open', () => { $('jMsg').textContent = joined ? '' : '연결됐어요! 닉네임을 쓰고 탑승하세요'; if (joined) tx({ t: 'join', name, token }); });
+    conn = peer.connect(hostIdOf(room), { reliable: true });
+    conn.on('open', () => { $('jMsg').textContent = joined ? '탑승 중…' : `방 ${room} 연결됐어요! 닉네임을 쓰고 탑승하세요`; if (joined) tx({ t: 'join', name, token }); });
     conn.on('data', onData);
-    conn.on('close', () => { setTimeout(connect, 1500); });
+    conn.on('close', () => { if (room === ROOM) setTimeout(connect, 1500); });
   });
 }
+$('rm').value = ROOM;
+$('rm').addEventListener('input', () => { $('rm').value = $('rm').value.replace(/\D/g, ''); if ($('rm').value.length === 4 && $('rm').value !== ROOM) { ROOM = $('rm').value; connect(); } });
+$('rm').addEventListener('keydown', e => { if (e.key === 'Enter') $('nm').focus(); });
 $('joinBtn').onclick = () => {
+  const r = $('rm').value.trim(); if (r.length !== 4) { $('jMsg').textContent = '강사 화면의 방 번호 4자리를 넣어 주세요'; $('rm').focus(); return; }
+  if (r !== connRoom) { ROOM = r; connect(); }
   name = $('nm').value.trim(); if (!name) { $('jMsg').textContent = '닉네임을 써 주세요'; return; }
-  localStorage.setItem('shootName', name); joined = true; $('nm').blur(); $('joinBtn').blur();
+  localStorage.setItem('shootName', name); joined = true; $('nm').blur(); $('rm').blur(); $('joinBtn').blur();
   if (conn && conn.open) tx({ t: 'join', name, token }); else $('jMsg').textContent = '연결되면 바로 탑승해요…';
 };
 $('nm').addEventListener('keydown', e => { if (e.key === 'Enter') $('joinBtn').click(); });
@@ -180,7 +194,7 @@ const held = new Set();
 const KEYMAP = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', KeyA: 'left', KeyD: 'right', KeyW: 'up', KeyS: 'down', Space: 'sp' };
 function litKeys() { document.querySelectorAll('.kbd .k').forEach(el => el.classList.toggle('on', held.has(el.dataset.k))); }
 addEventListener('keydown', e => {
-  if (document.activeElement === $('nm')) return;
+  if (document.activeElement === $('nm') || document.activeElement === $('rm')) return;
   const k = KEYMAP[e.code]; if (!k) return;
   e.preventDefault(); if (held.has(k)) return;
   held.add(k); litKeys(); if (k === 'sp') setFire(true);
@@ -207,6 +221,7 @@ fb.addEventListener('pointerdown', e => { setFire(true); e.preventDefault(); try
 setInterval(() => { if (firing) tx({ t: 'fire', on: true }); }, 500); // 메시지가 빠져도 계속 쏘도록
 document.addEventListener('visibilitychange', () => { if (document.hidden) setFire(false); });
 connect();
+$('rm').value ? $('nm').focus() : $('rm').focus();
 </script>
 </body>
 </html>

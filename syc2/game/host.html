@@ -30,6 +30,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03040c;font-family:Pr
 #lobby p{margin:0;color:#b8c3e6;font-size:16px}
 #qr{background:#fff;padding:12px;border-radius:16px;display:inline-block;margin:18px 0 10px}
 #qr img,#qr canvas{display:block}
+#roomBox{margin-top:16px;font-size:20px;font-weight:800;color:#b8c3e6}#roomBox b{display:block;font-size:72px;line-height:1;color:#FFE27A;letter-spacing:8px;margin-top:4px}
+#roomTag{left:20px;top:16px;padding:8px 16px;font-size:16px;font-weight:800;color:#b8c3e6;display:none}#roomTag b{color:#FFE27A;font-size:24px;letter-spacing:3px;margin-left:6px}
 #joinUrl{font-size:14px;color:#9fe7ff;word-break:break-all}
 #count{font-size:58px;font-weight:900;margin:10px 0 2px;line-height:1}
 #count small{font-size:20px;color:#b8c3e6;margin-left:6px}
@@ -80,6 +82,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03040c;font-family:Pr
 <div id="lobby" class="ui glass">
   <h1>정답 슈팅</h1>
   <p>오늘 배운 것 · 8문제 · 약 3분<br>노트북에서 아래 주소 → <b>마우스</b>로 이동 · <b>누르고 있으면</b> 발사</p>
+  <div id="roomBox">방 번호 <b id="roomNo"></b></div>
   <div id="qr"></div>
   <div id="joinUrl"></div>
   <div id="count">0<small>대 출격 대기</small></div>
@@ -97,6 +100,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03040c;font-family:Pr
   <div id="opts"></div>
   <div id="timer"><i></i></div>
 </div>
+<div id="roomTag" class="ui glass">방 번호<b id="roomNo2"></b></div>
 <div id="board" class="ui glass"><h3>실시간 순위</h3><div id="brows"></div></div>
 <div id="toast" class="ui glass"></div>
 <div id="big"></div>
@@ -131,8 +135,11 @@ const WAVES = [2.2, 10.5];      // 정답 행성이 날아오는 시점
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const P = new URLSearchParams(location.search);
-const ROOM = P.get('room');
-const HOST_ID = 'vaszero-syc-1215-shoot' + (ROOM ? '-' + ROOM.replace(/[^a-z0-9]/gi, '') : '');
+// 강사 화면을 열 때마다 4자리 방 번호를 새로 만든다 (예전 창과 섞이지 않게). 새로고침하면 같은 번호 유지.
+const FIXED_ROOM = P.get('room');
+let ROOM = FIXED_ROOM || sessionStorage.getItem('shootRoom') || newRoom();
+function newRoom() { const r = String(1000 + Math.floor(Math.random() * 9000)); sessionStorage.setItem('shootRoom', r); return r; }
+const hostIdOf = r => 'vaszero-syc-1215-shoot-' + String(r).replace(/[^a-z0-9]/gi, '');
 const LITE = P.has('lite');
 const COLORS = ['#FF4D6D', '#3D8BFF', '#FFC53D', '#2ED3A0', '#B37BFF', '#FF8A3D', '#3DE0FF', '#FF6FB5', '#9BE15D', '#FFFFFF', '#7C8CFF', '#F2D16B'];
 const OPT_COL = ['#FF4D6D', '#3D8BFF', '#FFC53D', '#2ED3A0'];
@@ -386,14 +393,24 @@ function addScore(p, v, text, kind) {
 }
 
 /* ---------- 연결 ---------- */
-const joinUrl = location.origin + location.pathname.replace(/host\.html$/, '') + (ROOM ? '?room=' + encodeURIComponent(ROOM) : '');
-new QRCode($('qr'), { text: joinUrl, width: 220, height: 220 });
-$('joinUrl').textContent = joinUrl.replace(/^https?:\/\//, '');
+const baseUrl = location.origin + location.pathname.replace(/host\.html$/, '');
+let qr = null;
+function showRoom() {
+  const joinUrl = baseUrl + '?room=' + ROOM;
+  $('roomNo').textContent = ROOM; $('roomNo2').textContent = ROOM;
+  $('qr').innerHTML = ''; qr = new QRCode($('qr'), { text: joinUrl, width: 200, height: 200 });
+  $('joinUrl').innerHTML = baseUrl.replace(/^https?:\/\//, '') + ' 에서 방 번호 입력';
+}
+showRoom();
 function openPeer() {
   if (typeof Peer === 'undefined') { $('hostMsg').textContent = '연결 도구를 못 불러왔어요. 새로고침해 주세요'; return; }
-  const peer = new Peer(HOST_ID);
+  const peer = new Peer(hostIdOf(ROOM));
   peer.on('open', () => $('hostMsg').textContent = '참가자를 기다리는 중');
-  peer.on('error', e => { $('hostMsg').textContent = '연결 다시 시도 중… (' + e.type + ')'; if (['unavailable-id', 'network', 'server-error', 'socket-error'].includes(e.type)) { peer.destroy(); setTimeout(openPeer, 4000); } });
+  peer.on('error', e => {
+    if (e.type === 'unavailable-id' && !FIXED_ROOM && phase === 'lobby' && !players.size) { ROOM = newRoom(); showRoom(); peer.destroy(); setTimeout(openPeer, 300); return; }
+    $('hostMsg').textContent = '연결 다시 시도 중… (' + e.type + ')';
+    if (['unavailable-id', 'network', 'server-error', 'socket-error'].includes(e.type)) { peer.destroy(); setTimeout(openPeer, 4000); }
+  });
   peer.on('disconnected', () => { if (!peer.destroyed) peer.reconnect(); });
   peer.on('connection', conn => { conn.on('data', d => onData(conn, d)); });
 }
@@ -427,7 +444,7 @@ function startGame() {
   broadcast(p => stateFor(p));
   let n = 3; const tick = () => {
     if (n > 0) { big(String(n)); sfx.beep(520); n--; setTimeout(tick, 900); }
-    else { big('출격!'); sfx.beep(880, .5); sfx.warp(); phase = 'play'; $('board').style.display = 'block'; nextQ(); }
+    else { big('출격!'); sfx.beep(880, .5); sfx.warp(); phase = 'play'; $('board').style.display = 'block'; $('roomTag').style.display = 'block'; nextQ(); }
   }; tick();
 }
 function nextQ() {
