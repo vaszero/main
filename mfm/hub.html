@@ -133,6 +133,10 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 .play{display:block;text-align:center;margin-top:14px;padding:18px;border-radius:18px;text-decoration:none;font:24px "Black Han Sans",sans-serif;color:#fff;
   background:linear-gradient(135deg,#7b4dff,#ff4f8b);box-shadow:0 6px 0 #4a2bb0;transition:transform .1s}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.apps a{display:block;text-align:center;padding:14px 8px;border-radius:16px;text-decoration:none;font:20px "Black Han Sans",sans-serif;color:#fff;background:#111;box-shadow:0 4px 0 #555}
+.apps a.me{outline:3px solid #f5c400}
+.apps small{display:block;font:13px "Gowun Dodum",sans-serif;opacity:.85;margin-top:2px}
 .play:active{transform:translateY(4px);box-shadow:0 2px 0 #4a2bb0}
 .play.chk{background:linear-gradient(135deg,#12b886,#1c7ed6);box-shadow:0 6px 0 #0b6e8e}
 .gmenu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -170,7 +174,7 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
 </header>
 
 <nav><div class="wrap">
-  <a href="#check2" class="d2n">아침 체크</a><a href="#check" class="d1n">수업 전 체크</a><a href="#missions">오늘의 미션</a><a href="#photos">연습 사진</a><a href="#teacher">선생님 예시</a><a href="#vote" class="d1n">탐정 투표</a><a href="#vote2" class="d2n">검색 투표</a><a href="#after" class="d1n">수업 후 체크</a><a href="#after2" class="d2n">마지막 체크</a><a href="#game" class="d1n">게임</a><a href="#doll" class="d2n">종이 인형</a><a href="#ai">AI 크리에이터</a>
+  <a href="#check2" class="d2n">아침 체크</a><a href="#check" class="d1n">수업 전 체크</a><a href="#missions">오늘의 미션</a><a href="#photos">연습 사진</a><a href="#teacher">선생님 예시</a><a href="#vote" class="d1n">탐정 투표</a><a href="#vote2" class="d2n">검색 투표</a><a href="#after" class="d1n">수업 후 체크</a><a href="#capcut" class="d2n">캡컷</a><a href="#after2" class="d2n">마지막 체크</a><a href="#game" class="d1n">게임</a><a href="#doll" class="d2n">종이 인형</a><a href="#ai">AI 크리에이터</a>
 </div></nav>
 
 <main class="wrap">
@@ -345,6 +349,17 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
     <a class="play" href="game.html">게임 입장하기</a>
   </section>
 
+
+  <section id="capcut" class="d2s">
+    <h2>🎬 영상 편집 앱 · 캡컷(CapCut)</h2>
+    <p class="sub">5교시 편집에 써요. 휴대폰 기본 편집기로 해도 괜찮아요. <b>원하는 친구만</b> 설치해요.</p>
+    <div class="apps">
+      <a href="https://play.google.com/store/apps/details?id=com.lemon.lvoverseas" rel="noopener" id="capA">안드로이드<small>Google Play · 갤럭시 등</small></a>
+      <a href="https://apps.apple.com/kr/app/id1500855883" rel="noopener" id="capI">아이폰<small>App Store</small></a>
+    </div>
+    <div class="tip">⚠️ <b>Pro</b> 표시가 있는 템플릿·효과는 유료예요. <b>결제 창이 뜨면 결제하지 말고 닫기!</b></div>
+  </section>
+
   <section id="doll" class="d2s">
     <h2>✂️ 종이 인형 옷 입히기</h2>
     <p class="sub">인형을 골라 옷을 입히고, 내 이름과 인사말을 써서 보내요. 선생님 화면에서 내 인형이 손을 흔들며 인사해요!</p>
@@ -439,9 +454,12 @@ document.body.classList.toggle("day2", isDay2);
 if (isDay2) {
   const main = document.querySelector("main"), kakao = document.getElementById("kakao");
   let prev = kakao;
-  ["check2","missions","photos","teacher","vote2","after2","doll","ai"].forEach(id => { const el = document.getElementById(id); prev.after(el); prev = el; });
+  ["check2","missions","photos","teacher","vote2","capcut","after2","doll","ai"].forEach(id => { const el = document.getElementById(id); prev.after(el); prev = el; });
   document.getElementById("nick").placeholder = "어제 정한 이름 (예: 필기덕후)";
   document.getElementById("dayline").textContent = "2일차 · 12월 15일(화) 09:00 – 12:00";
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) document.getElementById("capI").classList.add("me");
+  else if (/Android/.test(ua)) document.getElementById("capA").classList.add("me");
   document.getElementById("mtitle").textContent = "오늘의 미션";
   document.getElementById("msub").textContent = "오늘 할 미션 ⑩~⑭예요. 시간마다 여기서 확인해요.";
 }
