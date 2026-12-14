@@ -80,7 +80,7 @@ footer{font-size:14px;color:var(--soft)}
      <tr><td class="t">19:40</td><td>스킬 넣기와 내 스킬 만들기<span class="tag">실습 10분</span></td></tr>
      <tr><td class="t">20:10</td><td>휴식</td></tr>
      <tr><td class="t">20:15</td><td>에고 브라우저 설치 + 시연 + 직접 시켜 보기<span class="tag">실습 10분</span></td></tr>
-     <tr><td class="t">20:40</td><td>AI 회의실 세팅</td></tr>
+     <tr><td class="t">20:40</td><td>AI 회의: 하나에게 시켜 GPT·제미나이 의견 모으기<span class="tag">설명·시연</span></td></tr>
      <tr><td class="t">20:50</td><td>말로 앱 만들어 깃허브에 배포하기<span class="tag">시연</span></td></tr>
      <tr><td class="t">20:55</td><td>마무리·질문</td></tr>
     </tbody>
@@ -90,7 +90,7 @@ footer{font-size:14px;color:var(--soft)}
 </header>
 
 <nav class="scroll" aria-label="바로가기">
- <a href="#check">체크리스트</a><a href="#files">자료 받기</a><a href="#claude">Claude 설치</a><a href="#drive">플러그인</a><a href="#project">프로젝트</a><a href="#skills">스킬</a><a href="#ego">에고 브라우저</a><a href="#council">AI 회의실</a><a href="#app">앱 배포</a><a href="#safe">보안 기준</a>
+ <a href="#check">체크리스트</a><a href="#files">자료 받기</a><a href="#claude">Claude 설치</a><a href="#drive">플러그인</a><a href="#project">프로젝트</a><a href="#skills">스킬</a><a href="#ego">에고 브라우저</a><a href="#council">AI 회의</a><a href="#app">앱 배포</a><a href="#safe">보안 기준</a>
 </nav>
 
 <section class="band sec" id="check">
@@ -314,6 +314,18 @@ box.addEventListener('click',async e=>{
  setTimeout(()=>{b.textContent='복사'},1800);
 });
 }
+</script>
+
+<script>
+document.querySelectorAll('.prompt').forEach(box=>{
+ if(box.closest('#prompts'))return;
+ const pre=box.querySelector('pre'); if(!pre||box.querySelector('button.cp'))return;
+ const b=document.createElement('button'); b.type='button'; b.className='cp'; b.textContent='복사';
+ const h=box.querySelector(':scope > h3'); const row=document.createElement('div'); row.className='row';
+ if(h){box.insertBefore(row,h); row.appendChild(h);} else {box.insertBefore(row,box.firstChild); const t=document.createElement('h3'); t.textContent='복사할 문장'; row.appendChild(t);}
+ row.appendChild(b);
+ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pre.innerText);b.textContent='복사됨'}catch(e){b.textContent='길게 눌러 복사'}setTimeout(()=>{b.textContent='복사'},1800)});
+});
 </script>
 </body>
 </html>
