@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마감 D-day 보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root{--mint:#0E7C74;--coral:#FF7A59;--ink:#14201E;--dim:#6B7A77;--bg:#F3F5F8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:32px;margin:0 0 6px}
+.sub{color:var(--dim);margin:0 0 24px}
+form{display:grid;grid-template-columns:1fr 170px 90px;gap:10px;background:#fff;padding:16px;border-radius:16px;box-shadow:0 6px 24px rgba(20,32,30,.08)}
+input,button{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid #D9E1E0}
+button{background:var(--mint);color:#fff;border:0;font-weight:700;cursor:pointer}
+ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+li{display:flex;align-items:center;gap:14px;background:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 4px 16px rgba(20,32,30,.06)}
+.d{min-width:76px;text-align:center;font-weight:800;font-size:18px;padding:8px 0;border-radius:10px;background:#E6F4F2;color:var(--mint)}
+.d.soon{background:#FFE9E2;color:#C2452A}
+.d.past{background:#EEF0F2;color:#8A9593}
+.t{flex:1}.t b{display:block;font-size:17px}.t span{color:var(--dim);font-size:14px}
+.x{background:none;color:#9AA6A4;font-size:20px;padding:4px 8px}
+.empty{color:var(--dim);text-align:center;padding:30px}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+ <h1>마감 D-day 보드</h1>
+ <p class="sub">지원사업·보고서 마감일을 넣으면 가까운 순서로 보여 줘요. 이 컴퓨터에만 저장돼요.</p>
+ <form id="f">
+  <input id="name" placeholder="할 일 (예: AI 사업화지원 신청)" required>
+  <input id="date" type="date" required>
+  <button>추가</button>
+ </form>
+ <ul id="list"></ul>
+</main>
+<script>
+const KEY='dday-board';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=v=>localStorage.setItem(KEY,JSON.stringify(v));
+let items=load();
+if(!items.length){const t=new Date();const add=n=>{const d=new Date(t);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+ items=[{n:'대구 AI 활용 청년 기술창업 지원',d:add(2)},{n:'주간 업무보고 제출',d:add(4)},{n:'K-IT·AI DX 수출컨소시엄 신청',d:add(16)}];save(items)}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){
+ const today=new Date();today.setHours(0,0,0,0);
+ const rows=items.map((it,i)=>({...it,i,diff:Math.round((new Date(it.d+'T00:00:00')-today)/864e5)})).sort((a,b)=>a.diff-b.diff);
+ document.getElementById('list').innerHTML=rows.length?rows.map(r=>{
+  const cls=r.diff<0?'past':r.diff<=3?'soon':'';const lab=r.diff<0?'지남':r.diff===0?'D-DAY':'D-'+r.diff;
+  return `<li><span class="d ${cls}">${lab}</span><span class="t"><b>${esc(r.n)}</b><span>${r.d}</span></span><button class="x" data-i="${r.i}" title="지우기">×</button></li>`}).join('')
+  :'<li class="empty">아직 없어요. 위에서 추가해 보세요.</li>';
+}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const n=document.getElementById('name').value.trim(),d=document.getElementById('date').value;if(!n||!d)return;items.push({n,d});save(items);e.target.reset();render()};
+document.getElementById('list').onclick=e=>{const b=e.target.closest('.x');if(!b)return;items.splice(+b.dataset.i,1);save(items);render()};
+render();
+</script>
+</body>
+</html>

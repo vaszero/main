@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>나만의 AI 업무비서 만들기 · 발표</title>
-<meta name="claude:search" content="AI 심화반 2회차 강의 발표용 웹 슬라이드. 3D로 움직이는 배경 위에 스킬 만들기, 구글 드라이브 연결, 에고 브라우저, AI 회의실, 영상 만들기 내용을 넘기며 보여 준다. 강의 경과 시계, 쉬는 시간 카운트다운, 화면 따라하기 애니메이션과 시연 영상이 들어 있다. 키노트나 파워포인트 같은 발표 화면이다.">
+<meta name="claude:search" content="AI 심화반 2회차 강의 발표용 웹 슬라이드. 3D로 움직이는 배경 위에 스킬 만들기, 구글 드라이브 연결, 에고 브라우저, AI 회의실, 앱 만들어 깃허브 배포하기 내용을 넘기며 보여 준다. 강의 경과 시계, 쉬는 시간 카운트다운, 화면 따라하기 애니메이션과 시연 영상이 들어 있다. 키노트나 파워포인트 같은 발표 화면이다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/deck.css">
 <style>aside{display:none}</style>
@@ -110,7 +110,7 @@
     <div class="seg rest" style="--d:0.50s"><p class="tm">20:10</p><div class="bar" style="height:25%"></div><p class="nm" style="color:var(--coral)">휴식</p><p class="wh">5분</p></div>
     <div class="seg" style="--d:0.58s"><p class="tm">20:15</p><div class="bar" style="height:100%"></div><p class="nm">에고 브라우저</p><p class="wh">설치·실습</p></div>
     <div class="seg" style="--d:0.66s"><p class="tm">20:40</p><div class="bar" style="height:50%"></div><p class="nm">AI 회의실</p><p class="wh">시연·전원</p></div>
-    <div class="seg" style="--d:0.74s"><p class="tm">20:50</p><div class="bar" style="height:25%"></div><p class="nm">말로 영상</p><p class="wh">시연</p></div>
+    <div class="seg" style="--d:0.74s"><p class="tm">20:50</p><div class="bar" style="height:25%"></div><p class="nm">앱 배포</p><p class="wh">시연</p></div>
     <div class="seg" style="--d:0.82s"><p class="tm">20:55</p><div class="bar" style="height:25%"></div><p class="nm">마무리</p><p class="wh">질문</p></div>
   </div>
   <aside>막대 높이 = 시간 길이. 강의 시계를 켜 두면 지금 구간에 "● 지금" 표시가 뜬다.</aside>
@@ -630,19 +630,38 @@
   <aside>12/14 실제 녹화. 2라운드에서 Gemini가 ChatGPT의 지시 위반·확신도 과잉을, Claude가 원인 진단 누락을 짚은 장면이 포인트. Claude Code 유료 사용자는 안티그래비티·회의 플러그인으로 자동으로도 가능.</aside>
 </section>
 
-<!-- 29 말로 영상 만들기 -->
-<section class="slide" data-scene="stream" data-seg="8" data-title="말로 영상 만들기">
+<!-- 29 말로 앱 만들어 깃허브에 배포 -->
+<section class="slide" data-scene="stream" data-seg="8" data-title="앱 만들어 깃허브 배포">
   <p class="k rise">PART 6 · 강사 시연</p>
-  <h2 class="rise" style="--d:.1s">편집 프로그램 없이, <span class="g">말로 영상</span> 만들기</h2>
-  <div class="row grow" style="gap:44px">
-    <video class="pop" style="--d:.2s;width:1100px;height:620px;object-fit:contain" src="media/report.mp4" muted loop playsinline preload="auto"></video>
-    <div class="steps grow">
-      <div class="step rise" style="--d:.35s;padding:24px 28px"><div class="num">1</div><p style="font-size:30px">“이번 주 보고를 30초 요약 영상으로”</p></div>
-      <div class="step rise" style="--d:.45s;padding:24px 28px"><div class="num">2</div><p style="font-size:30px">AI가 숫자·그래프·할 일을 장면으로</p></div>
-      <div class="step rise" style="--d:.55s;padding:24px 28px"><div class="num">3</div><p style="font-size:30px">MP4 완성 · 보고 요약, 사내 공지, 릴스</p></div>
+  <h2 class="rise" style="--d:.1s">말로 <span class="g">앱</span>을 만들고, 깃허브에 올리면 <span class="g">내 주소</span>가 생겨요</h2>
+  <div class="row grow" style="gap:40px">
+    <div class="steps grow" style="gap:14px">
+      <div class="step rise" style="padding:18px 30px;--d:.25s"><div class="num">1</div><p><b>Code 탭에 말로 주문</b><br><span style="color:var(--dim);font-size:25px">“지원사업 마감일을 넣으면 D-day 순으로 보여 주는 웹앱 만들어 줘”</span></p></div>
+      <div class="step rise" style="padding:18px 30px;--d:.37s"><div class="num">2</div><p><b>화면 보고 고치기</b><br><span style="color:var(--dim);font-size:25px">“3일 남은 건 빨간색으로” · “휴대폰에서도 보이게”</span></p></div>
+      <div class="step rise" style="padding:18px 30px;--d:.49s"><div class="num">3</div><p><b class="g">“깃허브 Pages에 올려 줘”</b><br><span style="color:var(--dim);font-size:25px">1~2분 뒤 누구나 여는 주소 완성 · 무료</span></p></div>
+    </div>
+    <div class="card dark rise" style="--d:.6s;flex:0 0 640px;gap:16px">
+      <p class="tag">오늘 쓴 페이지도 전부 이렇게 만들었어요</p>
+      <p class="t" style="font-size:25px;line-height:1.9">실습 허브 · AI 활용도 체크리스트<br>실시간 설문 결과판 · 지금 이 발표 화면</p>
+      <p class="t" style="font-size:22px;color:#9FC9C4">vaszero.github.io/main/syc2/</p>
+      <p class="say" style="margin-top:auto">시연 결과 → vaszero.github.io/main/syc2/dday/</p>
     </div>
   </div>
-  <aside>숫자는 예시 데이터. 영상 스킬(HyperFrames·Remotion)은 Claude 유료 요금제 Code 탭. 렌더링이 몇 분 걸리니 완성본 먼저 틀기.</aside>
+  <aside>시연 순서: Code 탭에서 1번 문장 → 화면 미리보기 → 2번으로 한 번 고치기 → "깃허브에 올려 줘" → 1~2분 뒤 주소를 휴대폰으로 열게. 실패하면 이미 올려 둔 dday 주소로. 깃허브 계정·로그인은 미리 해 둘 것.</aside>
+</section>
+
+<!-- 29-1 집에서 해 보기 -->
+<section class="slide" data-scene="stream" data-seg="8" data-title="앱 배포 · 집에서 해 보기">
+  <p class="k rise">집에서 해 보기 · 순서는 허브에</p>
+  <h2 class="rise" style="--d:.1s">처음 한 번만 준비하면, 다음부턴 <span class="g">“올려 줘”</span> 한마디</h2>
+  <div class="row grow" style="gap:24px">
+    <div class="card grow rise" style="--d:.25s;gap:10px"><p class="tag">1 · 가입</p><h3>github.com</h3><p class="t">무료 계정 만들기</p></div>
+    <div class="card grow rise" style="--d:.35s;gap:10px"><p class="tag">2 · 연결</p><h3>“깃허브 로그인 도와줘”</h3><p class="t">Code 탭이 안내하는 대로 브라우저에서 승인</p></div>
+    <div class="card grow rise" style="--d:.45s;gap:10px"><p class="tag">3 · 만들기</p><h3>“○○ 앱 만들어 줘”</h3><p class="t">작업 폴더에 파일이 생겨요</p></div>
+    <div class="card hl grow rise" style="--d:.55s;gap:10px"><p class="tag">4 · 올리기</p><h3>“깃허브 Pages에 올려 줘”</h3><p class="t">주소를 복사해 공유</p></div>
+  </div>
+  <p class="note rise" style="--d:.65s">공개 주소예요. 개인정보·내부 자료는 넣지 마세요. 입력값은 각자 컴퓨터에만 저장되는 앱이 안전해요.</p>
+  <aside>업무 아이디어: 행사 안내·체크리스트 페이지, 마감 D-day 보드, 강의·교육 퀴즈, 부서 링크 모음. 깃허브 비밀번호·토큰은 AI에게 입력시키지 말고 본인이 브라우저 승인.</aside>
 </section>
 
 <!-- 30 꿀팁과 보안 -->
@@ -664,7 +683,7 @@
     <div class="col grow" style="gap:30px">
       <p class="k rise">마무리 · 질문</p>
       <h1 class="rise" style="--d:.15s;font-size:112px">오늘부터 내 AI는<br><span class="g">일하는 순서</span>를<br>압니다</h1>
-      <p class="lead rise" style="--d:.35s">스킬 3개 장착 · 회의록은 드라이브로 · AI 회의실까지</p>
+      <p class="lead rise" style="--d:.35s">스킬 장착 · 에고 브라우저 · AI 회의실 · 내 앱 주소까지</p>
     </div>
     <div class="col pop" style="--d:.5s;align-items:center;gap:20px">
       <div class="qr" style="width:420px;height:420px"><img src="media/qr.png" alt="실습 허브로 가는 QR 코드"></div>
