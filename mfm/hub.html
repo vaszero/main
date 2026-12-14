@@ -47,6 +47,14 @@ h2{font-size:28px;margin:0 0 6px}
 .photos figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 9px;font-size:14px}
 .photos figcaption a{flex:none;text-decoration:none;background:var(--red);color:#fff;border-radius:999px;padding:5px 11px;font-size:13px;min-height:30px;display:inline-flex;align-items:center}
 .pgroup{margin-top:16px;font-weight:800}
+.aiex{display:flex;gap:12px;align-items:center;margin-top:10px}.aiex img{width:120px;border-radius:14px;border:2px solid var(--line)}.aiex p{margin:0;font-size:15px}
+.pr{position:relative;margin-top:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px 12px}
+.pr pre{margin:0;white-space:pre-wrap;font:14.5px/1.6 "Gowun Dodum",sans-serif;padding-right:64px}
+.pr .cp{position:absolute;right:10px;top:10px;border:0;border-radius:999px;background:var(--red);color:#fff;font:14px "Gowun Dodum";padding:7px 13px;cursor:pointer;min-height:34px}
+.pr .cp.ok{background:#2f9e5b}
+.cards4 img{aspect-ratio:3/4!important}
+.aivid{display:block;width:100%;max-width:320px;margin-top:10px;border-radius:14px;border:2px solid var(--line)}
+.styles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.styles button{border:2px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:7px 14px;font:15px "Gowun Dodum";cursor:pointer;min-height:38px}.styles button.on{border-color:var(--red);font-weight:800}
 .psteps{margin:10px 0 0;padding-left:22px;line-height:1.7}
 .zipbtn{display:block;text-align:center;margin-top:16px;text-decoration:none;min-height:50px;line-height:50px;border-radius:12px;background:var(--red);color:#fff;font:18px "Black Han Sans",sans-serif}
 
@@ -161,7 +169,7 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
 </header>
 
 <nav><div class="wrap">
-  <a href="#check2" class="d2n">2일차 아침 체크</a><a href="#check">수업 전 체크</a><a href="#missions">미션 도장</a><a href="#photos">연습 사진</a><a href="#vote">탐정 투표</a><a href="#vote2" class="d2n">검색 투표</a><a href="#after">수업 후 체크</a><a href="#after2" class="d2n">마지막 체크</a><a href="#game">게임</a><a href="#teacher">선생님 예시</a><a href="#passport" class="pp">크리에이터 여권</a>
+  <a href="#check2" class="d2n">2일차 아침 체크</a><a href="#check">수업 전 체크</a><a href="#missions">미션 도장</a><a href="#photos">연습 사진</a><a href="#ai">AI 크리에이터</a><a href="#vote">탐정 투표</a><a href="#vote2" class="d2n">검색 투표</a><a href="#after">수업 후 체크</a><a href="#after2" class="d2n">마지막 체크</a><a href="#game">게임</a><a href="#teacher">선생님 예시</a><a href="#passport" class="pp">크리에이터 여권</a>
 </div></nav>
 
 <main class="wrap">
@@ -225,6 +233,80 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
     </div>
     <a class="zipbtn" href="images/photos/practice-photos.zip" download>12장 한꺼번에 받기 (zip)</a>
     <div class="tip">이 사진들은 <b>연습용(가안)</b>으로 AI가 만든 예시예요. 진짜 내 글에는 <b>내가 직접 찍은 사진</b>으로 바꿔 넣어요. 얼굴·이름·학교가 나온 사진은 ✕!</div>
+  </section>
+
+  <section id="ai">
+    <h2>🎨 AI 크리에이터</h2>
+    <p class="sub">활동지 ⑧을 채운 다음, 아래 문장을 <b>복사</b>해서 ○○ 자리에 내 말을 넣어요. 그림은 <b>ChatGPT</b>, 글은 <b>Gemini</b>로 해요.</p>
+
+    <div class="pgroup">① 내 캐릭터 그리기 · ChatGPT</div>
+    <div class="aiex"><img src="images/ai/char.jpg" alt="예시 캐릭터 펜구리" loading="lazy"><p>예시: <b>펜구리</b><br>안경 쓴 아기 너구리, 노란 후드티, 귀 뒤에 파란 볼펜</p></div>
+    <div class="pr"><pre>내 캐릭터를 그려 줘.
+[누구] ○○ (동물·사물·상상 속 생물)
+[이름] ○○
+[생김새] 색깔 ○○, 몸 모양 ○○
+[옷·소품] ○○ (내 관심사 물건 하나)
+[성격·표정] ○○
+[스타일] ○○ (3D 피규어 / 웹툰 / 픽셀 게임 / 수채화 / 클레이 / 스티커)
+[배경] 흰색 단색, 전신, 정면으로 서 있는 모습
+[출력] 정사각형, 글자 없이</pre><button class="cp">복사</button></div>
+    <div class="tip">다 그려지면 그림을 눌러 <b>다운로드</b>! 이 그림으로 카드도 만들고, 선생님이 영상도 만들어 줘요.</div>
+
+    <div class="pgroup">② 내 캐릭터가 움직이는 영상 · 선생님 화면 (Google Veo)</div>
+    <video class="aivid" src="demo/char-video.mp4" controls muted loop playsinline preload="metadata"></video>
+    <div class="pr"><pre>첨부한 캐릭터가 ○○한다. (예: 귀 뒤의 볼펜을 꺼내 흔들고 깡충 뛴다)
+배경은 그대로, 카메라는 ○○ (가만히 / 천천히 다가가기), 6초, 글자 없이.</pre><button class="cp">복사</button></div>
+    <div class="tip">구글 Veo(Flow)는 <b>만 18세 이상</b>만 쓸 수 있어요. 활동지에 적은 동작을 선생님 화면에서 만들어 볼게요.</div>
+
+    <div class="pgroup">③ 내 캐릭터 크리스마스 카드 · ChatGPT</div>
+    <div class="photos cards4">
+      <figure><img src="images/ai/card-y2k.jpg" alt="Y2K 스티커 카드" loading="lazy"><figcaption>Y2K 스티커</figcaption></figure>
+      <figure><img src="images/ai/card-pixel.jpg" alt="픽셀 게임 카드" loading="lazy"><figcaption>픽셀 게임</figcaption></figure>
+      <figure><img src="images/ai/card-film.jpg" alt="폴라로이드 필름 카드" loading="lazy"><figcaption>폴라로이드 필름</figcaption></figure>
+      <figure><img src="images/ai/card-neon.jpg" alt="네온 팝 카드" loading="lazy"><figcaption>네온 팝</figcaption></figure>
+      <figure><img src="images/ai/card.gif" alt="움직이는 카드" loading="lazy"><figcaption>움직이는 GIF</figcaption></figure>
+    </div>
+    <p class="sub" style="margin-top:10px">내 캐릭터 그림을 입력창 <b>＋</b>로 올리고, 스타일 하나를 골라 복사해요.</p>
+    <div class="pr"><pre>첨부한 내 캐릭터로 크리스마스 카드를 만들어 줘.
+[캐릭터] 첨부한 캐릭터의 얼굴·옷·소품은 그대로.
+[스타일] Y2K 스티커 다이어리 느낌. 홀로그램 반짝이, 별·하트·눈송이 스티커, 핑크와 민트 파스텔.
+[연출] 캐릭터가 산타 모자를 쓰고 선물 상자를 들고 웃음.
+[글자] 'MERRY CHRISTMAS'를 위쪽에 크게 한 번만.
+[출력] 3:4 세로.</pre><button class="cp">복사</button></div>
+    <div class="styles">
+      <button data-s="Y2K 스티커 다이어리 느낌. 홀로그램 반짝이, 별·하트·눈송이 스티커, 핑크와 민트 파스텔.">Y2K 스티커</button>
+      <button data-s="16비트 픽셀 게임 화면. 눈 내리는 마을 스테이지, 동전처럼 떠 있는 선물, 위쪽에 하트 3개와 점수창.">픽셀 게임</button>
+      <button data-s="폴라로이드 필름 사진 감성. 꼬마전구 불빛이 둥글게 번지는 배경, 따뜻한 색, 하얀 폴라로이드 테두리.">폴라로이드</button>
+      <button data-s="네온 팝. 짙은 남색 배경에 네온사인 트리, 보라·민트·노랑 빛, 힙한 포스터 느낌.">네온 팝</button>
+    </div>
+    <p class="sub" style="margin-top:6px">버튼을 누르면 위 문장의 [스타일]이 바뀌어요.</p>
+    <div class="pr"><pre>방금 만든 카드는 그대로 두고, 눈이 내리고 전구가 반짝이는 움직이는 GIF 파일로 만들어 줘. 다운로드할 수 있게 파일로 줘.</pre><button class="cp">복사</button></div>
+    <div class="tip">글자가 틀리면: <b>“글자만 'MERRY CHRISTMAS'로 정확히 고쳐 줘. 나머지는 그대로.”</b></div>
+
+    <div class="pgroup">④ 내 사진 → 프로필·증명사진 · ChatGPT</div>
+    <div class="photos cards4">
+      <figure><img src="images/ai/selfie.jpg" alt="원본 셀카" loading="lazy"><figcaption>원본<a href="images/ai/selfie.jpg" download="practice-selfie.jpg">⬇ 연습용</a></figcaption></figure>
+      <figure><img src="images/ai/id-white.jpg" alt="흰 배경 증명사진" loading="lazy"><figcaption>흰 배경 · 셔츠</figcaption></figure>
+      <figure><img src="images/ai/id-blue.jpg" alt="하늘색 프로필" loading="lazy"><figcaption>하늘색 · 니트</figcaption></figure>
+      <figure><img src="images/ai/id-bw.jpg" alt="흑백 프로필" loading="lazy"><figcaption>흑백 · 터틀넥</figcaption></figure>
+    </div>
+    <div class="pr"><pre>첨부한 내 사진으로 증명사진을 만들어 줘.
+[그대로 둘 것] 얼굴형, 눈·코·입 모양, 피부 톤, 점, 머리 스타일은 원본 그대로. 더 예쁘게 고치거나 얼굴을 새로 그리지 마.
+[바꿀 것] 배경: ○○ (흰색 / 연한 하늘색 / 연분홍 / 흑백) · 옷: ○○ (흰 셔츠 / 니트 / 터틀넥) · 자세: 정면, 어깨 수평, 편안한 표정 · 조명: 그림자 없는 고른 조명
+[출력] 3:4 세로, 가슴 위까지, 글자·테두리 없이.</pre><button class="cp">복사</button></div>
+    <div class="tip">위 사진은 <b>AI가 만든 가상 인물</b>이에요. 내 얼굴이 싫으면 이 연습용 사진으로 해 봐요. <b>친구·가족 사진은 ✕</b>, 만든 사진은 <b>나만 보관</b>, 학생증·여권 같은 진짜 서류에는 쓰지 않아요.</div>
+
+    <div class="pgroup">⑤ 티스토리 정보글로 바꾸기 · Gemini</div>
+    <div class="pr"><pre>아래 내 글을 티스토리에 올릴 정보글로 바꿔 줘.
+[제목] ○○
+[내 경험] ○○
+[조건]
+- 검색한 사람이 바로 답을 찾게: 맨 위 한 줄 요약 → 소제목 3개 → 마지막 체크리스트
+- 내 경험을 근거로 한 줄씩 넣기
+- 중학생 말투로 쉽게, 800자 안팎
+- 이름·학교·사는 곳은 넣지 마
+- 검색창에 칠 만한 제목 3개와 태그 5개도 추천해 줘</pre><button class="cp">복사</button></div>
+    <div class="tip">AI 글을 <b>그대로 올리지 말고</b> 내 말투로 한 군데 이상 고쳐요. 티스토리 발행 화면에서 <b>'AI 활용'</b> 표시도 잊지 마세요.</div>
   </section>
 
   <section id="vote">
@@ -477,6 +559,11 @@ if (isDay2) {
   });
   Store.init();
 })();
+</script>
+
+<script>/* AI 크리에이터: 복사 + 카드 스타일 */
+document.querySelectorAll("#ai .cp").forEach(b=>b.onclick=async()=>{const t=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}b.textContent="복사됨 ✓";b.classList.add("ok");setTimeout(()=>{b.textContent="복사";b.classList.remove("ok")},1500)});
+document.querySelectorAll("#ai .styles button").forEach(b=>b.onclick=()=>{const pre=b.closest(".styles").previousElementSibling.querySelector("pre");pre.textContent=pre.textContent.replace(/\[스타일\][^\n]*/,"[스타일] "+b.dataset.s);document.querySelectorAll("#ai .styles button").forEach(x=>x.classList.toggle("on",x===b))});
 </script>
 </body>
 </html>
