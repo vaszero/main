@@ -31,3 +31,14 @@ th { background: #ffe1c2; font-family: Jua, sans-serif; font-weight: 400; }
 .clipinfo h1 { font-size: 36px; }
 .clipinfo .howto { margin: 18px 0 0; }
 .note { font-size: 15px; color: #6b625a; margin-top: 14px; }
+h1, h2, p, li, figcaption { word-break: keep-all; }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .ribbon { font-size: 15px; padding: 9px 12px; }
+  article { margin: 14px 10px; padding: 24px 20px 32px; border-width: 3px; }
+  h1 { font-size: 28px; } h2 { font-size: 22px; }
+  .howto { margin: 0 10px 30px; padding: 12px 18px; }
+  table { font-size: 14px; } th, td { padding: 6px; }
+  .phone { width: 100%; max-width: 340px; }
+  .clipinfo h1 { font-size: 28px; }
+}
