@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 활용도 체크리스트 · 서울청년센터 중구 심화반 2회차</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;800&family=Black+Han+Sans&family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -25,33 +26,43 @@ input{width:100%;font:inherit;padding:12px;border:2px solid #ccd;border-radius:1
 .big{width:100%;padding:16px;background:var(--c);color:#fff;font-size:20px;margin-top:10px}
 #pMsg{text-align:center;color:#c33;margin-top:10px;min-height:1em}
 #done{text-align:center;padding-top:60px}
-/* 강사 화면 */
-#host{--u:min(1vh,.5625vw);height:100vh;display:flex;flex-direction:column;padding:calc(4.5*var(--u)) calc(4.5*var(--u)*1.78) calc(3*var(--u));background:#FBF8F1 radial-gradient(#00000008 1px,transparent 1.2px) 0 0/14px 14px;color:#1d1d1d}
-#host header{display:flex;align-items:center;gap:calc(1.6*var(--u)*1.78)}
-#host h1{margin:0;flex:1;white-space:nowrap;font:400 calc(6.6*var(--u))/1 'Black Han Sans',sans-serif;letter-spacing:-.01em;color:#1d1d1d}
-#host h1 mark{background:linear-gradient(transparent 62%,#FFD84D 62%,#FFD84D 92%,transparent 92%);color:#E8453C;padding:0 calc(.3*var(--u)*1.78)}
-.tab{font:400 calc(2.3*var(--u)) 'Jua',sans-serif;background:#fff;color:#555;border:2px solid #2b2b2b;border-radius:99px;padding:calc(.7*var(--u)) calc(1.4*var(--u)*1.78)}
-.tab.on{background:#2b2b2b;color:#fff}
-#qrBox{background:#fff;border:2px solid #2b2b2b;border-radius:calc(1.4*var(--u));padding:calc(.7*var(--u));width:calc(11*var(--u));height:calc(11*var(--u))}
+/* 강사 화면 (발표 웹앱과 같은 색·글꼴) */
+#host{--u:min(1vh,.5625vw);--ink:#15212B;--dim:#5E6B72;--mint:#0E7C74;--mint2:#2BB3A3;--coral:#E2572F;--line:rgba(21,33,43,.1);
+  --sh:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(21,33,43,.05),0 18px 40px -18px rgba(21,33,43,.22);
+  height:100vh;display:flex;flex-direction:column;padding:calc(4*var(--u)) calc(5*var(--u)) calc(3*var(--u));
+  background:radial-gradient(ellipse 80% 70% at 75% 30%,#FFFFFF 0%,#F2F0EB 55%,#E6E3DC 100%);color:var(--ink);
+  font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;letter-spacing:-.01em}
+#host header{display:flex;align-items:flex-end;gap:calc(2*var(--u))}
+.ttl{flex:1;min-width:0}
+.kk{font-size:calc(2.3*var(--u));font-weight:700;color:var(--mint);display:flex;align-items:center;gap:calc(1.2*var(--u))}
+.kk::before{content:"";width:calc(3*var(--u));height:calc(.4*var(--u));border-radius:2px;background:currentColor}
+#host h1{margin:calc(1*var(--u)) 0 0;font-size:calc(5.6*var(--u));font-weight:800;line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
+#host h1 .g{color:var(--mint)}
+.tab{font:700 calc(2*var(--u)) inherit;font-family:inherit;background:#fff;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:calc(1*var(--u)) calc(2.2*var(--u));box-shadow:var(--sh);margin-bottom:calc(.6*var(--u))}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#qrBox{background:#fff;border:1px solid var(--line);border-radius:calc(1.6*var(--u));padding:calc(.8*var(--u));width:calc(11*var(--u));height:calc(11*var(--u));box-shadow:var(--sh)}
 #qr img,#qr canvas{width:100%!important;height:100%!important;display:block}
-#count{display:flex;align-items:baseline;gap:calc(.5*var(--u)*1.78);font:400 calc(11*var(--u))/1 'Black Han Sans',sans-serif;color:#E8453C;min-width:calc(12*var(--u)*1.78);justify-content:flex-end}
-#count::before{content:'';width:calc(1.6*var(--u));height:calc(1.6*var(--u));border-radius:50%;background:#F06A6A;align-self:center;margin-right:calc(.6*var(--u)*1.78)}
-#count small{font:400 calc(3.6*var(--u)) 'Gowun Dodum',sans-serif;color:#333}
-#hostMsg{font:400 calc(1.6*var(--u)) 'Gowun Dodum',sans-serif;color:#999;text-align:right;margin-top:calc(.4*var(--u));min-height:calc(1.6*var(--u))}
-#board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(2.4*var(--u)) calc(3.2*var(--u)*1.78);align-content:start;margin-top:calc(2.6*var(--u))}
-#board.few{grid-template-columns:repeat(2,1fr);gap:calc(5*var(--u)) calc(5*var(--u)*1.78)}
-.qcard h3{margin:0 0 calc(1.4*var(--u));font:400 calc(3*var(--u))/1.25 'Jua',sans-serif;color:#1d1d1d}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 34% 5.4em;align-items:center;gap:calc(1*var(--u)*1.78);margin:calc(.7*var(--u)) 0;font:400 calc(2.35*var(--u))/1.25 'Gowun Dodum',sans-serif;color:#555}
-#board.few .row{font-size:calc(2.8*var(--u));margin:calc(1.4*var(--u)) 0}
-.row.top{font-family:'Jua',sans-serif;color:#1d1d1d}
-.pill{position:relative;height:calc(2.5*var(--u));border:calc(.3*var(--u)) solid #2b2b2b;border-radius:99px;background:#fff;overflow:hidden}
-.fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:repeating-linear-gradient(-55deg,#3D7BE0 0 calc(.9*var(--u)),#6FA0F0 calc(.9*var(--u)) calc(1.5*var(--u)));transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.row.top .fill{background:repeating-linear-gradient(-55deg,#E8453C 0 calc(.9*var(--u)),#F27A70 calc(.9*var(--u)) calc(1.5*var(--u)))}
-.premark{position:absolute;top:calc(-.2*var(--u));bottom:calc(-.2*var(--u));width:calc(.35*var(--u));background:#2b2b2b;opacity:.45}
-.num{text-align:right;white-space:nowrap}
-.row.top .num{font-family:'Jua',sans-serif;color:#1d1d1d}
-.num small{display:block;font-size:calc(1.6*var(--u));color:#999}
-#legend{font:400 calc(1.9*var(--u)) 'Gowun Dodum',sans-serif;color:#777;margin-top:calc(1*var(--u))}
+.cnt{background:#fff;border:1px solid var(--line);border-radius:calc(2*var(--u));padding:calc(1*var(--u)) calc(2.4*var(--u));box-shadow:var(--sh);text-align:right;min-width:calc(17*var(--u))}
+#count{font-size:calc(7*var(--u));font-weight:800;line-height:1;color:var(--mint);letter-spacing:-.04em}
+#count small{font-size:calc(2.4*var(--u));font-weight:700;color:var(--dim);margin-left:calc(.4*var(--u));letter-spacing:0}
+#hostMsg{font-size:calc(1.4*var(--u));color:#9AA4A9;margin-top:calc(.4*var(--u));min-height:calc(1.4*var(--u))}
+#board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(2*var(--u));align-content:start;margin-top:calc(2.6*var(--u))}
+#board.few{grid-template-columns:repeat(2,1fr);gap:calc(2.6*var(--u))}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:calc(2.2*var(--u));padding:calc(2.2*var(--u)) calc(2.6*var(--u));box-shadow:var(--sh)}
+.qcard h3{margin:0 0 calc(1.3*var(--u));font-size:calc(2.7*var(--u));font-weight:800;letter-spacing:-.02em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 36% 5.6em;align-items:center;gap:calc(1.2*var(--u));margin:calc(.95*var(--u)) 0;font-size:calc(2.15*var(--u));color:var(--dim);font-weight:500}
+#board.few .row{font-size:calc(2.4*var(--u));margin:calc(1.2*var(--u)) 0}
+#board.few .qcard h3{font-size:calc(2.8*var(--u))}
+.row.top{color:var(--ink);font-weight:800}
+.pill{position:relative;height:calc(1.8*var(--u));border-radius:99px;background:#ECEEEC;overflow:visible}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#A9CFCA;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.row.top .fill{background:linear-gradient(90deg,var(--mint),var(--mint2));box-shadow:0 calc(.4*var(--u)) calc(1*var(--u)) calc(-.2*var(--u)) rgba(14,124,116,.45)}
+.premark{position:absolute;top:calc(-.45*var(--u));bottom:calc(-.45*var(--u));width:calc(.35*var(--u));border-radius:2px;background:var(--coral)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row.top .num{color:var(--mint)}
+.num small{display:block;font-size:.72em;color:var(--coral);font-weight:600}
+#legend{font-size:calc(1.6*var(--u));color:var(--dim);margin-top:calc(1*var(--u))}
+#legend b{color:var(--coral)}
 </style>
 </head>
 <body>
@@ -72,13 +83,13 @@ input{width:100%;font:inherit;padding:12px;border:2px solid #ccd;border-radius:1
 
 <section id="host" hidden>
   <header>
-    <h1 id="hTitle">우리 반 <mark>AI 활용 지도</mark></h1>
-    <button class="tab on" data-r="pre">사전</button><button class="tab" data-r="post">사후 (끝날 때)</button>
+    <div class="ttl"><p class="kk" id="hKick">실시간 응답 · AI 활용도 체크리스트</p><h1 id="hTitle"></h1></div>
+    <button class="tab on" data-r="pre">시작할 때</button><button class="tab" data-r="post">끝날 때</button>
     <div id="qrBox" title="휴대폰 카메라로 찍어 주세요"><div id="qr"></div></div>
-    <div><div id="count">0<small>명</small></div><div id="hostMsg">연결 중…</div></div>
+    <div class="cnt"><div id="count">0<small>명 참여</small></div><div id="hostMsg">연결 중…</div></div>
   </header>
   <div id="board"></div>
-  <div id="legend" hidden>세로 막대 표시 = 시작할 때(사전) 비율 · 작은 글씨 = 사전 수치</div>
+  <div id="legend" hidden><b>주황 세로선</b> = 시작할 때 비율 · 작은 주황 글씨 = 시작할 때 수치</div>
 </section>
 
 <script>
@@ -168,8 +179,9 @@ function startHost() {
 
   function render() {
     const n = Object.keys(data[round]).length, np = Object.keys(data.pre).length;
-    $('count').innerHTML = n + '<small>명</small>';
-    $('hTitle').innerHTML = round === 'pre' ? '우리 반 <mark>AI 활용 지도</mark>' : '오늘 해 보고 <mark>달라진 지도</mark>';
+    $('count').innerHTML = n + '<small>명 참여</small>';
+    $('hTitle').innerHTML = round === 'pre' ? '지금 AI를 <span class="g">어디까지</span> 쓰고 있을까?' : '2시간 뒤, <span class="g">이만큼</span> 달라졌어요';
+    $('hKick').textContent = round === 'pre' ? '실시간 응답 · AI 활용도 체크리스트' : '끝날 때 응답 · 시작할 때와 비교';
     $('legend').hidden = round === 'pre';
     const list = QS.filter(q => inRound(q, round));
     $('board').classList.toggle('few', list.length <= 4);
@@ -179,7 +191,7 @@ function startHost() {
       const top = Math.max(...cur), ti = top > 0 ? cur.indexOf(top) : -1;
       return `<div class="qcard"><h3>${esc(q.t)}</h3>${q.o.map((o, i) => {
         const v = pct(cur[i], n);
-        return `<div class="row${i === ti ? ' top' : ''}"><span>${esc(o)}</span><div class="pill"><div class="fill" style="width:${v}%"></div>${pre ? `<div class="premark" style="left:${pct(pre[i], np)}%"></div>` : ''}</div><span class="num">${v}% · ${cur[i]}${pre ? `<small>사전 ${pct(pre[i], np)}%</small>` : ''}</span></div>`;
+        return `<div class="row${i === ti ? ' top' : ''}"><span>${esc(o)}</span><div class="pill"><div class="fill" style="width:${v}%"></div>${pre ? `<div class="premark" style="left:${pct(pre[i], np)}%"></div>` : ''}</div><span class="num">${v}% · ${cur[i]}${pre ? `<small>시작 ${pct(pre[i], np)}%</small>` : ''}</span></div>`;
       }).join('')}</div>`;
     }).join('');
   }
