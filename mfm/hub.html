@@ -41,6 +41,15 @@ h2{font-size:28px;margin:0 0 6px}
 .kakao[aria-disabled=true]{opacity:.55;pointer-events:none}
 .tip{margin-top:12px;background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .tip b{color:var(--red)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.photos figure{margin:0;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photos figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 9px;font-size:14px}
+.photos figcaption a{flex:none;text-decoration:none;background:var(--red);color:#fff;border-radius:999px;padding:5px 11px;font-size:13px;min-height:30px;display:inline-flex;align-items:center}
+.pgroup{margin-top:16px;font-weight:800}
+.psteps{margin:10px 0 0;padding-left:22px;line-height:1.7}
+.zipbtn{display:block;text-align:center;margin-top:16px;text-decoration:none;min-height:50px;line-height:50px;border-radius:12px;background:var(--red);color:#fff;font:18px "Black Han Sans",sans-serif}
+
 /* missions */
 .mission{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin-bottom:14px;position:relative;overflow:hidden}
 .mission.done{border-color:var(--red)}
@@ -152,7 +161,7 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
 </header>
 
 <nav><div class="wrap">
-  <a href="#check2" class="d2n">2일차 아침 체크</a><a href="#check">수업 전 체크</a><a href="#missions">미션 도장</a><a href="#vote">탐정 투표</a><a href="#vote2" class="d2n">검색 투표</a><a href="#after">수업 후 체크</a><a href="#after2" class="d2n">마지막 체크</a><a href="#game">게임</a><a href="#teacher">선생님 예시</a><a href="#passport" class="pp">크리에이터 여권</a>
+  <a href="#check2" class="d2n">2일차 아침 체크</a><a href="#check">수업 전 체크</a><a href="#missions">미션 도장</a><a href="#photos">연습 사진</a><a href="#vote">탐정 투표</a><a href="#vote2" class="d2n">검색 투표</a><a href="#after">수업 후 체크</a><a href="#after2" class="d2n">마지막 체크</a><a href="#game">게임</a><a href="#teacher">선생님 예시</a><a href="#passport" class="pp">크리에이터 여권</a>
 </div></nav>
 
 <main class="wrap">
@@ -180,6 +189,42 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
     <p class="sub" id="msub">미션을 끝내면 <b style="color:var(--red)">도장 받기</b>를 눌러요. 9개를 모으면 1일차 여권이 완성돼요.</p>
     <div class="progress" id="prog"></div>
     <div id="mlist"></div>
+  </section>
+
+  <section id="photos">
+    <h2>📷 연습용 사진</h2>
+    <p class="sub">내 사진이 아직 없다면 여기서 사진을 받아서 <b>사진 넣기 연습</b>을 해 봐요. 내 글 주제와 비슷한 사진을 2~3장 골라요.</p>
+    <ol class="psteps">
+      <li>사진 아래 <b>⬇ 저장</b>을 눌러요. 휴대폰은 사진을 <b>길게 눌러 저장</b>해도 돼요.</li>
+      <li>블로그 글쓰기 화면 위쪽 <b>'사진'</b> 버튼 → 저장한 사진을 골라요.</li>
+      <li>사진은 <b>문단과 문단 사이</b>에 한 장씩! 사진 아래에 한 줄 설명을 붙여요.</li>
+    </ol>
+    <div class="pgroup">✏️ 필기·볼펜</div>
+    <div class="photos">
+      <figure><img src="images/photos/pen-1.jpg" alt="볼펜 5자루" loading="lazy"><figcaption>볼펜 5자루<a href="images/photos/pen-1.jpg" download="pen-1.jpg">⬇ 저장</a></figcaption></figure>
+      <figure><img src="images/photos/pen-2.jpg" alt="필기하는 손" loading="lazy"><figcaption>필기하는 손<a href="images/photos/pen-2.jpg" download="pen-2.jpg">⬇ 저장</a></figcaption></figure>
+      <figure><img src="images/photos/pen-3.jpg" alt="색깔 테스트" loading="lazy"><figcaption>색깔 테스트<a href="images/photos/pen-3.jpg" download="pen-3.jpg">⬇ 저장</a></figcaption></figure>
+    </div>
+    <div class="pgroup">🍙 간식</div>
+    <div class="photos">
+      <figure><img src="images/photos/snack-1.jpg" alt="편의점 간식" loading="lazy"><figcaption>편의점 간식<a href="images/photos/snack-1.jpg" download="snack-1.jpg">⬇ 저장</a></figcaption></figure>
+      <figure><img src="images/photos/snack-2.jpg" alt="컵라면" loading="lazy"><figcaption>컵라면<a href="images/photos/snack-2.jpg" download="snack-2.jpg">⬇ 저장</a></figcaption></figure>
+      <figure><img src="images/photos/snack-3.jpg" alt="삼각김밥" loading="lazy"><figcaption>삼각김밥<a href="images/photos/snack-3.jpg" download="snack-3.jpg">⬇ 저장</a></figcaption></figure>
+    </div>
+    <div class="pgroup">📚 책상·공부</div>
+    <div class="photos">
+      <figure><img src="images/photos/desk-1.jpg" alt="밤 공부 책상" loading="lazy"><figcaption>밤 공부 책상<a href="images/photos/desk-1.jpg" download="desk-1.jpg">⬇ 저장</a></figcaption></figure>
+      <figure><img src="images/photos/desk-2.jpg" alt="플래너" loading="lazy"><figcaption>플래너<a href="images/photos/desk-2.jpg" download="desk-2.jpg">⬇ 저장</a></figcaption></figure>
+      <figure><img src="images/photos/desk-3.jpg" alt="필통 속" loading="lazy"><figcaption>필통 속<a href="images/photos/desk-3.jpg" download="desk-3.jpg">⬇ 저장</a></figcaption></figure>
+    </div>
+    <div class="pgroup">🐾 일상</div>
+    <div class="photos">
+      <figure><img src="images/photos/daily-1.jpg" alt="운동화" loading="lazy"><figcaption>운동화<a href="images/photos/daily-1.jpg" download="daily-1.jpg">⬇ 저장</a></figcaption></figure>
+      <figure><img src="images/photos/daily-2.jpg" alt="농구공" loading="lazy"><figcaption>농구공<a href="images/photos/daily-2.jpg" download="daily-2.jpg">⬇ 저장</a></figcaption></figure>
+      <figure><img src="images/photos/daily-3.jpg" alt="낮잠 자는 고양이" loading="lazy"><figcaption>낮잠 자는 고양이<a href="images/photos/daily-3.jpg" download="daily-3.jpg">⬇ 저장</a></figcaption></figure>
+    </div>
+    <a class="zipbtn" href="images/photos/practice-photos.zip" download>12장 한꺼번에 받기 (zip)</a>
+    <div class="tip">이 사진들은 <b>연습용(가안)</b>으로 AI가 만든 예시예요. 진짜 내 글에는 <b>내가 직접 찍은 사진</b>으로 바꿔 넣어요. 얼굴·이름·학교가 나온 사진은 ✕!</div>
   </section>
 
   <section id="vote">
