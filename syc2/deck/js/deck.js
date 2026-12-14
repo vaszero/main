@@ -4,7 +4,7 @@ const stage = $('#stage'), slides = $$('.slide'), N = slides.length;
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { } } };
 
 /* 강의 일정: 19:00 시작 기준 분 */
-const PLAN = [[0, 10, '오프닝'], [10, 20, '설치'], [20, 35, '플러그인'], [35, 45, '프로젝트'], [45, 65, '스킬'], [65, 70, '휴식'], [70, 90, '에고 브라우저'], [90, 105, 'AI 회의실'], [105, 115, '영상'], [115, 120, '마무리']];
+const PLAN = [[0, 10, '오프닝'], [10, 20, '설치'], [20, 35, '플러그인'], [35, 45, '프로젝트'], [45, 75, '스킬'], [75, 80, '휴식'], [80, 95, '에고 브라우저'], [95, 108, 'AI 회의실'], [108, 115, '영상'], [115, 120, '마무리']];
 const TOTAL = 120 * 60;
 
 function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${s})`; }
