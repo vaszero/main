@@ -199,7 +199,7 @@ async function connect() {
     meRef = G.child('players/' + sid);
     state = (await G.child('state').get()).val() || {};
     G.child('players').on('value', s => { players = s.val() || {}; onPlayers(); });
-    G.child('state').on('value', s => { state = s.val() || {}; onState(); });
+    G.child('state').on('value', s => { state = s.val() || {}; if (state.status === 'open' && state.endAt) state.status = 'end'; onState(); });
     return true;
   } catch (e) { console.warn(e); return false; }
 }
@@ -212,7 +212,13 @@ function onState() {
   if (phase === 'play' && state.status === 'end') finish();
 }
 function feed(kind, txt) { if (G) G.child('feed').push({ kind, a: name, txt: txt || '', t: firebase.database.ServerValue.TIMESTAMP }); }
-let lastPush = 0;
+let lastPush = 0, lastPos = 0;
+const EK = { troll: 't', phish: 'p', big: 'b', boss: 'B' };
+function pushPos() {
+  if (!G) return; const t = performance.now(); if (t - lastPos < 450) return; lastPos = t;
+  const near = E.map(e => [dist2(e, P), e]).filter(a => a[0] < 560 * 560).sort((a, b) => a[0] - b[0]).slice(0, 14);
+  G.child('pos/' + sid).set({ x: Math.round(P.x), y: Math.round(P.y), f: P.face > 0 ? 1 : -1, m: P.moving ? 1 : 0, d: P.downT > 0 ? 1 : 0, s: [P.sk.shield, P.sk.ai, P.sk.aura], e: near.map(a => Math.round(a[1].x) + ',' + Math.round(a[1].y) + ',' + EK[a[1].k]).join(';') });
+}
 function pushMe(force) {
   if (!meRef) return; const t = performance.now(); if (!force && t - lastPush < 900) return; lastPush = t;
   meRef.update({ score: Math.round(P.score), lv: P.lv, kills: P.kills, hp: Math.max(0, Math.round(P.hp / P.maxHp * 100)), color: myColor, t: now() });
@@ -268,7 +274,7 @@ gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
 const INK = 0x2b2622;
 const outlineMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
 const toonMat = c => new THREE.MeshToonMaterial({ color: c, gradientMap: gm });
-const _IM = THREE.InstancedMesh; THREE.InstancedMesh = function (g, m, n) { const o = new _IM(g, m, n); o.frustumCulled = false; return o; };
+const _IM = THREE.InstancedMesh; THREE.InstancedMesh = function (g, m, n) { const o = new _IM(g, m, n); o.frustumCulled = false; o.setColorAt(0, new THREE.Color(0xffffff)); return o; };
 function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; }
 function toonPart(geo, color, outline) {
   const g = new THREE.Group(), m = new THREE.Mesh(geo, toonMat(color)); g.add(m);
@@ -341,6 +347,19 @@ function placeProps() {
   }
   [P_TRUNK, P_CROWN, P_BUSH, P_ROCK, P_CRAY, P_TIP].forEach(o => { o.im.instanceMatrix.needsUpdate = true; if (o.im.instanceColor) o.im.instanceColor.needsUpdate = true; if (o.o) o.o.instanceMatrix.needsUpdate = true; });
 }
+
+// 경기장 울타리 (크레용 기둥 원)
+const ARENA = 800;
+(function () {
+  const N = 120, cols = [0xe8453c, 0xffcc33, 0x2f7de1, 0x34a853, 0x8b5cf6, 0xff6fa8];
+  const pg = new THREE.CylinderGeometry(6, 6, 34, 8); pg.translate(0, 17, 0);
+  const tg = new THREE.ConeGeometry(6, 12, 8); tg.translate(0, 40, 0);
+  const P1 = propIM(pg, 0xffffff, N, true), P2 = propIM(tg, 0xffffff, N, true);
+  for (let i = 0; i < N; i++) { const a = i / N * 6.283, x = Math.cos(a) * ARENA, z = Math.sin(a) * ARENA; setIM(P1, i, x, 0, z, 1); setIM(P2, i, x, 0, z, 1); P1.im.setColorAt(i, C3.set(cols[i % 6])); P2.im.setColorAt(i, C3.set(cols[i % 6]).offsetHSL(0, 0, -.15)); }
+  [P1, P2].forEach(o => { o.im.instanceMatrix.needsUpdate = true; o.im.instanceColor.needsUpdate = true; o.o.instanceMatrix.needsUpdate = true; });
+  const out = new THREE.Mesh(new THREE.RingGeometry(ARENA, ARENA * 4, 96), new THREE.MeshBasicMaterial({ color: 0x9c8a66, transparent: true, opacity: .22, depthWrite: false }));
+  out.rotation.x = -Math.PI / 2; out.position.y = .4; scene.add(out);
+})();
 
 // 크리 (3D 크레용)
 function faceTex() {
@@ -438,9 +457,10 @@ let P, E, B, Gm, FX, TX, cam, elapsed, spawnT, waveT, bossDone, paused, joy, key
 function newRun() {
   if (E) { E.forEach(e => removeEnemy(e)); }
   if (TX) TX.forEach(t => scene.remove(t.sp));
-  P = { x: 0, y: 0, hp: 100, maxHp: 100, lv: 1, xp: 0, need: 4, score: 0, kills: 0, inv: 0, face: 1, fireT: 0, ult: 0, sk: { pen: 1, fast: 0, shield: 0, ai: 0, aura: 0, magnet: 0, shoes: 0, heart: 0 }, auraT: 0, downT: 0, moving: 0 };
+  const sa = Math.random() * 6.28, sr = 100 + Math.random() * 420;
+  P = { x: Math.cos(sa) * sr, y: Math.sin(sa) * sr, hp: 100, maxHp: 100, lv: 1, xp: 0, need: 4, score: 0, kills: 0, inv: 0, face: 1, fireT: 0, ult: 0, sk: { pen: 1, fast: 0, shield: 0, ai: 0, aura: 0, magnet: 0, shoes: 0, heart: 0 }, auraT: 0, downT: 0, moving: 0 };
   E = []; B = []; Gm = []; FX = []; TX = [];
-  cam = { x: 0, y: 0 }; elapsed = 0; spawnT = 0; waveT = 40; bossDone = false; paused = false; joy = null;
+  cam = { x: P.x, y: P.y }; elapsed = 0; spawnT = 0; waveT = 40; bossDone = false; paused = false; joy = null;
 }
 newRun();
 
@@ -480,7 +500,8 @@ function removeEnemy(e) { if (e.bs) scene.remove(e.bs); if (e.hb) { scene.remove
 /* ================= 생성 ================= */
 function spawn(kind) {
   const a = Math.random() * 6.28, r = rnd(380, 470);
-  const x = P.x + Math.cos(a) * r, y = P.y + Math.sin(a) * r;
+  let x = P.x + Math.cos(a) * r, y = P.y + Math.sin(a) * r;
+  if (Math.hypot(x, y) > ARENA + 140) { x = P.x - Math.cos(a) * r; y = P.y - Math.sin(a) * r; }
   const lvl = elapsed / 60;
   let e;
   if (kind === 'boss') e = { k: 'boss', t: '악플 대마왕', hp: 140 + P.lv * 8, sp: 42, r: 46, dmg: 20, col: '#2b2235' };
@@ -579,7 +600,8 @@ function update(dt) {
   const ml = Math.hypot(mx, my); if (ml > 1) { mx /= ml; my /= ml; }
   if (P.downT > 0) { P.downT -= dt; mx = my = 0; if (P.downT <= 0) { P.hp = P.maxHp; P.inv = 2; $('downBox') && $('downBox').remove(); } }
   const spd = 125 * (1 + .12 * P.sk.shoes);
-  P.x += mx * spd * dt; P.y += my * spd * dt; P.moving = ml > .1 ? 1 : 0;
+  P.x += mx * spd * dt; P.y += my * spd * dt;
+  { const r = Math.hypot(P.x, P.y), lim = ARENA - 30; if (r > lim) { P.x *= lim / r; P.y *= lim / r; } } P.moving = ml > .1 ? 1 : 0;
   if (Math.abs(mx) > .1) P.face = mx > 0 ? 1 : -1;
   cam.x += (P.x - cam.x) * Math.min(1, dt * 6); cam.y += (P.y - cam.y) * Math.min(1, dt * 6);
   if (P.inv > 0) P.inv -= dt;
@@ -672,7 +694,7 @@ function update(dt) {
   for (let i = FX.length - 1; i >= 0; i--) { const f = FX[i]; f.x += f.vx * dt; f.y += f.vy * dt; f.z += f.vz * dt; f.vz -= 600 * dt; if (f.z < 0) { f.z = 0; f.vz *= -.4; f.vx *= .7; f.vy *= .7; } f.life -= dt; if (f.life <= 0) FX.splice(i, 1); }
   for (let i = TX.length - 1; i >= 0; i--) { const t = TX[i]; t.life -= dt; if (t.life <= 0) { scene.remove(t.sp); TX.splice(i, 1); } }
   if (shakeT > 0) shakeT -= dt; if (flashT > 0) flashT -= dt;
-  pushMe();
+  pushMe(); pushPos();
 }
 function goDown() {
   P.hp = 0; P.downT = 3; P.score = Math.floor(P.score * .85);
