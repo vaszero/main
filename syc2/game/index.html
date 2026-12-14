@@ -10,7 +10,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;font-family:Pretendard,system-ui,sans-serif;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#1b2560 0%,#070a1c 60%) fixed;overflow:hidden;overscroll-behavior:none;touch-action:none}
-.scr{position:fixed;inset:0;display:none;flex-direction:column;padding:16px 14px calc(14px + env(safe-area-inset-bottom))}
+.scr{position:fixed;inset:0;max-width:760px;margin:0 auto;display:none;flex-direction:column;padding:16px 14px calc(14px + env(safe-area-inset-bottom))}
 .scr.on{display:flex}
 h1{margin:5vh 0 6px;font-size:36px;text-align:center;letter-spacing:-1px}
 .sub{color:#aab4dc;text-align:center;margin:0 0 18px;font-size:16px}
@@ -36,9 +36,15 @@ input{width:100%;font:inherit;font-size:22px;font-weight:700;padding:15px;border
 #pad{flex:1;margin:10px 0;border-radius:22px;border:2px dashed rgba(159,231,255,.35);background:radial-gradient(circle at 50% 50%,rgba(61,139,255,.16),rgba(255,255,255,.03));position:relative;display:grid;place-items:center;color:rgba(255,255,255,.5);font-weight:800;font-size:18px;text-align:center;touch-action:none}
 #pad.act{border-color:#9fe7ff;background:radial-gradient(circle at 50% 50%,rgba(61,139,255,.3),rgba(255,255,255,.05))}
 #dot{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle,#fff,var(--c,#9fe7ff) 60%,transparent 70%);opacity:0;pointer-events:none}
-#fire{height:120px;border:0;border-radius:24px;font:inherit;font-size:30px;font-weight:900;color:#fff;background:linear-gradient(180deg,#ff6b6b,#d62b4d);box-shadow:0 8px 0 #8a1830,0 12px 30px rgba(255,60,90,.4);touch-action:none}
+#fire{height:84px;border:0;border-radius:24px;font:inherit;font-size:30px;font-weight:900;color:#fff;background:linear-gradient(180deg,#ff6b6b,#d62b4d);box-shadow:0 8px 0 #8a1830,0 12px 30px rgba(255,60,90,.4);touch-action:none}
 #fire.on{transform:translateY(6px);box-shadow:0 2px 0 #8a1830,0 4px 20px rgba(255,60,90,.6);background:linear-gradient(180deg,#ff8a8a,#ff3b5c)}
 #fire small{display:block;font-size:14px;opacity:.85;font-weight:700}
+.kbd{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:72px 72px 60px;gap:8px;justify-content:center;align-content:center;margin:auto}
+.kbd .k{border-radius:14px;background:#1a2350;border:2px solid #3a4685;box-shadow:0 6px 0 #0c1230;display:grid;place-items:center;font-size:30px;font-weight:900;color:#cfd8ff;transition:all .06s}
+.kbd .k.on{background:#3D8BFF;border-color:#9fe7ff;color:#fff;transform:translateY(5px);box-shadow:0 1px 0 #0c1230}
+.kbd .sp{grid-column:1/4;font-size:18px}
+.kbd .sp.on{background:#ff3b5c;border-color:#ffb0bd}
+.hint{text-align:center;color:#aab4dc;font-size:14px;margin-top:8px}
 #fxm{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);font-size:34px;font-weight:900;text-shadow:0 4px 20px #000;pointer-events:none;opacity:0;white-space:nowrap}
 #fxm.show{animation:fx .9s ease-out}
 @keyframes fx{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%)}}
@@ -48,12 +54,12 @@ input{width:100%;font:inherit;font-size:22px;font-weight:700;padding:15px;border
 <body>
 <section class="scr on" id="sJoin">
   <h1>정답 슈팅</h1>
-  <p class="sub">휴대폰이 조종기가 돼요</p>
+  <p class="sub">키보드가 조종기가 돼요</p>
   <div class="ship">🚀</div>
   <div class="rules">
-    <div>👆 가운데 판을 <b>문지르면</b> 내 비행기가 움직여요</div>
-    <div>🔴 <b>발사</b> 버튼을 누르고 있으면 총이 나가요</div>
-    <div>🔫 오답은 쏘고 · 💎 정답은 <b>몸으로 먹기</b></div>
+    <div>⬅️➡️⬆️⬇️ <b>방향키</b>로 내 비행기를 움직여요</div>
+    <div>␣ <b>스페이스바</b>를 누르고 있으면 총이 나가요</div>
+    <div>🔫 오답은 쏘고 · 💎 정답은 <b>몸으로 부딪쳐 먹기</b></div>
   </div>
   <div style="margin-top:auto">
     <input id="nm" maxlength="8" placeholder="닉네임 (8자)" autocomplete="off">
@@ -64,16 +70,16 @@ input{width:100%;font:inherit;font-size:22px;font-weight:700;padding:15px;border
 
 <section class="scr" id="sWait">
   <div class="me" id="me1"><i></i><span></span></div>
-  <div class="wait"><div class="ship">🛸</div><b id="wTitle">탑승 완료!</b><p id="wSub">강사 화면에서 내 이름이 붙은 비행기를 찾아보세요.<br>가운데 판을 문질러 미리 움직여 봐도 돼요.</p></div>
-  <div id="pad0" style="height:34vh;border-radius:22px;border:2px dashed rgba(159,231,255,.35);display:grid;place-items:center;color:rgba(255,255,255,.5);font-weight:800;touch-action:none">여기를 문질러 연습</div>
+  <div class="wait"><div class="ship">🛸</div><b id="wTitle">탑승 완료!</b><p id="wSub">강사 화면에서 내 이름이 붙은 비행기를 찾아보세요.<br>지금 방향키를 눌러 미리 움직여 봐도 돼요.</p></div>
+  <div id="pad0" class="kbd"></div>
 </section>
 
 <section class="scr" id="sPlay">
   <div id="top"><span class="me" id="me2"><i></i><span></span></span><span><span id="rk"></span> · <span id="sc">0</span>점</span></div>
   <div id="q"></div>
   <div id="opts"></div>
-  <div id="pad"><div id="dot"></div><span id="padTxt">여기를 문질러 움직이기<br><small style="font-weight:600">← → 좌우 · ↑ ↓ 앞뒤</small></span></div>
-  <button id="fire">발사<small>누르고 있기</small></button>
+  <div id="pad"><div id="dot"></div><div class="kbd" id="kb"></div></div>
+  <button id="fire">발사 <small>스페이스바 누르고 있기</small></button>
 </section>
 
 <section class="scr" id="sEnd"><div class="res" id="res"></div></section>
@@ -105,7 +111,7 @@ function connect() {
 }
 $('joinBtn').onclick = () => {
   name = $('nm').value.trim(); if (!name) { $('jMsg').textContent = '닉네임을 써 주세요'; return; }
-  localStorage.setItem('shootName', name); joined = true;
+  localStorage.setItem('shootName', name); joined = true; $('nm').blur(); $('joinBtn').blur();
   if (conn && conn.open) tx({ t: 'join', name, token }); else $('jMsg').textContent = '연결되면 바로 탑승해요…';
 };
 $('nm').addEventListener('keydown', e => { if (e.key === 'Enter') $('joinBtn').click(); });
@@ -152,9 +158,30 @@ function bindPad(el) {
   const up = e => { if (e.pointerId !== id) return; id = null; el.classList.remove('act'); $('dot').style.opacity = 0; };
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
 }
-function moveDot(e) { if (e.currentTarget.id !== 'pad') return; const r = $('pad').getBoundingClientRect(); const d = $('dot'); d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px'; d.style.opacity = .8; $('padTxt').style.opacity = 0; }
+function moveDot(e) { if (e.currentTarget.id !== 'pad') return; const r = $('pad').getBoundingClientRect(); const d = $('dot'); d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px'; d.style.opacity = .8; }
 bindPad($('pad')); bindPad($('pad0'));
 setInterval(() => { if (Math.abs(accX) + Math.abs(accY) > 0.0005) { tx({ t: 'mv', dx: +accX.toFixed(4), dy: +accY.toFixed(4) }); accX = accY = 0; } }, 40);
+
+/* 키보드 조종: 방향키(또는 WASD) 이동, 스페이스바 발사 */
+
+document.querySelectorAll('.kbd').forEach(k => { k.innerHTML = '<span></span><div class="k" data-k="up">↑</div><span></span><div class="k" data-k="left">←</div><div class="k" data-k="down">↓</div><div class="k" data-k="right">→</div><div class="k sp" data-k="sp">스페이스바 = 발사</div>'; });
+const held = new Set();
+const KEYMAP = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', KeyA: 'left', KeyD: 'right', KeyW: 'up', KeyS: 'down', Space: 'sp' };
+function litKeys() { document.querySelectorAll('.kbd .k').forEach(el => el.classList.toggle('on', held.has(el.dataset.k))); }
+addEventListener('keydown', e => {
+  if (document.activeElement === $('nm')) return;
+  const k = KEYMAP[e.code]; if (!k) return;
+  e.preventDefault(); if (held.has(k)) return;
+  held.add(k); litKeys(); if (k === 'sp') setFire(true);
+});
+addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (!k) return; held.delete(k); litKeys(); if (k === 'sp') setFire(false); });
+addEventListener('blur', () => { held.clear(); litKeys(); setFire(false); });
+let lastK = performance.now();
+setInterval(() => {
+  const n = performance.now(), dt = Math.min(.1, (n - lastK) / 1000); lastK = n;
+  const sx = (held.has('right') ? 1 : 0) - (held.has('left') ? 1 : 0), sy = (held.has('down') ? 1 : 0) - (held.has('up') ? 1 : 0);
+  accX += sx * dt * .95; accY += sy * dt * .75;
+}, 20);
 
 /* 발사 버튼 */
 let firing = false;
