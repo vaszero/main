@@ -1,0 +1,172 @@
+/* ===== 크레용 낙서 테마 (deck.css · mfm.css 위에 덮어씀) ===== */
+:root {
+  --paper: #fffdf6;
+  --ink: #2b2622;
+  --red: #e8453c; --yellow: #ffcc33; --blue: #2f7de1; --green: #34a853; --orange: #ff8a2a; --purple: #8b5cf6; --pinkc: #ff6fa8;
+  --cyan: var(--blue); --violet: var(--purple); --pink: var(--pinkc);
+  --text: var(--ink); --sub: #4a433c; --muted: #8a8076;
+  --glass: #fff; --line: #2b2622;
+  --blog: #46c46a; --tis: #ff8a2a; --clip: #8b5cf6;
+}
+html, body {
+  background: #f3ecdc; color: var(--ink);
+  font-family: 'Gowun Dodum', 'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;
+}
+#bg { display: none !important; }
+
+/* 무대 = 스케치북 한 장 */
+.stage {
+  background: var(--paper);
+  border-radius: 18px;
+  box-shadow: 0 10px 0 #e2d6bc, 0 24px 50px rgba(90, 70, 40, .25);
+}
+.stage::before { /* 스프링 */
+  content: ''; position: absolute; left: 60px; right: 60px; top: -14px; height: 40px; z-index: 3; pointer-events: none;
+  background: radial-gradient(circle at 50% 60%, transparent 9px, #6d6359 10px, #6d6359 13px, transparent 14px) 0 0 / 64px 40px repeat-x;
+}
+.stage::after { /* 종이 결 */
+  content: ''; position: absolute; inset: 0; border-radius: 18px; pointer-events: none; z-index: 0; opacity: .5;
+  background-image:
+    radial-gradient(rgba(150, 120, 80, .07) 1px, transparent 1.5px),
+    radial-gradient(rgba(150, 120, 80, .05) 1px, transparent 1.5px);
+  background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 5px;
+}
+.slide { z-index: 1; transform: translateX(7%) rotate(2.5deg); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .9, .3, 1.2); }
+.slide.past { transform: translateX(-7%) rotate(-2.5deg); }
+.slide.zoom { transform: scale(.85) rotate(-4deg); }
+.slide.zoom.past { transform: scale(1.12) rotate(3deg); }
+.slide.active { transform: none; }
+@keyframes pop { from { opacity: 0; transform: scale(.5) rotate(-8deg); } 70% { transform: scale(1.06) rotate(1deg); } to { opacity: 1; transform: none; } }
+
+/* 글자 */
+h1, h2, h3, .kicker, .bignum, .steps li::before, .tag, .ch, .live b, .btn, #cd, .atimer, .sheet, .lc-url, .rq h4, .cmp h4, .quiz .q, .burger div, table.t th {
+  font-family: 'Jua', 'Gowun Dodum', sans-serif; font-weight: 400 !important;
+}
+h1 { letter-spacing: -.01em; color: var(--ink); }
+h2 { letter-spacing: -.01em; color: var(--ink); }
+.kicker { color: var(--blue); letter-spacing: .02em; display: inline-block; align-self: flex-start; position: relative; padding: 0 6px; }
+.center .kicker { align-self: center; }
+.kicker::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 Q30 1 60 6 T120 5 T198 6' fill='none' stroke='%23ffcc33' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.lead { color: var(--sub); } .lead b, .card p b, .steps li b, .task li b { color: var(--ink); }
+.small { color: var(--muted); }
+.small b { color: var(--ink) !important; }
+
+/* 강조 = 빨간 크레용 + 노란 형광 낙서 */
+.grad {
+  background: linear-gradient(transparent 58%, rgba(255, 204, 51, .75) 58%, rgba(255, 204, 51, .75) 88%, transparent 88%) !important;
+  -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  color: var(--red) !important; -webkit-text-fill-color: var(--red) !important;
+  padding: 0 .08em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+
+/* 상자 = 삐뚤빼뚤 크레용 테두리 */
+.card, .task, .prompt, .quiz, .venn, table.t, .timer, .results .rq, .ab .card {
+  position: relative; isolation: isolate; background: transparent !important; border: 0 !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important;
+}
+.card::before, .task::before, .prompt::after, .quiz::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: #fff; border: 5px solid var(--ink); border-radius: 30px 24px 34px 22px / 24px 32px 22px 30px;
+}
+.cols > .card:nth-child(odd), .grid3 > .card:nth-child(odd), .row > .card:nth-child(odd) { transform: rotate(-.8deg); }
+.cols > .card:nth-child(even), .grid3 > .card:nth-child(even), .row > .card:nth-child(even) { transform: rotate(.9deg); }
+.card p, .card li { color: var(--sub); }
+.card.bad::before { border-color: var(--red); background: #fff3f0; }
+.card.good::before { border-color: var(--green); background: #f1fbef; }
+.card.blog::before { border-color: #2e9e4f; background: #effaf0; }
+.card.tis::before { border-color: #e06a12; background: #fff4ea; }
+.card.clip::before { border-color: var(--purple); background: #f5f0ff; }
+.card.dim::before { border-style: dashed; background: #faf7f0; }
+.task::before { border-style: dashed; background: #fffbe9; }
+.prompt { color: var(--ink); font-family: 'Gowun Dodum', sans-serif; padding: 40px 44px; }
+.prompt::after { background: #f4f8ff; border-color: var(--blue); }
+.prompt::before { background: var(--blue); color: #fff; border-radius: 10px; transform: rotate(-3deg); z-index: 1; }
+
+.tag { border: 3px solid currentColor; background: #fff !important; transform: rotate(-2deg); }
+.tag.bad { color: var(--red); } .tag.good { color: var(--green); } .tag.info { color: var(--blue); }
+.ch { color: #fff !important; border: 3px solid var(--ink); transform: rotate(-2deg); }
+
+/* 번호 = 크레용 동그라미 */
+.steps li::before { color: #fff; background: var(--red); border: 4px solid var(--ink); font-size: 42px; filter: url(#wobble); }
+.steps li:nth-child(2)::before { background: var(--blue); }
+.steps li:nth-child(3)::before { background: var(--green); }
+.steps li:nth-child(4)::before { background: var(--orange); }
+.steps li:nth-child(5)::before { background: var(--purple); }
+.steps li span { color: var(--sub); }
+
+/* QR */
+.qr { border: 6px solid var(--ink); box-shadow: 10px 12px 0 var(--yellow); transform: rotate(1.5deg); }
+.qr-url { color: var(--sub); font-family: 'Jua', sans-serif; }
+.live { color: var(--sub); } .live b { color: var(--red); }
+
+/* 결과 막대 = 크레용으로 칠한 막대 */
+.bar { color: var(--sub); } .bar.top { color: var(--ink); }
+.bar .track, .cmp .track { background: #fff; border: 4px solid var(--ink); border-radius: 14px; }
+.bar .fill { background: repeating-linear-gradient(-55deg, var(--blue) 0 10px, #5b9cf0 10px 16px); }
+.bar.top .fill { background: repeating-linear-gradient(-55deg, var(--red) 0 10px, #f2756d 10px 16px); }
+.cmp .ln { color: var(--muted); } .cmp .post { color: var(--ink); }
+.cmp .pre .fill { background: repeating-linear-gradient(-55deg, #b9b0a5 0 10px, #d4ccc2 10px 16px); }
+.cmp .post .fill { background: repeating-linear-gradient(-55deg, var(--green) 0 10px, #6cc884 10px 16px); }
+.legend { color: var(--muted); }
+
+/* 표 */
+table.t { border-collapse: separate; }
+table.t th { background: var(--yellow); color: var(--ink); border-bottom: 4px solid var(--ink); }
+table.t td { background: #fff; color: var(--sub); border-bottom: 3px dashed #d8ccb8; }
+table.t td:first-child { color: var(--ink); }
+table.t { outline: 5px solid var(--ink); outline-offset: -2px; border-radius: 22px; }
+
+/* 큰 숫자 · 카운트다운 */
+.bignum, #cd {
+  background: none !important; -webkit-text-fill-color: var(--red) !important; color: var(--red) !important;
+  -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; text-shadow: 10px 10px 0 var(--yellow);
+}
+.btn { background: var(--red) !important; color: #fff; border: 5px solid var(--ink) !important; box-shadow: 6px 8px 0 var(--ink); font-size: 44px; }
+.btn:active { transform: translate(4px, 5px); box-shadow: 2px 3px 0 var(--ink); }
+.atimer { border: 5px solid var(--ink); box-shadow: 6px 8px 0 var(--yellow); transform: rotate(-2deg); color: var(--ink); }
+.timer { color: var(--red); }
+.big3 .it .n { background: var(--yellow) !important; color: var(--ink) !important; border: 5px solid var(--ink); }
+.quiz .q { color: var(--ink); }
+.hint { color: var(--muted); }
+.sheet { background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); transform: rotate(-2deg); }
+.burger div { border: 4px solid var(--ink); }
+.venn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; border: 5px solid var(--ink); border-radius: 36px 28px 40px 30px; }
+.ab .card p { color: var(--sub); }
+
+/* 강사 소개 */
+.pf-photo img { border: 6px solid var(--ink) !important; transform: rotate(-2deg); box-shadow: 10px 12px 0 var(--yellow) !important; }
+.pf-role, .pf-contact, .pf-grid li { color: var(--sub) !important; }
+.pf-name, .pf-grid h4 { color: var(--ink) !important; }
+.pf-badge { background: #fff !important; border: 4px solid var(--ink) !important; color: var(--ink) !important; }
+.pf-badge b { color: var(--red) !important; }
+
+/* 화면 아래 도구들 */
+.hud { color: var(--muted); }
+.progress { background: repeating-linear-gradient(90deg, var(--red) 0 30px, var(--yellow) 30px 60px, var(--blue) 60px 90px, var(--green) 90px 120px); height: 6px; }
+.mode { background: #fff; border: 2px solid #d8ccb8; }
+.lclock { background: #fff; border: 2px solid #d8ccb8 !important; color: var(--sub); }
+.lclock.run, .lclock.run b { color: var(--ink); }
+.navbtns button { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+.toast { background: var(--ink); color: #fff; }
+.help .box { background: #fff; color: var(--ink); border: 5px solid var(--ink); }
+.help td { color: var(--sub); } .help td:first-child { color: var(--ink); }
+.help kbd { background: var(--yellow); }
+#notes { background: rgba(43, 38, 34, .97); }
+
+/* 여권 장 배경 정리 */
+.finale-cap { color: var(--ink); }
+.replay { color: var(--muted); border-color: #cfc3ae; }
+
+/* ===== 교시 표지 ===== */
+.cover-l { padding-right: 900px; }
+.kri-art { position: absolute; right: 70px; top: 50%; width: 820px; height: 820px; transform: translateY(-50%); pointer-events: none; }
+.kri-art img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.slide.active .kri-art img { animation: kriIn .9s cubic-bezier(.2, 1.5, .4, 1) .3s both, kriBob 2.6s ease-in-out 1.2s infinite; }
+@keyframes kriIn { from { opacity: 0; transform: scale(.4) rotate(-14deg); } to { opacity: 1; transform: none; } }
+@keyframes kriBob { 50% { transform: translateY(-14px) rotate(1.5deg); } }
+.doodles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.doodles path { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1400; stroke-dashoffset: 1400; filter: url(#wobble); }
+.slide.active .doodles path { animation: draw 1.4s ease-out forwards; animation-delay: var(--d, .2s); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.cover-l .bignum { font-size: 340px; transform: rotate(-6deg); display: inline-block; align-self: flex-start; }
+.cover-l .lead { font-size: 44px; }

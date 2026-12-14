@@ -7,19 +7,22 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="css/deck.css">
 <link rel="stylesheet" href="css/mfm.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="css/crayon.css">
 </head>
 <body>
-<canvas id="bg"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter></svg>
 
 <div class="viewport"><div class="stage">
 
 <!-- ================= 입실 (13:20) ================= -->
 
-<section class="slide" data-scene="network" data-title="표지" data-bg="full">
+<section class="slide cover-l" data-scene="none" data-title="표지">
+  <div class="kri-art"><img src="images/kri/joy.gif" alt=""></div>
   <div class="kicker rise" data-cfg="org">My First Media Project · Day 01</div>
   <h1 class="rise" style="--d:.25s; font-size:150px" data-cfg="title">평범한 나,<br>콘텐츠가 되다</h1>
   <p class="lead rise" style="--d:.45s; margin-top:40px" data-cfg="subtitle">나를 알리는 SNS 콘텐츠 실습</p>
-  <p class="small rise" style="--d:.6s; margin-top:50px">강사 <b data-cfg="presenter" style="color:#fff">정경</b> · <span data-cfg="presenterOrg"></span></p>
+  <p class="small rise" style="--d:.6s; margin-top:50px">강사 <b data-cfg="presenter">정경</b> · <span data-cfg="presenterOrg"></span></p>
   <aside class="notes">입실하는 동안 띄워 두는 화면. 13:20부터 활동지를 나눠 주고 네이버 로그인을 확인합니다. <b>N</b>: 이 노트 켜기/끄기 · <b>H</b>: 단축키 · <b>D</b>: 결과 장에서 가짜 응답(리허설) · <b>Shift+R</b>: 응답 전체 삭제(수업 직전)</aside>
 </section>
 
@@ -135,67 +138,10 @@
   <div class="kicker rise" style="--d:.35s; margin-top:20px">1교시 · 13:30 – 14:20</div>
   <h1 class="rise" style="--d:.45s; font-size:110px; margin-top:10px">나에게도<br><span class="grad">콘텐츠가 있다</span></h1>
   <p class="lead rise" style="--d:.7s; margin-top:30px">오늘의 목표: 내가 만들 콘텐츠 주제와<br>크리에이터 이름 정하기</p>
-  <div class="kids" aria-hidden="true">
-    <svg viewBox="0 0 760 560">
-      <!-- 바닥 그림자 -->
-      <ellipse cx="380" cy="520" rx="330" ry="22" fill="#000" opacity=".25"/>
-      <!-- 떠오르는 반응들 -->
-      <g class="fly f1"><circle r="30" fill="#FF4F8B"/><path d="M-12-4a8 8 0 0 1 12-6 8 8 0 0 1 12 6c0 9-12 16-12 16S-12 5-12-4z" fill="#fff"/></g>
-      <g class="fly f2"><rect x="-34" y="-24" width="68" height="46" rx="14" fill="#FFC23D"/><path d="M-8 22l-6 14 18-14z" fill="#FFC23D"/><circle cx="-14" cy="-1" r="5" fill="#241a4f"/><circle cx="0" cy="-1" r="5" fill="#241a4f"/><circle cx="14" cy="-1" r="5" fill="#241a4f"/></g>
-      <g class="fly f3"><circle r="28" fill="#12B886"/><path d="M-8-13 13 0-8 13z" fill="#fff"/></g>
-      <g class="fly f4"><path d="M0-30 9-9 31-8 13 6 19 28 0 16-19 28-13 6-31-8-9-9z" fill="#E8C877"/></g>
-      <g class="fly f5"><circle r="24" fill="#7B4DFF"/><text y="9" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">+1</text></g>
-      <!-- 종이비행기 -->
-      <g class="plane"><path d="M0 0 70 20 0 40 14 20z" fill="#fff"/><path d="M14 20 70 20 0 40z" fill="#D9D2FF"/></g>
+  <div class="kri-art"><img src="images/kri/p1.gif" alt=""></div>
+  <svg class="doodles" viewBox="0 0 1920 1080" aria-hidden="true"><path style="--d:.3s" stroke="#ffcc33" d="M1040 170 l30 -60 l30 60 l-75 -38 h90 z"/><path style="--d:.6s" stroke="#2f7de1" d="M120 960 q40 -60 80 0 t80 0 t80 0 t80 0"/><path style="--d:.9s" stroke="#ff6fa8" d="M1820 900 c-30 -40 -80 -10 -50 30 l50 50 l50 -50 c30 -40 -20 -70 -50 -30z"/></svg>
 
-      <!-- 아이 1: 거대 볼펜 -->
-      <g class="kid k1" transform="translate(150 250)">
-        <g class="bob">
-          <rect x="-48" y="70" width="96" height="120" rx="40" fill="#FF4F8B"/>
-          <rect x="-36" y="180" width="22" height="70" rx="11" fill="#241a4f"/><rect x="14" y="180" width="22" height="70" rx="11" fill="#241a4f"/>
-          <circle cx="0" cy="20" r="62" fill="#FFD9B8"/>
-          <path d="M-62 14c0-50 30-72 62-72s62 22 62 72c-18-26-50-30-62-30s-44 4-62 30z" fill="#3B2314"/>
-          <circle cx="-22" cy="22" r="7" fill="#241a4f"/><circle cx="22" cy="22" r="7" fill="#241a4f"/>
-          <circle cx="-38" cy="42" r="9" fill="#FF8FB1" opacity=".6"/><circle cx="38" cy="42" r="9" fill="#FF8FB1" opacity=".6"/>
-          <path d="M-16 46q16 16 32 0" stroke="#241a4f" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <g class="wave"><path d="M44 96 96 40" stroke="#FFD9B8" stroke-width="22" stroke-linecap="round"/>
-            <g transform="translate(96 40) rotate(-35)"><rect x="-12" y="-150" width="24" height="190" rx="8" fill="#2D5B8C"/><rect x="-12" y="-150" width="24" height="40" rx="8" fill="#C8372D"/><path d="M-12 40 0 70 12 40z" fill="#E8C877"/></g></g>
-          <path d="M-44 96-70 150" stroke="#FFD9B8" stroke-width="22" stroke-linecap="round"/>
-        </g>
-      </g>
-      <!-- 아이 2: 휴대폰 촬영 -->
-      <g class="kid k2" transform="translate(385 270)">
-        <g class="bob">
-          <rect x="-46" y="66" width="92" height="114" rx="38" fill="#12B886"/>
-          <rect x="-34" y="170" width="22" height="66" rx="11" fill="#241a4f"/><rect x="12" y="170" width="22" height="66" rx="11" fill="#241a4f"/>
-          <circle cx="0" cy="16" r="58" fill="#F2C29B"/>
-          <path d="M-60 6c4-48 36-66 60-66s58 18 60 66c-10-6-30-24-60-24S-50 0-60 6z" fill="#1E1A2E"/>
-          <circle cx="-44" cy="-30" r="20" fill="#1E1A2E"/><circle cx="44" cy="-30" r="20" fill="#1E1A2E"/>
-          <circle cx="-20" cy="18" r="7" fill="#241a4f"/><circle cx="20" cy="18" r="7" fill="#241a4f"/>
-          <ellipse cx="0" cy="44" rx="12" ry="10" fill="#C8372D"/>
-          <path d="M-42 92-20 60M42 92 20 60" stroke="#F2C29B" stroke-width="20" stroke-linecap="round"/>
-          <g class="snap"><rect x="-30" y="-6" width="60" height="96" rx="12" fill="#241a4f" transform="translate(0 -40)"/><circle cy="-2" r="10" fill="#7B4DFF"/><circle class="flash" cy="-2" r="16" fill="#fff"/></g>
-        </g>
-      </g>
-      <!-- 아이 3: 노트북 + 만세 -->
-      <g class="kid k3" transform="translate(610 250)">
-        <g class="bob">
-          <rect x="-48" y="70" width="96" height="120" rx="40" fill="#FFC23D"/>
-          <rect x="-36" y="180" width="22" height="70" rx="11" fill="#241a4f"/><rect x="14" y="180" width="22" height="70" rx="11" fill="#241a4f"/>
-          <circle cx="0" cy="20" r="62" fill="#8D5A3B"/>
-          <path d="M-64 20c-4-56 28-80 64-80s68 24 64 80c-10-30-30-46-64-46s-54 16-64 46z" fill="#2A1A10"/>
-          <path d="M-30 18q8-10 16 0M14 18q8-10 16 0" stroke="#241a4f" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M-20 42q20 22 40 0z" fill="#fff" stroke="#241a4f" stroke-width="4"/>
-          <g class="cheer"><path d="M-44 92-86 20M44 92 86 20" stroke="#8D5A3B" stroke-width="22" stroke-linecap="round"/></g>
-          <g transform="translate(0 150)"><rect x="-70" y="-56" width="140" height="86" rx="10" fill="#E8E1D2"/><rect x="-60" y="-46" width="120" height="66" rx="6" fill="#241a4f"/>
-            <rect class="typing" x="-50" y="-36" width="80" height="8" rx="4" fill="#12B886"/><rect x="-50" y="-20" width="60" height="8" rx="4" fill="#7B4DFF"/><rect x="-50" y="-4" width="90" height="8" rx="4" fill="#FF4F8B"/>
-            <rect x="-86" y="30" width="172" height="12" rx="6" fill="#CFC6B5"/></g>
-        </g>
-      </g>
-    </svg>
-  </div>
-
-  <aside class="notes">1교시 목표를 짧게 말하고 바로 볼펜을 꺼냅니다. (오른쪽 아이들: 볼펜 하나·휴대폰 하나·노트북 하나로 크리에이터가 된다는 그림)</aside>
+  <aside class="notes">1교시 목표를 짧게 말하고 바로 볼펜을 꺼냅니다. (오른쪽: 볼펜과 전구를 든 크레용 캐릭터 크리. 오늘 게임·여권에도 나오는 우리 반 마스코트)</aside>
 </section>
 
 <section class="slide" data-scene="particles" data-title="볼펜 질문" data-step="p1">
@@ -342,65 +288,8 @@
   <div class="kicker rise" style="--d:.35s; margin-top:20px">2교시 · 14:30 – 15:20</div>
   <h1 class="rise" style="--d:.45s; font-size:110px; margin-top:10px">읽고 싶은 글에는<br><span class="grad">이유가 있다</span></h1>
   <p class="lead rise" style="--d:.7s; margin-top:30px">오늘의 목표: 좋은 글의 기준을 알고,<br>내 첫 글을 직접 쓰기</p>
-  <div class="kids mini" aria-hidden="true">
-    <svg viewBox="0 0 760 560">
-      <!-- 바닥 그림자 -->
-      <ellipse cx="380" cy="520" rx="330" ry="22" fill="#000" opacity=".25"/>
-      <!-- 떠오르는 반응들 -->
-      <g class="fly f1"><circle r="30" fill="#FF4F8B"/><path d="M-12-4a8 8 0 0 1 12-6 8 8 0 0 1 12 6c0 9-12 16-12 16S-12 5-12-4z" fill="#fff"/></g>
-      <g class="fly f2"><rect x="-34" y="-24" width="68" height="46" rx="14" fill="#FFC23D"/><path d="M-8 22l-6 14 18-14z" fill="#FFC23D"/><circle cx="-14" cy="-1" r="5" fill="#241a4f"/><circle cx="0" cy="-1" r="5" fill="#241a4f"/><circle cx="14" cy="-1" r="5" fill="#241a4f"/></g>
-      <g class="fly f3"><circle r="28" fill="#12B886"/><path d="M-8-13 13 0-8 13z" fill="#fff"/></g>
-      <g class="fly f4"><path d="M0-30 9-9 31-8 13 6 19 28 0 16-19 28-13 6-31-8-9-9z" fill="#E8C877"/></g>
-      <g class="fly f5"><circle r="24" fill="#7B4DFF"/><text y="9" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">+1</text></g>
-      <!-- 종이비행기 -->
-      <g class="plane"><path d="M0 0 70 20 0 40 14 20z" fill="#fff"/><path d="M14 20 70 20 0 40z" fill="#D9D2FF"/></g>
-
-      <!-- 아이 1: 거대 볼펜 -->
-      <g class="kid k1" transform="translate(150 250)">
-        <g class="bob">
-          <rect x="-48" y="70" width="96" height="120" rx="40" fill="#FF4F8B"/>
-          <rect x="-36" y="180" width="22" height="70" rx="11" fill="#241a4f"/><rect x="14" y="180" width="22" height="70" rx="11" fill="#241a4f"/>
-          <circle cx="0" cy="20" r="62" fill="#FFD9B8"/>
-          <path d="M-62 14c0-50 30-72 62-72s62 22 62 72c-18-26-50-30-62-30s-44 4-62 30z" fill="#3B2314"/>
-          <circle cx="-22" cy="22" r="7" fill="#241a4f"/><circle cx="22" cy="22" r="7" fill="#241a4f"/>
-          <circle cx="-38" cy="42" r="9" fill="#FF8FB1" opacity=".6"/><circle cx="38" cy="42" r="9" fill="#FF8FB1" opacity=".6"/>
-          <path d="M-16 46q16 16 32 0" stroke="#241a4f" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <g class="wave"><path d="M44 96 96 40" stroke="#FFD9B8" stroke-width="22" stroke-linecap="round"/>
-            <g transform="translate(96 40) rotate(-35)"><rect x="-12" y="-150" width="24" height="190" rx="8" fill="#2D5B8C"/><rect x="-12" y="-150" width="24" height="40" rx="8" fill="#C8372D"/><path d="M-12 40 0 70 12 40z" fill="#E8C877"/></g></g>
-          <path d="M-44 96-70 150" stroke="#FFD9B8" stroke-width="22" stroke-linecap="round"/>
-        </g>
-      </g>
-      <!-- 아이 2: 휴대폰 촬영 -->
-      <g class="kid k2" transform="translate(385 270)">
-        <g class="bob">
-          <rect x="-46" y="66" width="92" height="114" rx="38" fill="#12B886"/>
-          <rect x="-34" y="170" width="22" height="66" rx="11" fill="#241a4f"/><rect x="12" y="170" width="22" height="66" rx="11" fill="#241a4f"/>
-          <circle cx="0" cy="16" r="58" fill="#F2C29B"/>
-          <path d="M-60 6c4-48 36-66 60-66s58 18 60 66c-10-6-30-24-60-24S-50 0-60 6z" fill="#1E1A2E"/>
-          <circle cx="-44" cy="-30" r="20" fill="#1E1A2E"/><circle cx="44" cy="-30" r="20" fill="#1E1A2E"/>
-          <circle cx="-20" cy="18" r="7" fill="#241a4f"/><circle cx="20" cy="18" r="7" fill="#241a4f"/>
-          <ellipse cx="0" cy="44" rx="12" ry="10" fill="#C8372D"/>
-          <path d="M-42 92-20 60M42 92 20 60" stroke="#F2C29B" stroke-width="20" stroke-linecap="round"/>
-          <g class="snap"><rect x="-30" y="-6" width="60" height="96" rx="12" fill="#241a4f" transform="translate(0 -40)"/><circle cy="-2" r="10" fill="#7B4DFF"/><circle class="flash" cy="-2" r="16" fill="#fff"/></g>
-        </g>
-      </g>
-      <!-- 아이 3: 노트북 + 만세 -->
-      <g class="kid k3" transform="translate(610 250)">
-        <g class="bob">
-          <rect x="-48" y="70" width="96" height="120" rx="40" fill="#FFC23D"/>
-          <rect x="-36" y="180" width="22" height="70" rx="11" fill="#241a4f"/><rect x="14" y="180" width="22" height="70" rx="11" fill="#241a4f"/>
-          <circle cx="0" cy="20" r="62" fill="#8D5A3B"/>
-          <path d="M-64 20c-4-56 28-80 64-80s68 24 64 80c-10-30-30-46-64-46s-54 16-64 46z" fill="#2A1A10"/>
-          <path d="M-30 18q8-10 16 0M14 18q8-10 16 0" stroke="#241a4f" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M-20 42q20 22 40 0z" fill="#fff" stroke="#241a4f" stroke-width="4"/>
-          <g class="cheer"><path d="M-44 92-86 20M44 92 86 20" stroke="#8D5A3B" stroke-width="22" stroke-linecap="round"/></g>
-          <g transform="translate(0 150)"><rect x="-70" y="-56" width="140" height="86" rx="10" fill="#E8E1D2"/><rect x="-60" y="-46" width="120" height="66" rx="6" fill="#241a4f"/>
-            <rect class="typing" x="-50" y="-36" width="80" height="8" rx="4" fill="#12B886"/><rect x="-50" y="-20" width="60" height="8" rx="4" fill="#7B4DFF"/><rect x="-50" y="-4" width="90" height="8" rx="4" fill="#FF4F8B"/>
-            <rect x="-86" y="30" width="172" height="12" rx="6" fill="#CFC6B5"/></g>
-        </g>
-      </g>
-    </svg>
-  </div>
+  <div class="kri-art"><img src="images/kri/p2.gif" alt=""></div>
+  <svg class="doodles" viewBox="0 0 1920 1080" aria-hidden="true"><path style="--d:.3s" stroke="#34a853" d="M1060 150 c60 -40 120 40 60 70 c-50 25 -90 -40 -40 -60"/><path style="--d:.6s" stroke="#ffcc33" d="M120 970 l40 -40 l40 40 l40 -40 l40 40 l40 -40"/><path style="--d:.9s" stroke="#e8453c" d="M1800 930 l-30 -60 l60 0 z"/></svg>
 
 </section>
 
@@ -508,65 +397,8 @@
   <div class="kicker rise" style="--d:.35s; margin-top:20px">3교시 · 15:30 – 16:30</div>
   <h1 class="rise" style="--d:.45s; font-size:110px; margin-top:10px">AI는 나의<br><span class="grad">편집자</span></h1>
   <p class="lead rise" style="--d:.7s; margin-top:30px">오늘의 목표: 내 글을 다듬고,<br>안전하게 첫 콘텐츠 완성</p>
-  <div class="kids mini" aria-hidden="true">
-    <svg viewBox="0 0 760 560">
-      <!-- 바닥 그림자 -->
-      <ellipse cx="380" cy="520" rx="330" ry="22" fill="#000" opacity=".25"/>
-      <!-- 떠오르는 반응들 -->
-      <g class="fly f1"><circle r="30" fill="#FF4F8B"/><path d="M-12-4a8 8 0 0 1 12-6 8 8 0 0 1 12 6c0 9-12 16-12 16S-12 5-12-4z" fill="#fff"/></g>
-      <g class="fly f2"><rect x="-34" y="-24" width="68" height="46" rx="14" fill="#FFC23D"/><path d="M-8 22l-6 14 18-14z" fill="#FFC23D"/><circle cx="-14" cy="-1" r="5" fill="#241a4f"/><circle cx="0" cy="-1" r="5" fill="#241a4f"/><circle cx="14" cy="-1" r="5" fill="#241a4f"/></g>
-      <g class="fly f3"><circle r="28" fill="#12B886"/><path d="M-8-13 13 0-8 13z" fill="#fff"/></g>
-      <g class="fly f4"><path d="M0-30 9-9 31-8 13 6 19 28 0 16-19 28-13 6-31-8-9-9z" fill="#E8C877"/></g>
-      <g class="fly f5"><circle r="24" fill="#7B4DFF"/><text y="9" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">+1</text></g>
-      <!-- 종이비행기 -->
-      <g class="plane"><path d="M0 0 70 20 0 40 14 20z" fill="#fff"/><path d="M14 20 70 20 0 40z" fill="#D9D2FF"/></g>
-
-      <!-- 아이 1: 거대 볼펜 -->
-      <g class="kid k1" transform="translate(150 250)">
-        <g class="bob">
-          <rect x="-48" y="70" width="96" height="120" rx="40" fill="#FF4F8B"/>
-          <rect x="-36" y="180" width="22" height="70" rx="11" fill="#241a4f"/><rect x="14" y="180" width="22" height="70" rx="11" fill="#241a4f"/>
-          <circle cx="0" cy="20" r="62" fill="#FFD9B8"/>
-          <path d="M-62 14c0-50 30-72 62-72s62 22 62 72c-18-26-50-30-62-30s-44 4-62 30z" fill="#3B2314"/>
-          <circle cx="-22" cy="22" r="7" fill="#241a4f"/><circle cx="22" cy="22" r="7" fill="#241a4f"/>
-          <circle cx="-38" cy="42" r="9" fill="#FF8FB1" opacity=".6"/><circle cx="38" cy="42" r="9" fill="#FF8FB1" opacity=".6"/>
-          <path d="M-16 46q16 16 32 0" stroke="#241a4f" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <g class="wave"><path d="M44 96 96 40" stroke="#FFD9B8" stroke-width="22" stroke-linecap="round"/>
-            <g transform="translate(96 40) rotate(-35)"><rect x="-12" y="-150" width="24" height="190" rx="8" fill="#2D5B8C"/><rect x="-12" y="-150" width="24" height="40" rx="8" fill="#C8372D"/><path d="M-12 40 0 70 12 40z" fill="#E8C877"/></g></g>
-          <path d="M-44 96-70 150" stroke="#FFD9B8" stroke-width="22" stroke-linecap="round"/>
-        </g>
-      </g>
-      <!-- 아이 2: 휴대폰 촬영 -->
-      <g class="kid k2" transform="translate(385 270)">
-        <g class="bob">
-          <rect x="-46" y="66" width="92" height="114" rx="38" fill="#12B886"/>
-          <rect x="-34" y="170" width="22" height="66" rx="11" fill="#241a4f"/><rect x="12" y="170" width="22" height="66" rx="11" fill="#241a4f"/>
-          <circle cx="0" cy="16" r="58" fill="#F2C29B"/>
-          <path d="M-60 6c4-48 36-66 60-66s58 18 60 66c-10-6-30-24-60-24S-50 0-60 6z" fill="#1E1A2E"/>
-          <circle cx="-44" cy="-30" r="20" fill="#1E1A2E"/><circle cx="44" cy="-30" r="20" fill="#1E1A2E"/>
-          <circle cx="-20" cy="18" r="7" fill="#241a4f"/><circle cx="20" cy="18" r="7" fill="#241a4f"/>
-          <ellipse cx="0" cy="44" rx="12" ry="10" fill="#C8372D"/>
-          <path d="M-42 92-20 60M42 92 20 60" stroke="#F2C29B" stroke-width="20" stroke-linecap="round"/>
-          <g class="snap"><rect x="-30" y="-6" width="60" height="96" rx="12" fill="#241a4f" transform="translate(0 -40)"/><circle cy="-2" r="10" fill="#7B4DFF"/><circle class="flash" cy="-2" r="16" fill="#fff"/></g>
-        </g>
-      </g>
-      <!-- 아이 3: 노트북 + 만세 -->
-      <g class="kid k3" transform="translate(610 250)">
-        <g class="bob">
-          <rect x="-48" y="70" width="96" height="120" rx="40" fill="#FFC23D"/>
-          <rect x="-36" y="180" width="22" height="70" rx="11" fill="#241a4f"/><rect x="14" y="180" width="22" height="70" rx="11" fill="#241a4f"/>
-          <circle cx="0" cy="20" r="62" fill="#8D5A3B"/>
-          <path d="M-64 20c-4-56 28-80 64-80s68 24 64 80c-10-30-30-46-64-46s-54 16-64 46z" fill="#2A1A10"/>
-          <path d="M-30 18q8-10 16 0M14 18q8-10 16 0" stroke="#241a4f" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M-20 42q20 22 40 0z" fill="#fff" stroke="#241a4f" stroke-width="4"/>
-          <g class="cheer"><path d="M-44 92-86 20M44 92 86 20" stroke="#8D5A3B" stroke-width="22" stroke-linecap="round"/></g>
-          <g transform="translate(0 150)"><rect x="-70" y="-56" width="140" height="86" rx="10" fill="#E8E1D2"/><rect x="-60" y="-46" width="120" height="66" rx="6" fill="#241a4f"/>
-            <rect class="typing" x="-50" y="-36" width="80" height="8" rx="4" fill="#12B886"/><rect x="-50" y="-20" width="60" height="8" rx="4" fill="#7B4DFF"/><rect x="-50" y="-4" width="90" height="8" rx="4" fill="#FF4F8B"/>
-            <rect x="-86" y="30" width="172" height="12" rx="6" fill="#CFC6B5"/></g>
-        </g>
-      </g>
-    </svg>
-  </div>
+  <div class="kri-art"><img src="images/kri/p3.gif" alt=""></div>
+  <svg class="doodles" viewBox="0 0 1920 1080" aria-hidden="true"><path style="--d:.3s" stroke="#e8453c" d="M1030 160 c40 -40 100 -40 120 10 c20 50 -60 70 -80 30"/><path style="--d:.6s" stroke="#8b5cf6" d="M120 960 q60 -80 120 0 q60 80 120 0"/><path style="--d:.9s" stroke="#ffcc33" d="M1790 900 l30 -60 l30 60 l-75 -38 h90 z"/></svg>
 
 </section>
 
@@ -679,26 +511,26 @@
   <div class="cols l2">
     <div>
       <div class="kicker rise">16:23 · 마지막 미션 · 3분</div>
-      <h2 class="rise" style="--d:.2s; font-size:80px">크리의<br><span class="grad">콘텐츠 런!</span></h2>
+      <h2 class="rise" style="--d:.2s; font-size:80px">올릴까 말까?<br><span class="grad">크리 챌린지</span></h2>
       <ol class="steps">
         <li class="rise" style="--d:.4s"><span>QR 찍고 <b>크리에이터 이름</b> 넣기</span></li>
-        <li class="rise" style="--d:.55s"><span><b>[출발!]</b> 누르면 바로 시작 (15문제)</span></li>
-        <li class="rise" style="--d:.7s"><span>왼쪽·오른쪽 눌러 <b>정답 문</b>으로!</span></li>
+        <li class="rise" style="--d:.55s"><span>카드를 보고 <b>OK 👉</b> 또는 <b>👈 안 돼요</b>로 휙!</span></li>
+        <li class="rise" style="--d:.7s"><span>빠르고 연속으로 맞힐수록 <b>♥ 좋아요 UP</b></span></li>
       </ol>
-      <p class="lead rise" style="--d:.85s; margin-top:24px">🏆 다 끝나면 <b>1·2·3등 시상!</b></p>
+      <p class="lead rise" style="--d:.85s; margin-top:24px">🏆 내 <b>좋아요 탑</b>이 선생님 화면에서 쑥쑥! 15장 끝나면 시상</p>
     </div>
     <div class="qr-wrap pop" style="--d:.3s" data-qr="game">
       <div class="qr"></div>
       <div class="qr-url"></div>
     </div>
   </div>
-  <aside class="notes">허브 맨 아래 '게임 입장하기'로 들어와도 됩니다. 다음 장(실시간 경주)을 띄우면 학생이 들어오는 대로 캐릭터가 달립니다. 리허설 기록이 남아 있으면 먼저 [🔄 기록 지우기].</aside>
+  <aside class="notes">허브 맨 아래 '게임 입장하기'로 들어와도 됩니다. 카드 15장(안전 3체크·좋은 콘텐츠)을 OK/안 돼요로 스와이프. 다음 장(좋아요 탑)을 띄우면 학생이 들어오는 대로 각자 탑이 올라갑니다. 수업 전에 [🔄 기록 지우기].</aside>
 </section>
 
-<section class="slide" data-scene="none" data-title="실시간 경주" data-step="game">
-  <h2 style="margin:0 0 16px; font-size:48px">🏁 크리의 <span class="grad">실시간 콘텐츠 런</span> <small style="font-size:26px;color:#aab3cc">· 모두의 게임 화면</small></h2>
+<section class="slide" data-scene="none" data-title="좋아요 탑" data-step="game" style="padding-top:50px">
+  <h2 style="margin:0 0 16px; font-size:52px">♥ 우리 반 <span class="grad">좋아요 탑</span> <small style="font-size:28px;color:#8a8076">· 맞힐 때마다 쑥쑥!</small></h2>
   <div data-race></div>
-  <aside class="notes">학생이 QR로 들어오는 대로 각자 달리고, 여기 칸마다 실시간으로 보입니다. 다 끝나면 자동으로 시상대, 기다리기 어려우면 [🏁 지금 바로 시상]. [🤖 연습]은 리허설용 봇. 수업 전에 [🔄 기록 지우기]로 비워 두세요.</aside>
+  <aside class="notes">학생이 들어오는 대로 탑이 생기고, 맞힐 때마다 ♥가 튀며 올라갑니다. 모두 끝나면 자동 시상, 기다리기 어려우면 [🏁 지금 시상!]. [🤖 연습]은 리허설용 가짜 학생 8명. 수업 전에 [🔄 기록 지우기].</aside>
 </section>
 
 <section class="slide" data-scene="particles" data-title="내일 예고" data-step="end">
@@ -765,12 +597,10 @@
   <p class="small" style="margin-top:18px; font-size:16px">아무 곳이나 누르면 닫힙니다.</p>
 </div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/quizzes.js"></script>
 <script src="js/store.js"></script>
-<script src="js/three-bg.js"></script>
 <script src="js/lecture-clock.js"></script>
 <script src="js/mfm.js"></script>
 <script src="js/deck.js"></script>
