@@ -108,6 +108,7 @@ h2{font-size:28px;margin:0 0 6px}
 .slot.d2{opacity:.55}
 .dayhd{font-family:Jua,sans-serif;font-weight:400;font-size:22px;margin:22px 0 10px;padding:4px 14px;border:2.5px solid #222;border-radius:99px;display:inline-block;background:#fff}
 body:not(.day2) .d2n,body:not(.day2) .d2s{display:none}
+body.day2 .d1n,body.day2 .d1s{display:none!important}
 .st{position:absolute;left:50%;top:44%;width:84%;aspect-ratio:1;border-radius:50%;border:3px solid currentColor;box-shadow:inset 0 0 0 4px #F4ECDC,inset 0 0 0 6px currentColor;
   display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Black Han Sans",sans-serif;line-height:1.05;text-align:center;
   opacity:0;transform:translate(-50%,-50%) scale(3) rotate(var(--r));mix-blend-mode:multiply}
@@ -169,7 +170,7 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
 </header>
 
 <nav><div class="wrap">
-  <a href="#check2" class="d2n">2일차 아침 체크</a><a href="#check">수업 전 체크</a><a href="#missions">오늘의 미션</a><a href="#photos">연습 사진</a><a href="#ai">AI 크리에이터</a><a href="#vote">탐정 투표</a><a href="#vote2" class="d2n">검색 투표</a><a href="#after">수업 후 체크</a><a href="#after2" class="d2n">마지막 체크</a><a href="#game">게임</a><a href="#doll">종이 인형</a><a href="#teacher">선생님 예시</a>
+  <a href="#check2" class="d2n">아침 체크</a><a href="#check" class="d1n">수업 전 체크</a><a href="#missions">오늘의 미션</a><a href="#photos">연습 사진</a><a href="#teacher">선생님 예시</a><a href="#vote" class="d1n">탐정 투표</a><a href="#vote2" class="d2n">검색 투표</a><a href="#after" class="d1n">수업 후 체크</a><a href="#after2" class="d2n">마지막 체크</a><a href="#game" class="d1n">게임</a><a href="#doll" class="d2n">종이 인형</a><a href="#ai">AI 크리에이터</a>
 </div></nav>
 
 <main class="wrap">
@@ -186,7 +187,7 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
     <div class="qz" data-quiz="pre2"></div>
   </section>
 
-  <section id="check">
+  <section id="check" class="d1s">
     <h2>수업 전 1분 체크 ✅</h2>
     <p class="sub">AI·블로그·티스토리·클립, 얼마나 써 봤는지 솔직하게 눌러 주세요. 정답은 없어요! 선생님 화면에 우리 반 결과가 떠요.</p>
     <div class="qz" data-quiz="pre"></div>
@@ -308,7 +309,7 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
     <div class="tip">AI 글을 <b>그대로 올리지 말고</b> 내 말투로 한 군데 이상 고쳐요. 티스토리 발행 화면에서 <b>'AI 활용'</b> 표시도 잊지 마세요.</div>
   </section>
 
-  <section id="vote">
+  <section id="vote" class="d1s">
     <h2>🕵️ 콘텐츠 탐정 투표</h2>
     <p class="sub">2교시에 선생님 화면의 글 A와 B를 읽고, 끝까지 읽고 싶은 글을 골라요.</p>
     <div class="qz" data-quiz="detect"></div>
@@ -320,7 +321,7 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
     <div class="qz" data-quiz="info"></div>
   </section>
 
-  <section id="after">
+  <section id="after" class="d1s">
     <h2>수업 후 체크 ✅</h2>
     <p class="sub">마지막에 처음과 같은 질문 3개를 다시 눌러요. 3시간 전과 비교해 봐요!</p>
     <div class="qz" data-quiz="post"></div>
@@ -338,13 +339,13 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
     <div class="trio" id="trio"></div>
   </section>
 
-  <section id="game">
+  <section id="game" class="d1s">
     <h2>🎮 마지막 게임: 크리 대작전</h2>
     <p class="sub">내 색깔 크리로 악플 몬스터를 물리쳐요! 💡배운 것을 모아 레벨업하면 퀴즈, 맞히면 새 능력. 마지막엔 악플 대마왕! 내 크리가 선생님 화면에서 달려요.</p>
     <a class="play" href="game.html">게임 입장하기</a>
   </section>
 
-  <section id="doll">
+  <section id="doll" class="d2s">
     <h2>✂️ 종이 인형 옷 입히기</h2>
     <p class="sub">인형을 골라 옷을 입히고, 내 이름과 인사말을 써서 보내요. 선생님 화면에서 내 인형이 손을 흔들며 인사해요!</p>
     <a class="play" href="doll.html">인형 꾸미러 가기</a>
@@ -418,8 +419,8 @@ document.getElementById("trio").innerHTML = [
 ].map(([k,l,c,t]) => `<a ${LINKS[k] ? `href="${esc(LINKS[k])}" rel="noopener"` : ""}><span style="background:${c}">${l}</span><br><b>${t}</b><br><small>${LINKS[k] ? "눌러서 보기" : "수업 시간에 공개돼요"}</small></a>`).join("");
 
 function renderMissions(){
-  const order = isDay2 ? [9,10,11,12,13,0,1,2,3,4,5,6,7,8] : [0,1,2,3,4,5,6,7,8];
-  document.getElementById("mlist").innerHTML = order.map(i => [M[i], i]).map(([m,i]) => (i === 9 ? `<h3 class="dayhd">2일차 · 12월 15일(화)</h3>` : i === 0 ? `<h3 class="dayhd">1일차 · 12월 14일(월)${isDay2 ? " ✓ 어제" : ""}</h3>` : "") + `
+  const order = isDay2 ? [9,10,11,12,13] : [0,1,2,3,4,5,6,7,8];
+  document.getElementById("mlist").innerHTML = order.map(i => [M[i], i]).map(([m,i]) => (i === 9 ? '' : i === 0 ? `<h3 class="dayhd">1일차 · 12월 14일(월)${isDay2 ? " ✓ 어제" : ""}</h3>` : "") + `
     <article class="mission" id="m${i}">
       <div class="mhead"><div class="mno">${m.n}</div><div><h3>${m.t}</h3><div class="tm">${m.tm}</div></div></div>
       <div class="mbody">${m.b}</div>
@@ -437,13 +438,12 @@ renderMissions();
 document.body.classList.toggle("day2", isDay2);
 if (isDay2) {
   const main = document.querySelector("main"), kakao = document.getElementById("kakao");
-  kakao.after(document.getElementById("check2"));
-  document.getElementById("check2").after(document.getElementById("missions"));
-  document.getElementById("missions").after(document.getElementById("vote2"));
-  document.getElementById("vote2").after(document.getElementById("after2"));
+  let prev = kakao;
+  ["check2","missions","photos","teacher","vote2","after2","doll","ai"].forEach(id => { const el = document.getElementById(id); prev.after(el); prev = el; });
   document.getElementById("nick").placeholder = "어제 정한 이름 (예: 필기덕후)";
+  document.getElementById("dayline").textContent = "2일차 · 12월 15일(화) 09:00 – 12:00";
   document.getElementById("mtitle").textContent = "오늘의 미션";
-  document.getElementById("msub").textContent = "오늘 미션 ⑩~⑭가 위에, 어제 미션이 아래에 있어요.";
+  document.getElementById("msub").textContent = "오늘 할 미션 ⑩~⑭예요. 시간마다 여기서 확인해요.";
 }
 }
 </script>
