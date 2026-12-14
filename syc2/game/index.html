@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#070a1c">
+<title>정답 슈팅 · 조종기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;font-family:Pretendard,system-ui,sans-serif;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#1b2560 0%,#070a1c 60%) fixed;overflow:hidden;overscroll-behavior:none;touch-action:none}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;padding:16px 14px calc(14px + env(safe-area-inset-bottom))}
+.scr.on{display:flex}
+h1{margin:5vh 0 6px;font-size:36px;text-align:center;letter-spacing:-1px}
+.sub{color:#aab4dc;text-align:center;margin:0 0 18px;font-size:16px}
+.ship{font-size:80px;text-align:center;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.rules{display:grid;gap:8px;margin:16px 0;font-size:16px}
+.rules div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px}
+input{width:100%;font:inherit;font-size:22px;font-weight:700;padding:15px;border-radius:16px;border:2px solid #3a4685;background:#10173a;color:#fff;text-align:center;outline:none;-webkit-user-select:text;user-select:text}
+.go{width:100%;font:inherit;font-size:22px;font-weight:900;padding:17px;border:0;border-radius:16px;margin-top:12px;color:#141a33;background:linear-gradient(180deg,#FFE27A,#FFB020)}
+.msg{text-align:center;color:#aab4dc;margin-top:12px;min-height:22px;font-size:15px}
+.me{display:flex;align-items:center;gap:8px;font-weight:800}
+.me i{width:14px;height:14px;border-radius:50%;background:var(--c,#fff);box-shadow:0 0 10px var(--c,#fff)}
+.wait{margin:auto 0;text-align:center}.wait b{display:block;font-size:26px;margin-top:12px}.wait p{color:#aab4dc}
+/* 조종 화면 */
+#top{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+#sc{font-weight:900;color:#FFE27A;font-variant-numeric:tabular-nums}
+#q{font-size:17px;font-weight:800;line-height:1.3;margin:8px 0 6px}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.o{border-radius:10px;padding:6px 8px;font-size:14px;font-weight:800;display:flex;gap:6px;align-items:center;transition:opacity .3s}
+.o b{background:rgba(255,255,255,.28);border-radius:6px;width:22px;height:22px;display:grid;place-items:center;flex:none;font-size:13px}
+.o.A{background:#FF4D6D}.o.B{background:#3D8BFF}.o.C{background:#FFC53D;color:#2b2100}.o.D{background:#2ED3A0;color:#062b20}
+.o.dim{opacity:.2}
+#pad{flex:1;margin:10px 0;border-radius:22px;border:2px dashed rgba(159,231,255,.35);background:radial-gradient(circle at 50% 50%,rgba(61,139,255,.16),rgba(255,255,255,.03));position:relative;display:grid;place-items:center;color:rgba(255,255,255,.5);font-weight:800;font-size:18px;text-align:center;touch-action:none}
+#pad.act{border-color:#9fe7ff;background:radial-gradient(circle at 50% 50%,rgba(61,139,255,.3),rgba(255,255,255,.05))}
+#dot{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle,#fff,var(--c,#9fe7ff) 60%,transparent 70%);opacity:0;pointer-events:none}
+#fire{height:120px;border:0;border-radius:24px;font:inherit;font-size:30px;font-weight:900;color:#fff;background:linear-gradient(180deg,#ff6b6b,#d62b4d);box-shadow:0 8px 0 #8a1830,0 12px 30px rgba(255,60,90,.4);touch-action:none}
+#fire.on{transform:translateY(6px);box-shadow:0 2px 0 #8a1830,0 4px 20px rgba(255,60,90,.6);background:linear-gradient(180deg,#ff8a8a,#ff3b5c)}
+#fire small{display:block;font-size:14px;opacity:.85;font-weight:700}
+#fxm{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);font-size:34px;font-weight:900;text-shadow:0 4px 20px #000;pointer-events:none;opacity:0;white-space:nowrap}
+#fxm.show{animation:fx .9s ease-out}
+@keyframes fx{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%)}}
+.res{margin:auto 0;text-align:center}.res .big{font-size:90px}.res b{display:block;font-size:34px;margin-top:8px}.res .rk{margin-top:12px;color:#aab4dc;font-size:18px}
+</style>
+</head>
+<body>
+<section class="scr on" id="sJoin">
+  <h1>정답 슈팅</h1>
+  <p class="sub">휴대폰이 조종기가 돼요</p>
+  <div class="ship">🚀</div>
+  <div class="rules">
+    <div>👆 가운데 판을 <b>문지르면</b> 내 비행기가 움직여요</div>
+    <div>🔴 <b>발사</b> 버튼을 누르고 있으면 총이 나가요</div>
+    <div>🔫 오답은 쏘고 · 💎 정답은 <b>몸으로 먹기</b></div>
+  </div>
+  <div style="margin-top:auto">
+    <input id="nm" maxlength="8" placeholder="닉네임 (8자)" autocomplete="off">
+    <button class="go" id="joinBtn">탑승하기</button>
+    <div class="msg" id="jMsg">강사 화면과 연결 중…</div>
+  </div>
+</section>
+
+<section class="scr" id="sWait">
+  <div class="me" id="me1"><i></i><span></span></div>
+  <div class="wait"><div class="ship">🛸</div><b id="wTitle">탑승 완료!</b><p id="wSub">강사 화면에서 내 이름이 붙은 비행기를 찾아보세요.<br>가운데 판을 문질러 미리 움직여 봐도 돼요.</p></div>
+  <div id="pad0" style="height:34vh;border-radius:22px;border:2px dashed rgba(159,231,255,.35);display:grid;place-items:center;color:rgba(255,255,255,.5);font-weight:800;touch-action:none">여기를 문질러 연습</div>
+</section>
+
+<section class="scr" id="sPlay">
+  <div id="top"><span class="me" id="me2"><i></i><span></span></span><span><span id="rk"></span> · <span id="sc">0</span>점</span></div>
+  <div id="q"></div>
+  <div id="opts"></div>
+  <div id="pad"><div id="dot"></div><span id="padTxt">여기를 문질러 움직이기<br><small style="font-weight:600">← → 좌우 · ↑ ↓ 앞뒤</small></span></div>
+  <button id="fire">발사<small>누르고 있기</small></button>
+</section>
+
+<section class="scr" id="sEnd"><div class="res" id="res"></div></section>
+<div id="fxm"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ROOM = new URLSearchParams(location.search).get('room');
+const HOST_ID = 'vaszero-syc-1215-shoot' + (ROOM ? '-' + ROOM.replace(/[^a-z0-9]/gi, '') : '');
+let token = localStorage.getItem('shootToken');
+if (!token) { token = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('shootToken', token); }
+let conn = null, joined = false, name = localStorage.getItem('shootName') || '';
+$('nm').value = name;
+const show = id => document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const tx = m => { try { conn && conn.open && conn.send(m); } catch (e) {} };
+
+function connect() {
+  if (typeof Peer === 'undefined') { $('jMsg').textContent = '인터넷 연결을 확인하고 새로고침해 주세요'; return; }
+  const peer = new Peer();
+  peer.on('error', () => { $('jMsg').textContent = '강사 화면이 아직 안 열렸어요. 잠시만요…'; peer.destroy(); setTimeout(connect, 3000); });
+  peer.on('open', () => {
+    conn = peer.connect(HOST_ID, { reliable: true });
+    conn.on('open', () => { $('jMsg').textContent = joined ? '' : '연결됐어요! 닉네임을 쓰고 탑승하세요'; if (joined) tx({ t: 'join', name, token }); });
+    conn.on('data', onData);
+    conn.on('close', () => { setTimeout(connect, 1500); });
+  });
+}
+$('joinBtn').onclick = () => {
+  name = $('nm').value.trim(); if (!name) { $('jMsg').textContent = '닉네임을 써 주세요'; return; }
+  localStorage.setItem('shootName', name); joined = true;
+  if (conn && conn.open) tx({ t: 'join', name, token }); else $('jMsg').textContent = '연결되면 바로 탑승해요…';
+};
+$('nm').addEventListener('keydown', e => { if (e.key === 'Enter') $('joinBtn').click(); });
+
+function setMe(c) { ['me1', 'me2'].forEach(id => { $(id).style.setProperty('--c', c); $(id).querySelector('span').textContent = name; }); $('dot').style.setProperty('--c', c); }
+let curQ = -1;
+function onData(d) {
+  if (!d || !d.t) return;
+  if (d.t === 'state') {
+    if (d.color) setMe(d.color);
+    if (d.phase === 'lobby') { show('sWait'); $('wTitle').textContent = '탑승 완료!'; }
+    else if (d.phase === 'count') { show('sWait'); $('wTitle').textContent = '곧 출격! 3, 2, 1…'; buzz(200); }
+    else if (d.phase === 'play' && d.q) {
+      show('sPlay');
+      if (d.qi !== curQ) { curQ = d.qi; buzz(60); }
+      $('q').textContent = `Q${d.qi + 1}. ${d.q}${d.x2 ? ' (점수 2배)' : ''}`;
+      $('opts').innerHTML = d.o.map((o, i) => `<div class="o ${'ABCD'[i]}"><b>${'ABCD'[i]}</b>${esc(o)}</div>`).join('');
+      setScore(d);
+    }
+  } else if (d.t === 'sc') setScore(d);
+  else if (d.t === 'fx') { flash(d.text, d.kind === 'bad' ? '#ff8a8a' : d.kind === 'big' ? '#7CFFB2' : '#FFE27A'); buzz(d.kind === 'bad' ? 250 : d.kind === 'big' ? [60, 40, 60] : 15); }
+  else if (d.t === 'reveal') { document.querySelectorAll('.o').forEach((el, i) => el.classList.toggle('dim', i !== d.correct)); }
+  else if (d.t === 'end') {
+    setFire(false);
+    const medal = ['🥇', '🥈', '🥉'][d.rank - 1] || '🚀';
+    $('res').innerHTML = `<div class="big">${medal}</div><b>${d.rank}등!</b><div style="font-size:24px;font-weight:900;color:#FFE27A;margin-top:6px">${d.score.toLocaleString()}점</div><div class="rk">${d.total}명 중 ${d.rank}등 · 강사 화면을 보세요</div>`;
+    show('sEnd'); buzz([100, 60, 100, 60, 200]);
+  }
+}
+function setScore(d) { $('sc').textContent = (d.score || 0).toLocaleString(); $('rk').textContent = d.rank ? `${d.rank}등/${d.total}` : ''; }
+function flash(t, c) { const f = $('fxm'); f.textContent = t; f.style.color = c; f.classList.remove('show'); void f.offsetWidth; f.classList.add('show'); }
+
+/* 문질러 움직이기: 손가락이 움직인 만큼 보냄 (트랙패드처럼) */
+let accX = 0, accY = 0;
+function bindPad(el) {
+  let id = null, lx = 0, ly = 0;
+  el.addEventListener('pointerdown', e => { id = e.pointerId; lx = e.clientX; ly = e.clientY; try { el.setPointerCapture(id); } catch (x) {} el.classList.add('act'); moveDot(e); e.preventDefault(); });
+  el.addEventListener('pointermove', e => {
+    if (e.pointerId !== id) return;
+    const w = el.clientWidth;
+    accX += (e.clientX - lx) / w * 1.25; accY += (e.clientY - ly) / w * 1.0;
+    lx = e.clientX; ly = e.clientY; moveDot(e); e.preventDefault();
+  });
+  const up = e => { if (e.pointerId !== id) return; id = null; el.classList.remove('act'); $('dot').style.opacity = 0; };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+}
+function moveDot(e) { if (e.currentTarget.id !== 'pad') return; const r = $('pad').getBoundingClientRect(); const d = $('dot'); d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px'; d.style.opacity = .8; $('padTxt').style.opacity = 0; }
+bindPad($('pad')); bindPad($('pad0'));
+setInterval(() => { if (Math.abs(accX) + Math.abs(accY) > 0.0005) { tx({ t: 'mv', dx: +accX.toFixed(4), dy: +accY.toFixed(4) }); accX = accY = 0; } }, 40);
+
+/* 발사 버튼 */
+let firing = false;
+function setFire(on) { if (on === firing) return; firing = on; $('fire').classList.toggle('on', on); tx({ t: 'fire', on }); if (on) buzz(20); }
+const fb = $('fire');
+fb.addEventListener('pointerdown', e => { setFire(true); e.preventDefault(); try { fb.setPointerCapture(e.pointerId); } catch (x) {} });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => fb.addEventListener(ev, () => setFire(false)));
+setInterval(() => { if (firing) tx({ t: 'fire', on: true }); }, 500); // 메시지가 빠져도 계속 쏘도록
+document.addEventListener('visibilitychange', () => { if (document.hidden) setFire(false); });
+connect();
+</script>
+</body>
+</html>
