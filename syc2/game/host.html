@@ -79,7 +79,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03040c;font-family:Pr
 
 <div id="lobby" class="ui glass">
   <h1>정답 슈팅</h1>
-  <p>오늘 배운 것 · 8문제 · 약 3분<br>노트북에서 아래 주소 → <b>방향키</b> 이동 · <b>스페이스바</b> 발사</p>
+  <p>오늘 배운 것 · 8문제 · 약 3분<br>노트북에서 아래 주소 → <b>마우스</b>로 이동 · <b>누르고 있으면</b> 발사</p>
   <div id="qr"></div>
   <div id="joinUrl"></div>
   <div id="count">0<small>대 출격 대기</small></div>
@@ -408,7 +408,8 @@ function onData(conn, d) {
     return;
   }
   const p = conn.token && players.get(conn.token); if (!p) return;
-  if (d.t === 'mv') { p.tx = clamp(p.tx + (+d.dx || 0) * FX * 2, -FX, FX); p.tz = clamp(p.tz + (+d.dy || 0) * (Z1 - Z0) * 2, Z0, Z1); }
+  if (d.t === 'pos') { p.tx = clamp((+d.x * 2 - 1) * FX, -FX, FX); p.tz = clamp(Z0 + (+d.y) * (Z1 - Z0), Z0, Z1); }
+  else if (d.t === 'mv') { p.tx = clamp(p.tx + (+d.dx || 0) * FX * 2, -FX, FX); p.tz = clamp(p.tz + (+d.dy || 0) * (Z1 - Z0) * 2, Z0, Z1); }
   else if (d.t === 'fire') p.fire = !!d.on;
 }
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

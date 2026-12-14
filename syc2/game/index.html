@@ -45,6 +45,12 @@ input{width:100%;font:inherit;font-size:22px;font-weight:700;padding:15px;border
 .kbd .sp{grid-column:1/4;font-size:18px}
 .kbd .sp.on{background:#ff3b5c;border-color:#ffb0bd}
 .hint{text-align:center;color:#aab4dc;font-size:14px;margin-top:8px}
+#hintTop{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:15px;color:#cfd8ff;line-height:1.6;pointer-events:none}
+#focusCover{position:absolute;inset:0;border-radius:20px;background:rgba(7,10,28,.86);display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:28px;cursor:pointer;animation:pulse 1.2s ease-in-out infinite}
+#focusCover small{font-size:16px;color:#aab4dc}
+#focusCover.on{display:flex}
+@keyframes pulse{50%{background:rgba(30,50,120,.86)}}
+#pad{cursor:crosshair}
 #fxm{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);font-size:34px;font-weight:900;text-shadow:0 4px 20px #000;pointer-events:none;opacity:0;white-space:nowrap}
 #fxm.show{animation:fx .9s ease-out}
 @keyframes fx{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%)}}
@@ -54,11 +60,11 @@ input{width:100%;font:inherit;font-size:22px;font-weight:700;padding:15px;border
 <body>
 <section class="scr on" id="sJoin">
   <h1>정답 슈팅</h1>
-  <p class="sub">키보드가 조종기가 돼요</p>
+  <p class="sub">마우스나 키보드로 조종해요</p>
   <div class="ship">🚀</div>
   <div class="rules">
-    <div>⬅️➡️⬆️⬇️ <b>방향키</b>로 내 비행기를 움직여요</div>
-    <div>␣ <b>스페이스바</b>를 누르고 있으면 총이 나가요</div>
+    <div>🖱️ 판 위에서 <b>마우스를 움직이면</b> 비행기가 따라가요 · <b>누르고 있으면 발사</b></div>
+    <div>⌨️ 또는 <b>방향키</b>로 이동 · <b>스페이스바</b>로 발사</div>
     <div>🔫 오답은 쏘고 · 💎 정답은 <b>몸으로 부딪쳐 먹기</b></div>
   </div>
   <div style="margin-top:auto">
@@ -78,7 +84,7 @@ input{width:100%;font:inherit;font-size:22px;font-weight:700;padding:15px;border
   <div id="top"><span class="me" id="me2"><i></i><span></span></span><span><span id="rk"></span> · <span id="sc">0</span>점</span></div>
   <div id="q"></div>
   <div id="opts"></div>
-  <div id="pad"><div id="dot"></div><div class="kbd" id="kb"></div></div>
+  <div id="pad"><div id="dot"></div><div class="kbd" id="kb"></div><div id="hintTop">🖱️ 이 판 위에서 <b>마우스를 움직이면</b> 비행기가 따라가요 · <b>누르고 있으면 발사</b><br>⌨️ 방향키 + 스페이스바도 돼요</div><div id="focusCover">👆 <b>여기를 한 번 클릭하세요</b><small>키보드 조종이 켜져요</small></div></div>
   <button id="fire">발사 <small>스페이스바 누르고 있기</small></button>
 </section>
 
@@ -148,9 +154,14 @@ function flash(t, c) { const f = $('fxm'); f.textContent = t; f.style.color = c;
 let accX = 0, accY = 0;
 function bindPad(el) {
   let id = null, lx = 0, ly = 0;
-  el.addEventListener('pointerdown', e => { id = e.pointerId; lx = e.clientX; ly = e.clientY; try { el.setPointerCapture(id); } catch (x) {} el.classList.add('act'); moveDot(e); e.preventDefault(); });
+  let lastPos = 0;
+  const sendPos = e => { const r = el.getBoundingClientRect(); const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); const n = performance.now(); if (n - lastPos > 35) { lastPos = n; tx({ t: 'pos', x: +x.toFixed(3), y: +y.toFixed(3) }); } moveDot(e); };
+  el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') sendPos(e); });
+  el.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { setFire(true); sendPos(e); e.preventDefault(); } });
+  ['pointerup', 'pointerleave'].forEach(ev => el.addEventListener(ev, e => { if (e.pointerType === 'mouse') setFire(false); }));
+  el.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; id = e.pointerId; lx = e.clientX; ly = e.clientY; try { el.setPointerCapture(id); } catch (x) {} el.classList.add('act'); moveDot(e); e.preventDefault(); });
   el.addEventListener('pointermove', e => {
-    if (e.pointerId !== id) return;
+    if (e.pointerType === 'mouse' || e.pointerId !== id) return;
     const w = el.clientWidth;
     accX += (e.clientX - lx) / w * 1.25; accY += (e.clientY - ly) / w * 1.0;
     lx = e.clientX; ly = e.clientY; moveDot(e); e.preventDefault();
@@ -182,6 +193,10 @@ setInterval(() => {
   const sx = (held.has('right') ? 1 : 0) - (held.has('left') ? 1 : 0), sy = (held.has('down') ? 1 : 0) - (held.has('up') ? 1 : 0);
   accX += sx * dt * .95; accY += sy * dt * .75;
 }, 20);
+
+function checkFocus() { $('focusCover').classList.toggle('on', !document.hasFocus()); }
+addEventListener('focus', checkFocus); addEventListener('blur', checkFocus); setInterval(checkFocus, 500);
+$('focusCover').addEventListener('pointerdown', e => { window.focus(); $('focusCover').classList.remove('on'); e.stopPropagation(); });
 
 /* 발사 버튼 */
 let firing = false;
