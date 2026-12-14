@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3ecdc; color: #2b2622; font-family: 'Gowun Dodum', 'Malgun Gothic', sans-serif; font-size: 19px; line-height: 1.85; }
+.ribbon { position: sticky; top: 0; z-index: 5; padding: 12px 20px; text-align: center; font-family: Jua, sans-serif; font-size: 20px; color: #fff; border-bottom: 4px solid #2b2622; }
+.blog .ribbon { background: #46c46a; } .tis .ribbon { background: #ff8a2a; } .clip .ribbon { background: #8b5cf6; }
+article { max-width: 720px; margin: 30px auto; background: #fffdf6; border: 4px solid #2b2622; border-radius: 26px 20px 30px 18px; padding: 40px 46px 50px; box-shadow: 8px 10px 0 rgba(43,38,34,.18); }
+.cat { margin: 0; font-size: 15px; color: #8a8076; }
+h1 { font-family: Jua, sans-serif; font-weight: 400; font-size: 38px; line-height: 1.3; margin: 6px 0 4px; }
+.meta { margin: 0 0 28px; color: #8a8076; font-size: 15px; border-bottom: 2px dashed #e2d6bc; padding-bottom: 18px; }
+h2 { font-family: Jua, sans-serif; font-weight: 400; font-size: 27px; margin: 38px 0 8px; }
+figure { margin: 26px 0; }
+figure img { width: 100%; max-height: 560px; object-fit: cover; border-radius: 18px; border: 4px solid #2b2622; display: block; background: #eee; }
+figcaption { text-align: center; font-size: 15px; color: #6b625a; margin-top: 8px; }
+ul, ol { padding-left: 1.3em; }
+li { margin: 4px 0; }
+b { background: linear-gradient(transparent 62%, rgba(255,204,51,.7) 62%); font-weight: 700; }
+.end { margin-top: 34px; font-size: 21px; }
+.tags { color: #2f7de1; font-size: 16px; }
+.sum { background: #fff3df; border: 3px dashed #ff8a2a; border-radius: 16px; padding: 14px 18px; margin: 0 0 22px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 17px; }
+th, td { border: 2px solid #2b2622; padding: 8px 10px; text-align: left; }
+th { background: #ffe1c2; font-family: Jua, sans-serif; font-weight: 400; }
+.check { list-style: none; padding: 0; }
+.check li::before { content: '☐ '; font-size: 20px; }
+.howto { max-width: 720px; margin: 0 auto 50px; background: #fff; border: 4px dashed #2b2622; border-radius: 20px; padding: 16px 26px; }
+.howto h3 { font-family: Jua, sans-serif; font-weight: 400; margin: 0 0 4px; font-size: 24px; }
+/* 클립 */
+.clip main { max-width: 1100px; margin: 30px auto; display: flex; gap: 40px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 0 20px; }
+.phone { width: 380px; aspect-ratio: 9/16; background: #111; border: 8px solid #2b2622; border-radius: 40px; overflow: hidden; position: relative; box-shadow: 10px 12px 0 rgba(43,38,34,.2); }
+.phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clipinfo { max-width: 460px; }
+.clipinfo h1 { font-size: 36px; }
+.clipinfo .howto { margin: 18px 0 0; }
+.note { font-size: 15px; color: #6b625a; margin-top: 14px; }

@@ -4,7 +4,7 @@
    ========================================================= */
 (function () {
   /* ▼ 강사님: 오늘 만든 볼펜 콘텐츠 주소 (비워 두면 카드만 보여요) */
-  const LINKS = { blog: '', tistory: '', clip: '' };
+  const LINKS = { blog: 'demo/blog.html', tistory: 'demo/tistory.html', clip: 'demo/clip.html' };   // 실제 발행 주소가 생기면 여기만 바꾸세요
 
   /* ---------- 소리 ---------- */
   let actx = null;
