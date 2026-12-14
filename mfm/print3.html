@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>2일차 활동지 ⑨ 우리 반 블로그 · 평범한 나, 콘텐츠가 되다</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Gowun Dodum', 'Malgun Gothic', sans-serif; color: #222; font-size: 11.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #ddd; }
+.page { width: 210mm; height: 297mm; padding: 10mm 12mm 8mm; background: #fff; margin: 0 auto 8mm; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 2.6mm; }
+@media print { body { background: #fff; } .page { margin: 0; page-break-after: always; } }
+h1, h2, h3, .j { font-family: Jua, sans-serif; font-weight: 400; }
+.top { display: flex; align-items: center; gap: 3mm; border-bottom: 2.5px solid #222; padding-bottom: 2.5mm; }
+.top h1 { font-size: 16pt; white-space: nowrap; margin: 0; flex: 1; line-height: 1.1; }
+.top h1 small { display: block; font-family: 'Gowun Dodum'; font-size: 9pt; color: #777; }
+.idbox { white-space: nowrap; display: flex; gap: 3mm; align-items: center; font-size: 10pt; }
+.idbox .nm { border-bottom: 1.5px solid #222; width: 26mm; height: 7mm; }
+.trk span { display: inline-block; width: 7mm; height: 7mm; border: 1.5px solid #222; border-radius: 50%; text-align: center; line-height: 6.5mm; font-family: Jua; margin-left: 1mm; }
+.box { border: 2px solid #222; border-radius: 4mm; padding: 2.6mm 4mm 3mm; position: relative; }
+.tag { display: inline-block; font-family: Jua; font-size: 12.5pt; color: #fff; border-radius: 99px; padding: 0.6mm 3.5mm; margin-right: 2mm; }
+.g { background: #2f9e5b; } .o { background: #e0602e; } .p { background: #5b4bc4; } .r { background: #c8372d; } .b { background: #2d5b8c; }
+.hd { display: flex; align-items: center; margin-bottom: 1.8mm; }
+.hd h2 { font-size: 13.5pt; margin: 0; }
+.hd .tm { margin-left: auto; font-size: 9pt; color: #888; }
+.hint { font-size: 9pt; color: #666; margin: 0 0 1.5mm; }
+.ln { border-bottom: 1.3px dashed #aaa; height: 7.2mm; }
+.ln.lab { display: flex; align-items: flex-end; padding-bottom: .8mm; font-size: 10pt; color: #444; }
+.ln.lab b { font-weight: 400; font-family: Jua; color: #222; min-width: 22mm; }
+.row { display: flex; gap: 3mm; } .row > * { flex: 1; }
+/* DNA */
+.dna { display: flex; gap: 4mm; align-items: center; }
+.dna svg { width: 92mm; height: 70mm; flex: none; }
+.dna .side { flex: 1; font-size: 9.5pt; line-height: 1.55; }
+.nick { display: flex; gap: 3mm; margin: 1mm 0; }
+.nick div { flex: 1; border: 1.5px solid #222; border-radius: 99px; height: 10mm; position: relative; }
+.nick div::before { content: attr(data-n); position: absolute; left: 3mm; top: 2mm; font-family: Jua; color: #bbb; }
+.ab { display: flex; gap: 4mm; align-items: center; font-size: 10.5pt; }
+.ab span { display: inline-block; width: 9mm; height: 9mm; border: 1.8px solid #222; border-radius: 50%; text-align: center; line-height: 8.5mm; font-family: Jua; font-size: 13pt; }
+/* 햄버거 */
+.bun { border: 2px solid #222; border-radius: 9mm 9mm 2mm 2mm; background: #f6d79a; padding: 1.8mm 5mm; font-size: 10pt; }
+.bun.bot { border-radius: 2mm 2mm 9mm 9mm; }
+.layer { border: 2px solid #222; border-radius: 2mm; padding: 1.4mm 4mm 1mm; }
+.layer .lt { font-family: Jua; font-size: 10.5pt; }
+.l1 { background: #f4fbef; } .l2 { background: #fff7ef; } .l3 { background: #f6f3ff; }
+.chk { list-style: none; padding: 0; margin: 0; font-size: 10pt; line-height: 1.75; }
+.chk li::before { content: '☐  '; font-size: 12pt; }
+.sign { display: flex; justify-content: flex-end; align-items: center; gap: 2mm; font-size: 10pt; margin-top: 1mm; }
+.sign i { display: inline-block; width: 30mm; border-bottom: 1.5px solid #222; height: 6mm; }
+.bubble { border: 2px solid #222; border-radius: 6mm; padding: 2mm 5mm; position: relative; font-size: 10.5pt; line-height: 1.85; }
+.bubble::after { display:none; content: ''; position: absolute; left: 14mm; bottom: -4mm; border: 4mm solid transparent; border-top-color: #222; border-bottom: 0; }
+.foot { margin-top: auto; font-size: 8.5pt; color: #888; display: flex; justify-content: space-between; }
+.kri { height: 15mm; }
+
+.sbx { display: flex; gap: 4mm; }
+.sbx > div { flex: 1; border: 2px solid #222; border-radius: 4mm; padding: 2mm 3mm 2.5mm; }
+.sbx .pic { height: 46mm; border: 1.5px dashed #999; border-radius: 3mm; margin: 1.5mm 0; position: relative; }
+.sbx .pic::after { content: '그림'; position: absolute; right: 2mm; bottom: 1mm; font-size: 8pt; color: #bbb; }
+.sbx .sec { display: inline-block; font-family: Jua; font-size: 10.5pt; color: #fff; border-radius: 99px; padding: .3mm 3mm; }
+.opts { display: flex; flex-wrap: wrap; gap: 1.5mm 4mm; font-size: 10pt; }
+.opts span::before { content: '○ '; }
+.chips { display: flex; gap: 3mm; } .chips span { flex: 1; border: 1.8px solid #222; border-radius: 99px; text-align: center; padding: 1.5mm 0; font-family: Jua; font-size: 11pt; }
+.drawer { border: 2px solid #222; border-radius: 3mm; padding: 1.4mm 4mm 1mm; }
+.drawer .lt { font-family: Jua; font-size: 10.5pt; }
+.pf .rowc { display: flex; align-items: flex-end; gap: 3mm; }
+.pf .rowc .tag { min-width: 30mm; text-align: center; }
+.pf .rowc .ln { flex: 1; }
+/* 피드백 카드 */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 0; flex: 1; border: 1px dashed #aaa; }
+.cards > div { border: 1px dashed #aaa; padding: 5mm 5mm 4mm; display: flex; flex-direction: column; }
+.cards .em { font-size: 26pt; line-height: 1; }
+.cards h3 { font-family: Jua; font-weight: 400; font-size: 15pt; margin: 2mm 0 1mm; }
+.cards p { font-size: 9pt; color: #555; margin: 0 0 2mm; }
+.cards .ln { height: 7mm; }
+.cards .by { margin-top: auto; font-size: 8.5pt; color: #777; text-align: right; }
+.c1 { background: #fff6ec; } .c2 { background: #fff0f5; } .c3 { background: #eef5ff; }
+
+.qrb { display:flex; align-items:center; gap:2.5mm; font-size:8.5pt; line-height:1.3; color:#444; }
+.qrb span { white-space:nowrap; }
+.qrb div { width:19mm; height:19mm; }
+.steps3 { display:flex; gap:2mm; align-items:stretch; font-size:9.5pt; }
+.steps3 > div { flex:1; border:1.8px solid #222; border-radius:3mm; padding:1.5mm 2.5mm; background:#fafafa; }
+.steps3 b { font-family:Jua; font-weight:400; font-size:11pt; display:block; }
+.steps3 .ar { flex:none; border:0; background:none; padding:0; align-self:center; font-family:Jua; font-size:14pt; }
+.p1 .ln { height:6.6mm; }
+.tt { display:flex; align-items:flex-end; gap:2mm; } .tt .n { font-family:Jua; width:5mm; }
+.tt .ln { flex:1; } .tt .pk { font-size:9pt; color:#777; white-space:nowrap; }
+.phs { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; }
+.phs > div { border:1.8px solid #222; border-radius:3mm; padding:1.6mm 2.5mm 2mm; font-size:9.5pt; }
+.phs .ic { height:11mm; border:1.3px dashed #aaa; border-radius:2mm; margin:1mm 0 1.2mm; display:flex; align-items:center; justify-content:center; color:#bbb; font-size:8pt; }
+.phs .ln { height:6mm; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
+.cmt { border:1.8px solid #222; border-radius:3mm; padding:1.6mm 3mm 2mm; }
+.cmt .ln { height:6.5mm; }
+.ex { font-size:9pt; color:#2d5b8c; background:#eef5ff; border-radius:2mm; padding:1mm 2.5mm; display:inline-block; }
+.tpl { display:grid; grid-template-columns:repeat(4,1fr); gap:2.5mm; }
+.tpl > div { border:1.8px solid #222; border-radius:3mm; height:24mm; padding:1.2mm 2mm; font-size:9pt; position:relative; }
+.tpl > div b { font-family:Jua; font-weight:400; }
+.tpl > div .ln { position:absolute; left:2mm; right:2mm; bottom:1.5mm; height:5mm; }
+</style>
+</head>
+<body>
+<!-- 1쪽 -->
+<section class="page p1">
+  <div class="top">
+    <h1>📰 우리 반 블로그 발행하기<small>2일차 활동지 ⑨ — 초안 → AI 다듬기 → 사진 → 발행 · 실명·학교는 쓰지 않아요</small></h1>
+    <div class="idbox">크리에이터 이름 <span class="nm"></span></div>
+    <div class="qrb"><div id="q1"></div><span>QR 찍고<br>글쓰기</span></div>
+  </div>
+
+  <div class="steps3">
+    <div><b>① 초안</b>활동지 글을<br>대충 옮겨 쓰기</div><div class="ar">→</div>
+    <div><b>② AI 다듬기</b>[복사] → ChatGPT<br>→ 답 붙여넣기</div><div class="ar">→</div>
+    <div><b>③ 읽어 보기</b>내 경험·말투<br>그대로인지</div><div class="ar">→</div>
+    <div><b>④ 사진·태그</b>2~3장 넣고<br>🚀 발행!</div>
+  </div>
+
+  <div class="box">
+    <div class="hd"><span class="tag o">①</span><h2>초안 재료 — 내 글에 꼭 들어갈 것</h2><span class="tm">09:08 · 3분</span></div>
+    <p class="hint">AI는 내가 쓴 것만 다듬어요. 재료가 많을수록 글이 길어져요(목표: 공백 빼고 800자).</p>
+    <div class="ln lab"><b>무엇을</b>내가 해 본 것 · 써 본 것</div>
+    <div class="ln lab"><b>언제·어디서</b>(학교 이름·집 위치는 빼고)</div>
+    <div class="ln lab"><b>숫자</b>가격 · 시간 · 횟수 (예: 3천 원, 2시간, 5자루)</div>
+    <div class="ln lab"><b>느낌</b>그때 내 기분 · 놀란 점</div>
+    <div class="ln lab"><b>꿀팁</b>읽는 사람에게 알려 주고 싶은 것</div>
+  </div>
+
+  <div class="box">
+    <div class="hd"><span class="tag p">②</span><h2>AI 편집자에게 다듬기</h2><span class="tm">09:11 · 5분</span></div>
+    <p class="hint">ChatGPT가 준 제목 후보 3개를 옮겨 적고, 내가 고른 것에 ○ 해요.</p>
+    <div class="tt"><span class="n">1</span><div class="ln"></div><span class="pk">○</span></div>
+    <div class="tt"><span class="n">2</span><div class="ln"></div><span class="pk">○</span></div>
+    <div class="tt"><span class="n">3</span><div class="ln"></div><span class="pk">○</span></div>
+    <div class="row" style="margin-top:2mm">
+      <div><div class="j" style="font-size:10.5pt">AI가 고친 곳 2가지</div><div class="ln"></div><div class="ln"></div></div>
+      <div><div class="j" style="font-size:10.5pt">💡 AI가 물어본 '더 쓸 거리'에 내 답</div><div class="ln"></div><div class="ln"></div></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="hd"><span class="tag g">③</span><h2>읽어 보기 체크 — 내 글이 맞나요?</h2><span class="tm">09:16 · 2분</span></div>
+    <div class="row">
+      <ul class="chk">
+        <li>내 경험과 말투가 그대로예요</li>
+        <li>내가 안 한 이야기(지어낸 것)는 지웠어요</li>
+      </ul>
+      <ul class="chk">
+        <li>친구 실명 → '친구'로 바꿨어요</li>
+        <li>제목에 검색할 단어가 있어요</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="hd"><span class="tag b">④</span><h2>사진 2~3장 계획</h2><span class="tm">09:18 · 4분</span></div>
+    <p class="hint">○ 내 휴대폰 사진 &nbsp; ○ 연습 사진 &nbsp;|&nbsp; 얼굴·교복·학교·집 ✕ · 인터넷에서 퍼 온 사진 ✕ · AI가 표시한 [사진] 자리에 순서대로 들어가요</p>
+    <div class="phs">
+      <div><b class="j">사진 1</b><div class="ic">무엇을 찍은 사진?</div><div class="ln lab" style="font-size:9pt">한 줄 설명</div></div>
+      <div><b class="j">사진 2</b><div class="ic">무엇을 찍은 사진?</div><div class="ln lab" style="font-size:9pt">한 줄 설명</div></div>
+      <div><b class="j">사진 3</b><div class="ic">무엇을 찍은 사진?</div><div class="ln lab" style="font-size:9pt">한 줄 설명</div></div>
+    </div>
+    <div class="ln lab" style="margin-top:1.5mm"><b>태그 3~5개</b>#&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; #&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; #&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; #</div>
+    <div class="row" style="align-items:flex-end">
+      <div class="ln lab"><b>🚀 발행 완료!</b>공백 빼고 ______ 자</div>
+      <div class="ln lab"><b>발행한 곳</b>○ 우리 반 블로그 &nbsp; ○ 네이버</div>
+    </div>
+  </div>
+  <div class="foot"><span>📱 우리 반 블로그: vaszero.github.io/main/mfm/post.html</span><span>뒷면에 이어서 →</span></div>
+</section>
+
+<!-- 2쪽 -->
+<section class="page">
+  <div class="top">
+    <h1>💬 친구 글 읽기 + 🎬 사진 영상<small>2일차 활동지 ⑨ 뒷면 — 공감 댓글 · 캡컷 템플릿</small></h1>
+    <div class="idbox">크리에이터 이름 <span class="nm"></span></div>
+  </div>
+
+  <div class="box">
+    <div class="hd"><span class="tag p">💬</span><h2>친구 글에 댓글 3개 — '잘했어' 대신 이유 한 줄</h2><span class="tm">발행 후 · 쉬는 시간</span></div>
+    <p class="hint"><span class="ex">예: "컵라면에 스프 먼저 넣는 거, 오늘 해 볼게요!"</span> &nbsp; 어느 부분이 좋았는지 콕 집어서!</p>
+    <div class="two" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="cmt"><div class="ln lab"><b>누구 글</b></div><div class="ln lab"><b>좋았던 부분</b></div><div class="ln"></div><div class="ln lab" style="font-size:9pt">☐ ❤️ 공감도 눌렀어요</div></div>
+      <div class="cmt"><div class="ln lab"><b>누구 글</b></div><div class="ln lab"><b>좋았던 부분</b></div><div class="ln"></div><div class="ln lab" style="font-size:9pt">☐ ❤️ 공감도 눌렀어요</div></div>
+      <div class="cmt"><div class="ln lab"><b>누구 글</b></div><div class="ln lab"><b>좋았던 부분</b></div><div class="ln"></div><div class="ln lab" style="font-size:9pt">☐ ❤️ 공감도 눌렀어요</div></div>
+    </div>
+    <div class="ln lab" style="margin-top:1.5mm"><b>내 글에 달린 댓글 중 기억에 남는 말</b></div>
+  </div>
+
+  <div class="box">
+    <div class="hd"><span class="tag o">🎬</span><h2>캡컷 템플릿으로 사진 영상 만들기</h2><span class="tm">10:40 · 편집 시간 안에서</span></div>
+    <p class="hint">캡컷 → [템플릿] → 검색(사진 · 크리스마스 · 브이로그) → <b>Pro 표시 없는 것</b> → [템플릿 사용] → 내 사진 넣기 → 글자 바꾸기 → [내보내기]</p>
+    <div class="row">
+      <div class="ln lab"><b>검색한 말</b></div>
+      <div class="ln lab"><b>고른 템플릿</b></div>
+      <div class="ln lab"><b>사진 칸 수</b>____ 칸</div>
+    </div>
+    <div class="j" style="font-size:10.5pt;margin-top:2mm">넣을 사진 순서 + 바꿀 글자</div>
+    <div class="tpl">
+      <div><b>1</b><div class="ln"></div></div>
+      <div><b>2</b><div class="ln"></div></div>
+      <div><b>3</b><div class="ln"></div></div>
+      <div><b>4</b><div class="ln"></div></div>
+    </div>
+    <div class="row" style="margin-top:1.5mm">
+      <ul class="chk">
+        <li>Pro(유료) 효과는 안 넣었어요 · 결제 창은 닫기</li>
+        <li>얼굴·교복·학교가 안 나와요</li>
+      </ul>
+      <ul class="chk">
+        <li>내보내고 갤러리에서 다시 봤어요</li>
+        <li>⭐ 다 했으면 [새 프로젝트]로 직접 만들기</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box" style="flex:1">
+    <div class="hd"><span class="tag g">✨</span><h2>오늘의 나 — 한 줄씩</h2><span class="tm">11:53</span></div>
+    <div class="ln lab"><b>AI 편집자를 써 보니</b></div>
+    <div class="ln"></div>
+    <div class="ln lab"><b>내 글에서 제일 마음에 드는 문장</b></div>
+    <div class="ln"></div>
+    <div class="ln lab"><b>다음에 쓰고 싶은 글</b></div>
+    <div class="ln"></div>
+    <div class="ln lab"><b>오늘 배운 것 중 친구에게 알려 주고 싶은 것</b></div>
+    <div class="ln"></div>
+    <div class="ln"></div>
+    <div class="ln lab"><b>우리 반 블로그 vs 네이버 블로그, 뭐가 달랐나요?</b></div>
+    <div class="ln"></div>
+  </div>
+  <div class="foot"><span>📱 허브: vaszero.github.io/main/mfm/hub.html</span><span>평범한 나, 콘텐츠가 되다 · 2일차</span></div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+try { const q = qrcode(0, 'M'); q.addData('https://vaszero.github.io/main/mfm/post.html'); q.make(); document.getElementById('q1').innerHTML = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (e) {}
+</script>
+</body>
+</html>
