@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 활용도 체크리스트 · 서울청년센터 중구 심화반 2회차</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;800&family=Black+Han+Sans&family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -26,27 +26,32 @@ input{width:100%;font:inherit;padding:12px;border:2px solid #ccd;border-radius:1
 #pMsg{text-align:center;color:#c33;margin-top:10px;min-height:1em}
 #done{text-align:center;padding-top:60px}
 /* 강사 화면 */
-#host{padding:2vh 2.5vw;height:100vh;display:flex;flex-direction:column}
-#host header{display:flex;align-items:center;gap:2vw}
-#host h1{margin:0;font-size:4.2vh;color:var(--c);flex:1}
-#count{font-size:4.2vh;font-weight:800}
-.tab{background:#dde3ea;color:#333;padding:1vh 2vw;font-size:2.4vh}
-.tab.on{background:var(--c);color:#fff}
-#body{flex:1;display:grid;grid-template-columns:19vw 1fr;gap:2vw;margin-top:2vh;min-height:0}
-#qrBox{background:#fff;border-radius:2vh;padding:2vh;text-align:center;align-self:start}
-#qr img,#qr canvas{width:100%!important;height:auto!important}
-#qrBox p{margin:1vh 0 0;font-size:2vh;word-break:break-all}
-#board{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vh 1.6vw;align-content:start;overflow:auto}
-.card{background:#fff;border-radius:2vh;padding:1.6vh 1.4vw}
-.card h3{margin:0 0 1vh;font-size:2.5vh}
-.row{display:grid;grid-template-columns:9.5vw 1fr 3.5vw;align-items:center;gap:.8vw;margin:.6vh 0;font-size:2.1vh}
-.bars{display:flex;flex-direction:column;gap:.4vh}
-.bar{height:1.9vh;border-radius:1vh;background:var(--c);transition:width .5s;min-width:2px}
-.bar.pre{background:var(--pre)}.bar.post{background:var(--post)}
-.num{text-align:right;font-weight:800}
-#legend{font-size:2vh;margin-top:1vh}
-#legend span{display:inline-block;width:1.6vh;height:1.6vh;border-radius:.4vh;vertical-align:middle;margin:0 .4vw 0 1vw}
-#hostMsg{font-size:1.8vh;color:#777}
+#host{--u:min(1vh,.5625vw);height:100vh;display:flex;flex-direction:column;padding:calc(4.5*var(--u)) calc(4.5*var(--u)*1.78) calc(3*var(--u));background:#FBF8F1 radial-gradient(#00000008 1px,transparent 1.2px) 0 0/14px 14px;color:#1d1d1d}
+#host header{display:flex;align-items:center;gap:calc(1.6*var(--u)*1.78)}
+#host h1{margin:0;flex:1;white-space:nowrap;font:400 calc(6.6*var(--u))/1 'Black Han Sans',sans-serif;letter-spacing:-.01em;color:#1d1d1d}
+#host h1 mark{background:linear-gradient(transparent 62%,#FFD84D 62%,#FFD84D 92%,transparent 92%);color:#E8453C;padding:0 calc(.3*var(--u)*1.78)}
+.tab{font:400 calc(2.3*var(--u)) 'Jua',sans-serif;background:#fff;color:#555;border:2px solid #2b2b2b;border-radius:99px;padding:calc(.7*var(--u)) calc(1.4*var(--u)*1.78)}
+.tab.on{background:#2b2b2b;color:#fff}
+#qrBox{background:#fff;border:2px solid #2b2b2b;border-radius:calc(1.4*var(--u));padding:calc(.7*var(--u));width:calc(11*var(--u));height:calc(11*var(--u))}
+#qr img,#qr canvas{width:100%!important;height:100%!important;display:block}
+#count{display:flex;align-items:baseline;gap:calc(.5*var(--u)*1.78);font:400 calc(11*var(--u))/1 'Black Han Sans',sans-serif;color:#E8453C;min-width:calc(12*var(--u)*1.78);justify-content:flex-end}
+#count::before{content:'';width:calc(1.6*var(--u));height:calc(1.6*var(--u));border-radius:50%;background:#F06A6A;align-self:center;margin-right:calc(.6*var(--u)*1.78)}
+#count small{font:400 calc(3.6*var(--u)) 'Gowun Dodum',sans-serif;color:#333}
+#hostMsg{font:400 calc(1.6*var(--u)) 'Gowun Dodum',sans-serif;color:#999;text-align:right;margin-top:calc(.4*var(--u));min-height:calc(1.6*var(--u))}
+#board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(2.4*var(--u)) calc(3.2*var(--u)*1.78);align-content:start;margin-top:calc(2.6*var(--u))}
+#board.few{grid-template-columns:repeat(2,1fr);gap:calc(5*var(--u)) calc(5*var(--u)*1.78)}
+.qcard h3{margin:0 0 calc(1.4*var(--u));font:400 calc(3*var(--u))/1.25 'Jua',sans-serif;color:#1d1d1d}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 34% 5.4em;align-items:center;gap:calc(1*var(--u)*1.78);margin:calc(.7*var(--u)) 0;font:400 calc(2.35*var(--u))/1.25 'Gowun Dodum',sans-serif;color:#555}
+#board.few .row{font-size:calc(2.8*var(--u));margin:calc(1.4*var(--u)) 0}
+.row.top{font-family:'Jua',sans-serif;color:#1d1d1d}
+.pill{position:relative;height:calc(2.5*var(--u));border:calc(.3*var(--u)) solid #2b2b2b;border-radius:99px;background:#fff;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:repeating-linear-gradient(-55deg,#3D7BE0 0 calc(.9*var(--u)),#6FA0F0 calc(.9*var(--u)) calc(1.5*var(--u)));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.row.top .fill{background:repeating-linear-gradient(-55deg,#E8453C 0 calc(.9*var(--u)),#F27A70 calc(.9*var(--u)) calc(1.5*var(--u)))}
+.premark{position:absolute;top:calc(-.2*var(--u));bottom:calc(-.2*var(--u));width:calc(.35*var(--u));background:#2b2b2b;opacity:.45}
+.num{text-align:right;white-space:nowrap}
+.row.top .num{font-family:'Jua',sans-serif;color:#1d1d1d}
+.num small{display:block;font-size:calc(1.6*var(--u));color:#999}
+#legend{font:400 calc(1.9*var(--u)) 'Gowun Dodum',sans-serif;color:#777;margin-top:calc(1*var(--u))}
 </style>
 </head>
 <body>
@@ -67,14 +72,13 @@ input{width:100%;font:inherit;padding:12px;border:2px solid #ccd;border-radius:1
 
 <section id="host" hidden>
   <header>
-    <h1 id="hTitle">AI 활용도 체크리스트</h1>
+    <h1 id="hTitle">우리 반 <mark>AI 활용 지도</mark></h1>
     <button class="tab on" data-r="pre">사전</button><button class="tab" data-r="post">사후 (끝날 때)</button>
-    <div id="count">0명</div>
+    <div id="qrBox" title="휴대폰 카메라로 찍어 주세요"><div id="qr"></div></div>
+    <div><div id="count">0<small>명</small></div><div id="hostMsg">연결 중…</div></div>
   </header>
-  <div id="body">
-    <div id="qrBox"><div id="qr"></div><p>휴대폰 카메라로 찍어 주세요</p><p id="hostMsg">연결 중…</p></div>
-    <div><div id="board"></div><div id="legend" hidden><span style="background:var(--pre)"></span>사전 <span style="background:var(--post)"></span>사후</div></div>
-  </div>
+  <div id="board"></div>
+  <div id="legend" hidden>세로 막대 표시 = 시작할 때(사전) 비율 · 작은 글씨 = 사전 수치</div>
 </section>
 
 <script>
@@ -119,7 +123,7 @@ function startHost() {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
   const conns = new Set();
   const joinUrl = location.origin + location.pathname + (ROOM ? '?room=' + encodeURIComponent(ROOM) : '');
-  new QRCode($('qr'), {text: joinUrl, width: 400, height: 400});
+  new QRCode($('qr'), {text: joinUrl, width: 300, height: 300});
 
   function open() {
     const peer = new Peer(HOST_ID);
@@ -163,15 +167,20 @@ function startHost() {
   });
 
   function render() {
-    $('hTitle').textContent = 'AI 활용도 체크리스트';
-    $('count').textContent = Object.keys(data[round]).length + '명';
+    const n = Object.keys(data[round]).length, np = Object.keys(data.pre).length;
+    $('count').innerHTML = n + '<small>명</small>';
+    $('hTitle').innerHTML = round === 'pre' ? '우리 반 <mark>AI 활용 지도</mark>' : '오늘 해 보고 <mark>달라진 지도</mark>';
     $('legend').hidden = round === 'pre';
-    $('board').innerHTML = QS.filter(q => inRound(q, round)).map(q => {
+    const list = QS.filter(q => inRound(q, round));
+    $('board').classList.toggle('few', list.length <= 4);
+    const pct = (c, t) => t ? Math.round(c / t * 100) : 0;
+    $('board').innerHTML = list.map(q => {
       const cur = tally(data[round], q), pre = round === 'post' && q.r === 'both' ? tally(data.pre, q) : null;
-      const max = Math.max(1, ...cur, ...(pre || []));
-      return `<div class="card"><h3>${esc(q.t)}</h3>${q.o.map((o, i) => `<div class="row"><span>${esc(o)}</span><div class="bars">${
-        pre ? `<div class="bar pre" style="width:${pre[i] / max * 100}%"></div><div class="bar post" style="width:${cur[i] / max * 100}%"></div>`
-            : `<div class="bar" style="width:${cur[i] / max * 100}%"></div>`}</div><span class="num">${pre ? pre[i] + '→' + cur[i] : cur[i]}</span></div>`).join('')}</div>`;
+      const top = Math.max(...cur), ti = top > 0 ? cur.indexOf(top) : -1;
+      return `<div class="qcard"><h3>${esc(q.t)}</h3>${q.o.map((o, i) => {
+        const v = pct(cur[i], n);
+        return `<div class="row${i === ti ? ' top' : ''}"><span>${esc(o)}</span><div class="pill"><div class="fill" style="width:${v}%"></div>${pre ? `<div class="premark" style="left:${pct(pre[i], np)}%"></div>` : ''}</div><span class="num">${v}% · ${cur[i]}${pre ? `<small>사전 ${pct(pre[i], np)}%</small>` : ''}</span></div>`;
+      }).join('')}</div>`;
     }).join('');
   }
   render();
