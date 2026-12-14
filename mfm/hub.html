@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>평범한 나, 콘텐츠가 되다 · 수업 허브</title>
+<meta name="claude:search" content="중학생 SNS 콘텐츠 수업의 학생용 수업 허브. 단톡방 입장 버튼, 1일차 미션 9개와 미션별 안내, 미션을 마칠 때마다 누르는 도장 버튼이 있다. 맨 아래에는 모은 도장이 찍히는 크리에이터 여권이 여권 모양으로 펼쳐진다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Black+Han+Sans&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#FBF7EF,#17120F);--card:light-dark(#FFFFFF,#231C17);--ink:light-dark(#201A15,#F3EBDD);--muted:light-dark(#6E6358,#B5A897);
+  --line:light-dark(#E4D9C6,#3A3027);--wine:#7B1E22;--gold:#E8C877;--red:#C8372D;--kakao:#FEE500}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum","Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Black Han Sans","Malgun Gothic",sans-serif;font-weight:400;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+/* hero */
+.hero{background:var(--wine);color:var(--gold);padding:34px 0 30px;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 6px,transparent 6px 12px)}
+.hero .row{display:flex;gap:20px;align-items:center}
+.emb{flex:none;width:92px;height:92px;border:3px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font:15px/1.15 "Black Han Sans",sans-serif}
+.hero h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:0;color:#FFF3D6}
+.hero p{margin:6px 0 0;color:var(--gold)}
+.namebox{margin-top:22px;background:rgba(0,0,0,.22);border-radius:14px;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.namebox label{font-size:15px}
+.namebox input{flex:1;min-width:160px;font:16px "Gowun Dodum",sans-serif;padding:11px 12px;border-radius:10px;border:2px solid var(--gold);background:#FFF8E8;color:#201A15}
+.namebox small{width:100%;color:#E9D7AC;font-size:13px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;font-size:15px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);min-height:44px;display:flex;align-items:center}
+nav a.pp{background:var(--wine);color:var(--gold);border-color:var(--wine)}
+section{padding:30px 0 8px}
+h2{font-size:28px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+/* kakao */
+.kakao{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--kakao);color:#191600;text-decoration:none;font:22px "Black Han Sans",sans-serif;
+  min-height:64px;border-radius:16px;box-shadow:0 5px 0 #C9B400}
+.kakao[aria-disabled=true]{opacity:.55;pointer-events:none}
+.tip{margin-top:12px;background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.tip b{color:var(--red)}
+/* missions */
+.mission{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin-bottom:14px;position:relative;overflow:hidden}
+.mission.done{border-color:var(--red)}
+.mhead{display:flex;gap:12px;align-items:center}
+.mno{flex:none;width:46px;height:46px;border-radius:50%;background:var(--wine);color:var(--gold);display:flex;align-items:center;justify-content:center;font:22px "Black Han Sans",sans-serif}
+.mhead h3{font-size:21px;margin:0;line-height:1.2}
+.mhead .tm{font-size:13px;color:var(--muted)}
+.mbody{margin:10px 0 0;font-size:15.5px}
+.mbody ul{margin:6px 0 0;padding-left:20px}
+.mbody .box{background:light-dark(#FBF4E6,#2B231C);border-radius:12px;padding:10px 12px;margin-top:8px}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;margin-right:6px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--ink);text-decoration:none;font-size:15px}
+.stampbtn{margin-top:12px;width:100%;min-height:50px;font:18px "Black Han Sans",sans-serif;border:none;border-radius:12px;background:var(--red);color:#fff;cursor:pointer}
+.stampbtn:focus-visible,.go:focus-visible,nav a:focus-visible,.namebox input:focus-visible{outline:3px solid #2D5B8C;outline-offset:2px}
+.mission.done .stampbtn{background:transparent;color:var(--red);border:2px solid var(--red)}
+.mstamp{position:absolute;right:14px;top:12px;width:72px;height:72px;border-radius:50%;border:4px double var(--red);color:var(--red);
+  display:flex;align-items:center;justify-content:center;font:13px/1.1 "Black Han Sans",sans-serif;text-align:center;transform:rotate(-14deg);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.mission.done .mstamp{opacity:.9}
+.mission.just .mstamp{animation:ms .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ms{from{opacity:0;transform:scale(2.4) rotate(-35deg)}to{opacity:.9;transform:scale(1) rotate(-14deg)}}
+.progress{display:flex;gap:6px;margin:0 0 16px}
+.progress i{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.progress i.on{background:var(--red)}
+/* teacher links */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.trio a{display:block;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;min-height:44px}
+.trio span{display:inline-block;font-size:12px;color:#fff;border-radius:999px;padding:2px 9px;margin-bottom:6px}
+/* passport */
+#passport{background:#1B2A3D;padding:40px 0 50px;margin-top:26px;color:#E8E1D2}
+#passport h2{color:var(--gold)}
+#passport .sub{color:#AEB8C6}
+.book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:20px;overflow:hidden;box-shadow:0 24px 40px rgba(0,0,0,.45)}
+@media(max-width:640px){.book{grid-template-columns:minmax(0,1fr)}}
+.cover{background:var(--wine);color:var(--gold);padding:26px 22px;text-align:center;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 6px,transparent 6px 12px)}
+.cover .rp{font-size:12px;letter-spacing:.25em}
+.cover .emb{margin:16px auto}
+.cover h3{font-size:34px;margin:0;line-height:1.05;color:#FFF3D6}
+.cover .k{letter-spacing:.3em;font-size:14px;margin-top:4px}
+.cover dl{margin:20px 0 0;text-align:left;font-size:15px;border-top:1px solid rgba(232,200,119,.45);padding-top:12px}
+.cover dt{font-size:12px;opacity:.8}
+.cover dd{margin:0 0 8px;font-size:19px;color:#FFF3D6;min-height:26px;border-bottom:1px dashed rgba(232,200,119,.5)}
+.visa{background:#F4ECDC;color:#201A15;padding:20px 18px 24px;position:relative;
+  background-image:repeating-linear-gradient(0deg,transparent 0 38px,rgba(45,91,140,.07) 38px 39px)}
+.visa .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #CDBF9F;padding-bottom:8px;margin-bottom:14px;font-size:14px}
+.visa .hd b{font:20px "Black Han Sans",sans-serif}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.slot{aspect-ratio:1/1.12;border:1.5px dashed #C8B993;border-radius:10px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:11px;color:#A3967C;text-align:center;line-height:1.2}
+.slot.d2{opacity:.55}
+.st{position:absolute;left:50%;top:44%;width:84%;aspect-ratio:1;border-radius:50%;border:3px solid currentColor;box-shadow:inset 0 0 0 4px #F4ECDC,inset 0 0 0 6px currentColor;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Black Han Sans",sans-serif;line-height:1.05;text-align:center;
+  opacity:0;transform:translate(-50%,-50%) scale(3) rotate(var(--r));mix-blend-mode:multiply}
+.st .n{font-size:clamp(16px,4.6vw,26px)}
+.st .e{font-size:clamp(7px,1.6vw,10px);letter-spacing:.05em}
+.st.hit{animation:slam .42s cubic-bezier(.2,1.5,.45,1) forwards}
+@keyframes slam{0%{opacity:0;transform:translate(-50%,-50%) scale(3.2) rotate(calc(var(--r) - 25deg))}70%{opacity:1;transform:translate(-50%,-50%) scale(.92) rotate(var(--r))}100%{opacity:.9;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}}
+.seal{position:absolute;right:16px;bottom:14px;width:136px;height:136px;border-radius:50%;border:5px double #B8860B;color:#B8860B;background:rgba(232,200,119,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:"Black Han Sans",sans-serif;line-height:1.1;opacity:0;transform:scale(3) rotate(-30deg);mix-blend-mode:multiply}
+.seal small{font-size:11px;letter-spacing:.12em}
+.seal b{font-size:21px;font-weight:400;margin:3px 0}
+.seal.hit{animation:seal .6s cubic-bezier(.2,1.5,.45,1) forwards}
+@keyframes seal{0%{opacity:0;transform:scale(3.4) rotate(-45deg)}70%{opacity:1;transform:scale(.94) rotate(-12deg)}100%{opacity:.95;transform:scale(1) rotate(-12deg)}}
+.book.shake{animation:shake .25s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translate(3px,4px)}50%{transform:translate(-4px,-2px)}75%{transform:translate(2px,-3px)}}
+.spacer{height:150px}
+.ppbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ppbtns button{min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--gold);background:transparent;color:var(--gold);font:17px "Black Han Sans",sans-serif;cursor:pointer}
+.ppbtns button.main{background:var(--gold);color:#1B2A3D}
+.msg{margin-top:16px;font-size:17px;color:#FFF3D6;min-height:28px}
+footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+.play{display:block;text-align:center;margin-top:14px;padding:18px;border-radius:18px;text-decoration:none;font:24px "Black Han Sans",sans-serif;color:#fff;
+  background:linear-gradient(135deg,#7b4dff,#ff4f8b);box-shadow:0 6px 0 #4a2bb0;transition:transform .1s}
+.play:active{transform:translateY(4px);box-shadow:0 2px 0 #4a2bb0}
+.play.chk{background:linear-gradient(135deg,#12b886,#1c7ed6);box-shadow:0 6px 0 #0b6e8e}
+.gmenu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.gmenu span{background:#fff;border:2px dashed #d6ccff;border-radius:14px;padding:10px;text-align:center;font-weight:800}
+/* 체크·투표 */
+.qz .q{margin-top:16px}.qz .qt{font-weight:800;margin-bottom:8px;font-size:17px}
+.qz .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:560px){.qz .opts{grid-template-columns:1fr}}
+.qz .opt{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:16px;cursor:pointer;min-height:50px}
+.qz .opt input{display:none}.qz .rb{width:20px;height:20px;border-radius:50%;border:2px solid #9aa7b8;flex:none;position:relative}
+.qz .opt.sel{border-color:var(--red);font-weight:800}.qz .opt.sel .rb{border-color:var(--red)}.qz .opt.sel .rb::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--red)}
+.qz .submit{width:100%;margin-top:16px;min-height:54px;border:0;border-radius:12px;font:18px "Black Han Sans",sans-serif;color:#fff;background:var(--red);cursor:pointer}
+.qz .submit:disabled{opacity:.4;cursor:default}
+.qz .done{display:none;text-align:center;padding:14px 8px 4px}.qz .done .big{font-size:40px}
+.qz .done button{margin-top:8px;background:none;border:1px solid var(--line);color:inherit;border-radius:10px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer}
+.qz.sent form{display:none}.qz.sent .done{display:block}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="row">
+      <div class="emb">MY<br>FIRST<br>MEDIA</div>
+      <div>
+        <h1>평범한 나,<br>콘텐츠가 되다</h1>
+        <p>1일차 · 12월 14일(월) 13:30 – 16:30</p>
+      </div>
+    </div>
+    <div class="namebox">
+      <label for="nick">내 크리에이터 이름</label>
+      <input id="nick" maxlength="16" placeholder="1교시에 정해요 (예: 필기덕후)" autocomplete="off">
+      <small>실명·학교·나이는 쓰지 않아요. 이 이름이 맨 아래 여권에 찍혀요.</small>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#check">수업 전 체크</a><a href="#missions">오늘의 미션</a><a href="#vote">탐정 투표</a><a href="#after">수업 후 체크</a><a href="#game">게임</a><a href="#teacher">선생님 예시</a><a href="#passport" class="pp">크리에이터 여권</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="kakao">
+    <h2>먼저, 단톡방 입장!</h2>
+    <p class="sub">수업 링크와 공지가 모두 여기로 와요.</p>
+    <a class="kakao" id="kakaoBtn" href="#" aria-disabled="true">카카오톡 단톡방 들어가기</a>
+    <div class="tip" id="kakaoTip">단톡방 프로필 이름은 <b>크리에이터 이름</b>으로! 실명·학교·얼굴 사진은 올리지 않아요.</div>
+  </section>
+
+  <section id="check">
+    <h2>수업 전 1분 체크 ✅</h2>
+    <p class="sub">AI·블로그·티스토리·클립, 얼마나 써 봤는지 솔직하게 눌러 주세요. 정답은 없어요! 선생님 화면에 우리 반 결과가 떠요.</p>
+    <div class="qz" data-quiz="pre"></div>
+  </section>
+
+  <section id="missions">
+    <h2>오늘의 미션 9개</h2>
+    <p class="sub">미션을 끝내면 <b style="color:var(--red)">도장 받기</b>를 눌러요. 9개를 모으면 여권이 완성돼요.</p>
+    <div class="progress" id="prog"></div>
+    <div id="mlist"></div>
+  </section>
+
+  <section id="vote">
+    <h2>🕵️ 콘텐츠 탐정 투표</h2>
+    <p class="sub">2교시에 선생님 화면의 글 A와 B를 읽고, 끝까지 읽고 싶은 글을 골라요.</p>
+    <div class="qz" data-quiz="detect"></div>
+  </section>
+
+  <section id="after">
+    <h2>수업 후 체크 ✅</h2>
+    <p class="sub">마지막에 처음과 같은 질문 3개를 다시 눌러요. 3시간 전과 비교해 봐요!</p>
+    <div class="qz" data-quiz="post"></div>
+  </section>
+
+  <section id="teacher">
+    <h2>선생님의 볼펜 콘텐츠</h2>
+    <p class="sub">볼펜 하나로 만든 세 가지 콘텐츠예요.</p>
+    <div class="trio" id="trio"></div>
+  </section>
+
+  <section id="game">
+    <h2>🎮 마지막 게임: 크리의 콘텐츠 런!</h2>
+    <p class="sub">오늘 배운 걸로 달리기 퀴즈! 왼쪽·오른쪽을 눌러 정답 문으로 달려요. 모두의 캐릭터와 순위가 선생님 화면에 떠요.</p>
+    <a class="play" href="game.html">게임 입장하기</a>
+  </section>
+</main>
+
+<section id="passport">
+  <div class="wrap">
+    <h2>나의 크리에이터 여권</h2>
+    <p class="sub">모은 도장이 여권에 찍혀요. 완성되면 화면을 캡처해서 간직하세요!</p>
+    <div class="book" id="book">
+      <div class="cover">
+        <div class="rp">REPUBLIC OF CONTENTS</div>
+        <div class="emb">MY<br>FIRST<br>MEDIA</div>
+        <h3>CREATOR<br>PASSPORT</h3>
+        <div class="k">크리에이터 여권</div>
+        <dl>
+          <dt>크리에이터</dt><dd id="ppName"></dd>
+          <dt>발급일</dt><dd>2026. 12. 14.</dd>
+        </dl>
+      </div>
+      <div class="visa">
+        <div class="hd"><b>VISAS · 미션 도장</b><span id="count">0 / 9</span></div>
+        <div class="slots" id="slots"></div>
+        <div class="spacer"></div>
+        <div class="seal" id="seal"><small>DAY 01</small><b>첫 콘텐츠<br>탄생</b><small>CERTIFIED</small></div>
+      </div>
+    </div>
+    <div class="ppbtns">
+      <button class="main" id="openPP">여권에 도장 쾅쾅 찍기</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+</section>
+<footer><div class="wrap">내일(12/15 화 09:00) 준비물: 오늘 쓴 활동지 · 충전된 스마트폰 · 이 허브 링크. 도장 기록은 이 휴대폰의 이 브라우저에만 남아요.</div></footer>
+
+<script>
+{
+/* ▼ 선생님 설정: 단톡방 링크와 볼펜 콘텐츠 주소 */
+const KAKAO = "";
+const LINKS = { blog: "", tistory: "", clip: "" };
+
+const M = [
+  {n:"①",en:"CHECK-IN",t:"체크인 · 단톡 입장",tm:"13:20",c:"#2D5B8C",r:-14,
+   b:`<ul><li>네이버 로그인을 해 봐요. 안 돼도 괜찮아요!</li><li>위에서 단톡방에 들어가요.</li></ul><div class="box">A 로그인 성공 · B 로그인이 안 돼요 · C 아직 계정이 없어요 → <b>세 트랙 모두 똑같은 성공</b></div>`},
+  {n:"②",en:"DISCOVER",t:"주제 발견",tm:"13:50",c:"#C8372D",r:9,
+   b:`<p>활동지 ①의 <b>세 개의 원</b>에 떠오르는 걸 마구 써요.</p><ul><li>시간 가는 줄 모르고 하는 것</li><li>친구에게 알려 주고 싶은 것</li><li>최근에 해 보거나 배운 것</li></ul><div class="box">제일 할 말이 많은 것 → 가운데 빨간 원 = <b>내 주제</b></div>`},
+  {n:"③",en:"IDENTITY",t:"크리에이터 배지",tm:"14:05",c:"#2F7A4F",r:-6,
+   b:`<p>배지에 크리에이터 이름을 쓰고, 한 줄 소개를 만들어요. 짝에게 1분 소개!</p><div class="box">나는 ○○○를 ○○○하는 사람 · 실명·학교·나이 X<br>정했으면 맨 위 <b>내 크리에이터 이름</b> 칸에도 써요.</div>`},
+  {n:"④",en:"DETECTIVE",t:"콘텐츠 탐정",tm:"14:30",c:"#5B4BC4",r:12,
+   b:`<p>증거 A와 B 중 끝까지 읽고 싶은 글은?</p><div class="box">좋은 글의 단서 세 가지<br><b>경험</b> 내가 해 본 것 · <b>생각</b> 내가 느낀 것 · <b>정보</b> 도움 되는 것</div>`},
+  {n:"⑤",en:"WRITER",t:"첫 원고",tm:"15:05",c:"#C8372D",r:-10,
+   b:`<p><b>AI 없이, 내 말로</b> 햄버거 원고지를 채워요. 300자 안팎, 3문단.</p><div class="box">위 빵 제목 → 양상추 처음 → 패티 내가 해 본 것 → 치즈 알게 된 것 → 아래 빵 마무리</div><a class="go" href="https://blog.naver.com" rel="noopener">네이버 블로그 열기 (A트랙)</a>`},
+  {n:"⑥",en:"EDITOR",t:"편집 완료",tm:"15:45",c:"#2D5B8C",r:7,
+   b:`<p>편집자 메달 5개를 모아요.</p><ul><li>맞춤법 · 제목 · 어려운 문장 · 보완 · 개인정보</li></ul><div class="box">AI는 선생님 화면에서만. AI가 제안했다고 무조건 정답은 아니에요.</div>`},
+  {n:"⑦",en:"SAFETY",t:"안전 신호등",tm:"16:05",c:"#2F7A4F",r:-12,
+   b:`<p>짝이 확인하고 세 불을 초록으로!</p><ul><li>내 얼굴·교복·학교·집 위치가 안 보인다</li><li>남의 사진·음악·그림을 쓰지 않았다</li><li>친구 실명·얼굴·사진이 없다</li></ul>`},
+  {n:"⑧",en:"LAUNCH",t:"첫 콘텐츠 발사",tm:"16:15",c:"#E0602E",r:10,
+   b:`<p>3, 2, 1! 다 같이 발행해요.</p><div class="box">공개 발행 · 비공개 저장 · 활동지 완성 → <b>모두 똑같은 성공</b><br>발행했다면 내 글 주소를 단톡방에 올려요.</div>`},
+  {n:"⑨",en:"FIRST READER",t:"첫 번째 독자",tm:"16:23",c:"#C8372D",r:-8,
+   b:`<p>짝의 글에 말풍선 댓글을 남겨요. "잘했어"로 끝내기 금지!</p><div class="box">새로 알게 된 것은 ___ / 가장 공감한 부분은 ___ / 다음엔 ___ 이야기도 보고 싶어</div>`}
+];
+const D2 = ["EXPERT","DIRECTOR","CLIP","PORTFOLIO","LAUNCH"];
+const KEY = "mfm-day1-stamps", NKEY = "mfm-nick";
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let done = new Set(JSON.parse(store.get(KEY) || "[]"));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let actx = null;
+function thump(big){
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.frequency.setValueAtTime(big ? 150 : 190, t); o.frequency.exponentialRampToValueAtTime(42, t + .18);
+    g.gain.setValueAtTime(big ? .8 : .55, t); g.gain.exponentialRampToValueAtTime(.001, t + .25);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .26);
+  }catch(e){}
+}
+
+const kb = document.getElementById("kakaoBtn");
+if (KAKAO){ kb.href = KAKAO; kb.removeAttribute("aria-disabled"); kb.rel = "noopener"; }
+else { kb.textContent = "선생님 화면의 QR을 찍어서 들어와요"; kb.addEventListener("click", e => e.preventDefault()); }
+
+document.getElementById("trio").innerHTML = [
+  ["blog","네이버 블로그 · 경험","#2F9E5B","내가 시험 기간에 이 볼펜만 쓰는 이유"],
+  ["tistory","티스토리 · 정보","#E0602E","필기감 좋은 볼펜 고르는 3가지 기준"],
+  ["clip","네이버 클립 · 영상","#5B4BC4","15초 만에 보는 볼펜 필기감 비교"]
+].map(([k,l,c,t]) => `<a ${LINKS[k] ? `href="${esc(LINKS[k])}" rel="noopener"` : ""}><span style="background:${c}">${l}</span><br><b>${t}</b><br><small>${LINKS[k] ? "눌러서 보기" : "수업 시간에 공개돼요"}</small></a>`).join("");
+
+function renderMissions(){
+  document.getElementById("mlist").innerHTML = M.map((m,i) => `
+    <article class="mission ${done.has(i) ? "done" : ""}" id="m${i}">
+      <div class="mstamp">${m.n}<br>${m.en}</div>
+      <div class="mhead"><div class="mno">${m.n}</div><div><h3>${m.t}</h3><div class="tm">${m.tm}</div></div></div>
+      <div class="mbody">${m.b}</div>
+      <button class="stampbtn" data-i="${i}">${done.has(i) ? "도장 받았어요 ✓ (누르면 취소)" : "도장 받기 " + m.n}</button>
+    </article>`).join("");
+  document.getElementById("prog").innerHTML = M.map((m,i) => `<i class="${done.has(i) ? "on" : ""}"></i>`).join("");
+}
+document.getElementById("mlist").addEventListener("click", e => {
+  const b = e.target.closest(".stampbtn"); if (!b) return;
+  const i = +b.dataset.i;
+  if (done.has(i)) done.delete(i); else { done.add(i); thump(false); }
+  store.set(KEY, JSON.stringify([...done]));
+  renderMissions(); renderSlots(false);
+  if (done.has(i)) { const a = document.getElementById("m" + i); a.classList.add("just"); }
+});
+
+function renderSlots(){
+  document.getElementById("slots").innerHTML =
+    M.map((m,i) => `<div class="slot">${m.t}<div class="st" data-i="${i}" style="color:${m.c};--r:${m.r}deg"><div class="n">${m.n}</div><div class="e">${m.en}</div></div></div>`).join("") +
+    D2.map(d => `<div class="slot d2">DAY 02<br>${d}</div>`).join("");
+  document.getElementById("count").textContent = `${done.size} / 9`;
+  document.querySelectorAll(".st").forEach(s => { if (done.has(+s.dataset.i)) { s.style.animation = "none"; s.style.opacity = ".9"; s.style.transform = "translate(-50%,-50%) scale(1) rotate(var(--r))"; } });
+  const seal = document.getElementById("seal");
+  seal.classList.remove("hit"); seal.style.cssText = done.size === 9 ? "opacity:.95;transform:scale(1) rotate(-12deg)" : "";
+  document.getElementById("msg").textContent = done.size === 9 ? "나는 오늘 콘텐츠 소비자에서, 콘텐츠 생산자가 되었습니다." : (done.size ? `도장 ${9 - done.size}개만 더 모으면 여권 완성!` : "미션을 끝내고 도장을 받아 보세요.");
+}
+
+let timers = [];
+function slamAll(){
+  timers.forEach(clearTimeout); timers = [];
+  const book = document.getElementById("book"), seal = document.getElementById("seal");
+  const list = [...document.querySelectorAll(".st")].filter(s => done.has(+s.dataset.i));
+  list.forEach(s => { s.removeAttribute("style"); s.style.color = M[+s.dataset.i].c; s.style.setProperty("--r", M[+s.dataset.i].r + "deg"); s.classList.remove("hit"); });
+  seal.style.cssText = ""; seal.classList.remove("hit");
+  if (!list.length) { document.getElementById("msg").textContent = "아직 받은 도장이 없어요. 미션을 끝내고 도장을 받아 보세요!"; return; }
+  list.forEach((s,k) => timers.push(setTimeout(() => {
+    s.classList.add("hit");
+    timers.push(setTimeout(() => { thump(false); book.classList.remove("shake"); void book.offsetWidth; book.classList.add("shake"); }, 250));
+  }, 300 + k * 430)));
+  if (done.size === 9) timers.push(setTimeout(() => {
+    seal.classList.add("hit");
+    timers.push(setTimeout(() => { thump(true); book.classList.remove("shake"); void book.offsetWidth; book.classList.add("shake"); }, 380));
+  }, 300 + list.length * 430 + 400));
+}
+document.getElementById("openPP").addEventListener("click", slamAll);
+
+const nick = document.getElementById("nick"), ppName = document.getElementById("ppName");
+nick.value = store.get(NKEY) || "";
+const syncName = () => { ppName.textContent = nick.value.trim(); store.set(NKEY, nick.value.trim()); };
+nick.addEventListener("input", syncName); syncName();
+
+renderMissions(); renderSlots();
+}
+</script>
+<script src="js/config.js"></script>
+<script src="js/quizzes.js"></script>
+<script src="js/store.js"></script>
+<script>
+/* ===== 체크·투표 응답 (Firebase로 선생님 화면에 모여요) ===== */
+(function () {
+  const Q = window.QUIZZES || {};
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let sid = localStorage.getItem('hub_sid');
+  if (!sid) { sid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); localStorage.setItem('hub_sid', sid); }
+  document.querySelectorAll('.qz').forEach(function (el) {
+    const qid = el.dataset.quiz, quiz = Q[qid]; if (!quiz) return;
+    let h = '<form>';
+    quiz.questions.forEach(function (q, qi) {
+      h += '<div class="q"><div class="qt">' + (quiz.questions.length > 1 ? (qi + 1) + '. ' : '') + esc(q.q) + '</div><div class="opts">';
+      q.options.forEach(function (o, oi) { h += '<label class="opt"><input type="radio" name="' + qid + '_' + qi + '" value="' + oi + '"><span class="rb"></span>' + esc(o) + '</label>'; });
+      h += '</div></div>';
+    });
+    h += '<button type="submit" class="submit" disabled>보내기</button></form><div class="done"><div class="big">✅</div><p>전달됐어요! 선생님 화면을 봐 주세요.</p><button type="button" class="redo">다시 고르기</button></div>';
+    el.innerHTML = h;
+    const form = el.querySelector('form'), btn = form.querySelector('.submit');
+    const saved = JSON.parse(localStorage.getItem('hub_ans_' + qid) || 'null');
+    function update() {
+      form.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.querySelector('input').checked));
+      const left = quiz.questions.filter((q, qi) => !form.querySelector('input[name="' + qid + '_' + qi + '"]:checked')).length;
+      btn.disabled = left > 0; btn.textContent = left > 0 ? (quiz.questions.length > 1 ? left + '개 남았어요' : '골라 주세요') : '보내기';
+    }
+    if (saved) { saved.forEach((v, qi) => { const i = form.querySelector('input[name="' + qid + '_' + qi + '"][value="' + v + '"]'); if (i) i.checked = true; }); el.classList.add('sent'); }
+    form.addEventListener('change', update); update();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const ans = quiz.questions.map((q, qi) => +form.querySelector('input[name="' + qid + '_' + qi + '"]:checked').value);
+      btn.disabled = true; btn.textContent = '보내는 중…';
+      Promise.resolve(Store.submit(qid, sid, ans)).then(function () {
+        localStorage.setItem('hub_ans_' + qid, JSON.stringify(ans)); el.classList.add('sent');
+      }).catch(function () { btn.disabled = false; btn.textContent = '다시 보내기 (인터넷 확인)'; });
+    });
+    el.querySelector('.redo').addEventListener('click', function () { el.classList.remove('sent'); update(); });
+  });
+  Store.init();
+})();
+</script>
+</body>
+</html>
