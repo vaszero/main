@@ -213,6 +213,7 @@ kbd{font:700 12px ui-monospace,monospace;background:#EEECE7;border-radius:5px;pa
 .paper h5{font-size:19px;color:var(--mint);margin-top:4px}
 .paper .fl{opacity:0}
 .slide.on .paper .fl{animation:rise .7s cubic-bezier(.2,.75,.2,1) forwards;animation-delay:var(--d)}
-.tl em{display:block;font-style:normal;font-size:16px;font-weight:700;color:#46E0B5;opacity:0;margin-top:2px}
+.tl em{display:table;font-style:normal;font-size:15px;font-weight:600;color:#0B2A26;background:#FFD66B;border-radius:999px;padding:2px 12px;opacity:0;margin-top:6px}
+.tl em b{color:#0B2A26;margin:0 2px;font-weight:800}
 .slide.on .tl.ok em{animation:fadeIn .5s ease forwards;animation-delay:calc(var(--d) + .35s)}
 @keyframes fadeIn{to{opacity:1}}
