@@ -77,12 +77,32 @@ input:focus,textarea:focus{outline:none;border-color:var(--red)}
 .cin button{flex:0 0 auto;border:0;border-radius:12px;padding:0 16px;font-family:Jua;font-size:19px;background:var(--ink);color:#fff;cursor:pointer}
 .back{border:0;background:none;font-family:Jua;font-size:19px;color:var(--soft);padding:4px 0 10px;cursor:pointer}
 .tip{font-size:16px;color:var(--soft);margin-top:4px}
+.stp{font-family:Jua;font-size:22px;margin:26px 0 8px;display:flex;align-items:center;gap:8px}
+.stp b{font-weight:400;color:var(--red)} .stp small{font-family:Gaegu;color:var(--soft);font-size:17px}
+.stp .no{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto}
+#dr{min-height:200px}
+textarea.small{min-height:120px;font-size:18px}
+.aibox{background:#f1ecff;border-radius:16px;padding:12px}
+.btn.mid{font-size:20px;padding:12px;margin-top:8px;text-align:center;text-decoration:none;box-sizing:border-box}
+.btn.dark{background:#10a37f;box-shadow:0 4px 0 #0b7a5f}
+.btn.ok{background:var(--green);box-shadow:0 4px 0 #1f5636}
+.link{border:0;background:none;color:var(--soft);font:inherit;font-size:17px;text-decoration:underline;margin-top:8px;cursor:pointer;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chips button{border:0;border-radius:12px;padding:6px 10px;font:inherit;font-size:17px;background:#fff3e8;color:var(--ink);box-shadow:0 2px 0 var(--line);cursor:pointer;text-align:left}
+.qs{background:#fffdf8;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:18px;line-height:1.4}
+.qs b{font-family:Jua;font-weight:400;color:var(--red)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick .btn{margin-top:8px;font-size:17px;padding:11px 6px}
+.prac{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.prac button{border:0;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;background:none;position:relative}
+.prac img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.prac span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);color:#fff;font-size:13px;line-height:1.2;padding:2px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>📰 우리 반 블로그</h1>
-  <p class="sub">네이버 로그인이 안 돼도 괜찮아요.<br>여기 올리면 <b>발행 성공!</b> 선생님 화면에 바로 떠요.</p>
+  <p class="sub">초안 → AI로 다듬기 → 사진 넣고 <b>발행!</b><br>로그인 없이 선생님 화면에 바로 떠요.</p>
 
   <div class="tabs"><button id="tW" class="on">✍️ 내 글</button><button id="tR">📚 친구 글 <span id="nR"></span></button></div>
 
@@ -91,18 +111,42 @@ input:focus,textarea:focus{outline:none;border-color:var(--red)}
     <label for="nm">크리에이터 이름 <small>실명 말고!</small></label>
     <input id="nm" maxlength="12" placeholder="예: 필기덕후" autocomplete="off">
 
+    <div class="stp"><span class="no">1</span>내가 쓴 <b>초안</b> <small>대충 써도 괜찮아요</small></div>
+    <textarea id="dr" maxlength="4000" placeholder="활동지에 쓴 글을 그대로 옮겨 써요.&#10;맞춤법이 틀려도, 문단이 엉망이어도 괜찮아요!"></textarea>
+    <div class="tip">공백 빼고 <b id="dn">0</b>자</div>
+
+    <div class="stp"><span class="no">2</span><b>AI 편집자</b>에게 다듬기 <small>ChatGPT</small></div>
+    <div class="aibox">
+      <button class="btn mid" id="cp">📋 부탁할 말 + 내 초안 복사</button>
+      <textarea id="pt" class="small hide" readonly></textarea>
+      <a class="btn mid dark" id="gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기 ↗</a>
+      <p class="tip">ChatGPT 입력창을 <b>길게 눌러 붙여넣기 → 보내기</b>. 답이 나오면 <b>통째로 복사</b>해서 아래에 붙여 넣어요.</p>
+      <textarea id="ai" class="small" placeholder="ChatGPT가 준 답을 여기에 통째로 붙여 넣어요"></textarea>
+      <div class="warn" id="aw"></div>
+      <div id="qs" class="qs hide"></div>
+      <button class="link" id="noai">AI 없이 내 초안 그대로 쓸래요</button>
+    </div>
+
+    <div class="stp"><span class="no">3</span>읽어 보고 <b>발행</b></div>
     <label for="ti">제목 <small>검색창에 칠 말을 넣어요</small></label>
+    <div class="chips" id="tc"></div>
     <input id="ti" maxlength="40" placeholder="예: 시험 기간에 꼭 쓰는 볼펜 3자루" autocomplete="off">
 
-    <label for="bd">본문 <small>활동지 글을 옮겨 써요</small></label>
-    <textarea id="bd" maxlength="4000" placeholder="문단 사이는 한 줄 띄워요.&#10;&#10;내 경험 → 느낀 점 → 읽는 사람에게 주는 팁"></textarea>
+    <label for="bd">본문 <small>AI가 다듬은 글 · 내 말투로 고쳐도 돼요</small></label>
+    <textarea id="bd" maxlength="4000" placeholder="2단계에서 붙여 넣으면 여기에 다듬은 글이 들어와요."></textarea>
     <div class="cnt" id="cnt"><span>공백 빼고 <b id="cn">0</b>자</span><span class="bar"><i id="cb"></i></span><span>800</span></div>
     <div class="saved" id="sv"></div>
+    <label class="check"><input type="checkbox" id="mine"><span>다듬은 글을 끝까지 읽었어요. <b>내 경험과 말투</b>가 그대로이고, 없던 이야기는 지웠어요.</span></label>
 
-    <label>사진 <small>최대 3장 · 얼굴·교복·학교 X</small></label>
+    <label>사진 <small>2~3장 · 얼굴·교복·학교 X</small></label>
     <div class="photos" id="phs"></div>
     <input type="file" id="fi" accept="image/*" multiple class="hide">
-    <p class="tip">사진이 없으면 허브 '📷 연습용 사진'에서 받아 와요.</p>
+    <div class="pick">
+      <button class="btn mid ghost" id="mineP">📱 내 휴대폰 사진 고르기</button>
+      <button class="btn mid ghost" id="pracP">🖼️ 연습 사진에서 고르기</button>
+    </div>
+    <div id="prac" class="prac hide"></div>
+    <p class="tip">내가 찍은 사진이나 내가 AI로 만든 그림을 넣어요. 인터넷에서 퍼 온 사진은 저작권 때문에 안 돼요.</p>
 
     <label for="tg">태그 <small>쉼표로 3~5개</small></label>
     <input id="tg" maxlength="60" placeholder="예: 볼펜추천, 필기, 문구" autocomplete="off">
@@ -142,7 +186,7 @@ let sid = localStorage.getItem('post_sid');
 if (!sid) { sid = 'w' + Math.random().toString(36).slice(2, 10); localStorage.setItem('post_sid', sid); }
 
 /* ---------- 임시 저장 ---------- */
-const F = ['nm', 'ti', 'bd', 'tg'];
+const F = ['nm', 'ti', 'bd', 'tg', 'dr', 'ai'];
 const draft = JSON.parse(localStorage.getItem('post_draft') || '{}');
 $('nm').value = draft.nm || localStorage.getItem('doll_nick') || localStorage.getItem('mfm-nick') || '';
 F.slice(1).forEach(k => $(k).value = draft[k] || '');
@@ -152,18 +196,18 @@ function saveDraft() {
   clearTimeout(saveT);
   saveT = setTimeout(() => {
     const d = {}; F.forEach(k => d[k] = $(k).value);
-    try { localStorage.setItem('post_draft', JSON.stringify(Object.assign(d, { imgs }))); $('sv').textContent = '자동 저장됨 ✓'; }
+    try { localStorage.setItem('post_draft', JSON.stringify(Object.assign(d, { imgs, usedAI }))); $('sv').textContent = '자동 저장됨 ✓'; }
     catch (e) { localStorage.setItem('post_draft', JSON.stringify(d)); $('sv').textContent = '글은 자동 저장됨 ✓'; }
   }, 400);
 }
-F.forEach(k => $(k).addEventListener('input', () => { saveDraft(); if (k === 'bd') count(); }));
-const chars = s => s.replace(/\s/g, '').length;
+F.forEach(k => $(k).addEventListener('input', () => { saveDraft(); if (k === 'bd') count(); if (k === 'dr') $('dn').textContent = chars($('dr').value); if (k === 'ai') takeAI(); }));
+const chars = s => s.replace(/\[\s*사진\s*\d*\s*\]/g, '').replace(/\s/g, '').length;
 function count() {
   const n = chars($('bd').value);
   $('cn').textContent = n; $('cb').style.width = Math.min(100, n / 8) + '%';
   $('cnt').classList.toggle('ok', n >= 800);
 }
-count();
+count(); $('dn').textContent = chars($('dr').value);
 
 /* ---------- 사진 (휴대폰에서 줄여서 올려요) ---------- */
 function shrink(file, max, q) {
@@ -182,6 +226,7 @@ function shrink(file, max, q) {
 function drawPhotos() {
   $('phs').innerHTML = imgs.map((m, i) => `<div class="ph" style="background-image:url(${m.th})"><button data-i="${i}" aria-label="사진 빼기">×</button></div>`).join('') +
     (imgs.length < 3 ? '<button class="ph add" id="addp"><b>+</b>사진 넣기</button>' : '');
+  document.querySelector('.pick').classList.toggle('hide', imgs.length >= 3); if (imgs.length >= 3) $('prac').classList.add('hide');
   $('phs').querySelectorAll('.ph button[data-i]').forEach(b => b.onclick = () => { imgs.splice(+b.dataset.i, 1); drawPhotos(); saveDraft(); });
   if ($('addp')) $('addp').onclick = () => $('fi').click();
 }
@@ -193,6 +238,67 @@ $('fi').onchange = async () => {
   $('fi').value = ''; drawPhotos(); saveDraft();
 };
 drawPhotos();
+$('mineP').onclick = () => $('fi').click();
+const PRAC = [['pen-1','볼펜 5자루'],['pen-2','필기하는 손'],['pen-3','색깔 테스트'],['snack-1','편의점 간식'],['snack-2','컵라면'],['snack-3','삼각김밥'],['desk-1','밤 공부 책상'],['desk-2','플래너'],['desk-3','필통 속'],['daily-1','운동화'],['daily-2','농구공'],['daily-3','낮잠 자는 고양이']];
+$('pracP').onclick = () => {
+  const p = $('prac'); p.classList.toggle('hide');
+  if (!p.innerHTML) p.innerHTML = PRAC.map(([f, n]) => `<button data-f="${f}"><img src="images/photos/${f}.jpg" alt="${n}" loading="lazy"><span>${n}</span></button>`).join('');
+  p.querySelectorAll('button').forEach(b => b.onclick = async () => {
+    if (imgs.length >= 3) return;
+    b.style.opacity = .4;
+    try { const blob = await (await fetch('images/photos/' + b.dataset.f + '.jpg')).blob(); imgs.push({ full: await shrink(blob, 1000, .62), th: await shrink(blob, 300, .6), prac: 1 }); drawPhotos(); saveDraft(); }
+    catch (e) { b.style.opacity = 1; }
+  });
+};
+
+/* ---------- AI 편집자 (ChatGPT에 복사·붙여넣기) ---------- */
+function prompt() {
+  return '너는 중학생 블로그 글의 편집자야. 아래 [내 초안]을 블로그 글로 다듬어 줘.\n' +
+    '지킬 것:\n1) 내 경험·느낌·말투는 그대로 두고, 내가 쓰지 않은 경험이나 사실은 지어내지 마.\n' +
+    '2) 띄어쓰기·맞춤법을 고쳐 줘.\n3) 너무 긴 문장은 나눠 줘.\n4) 문단을 나누고 문단 사이는 한 줄 띄워 줘.\n' +
+    '5) 실명·학교 이름·사는 곳이 있으면 "친구", "우리 학교", "우리 동네"로 바꿔 줘.\n' +
+    '6) 공백 빼고 800자가 안 되면, 대신 써 주지 말고 내가 더 쓸 거리를 질문 3개로 알려 줘.\n' +
+    '7) 사진 넣기 좋은 자리를 글 안에 [사진] 으로 1~3곳 표시해 줘.\n' +
+    '아래 형식 그대로 답해 줘. 다른 말은 쓰지 마.\n\n[제목 후보]\n1. \n2. \n3. \n\n[다듬은 글]\n\n[더 쓸 거리]\n1. \n2. \n3. \n\n' +
+    '[내 초안]\n' + $('dr').value.trim();
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok;
+}
+$('cp').onclick = async () => {
+  if (chars($('dr').value) < 30) { $('aw').textContent = '1단계 초안을 먼저 써 주세요. (30자 이상)'; $('dr').focus(); return; }
+  if (!$('nm').value.trim()) { $('aw').textContent = '맨 위 크리에이터 이름부터 써 주세요.'; $('nm').focus(); return; }
+  const ok = await copyText(prompt());
+  $('aw').textContent = ''; $('cp').textContent = ok ? '✅ 복사됐어요! ChatGPT에 붙여 넣어요' : '아래 글을 길게 눌러 [전체 선택 → 복사] 해요';
+  $('cp').classList.toggle('ok', ok);
+  if (!ok) { const pt = $('pt'); pt.value = prompt(); pt.classList.remove('hide'); pt.focus(); pt.select(); } else $('pt').classList.add('hide');
+  setTimeout(() => { $('cp').textContent = '📋 부탁할 말 + 내 초안 복사'; $('cp').classList.remove('ok'); }, 4000);
+};
+const clean = t => t.replace(/\*\*/g, '').replace(/^#+\s*/gm, '').replace(/\r/g, '');
+function section(t, name, next) {
+  const m = t.match(new RegExp('\\[?\\s*' + name + '\\s*\\]?\\s*:?\\s*\\n([\\s\\S]*?)(?=\\n\\s*\\[?\\s*(' + next.join('|') + ')\\s*\\]?\\s*:?\\s*\\n|$)'));
+  return m ? m[1].trim() : '';
+}
+let usedAI = !!draft.usedAI;
+function takeAI() {
+  const raw = clean($('ai').value); if (!raw.trim()) return;
+  const names = ['제목 후보', '다듬은 글', '더 쓸 거리', '내 초안'];
+  const tt = section(raw, '제목 후보', names.slice(1)), body = section(raw, '다듬은 글', names.slice(2)), qs = section(raw, '더 쓸 거리', names.slice(3));
+  const titles = tt.split('\n').map(x => x.replace(/^\s*\d+[.)]\s*/, '').replace(/^["“]|["”]$/g, '').trim()).filter(Boolean).slice(0, 3);
+  $('tc').innerHTML = titles.map(x => `<button>${esc(x)}</button>`).join('');
+  $('tc').querySelectorAll('button').forEach(b => b.onclick = () => { $('ti').value = b.textContent; saveDraft(); });
+  if (titles[0] && !$('ti').value.trim()) $('ti').value = titles[0];
+  $('bd').value = (body || raw).replace(/\n{3,}/g, '\n\n').trim(); count(); usedAI = true;
+  const ql = qs.split('\n').map(x => x.trim()).filter(x => x && !/^\d+[.)]?\s*$/.test(x));
+  $('qs').innerHTML = ql.length ? '<b>💡 AI가 물어본 더 쓸 거리</b> — 본문에 내 이야기로 더 써 봐요<br>' + ql.map(esc).join('<br>') : '';
+  $('qs').classList.toggle('hide', !ql.length);
+  $('aw').textContent = body ? '' : '형식을 못 찾아서 답 전체를 본문에 넣었어요. 필요 없는 줄은 지워 주세요.';
+  saveDraft();
+}
+if ($('ai').value) takeAI();
+$('noai').onclick = () => { if (!$('dr').value.trim()) { $('dr').focus(); return; } $('bd').value = $('dr').value.trim(); usedAI = false; count(); saveDraft(); $('ti').focus(); };
 
 /* ---------- 연결 ---------- */
 let db = null;
@@ -218,6 +324,7 @@ $('pub').onclick = async () => {
   const all = nm + ti + bd + $('tg').value;
   if (PHONE.test(all)) { wn.textContent = '전화번호처럼 보이는 숫자가 있어요. 지우고 다시 발행해요.'; return; }
   if (SCHOOL.test(all)) { wn.textContent = '학교 이름이 들어 있는 것 같아요. "우리 학교"처럼 바꿔 주세요.'; return; }
+  if (!$('mine').checked) { wn.textContent = '본문을 끝까지 읽고 "내 경험과 말투" 칸에 ✓ 해 주세요.'; return; }
   if (!$('ok').checked) { wn.textContent = '맨 아래 개인정보 확인에 ✓ 해 주세요.'; return; }
   const b = $('pub'); b.disabled = true; b.textContent = '발행 중…';
   try {
@@ -225,7 +332,7 @@ $('pub').onclick = async () => {
     if (!ok) throw 0;
     const tags = $('tg').value.split(/[,，#\s]+/).map(s => s.trim()).filter(Boolean).slice(0, 6);
     await R('postimg/' + sid).set(imgs.length ? imgs.map(m => m.full) : null);
-    await R('posts/' + sid).set({ name: nm, title: ti, body: bd, tags: tags.join(','), n: imgs.length, th: imgs[0] ? imgs[0].th : '', len: chars(bd), t: firebase.database.ServerValue.TIMESTAMP });
+    await R('posts/' + sid).set({ name: nm, title: ti, body: bd, tags: tags.join(','), n: imgs.length, th: imgs[0] ? imgs[0].th : '', len: chars(bd), draft: $('dr').value.trim().slice(0, 4000), ai: usedAI ? 1 : 0, t: firebase.database.ServerValue.TIMESTAMP });
     localStorage.setItem('post_done', '1'); localStorage.setItem('mfm-nick', nm);
     showDone();
   } catch (e) {
@@ -233,11 +340,16 @@ $('pub').onclick = async () => {
   }
   b.disabled = false; b.textContent = '🚀 발행하기';
 };
+function bodyWithPics(body, pics) {
+  pics = pics || []; let i = 0;
+  const parts = String(body || '').split(/\[\s*사진\s*\d*\s*\]/);
+  let h = parts.map((t, k) => (t.trim() ? `<div class="body">${esc(t.trim())}</div>` : '') + (k < parts.length - 1 && pics[i] ? `<img src="${pics[i++]}" alt="">` : '')).join('');
+  if (parts.length === 1 && pics[0]) { h = `<img src="${pics[0]}" alt="">` + h; i = 1; }
+  return h + pics.slice(i).map(u => `<img src="${u}" alt="">`).join('');
+}
 function articleHTML(p, pics) {
-  const paras = esc(p.body);
-  return `<div class="article"><h2>${esc(p.title)}</h2><div class="by">✍️ ${esc(p.name)} · 공백 빼고 ${p.len || chars(p.body)}자</div>` +
-    (pics && pics[0] ? `<img src="${pics[0]}" alt="">` : '') + `<div class="body">${paras}</div>` +
-    (pics || []).slice(1).map(u => `<img src="${u}" alt="">`).join('') +
+  return `<div class="article"><h2>${esc(p.title)}</h2><div class="by">✍️ ${esc(p.name)} · 공백 빼고 ${p.len || chars(String(p.body).replace(/\[\s*사진\s*\d*\s*\]/g, ''))}자</div>` +
+    bodyWithPics(p.body, pics) +
     (p.tags ? `<div class="tags">${p.tags.split(',').map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : '') + '</div>';
 }
 function showDone() {

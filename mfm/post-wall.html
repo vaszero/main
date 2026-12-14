@@ -66,7 +66,12 @@ h1 small{font-family:"Gaegu";font-size:26px;color:var(--soft);margin-left:12px}
 #reader .cm button{margin-left:auto;border:0;background:none;color:var(--soft);cursor:pointer;font-size:18px}
 #reader .top{position:absolute;top:16px;right:18px;display:flex;gap:8px}
 #reader .top button{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:20px;cursor:pointer;background:var(--card);box-shadow:0 2px 0 var(--line);color:var(--ink)}
+#reader .pg{font-family:Jua;font-size:20px;color:var(--soft);margin-bottom:4px}
 #reader .top .del{color:var(--red)}
+#reader .sw{display:flex;gap:8px;margin:0 0 14px}
+#reader .sw button{border:0;border-radius:999px;padding:6px 16px;font-family:Jua;font-size:21px;background:#f1e7d8;color:var(--ink);cursor:pointer}
+#reader .sw button.on{background:var(--ink);color:#fff}
+#reader .body.draft{background:#fff7d6;border-radius:12px;padding:14px 18px}
 #reader .likes{font-family:Jua;font-size:24px;margin-top:18px}
 .hide{display:none!important}
 
@@ -81,7 +86,7 @@ body.embed .empty{inset:150px 0 40px}
   <div class="right">
     <div class="count">발행 <b id="n">0</b>편</div>
     <div class="qr"><div id="qr"></div><span>QR 찍고<br>내 글 발행</span></div>
-    <div class="ctl"><button id="demo" title="리허설용 가짜 글">🧪 연습</button><button id="clr">🔄 지우기</button></div>
+    <div class="ctl"><button id="all">📖 차례로 읽기</button><button id="demo" title="리허설용 가짜 글">🧪 연습</button><button id="clr">🔄 지우기</button></div>
   </div>
 </header>
 <div class="empty" id="empty"><b>📝</b>첫 번째 글을 기다리고 있어요…<br><small>네이버 로그인이 안 되면 QR을 찍어요</small></div>
@@ -101,6 +106,8 @@ if (/embed/.test(location.search)) document.body.classList.add('embed');
 const url = (cfg.hubUrl || location.href).replace(/[^/]*$/, 'post.html');
 try { const q = qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
 
+const PIC = /\[\s*사진\s*\d*\s*\]/g;
+let showDraft = false;
 let posts = {}, likes = {}, cmts = {}, seen = null, queue = [], showing = false, cur = null, pics = {}, root = null;
 const R = p => root.child(p);
 
@@ -111,9 +118,9 @@ function draw() {
   $('wall').innerHTML = ks.map(k => {
     const p = posts[k], nl = Object.keys(likes[k] || {}).length, nc = Object.keys(cmts[k] || {}).length;
     return `<div class="cd" data-k="${k}"><div class="th" style="${p.th ? `background-image:url(${p.th})` : ''}">${p.th ? '' : '📝'}</div>` +
-      `<div class="tx"><div class="tt">${esc(p.title)}</div><div class="ex">${esc(String(p.body || '').slice(0, 90))}</div>` +
+      `<div class="tx"><div class="tt">${esc(p.title)}</div><div class="ex">${esc(String(p.body || '').replace(PIC, ' ').slice(0, 90))}</div>` +
       `<div class="ft"><b>✍️ ${esc(p.name)}</b><span>❤️ ${nl} 💬 ${nc}</span></div>` +
-      `<div class="ft" style="padding-top:4px"><span class="len ${p.len >= 800 ? 'ok' : ''}">${p.len || 0}자${p.len >= 800 ? ' ✓' : ''}</span><span style="font-size:16px;color:#8c7a6e">사진 ${p.n || 0}장</span></div></div></div>`;
+      `<div class="ft" style="padding-top:4px"><span class="len ${p.len >= 800 ? 'ok' : ''}">${p.len || 0}자${p.len >= 800 ? ' ✓' : ''}</span><span style="font-size:16px;color:#8c7a6e">${p.ai ? '✨ AI 다듬음 · ' : ''}사진 ${p.n || 0}장</span></div></div></div>`;
   }).join('');
   $('wall').querySelectorAll('.cd').forEach(c => c.onclick = () => openReader(c.dataset.k));
   if (cur) drawReader();
@@ -129,25 +136,36 @@ function spotlight() {
 }
 
 async function openReader(k) {
-  cur = k; drawReader(); $('reader').classList.remove('hide');
+  cur = k; showDraft = false; drawReader(); $('reader').classList.remove('hide');
   if (!pics[k] && posts[k] && posts[k].n) { pics[k] = (await R('postimg/' + k).get()).val() || []; if (cur === k) drawReader(); }
 }
+function bodyWithPics(body, pics) {
+  pics = pics || []; let i = 0;
+  const parts = String(body || '').split(PIC);
+  let h = parts.map((t, k) => (t.trim() ? `<div class="body">${esc(t.trim())}</div>` : '') + (k < parts.length - 1 && pics[i] ? `<img src="${pics[i++]}" alt="">` : '')).join('');
+  if (parts.length === 1 && pics[0]) { h = `<img src="${pics[0]}" alt="">` + h; i = 1; }
+  return h + pics.slice(i).map(u => `<img src="${u}" alt="">`).join('');
+}
+function order() { return Object.keys(posts).sort((a, b) => (posts[a].t || 0) - (posts[b].t || 0)); }
+function step(d) { const o = order(); if (!o.length) return; openReader(o[(o.indexOf(cur) + d + o.length) % o.length]); $('reader').scrollTop = 0; }
 function closeReader() { cur = null; $('reader').classList.add('hide'); spotlight(); }
 function drawReader() {
   const k = cur, p = posts[k]; if (!p) return closeReader();
   const C = cmts[k] || {}, ph = pics[k] || [];
-  $('reader').innerHTML = `<div class="art"><div class="top"><button class="del" id="rDel">🗑 글 내리기</button><button id="rX">✕ 닫기</button></div>` +
+  $('reader').innerHTML = `<div class="art"><div class="top"><button id="rP">◀ 이전</button><button id="rN">다음 ▶</button><button class="del" id="rDel">🗑 글 내리기</button><button id="rX">✕ 닫기</button></div><div class="pg">${order().indexOf(k) + 1} / ${order().length}</div>` +
     `<h2>${esc(p.title)}</h2><div class="by">✍️ ${esc(p.name)} · 공백 빼고 ${p.len || 0}자</div>` +
-    (ph[0] ? `<img src="${ph[0]}" alt="">` : '') + `<div class="body">${esc(p.body)}</div>` + ph.slice(1).map(u => `<img src="${u}" alt="">`).join('') +
+    (p.draft ? `<div class="sw"><button id="sF" class="${showDraft ? '' : 'on'}">${p.ai ? '✨ 다듬은 글' : '📰 발행한 글'}</button><button id="sD" class="${showDraft ? 'on' : ''}">✍️ 처음 쓴 초안 (${String(p.draft).replace(/\s/g, '').length}자)</button></div>` : '') +
+    (showDraft ? `<div class="body draft">${esc(p.draft)}</div>` : bodyWithPics(p.body, ph)) +
     (p.tags ? `<div class="tags">${p.tags.split(',').map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : '') +
     `<div class="likes">❤️ 공감 ${Object.keys(likes[k] || {}).length} · 💬 댓글 ${Object.keys(C).length}</div>` +
     Object.keys(C).sort((a, b) => (C[a].t || 0) - (C[b].t || 0)).map(c => `<div class="cm"><b>${esc(C[c].name)}</b><span>${esc(C[c].txt)}</span><button data-c="${c}" title="댓글 지우기">지우기</button></div>`).join('') + '</div>';
-  $('rX').onclick = closeReader;
+  $('rX').onclick = closeReader; $('rP').onclick = () => step(-1); $('rN').onclick = () => step(1);
+  if ($('sF')) { $('sF').onclick = () => { showDraft = false; drawReader(); }; $('sD').onclick = () => { showDraft = true; drawReader(); }; }
   $('rDel').onclick = () => { if (confirm('이 글을 내릴까요? 학생 화면에서도 사라져요. (되돌릴 수 없어요)')) { R('posts/' + k).remove(); R('postimg/' + k).remove(); R('postlikes/' + k).remove(); R('postcmts/' + k).remove(); closeReader(); } };
   $('reader').querySelectorAll('.cm button').forEach(b => b.onclick = () => { if (confirm('이 댓글을 지울까요?')) R('postcmts/' + k + '/' + b.dataset.c).remove(); });
 }
 $('reader').addEventListener('click', e => { if (e.target.id === 'reader') closeReader(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && cur) closeReader(); });
+addEventListener('keydown', e => { if (!cur) return; if (e.key === 'Escape') closeReader(); if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
 
 /* 연결 */
 function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
@@ -168,6 +186,7 @@ function load(src) { return new Promise((res, rej) => { const s = document.creat
   } catch (e) { $('empty').innerHTML = '인터넷 연결을 확인해 주세요.'; }
 })();
 
+$('all').onclick = () => { const o = order(); if (o.length) openReader(o[0]); };
 $('clr').onclick = () => { if (root && confirm('발행된 글·공감·댓글을 모두 지울까요? (되돌릴 수 없어요)')) ['posts', 'postimg', 'postlikes', 'postcmts'].forEach(p => R(p).remove()); };
 
 /* 리허설용 가짜 글 */
@@ -180,7 +199,7 @@ $('demo').onclick = () => {
     ['책상정리왕', '10분 만에 끝내는 책상 정리', '', '책상이 지저분하면 공부가 안 된다. 그래서 10분 타이머를 켜고 정리해 봤다.', 455]
   ];
   D.forEach((d, i) => setTimeout(() => {
-    R('posts/demo' + i).set({ name: d[0], title: d[1], body: d[3], tags: '연습,예시', n: d[2] ? 1 : 0, th: d[2] ? 'images/photos/' + d[2] + '.jpg' : '', len: d[4], t: Date.now() });
+    R('posts/demo' + i).set({ name: d[0], title: d[1], body: d[3], draft: d[3].replace(/\n+/g, ' ').replace(/\./g, '') + ' 끝', ai: i % 2 ? 0 : 1, tags: '연습,예시', n: d[2] ? 1 : 0, th: d[2] ? 'images/photos/' + d[2] + '.jpg' : '', len: d[4], t: Date.now() });
     if (d[2]) R('postimg/demo' + i).set(['images/photos/' + d[2] + '.jpg']);
     R('postlikes/demo' + i).set(i % 2 ? { a: 1, b: 1 } : { a: 1 });
     if (i === 0) R('postcmts/demo0').push({ name: '간식탐험대', txt: '잉크가 부드럽다는 부분 공감돼요!', t: Date.now() });
