@@ -175,7 +175,7 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
 </header>
 
 <nav><div class="wrap">
-  <a href="#check2" class="d2n">아침 체크</a><a href="#check" class="d1n">수업 전 체크</a><a href="#missions">오늘의 미션</a><a href="#photos">연습 사진</a><a href="#teacher">선생님 예시</a><a href="#vote" class="d1n">탐정 투표</a><a href="#vote2" class="d2n">검색 투표</a><a href="#after" class="d1n">수업 후 체크</a><a href="#capcut" class="d2n">캡컷</a><a href="#after2" class="d2n">마지막 체크</a><a href="#game" class="d1n">게임</a><a href="#doll" class="d2n">종이 인형</a><a href="#ai">AI 크리에이터</a>
+  <a href="#check2" class="d2n">아침 체크</a><a href="#check" class="d1n">수업 전 체크</a><a href="#missions">오늘의 미션</a><a href="#post" class="d2n">우리 반 블로그</a><a href="#photos">연습 사진</a><a href="#teacher">선생님 예시</a><a href="#vote" class="d1n">탐정 투표</a><a href="#vote2" class="d2n">검색 투표</a><a href="#after" class="d1n">수업 후 체크</a><a href="#capcut" class="d2n">캡컷</a><a href="#after2" class="d2n">마지막 체크</a><a href="#game" class="d1n">게임</a><a href="#doll" class="d2n">종이 인형</a><a href="#ai">AI 크리에이터</a>
 </div></nav>
 
 <main class="wrap">
@@ -204,6 +204,11 @@ footer{padding:26px 0 40px;color:#AEB8C6;font-size:13px;background:#1B2A3D}
     <div id="mlist"></div>
   </section>
 
+  <section id="post" class="d2s">
+    <h2>📰 우리 반 블로그 <small style="font-size:.6em;color:#8c7a6e">로그인 없이 발행</small></h2>
+    <p class="sub">네이버 로그인이 안 되면 기다리지 말고 여기에 발행해요. 크리에이터 이름 · 제목 · 글 · 사진 2~3장 · 태그를 넣고 <b>🚀 발행하기</b>! 선생님 화면에 바로 떠요. 친구 글에 <b>❤️ 공감</b>과 <b>댓글</b>도 달아요.</p>
+    <a class="play" href="post.html">우리 반 블로그에 글 쓰기</a>
+  </section>
   <section id="photos">
     <h2>📷 연습용 사진</h2>
     <p class="sub">내 사진이 아직 없다면 여기서 사진을 받아서 <b>사진 넣기 연습</b>을 해 봐요. 내 글 주제와 비슷한 사진을 2~3장 골라요.</p>
@@ -471,7 +476,7 @@ document.body.classList.toggle("day2", isDay2);
 if (isDay2) {
   const main = document.querySelector("main"), kakao = document.getElementById("kakao");
   let prev = kakao;
-  ["check2","missions","photos","teacher","vote2","capcut","after2","doll","ai"].forEach(id => { const el = document.getElementById(id); prev.after(el); prev = el; });
+  ["check2","missions","post","photos","teacher","vote2","capcut","after2","doll","ai"].forEach(id => { const el = document.getElementById(id); prev.after(el); prev = el; });
   document.getElementById("nick").placeholder = "어제 정한 이름 (예: 필기덕후)";
   document.getElementById("dayline").textContent = "2일차 · 12월 15일(화) 09:00 – 12:00";
   const ua = navigator.userAgent;

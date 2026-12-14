@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 반 블로그 · 선생님 화면</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7efe2;--ink:#4a3a33;--soft:#8c7a6e;--red:#c8463c;--green:#2f7a4f;--line:#e4d6c3;--card:#fffaf2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Gaegu",sans-serif;color:var(--ink);overflow:hidden;
+  background:var(--paper) radial-gradient(circle at 15% 0%,rgba(255,255,255,.75),transparent 45%),
+  repeating-linear-gradient(0deg,rgba(140,110,80,.035) 0 1px,transparent 1px 4px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 32px 6px;gap:20px}
+h1{font-family:"Jua",sans-serif;font-weight:400;font-size:44px;margin:0;letter-spacing:-1px;white-space:nowrap}
+h1 small{font-family:"Gaegu";font-size:26px;color:var(--soft);margin-left:12px}
+.right{display:flex;align-items:center;gap:14px}
+.count{font-family:Jua;font-size:28px;white-space:nowrap}
+.count b{color:var(--red);font-size:44px;font-weight:400}
+.qr{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:6px 12px;box-shadow:0 2px 0 var(--line)}
+.qr div{width:84px;height:84px}
+.qr span{font-size:20px;line-height:1.1}
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl button{border:0;background:var(--card);border-radius:10px;padding:4px 10px;font:inherit;font-size:17px;color:var(--soft);cursor:pointer;box-shadow:0 2px 0 var(--line)}
+#wall{position:absolute;left:24px;right:24px;top:122px;bottom:16px;overflow-y:auto;display:grid;gap:16px;align-content:start;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding:6px 6px 30px}
+.empty{position:absolute;inset:122px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;color:var(--soft);gap:6px;text-align:center}
+.empty b{font-size:90px;font-weight:400}
+.cd{position:relative;background:#fffdf8;border-radius:16px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 10px 22px rgba(110,80,50,.14);cursor:pointer;animation:pop .6s cubic-bezier(.2,1.5,.4,1) both;display:flex;flex-direction:column}
+.cd:nth-child(3n+1){rotate:-.6deg}.cd:nth-child(3n){rotate:.6deg}
+.cd .th{height:150px;background:#efe3cf center/cover;display:flex;align-items:center;justify-content:center;font-size:58px}
+.cd .tx{padding:10px 14px 12px;flex:1;display:flex;flex-direction:column}
+.cd .tt{font-family:Jua;font-size:23px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cd .ex{font-size:18px;color:var(--soft);line-height:1.3;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cd .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;font-size:19px}
+.cd .ft b{font-family:Jua;font-weight:400;color:var(--ink)}
+.cd .len{font-size:16px;border-radius:999px;padding:1px 9px;background:#f1e7d8}
+.cd .len.ok{background:#dff0e4;color:var(--green)}
+.cd.fresh{outline:4px solid var(--red)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+
+/* 새 글 */
+#spot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(74,58,51,.35);z-index:20;opacity:0;pointer-events:none;transition:opacity .3s}
+#spot.on{opacity:1}
+#spot .box{background:#fffdf8;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.3);width:min(900px,80vw);overflow:hidden;transform:scale(.8);transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+#spot.on .box{transform:none}
+#spot .new{font-family:Jua;font-size:34px;color:#fff;background:var(--red);text-align:center;padding:8px}
+#spot .in{display:flex;gap:24px;padding:24px}
+#spot .in .ph{flex:0 0 300px;height:300px;border-radius:16px;background:#efe3cf center/cover;display:flex;align-items:center;justify-content:center;font-size:90px}
+#spot .in h2{font-family:Jua;font-weight:400;font-size:44px;line-height:1.2;margin:0 0 8px}
+#spot .in p{font-size:26px;color:var(--soft);margin:0;line-height:1.4}
+
+/* 읽기 */
+#reader{position:fixed;inset:0;background:rgba(74,58,51,.5);z-index:30;display:flex;justify-content:center;overflow-y:auto;padding:40px 20px}
+#reader .art{background:#fffdf8;border-radius:22px;width:min(1000px,94vw);padding:34px 44px;align-self:flex-start;position:relative}
+#reader h2{font-family:Jua;font-weight:400;font-size:46px;line-height:1.2;margin:0 0 6px}
+#reader .by{font-size:24px;color:var(--soft);margin-bottom:16px}
+#reader .body{font-size:28px;line-height:1.75;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+#reader img{max-width:100%;max-height:60vh;border-radius:14px;margin:16px auto;display:block}
+#reader .tags span{display:inline-block;background:#eef3ff;color:#2d5b8c;border-radius:999px;padding:2px 12px;font-size:22px;margin:10px 6px 0 0}
+#reader .cm{background:var(--card);border-radius:12px;padding:8px 14px;margin-top:8px;font-size:24px;display:flex;gap:10px;align-items:center}
+#reader .cm b{font-family:Jua;font-weight:400;color:var(--soft);font-size:20px;white-space:nowrap}
+#reader .cm button{margin-left:auto;border:0;background:none;color:var(--soft);cursor:pointer;font-size:18px}
+#reader .top{position:absolute;top:16px;right:18px;display:flex;gap:8px}
+#reader .top button{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:20px;cursor:pointer;background:var(--card);box-shadow:0 2px 0 var(--line);color:var(--ink)}
+#reader .top .del{color:var(--red)}
+#reader .likes{font-family:Jua;font-size:24px;margin-top:18px}
+.hide{display:none!important}
+
+body.embed header{padding:46px 150px 0 30px}
+body.embed #wall{top:150px;bottom:40px}
+body.embed .empty{inset:150px 0 40px}
+</style>
+</head>
+<body>
+<header>
+  <h1>📰 우리 반 블로그 <small>로그인 없이 발행!</small></h1>
+  <div class="right">
+    <div class="count">발행 <b id="n">0</b>편</div>
+    <div class="qr"><div id="qr"></div><span>QR 찍고<br>내 글 발행</span></div>
+    <div class="ctl"><button id="demo" title="리허설용 가짜 글">🧪 연습</button><button id="clr">🔄 지우기</button></div>
+  </div>
+</header>
+<div class="empty" id="empty"><b>📝</b>첫 번째 글을 기다리고 있어요…<br><small>네이버 로그인이 안 되면 QR을 찍어요</small></div>
+<div id="wall"></div>
+<div id="spot"><div class="box"><div class="new">📰 새 글 발행!</div><div class="in" id="spotIn"></div></div></div>
+<div id="reader" class="hide"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const cfg = window.LECTURE_CONFIG || {};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if (/embed/.test(location.search)) document.body.classList.add('embed');
+
+const url = (cfg.hubUrl || location.href).replace(/[^/]*$/, 'post.html');
+try { const q = qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
+
+let posts = {}, likes = {}, cmts = {}, seen = null, queue = [], showing = false, cur = null, pics = {}, root = null;
+const R = p => root.child(p);
+
+function draw() {
+  const ks = Object.keys(posts).sort((a, b) => (posts[a].t || 0) - (posts[b].t || 0));
+  $('n').textContent = ks.length;
+  $('empty').classList.toggle('hide', ks.length > 0);
+  $('wall').innerHTML = ks.map(k => {
+    const p = posts[k], nl = Object.keys(likes[k] || {}).length, nc = Object.keys(cmts[k] || {}).length;
+    return `<div class="cd" data-k="${k}"><div class="th" style="${p.th ? `background-image:url(${p.th})` : ''}">${p.th ? '' : '📝'}</div>` +
+      `<div class="tx"><div class="tt">${esc(p.title)}</div><div class="ex">${esc(String(p.body || '').slice(0, 90))}</div>` +
+      `<div class="ft"><b>✍️ ${esc(p.name)}</b><span>❤️ ${nl} 💬 ${nc}</span></div>` +
+      `<div class="ft" style="padding-top:4px"><span class="len ${p.len >= 800 ? 'ok' : ''}">${p.len || 0}자${p.len >= 800 ? ' ✓' : ''}</span><span style="font-size:16px;color:#8c7a6e">사진 ${p.n || 0}장</span></div></div></div>`;
+  }).join('');
+  $('wall').querySelectorAll('.cd').forEach(c => c.onclick = () => openReader(c.dataset.k));
+  if (cur) drawReader();
+}
+
+function spotlight() {
+  if (showing || !queue.length || cur) return;
+  const p = queue.shift(); showing = true;
+  $('spotIn').innerHTML = `<div class="ph" style="${p.th ? `background-image:url(${p.th})` : ''}">${p.th ? '' : '📝'}</div>` +
+    `<div><h2>${esc(p.title)}</h2><p>✍️ ${esc(p.name)}<br>공백 빼고 ${p.len || 0}자 · 사진 ${p.n || 0}장</p></div>`;
+  $('spot').classList.add('on');
+  setTimeout(() => { $('spot').classList.remove('on'); setTimeout(() => { showing = false; spotlight(); }, 350); }, queue.length > 2 ? 1800 : 3200);
+}
+
+async function openReader(k) {
+  cur = k; drawReader(); $('reader').classList.remove('hide');
+  if (!pics[k] && posts[k] && posts[k].n) { pics[k] = (await R('postimg/' + k).get()).val() || []; if (cur === k) drawReader(); }
+}
+function closeReader() { cur = null; $('reader').classList.add('hide'); spotlight(); }
+function drawReader() {
+  const k = cur, p = posts[k]; if (!p) return closeReader();
+  const C = cmts[k] || {}, ph = pics[k] || [];
+  $('reader').innerHTML = `<div class="art"><div class="top"><button class="del" id="rDel">🗑 글 내리기</button><button id="rX">✕ 닫기</button></div>` +
+    `<h2>${esc(p.title)}</h2><div class="by">✍️ ${esc(p.name)} · 공백 빼고 ${p.len || 0}자</div>` +
+    (ph[0] ? `<img src="${ph[0]}" alt="">` : '') + `<div class="body">${esc(p.body)}</div>` + ph.slice(1).map(u => `<img src="${u}" alt="">`).join('') +
+    (p.tags ? `<div class="tags">${p.tags.split(',').map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : '') +
+    `<div class="likes">❤️ 공감 ${Object.keys(likes[k] || {}).length} · 💬 댓글 ${Object.keys(C).length}</div>` +
+    Object.keys(C).sort((a, b) => (C[a].t || 0) - (C[b].t || 0)).map(c => `<div class="cm"><b>${esc(C[c].name)}</b><span>${esc(C[c].txt)}</span><button data-c="${c}" title="댓글 지우기">지우기</button></div>`).join('') + '</div>';
+  $('rX').onclick = closeReader;
+  $('rDel').onclick = () => { if (confirm('이 글을 내릴까요? 학생 화면에서도 사라져요. (되돌릴 수 없어요)')) { R('posts/' + k).remove(); R('postimg/' + k).remove(); R('postlikes/' + k).remove(); R('postcmts/' + k).remove(); closeReader(); } };
+  $('reader').querySelectorAll('.cm button').forEach(b => b.onclick = () => { if (confirm('이 댓글을 지울까요?')) R('postcmts/' + k + '/' + b.dataset.c).remove(); });
+}
+$('reader').addEventListener('click', e => { if (e.target.id === 'reader') closeReader(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && cur) closeReader(); });
+
+/* 연결 */
+function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+(async () => {
+  try {
+    const v = '10.12.2';
+    await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-app-compat.js');
+    await load('https://www.gstatic.com/firebasejs/' + v + '/firebase-database-compat.js');
+    if (!firebase.apps.length) firebase.initializeApp(cfg.firebase);
+    root = firebase.database().ref(cfg.roomId || 'lecture');
+    R('posts').on('value', s => {
+      const v = s.val() || {};
+      if (seen) Object.keys(v).forEach(k => { if (!seen[k] || seen[k].t !== v[k].t) { queue.push(v[k]); delete pics[k]; } });
+      seen = v; posts = v; draw(); spotlight();
+    });
+    R('postlikes').on('value', s => { likes = s.val() || {}; draw(); });
+    R('postcmts').on('value', s => { cmts = s.val() || {}; draw(); });
+  } catch (e) { $('empty').innerHTML = '인터넷 연결을 확인해 주세요.'; }
+})();
+
+$('clr').onclick = () => { if (root && confirm('발행된 글·공감·댓글을 모두 지울까요? (되돌릴 수 없어요)')) ['posts', 'postimg', 'postlikes', 'postcmts'].forEach(p => R(p).remove()); };
+
+/* 리허설용 가짜 글 */
+$('demo').onclick = () => {
+  if (!root) return;
+  const D = [
+    ['필기덕후', '시험 기간에 꼭 쓰는 볼펜 3자루', 'pen-1', '시험 기간이 되면 필기를 정말 많이 하게 된다. 그래서 나는 볼펜을 5자루나 사서 직접 써 봤다.\n\n첫 번째는 잉크가 부드러워서 손이 덜 아팠다.', 820],
+    ['간식탐험대', '편의점 간식 3천 원으로 고르는 법', 'snack-1', '학원 가기 전에 편의점에 들른다. 3천 원으로 배부르고 맛있게 먹으려면 순서가 있다.', 640],
+    ['라면연구소', '컵라면 더 맛있게 먹는 꿀팁 3가지', 'snack-2', '물을 붓기 전에 스프를 먼저 넣으면 맛이 달라진다. 직접 세 번 끓여 보고 비교했다.', 910],
+    ['책상정리왕', '10분 만에 끝내는 책상 정리', '', '책상이 지저분하면 공부가 안 된다. 그래서 10분 타이머를 켜고 정리해 봤다.', 455]
+  ];
+  D.forEach((d, i) => setTimeout(() => {
+    R('posts/demo' + i).set({ name: d[0], title: d[1], body: d[3], tags: '연습,예시', n: d[2] ? 1 : 0, th: d[2] ? 'images/photos/' + d[2] + '.jpg' : '', len: d[4], t: Date.now() });
+    if (d[2]) R('postimg/demo' + i).set(['images/photos/' + d[2] + '.jpg']);
+    R('postlikes/demo' + i).set(i % 2 ? { a: 1, b: 1 } : { a: 1 });
+    if (i === 0) R('postcmts/demo0').push({ name: '간식탐험대', txt: '잉크가 부드럽다는 부분 공감돼요!', t: Date.now() });
+  }, i * 900));
+};
+</script>
+</body>
+</html>
