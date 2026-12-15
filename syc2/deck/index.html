@@ -498,7 +498,7 @@
       <div class="step rise" style="padding:20px 28px;--d:.25s;background:#FFF4F0;border:1.5px solid rgba(255,122,89,.45)"><div class="num" style="background:#FF7A59">✕</div><p><b>Claude·ChatGPT 일반 채팅창</b><br><span style="color:var(--dim);font-size:25px">브라우저를 움직이지 못해요</span></p></div>
       <div class="step rise" style="padding:20px 28px;--d:.37s"><div class="num">✓</div><p><b>Claude 데스크톱 → 위쪽 Code 탭</b> (유료)<br><span style="color:var(--dim);font-size:25px">작업 폴더 하나 고르고 거기서 시작</span></p></div>
       <div class="step rise" style="padding:20px 28px;--d:.49s"><div class="num">✓</div><p><b>ChatGPT 앱 → 왼쪽 위 ‘ChatGPT ∨’ → Codex</b><br><span style="color:var(--dim);font-size:25px">입력창 아래 권한을 <b>‘나 대신 승인’</b>으로</span></p></div>
-      <p class="note rise" style="--d:.6s;font-size:22px">먼저 에고 브라우저 스킬 + 멈춤 규칙 스킬(web-work-rules)을 장착해 두세요.</p>
+      <p class="note rise" style="--d:.6s;font-size:22px">에고 스킬은 처음 안내를 끝까지 마치면 자동으로 들어가요. 멈춤 규칙 스킬만 허브에서 받아 장착하세요.</p>
     </div>
     <div class="card dark rise" style="--d:.6s;flex:0 0 660px;gap:16px">
       <p class="tag">이렇게 시작해요</p>
@@ -618,7 +618,7 @@
       <p class="note rise" style="--d:.75s;font-size:21px">에고에서 ChatGPT·제미나이에 미리 로그인해 두세요.</p>
     </div>
   </div>
-  <aside>설명만 하는 장(실습 없음). 에고가 각 사이트 화면을 움직이므로 몇 분 걸리고, 사이트 화면이 바뀌면 멈출 수 있다. 가끔 중요한 질문에 쓰는 용도로. 강의 전 강사 컴퓨터에서 한 번 돌려 보기.</aside>
+  <aside>강사 시연(실습 없음). 순서: ① 허브 STEP 7 문장을 복사해 Claude Code 탭 새 대화에 붙여넣기 ② 에고가 ChatGPT·제미나이에 묻는 화면 같이 보기 ③ 합의·갈림·최종 실행안 읽기. 시작 전에 ChatGPT 안내 팝업을 닫고 왼쪽 사이드바를 접어 둘 것(대화 제목이 보임). 막히면 미리 받아 둔 결과로. 에고가 각 사이트 화면을 움직이므로 몇 분 걸리고, 사이트 화면이 바뀌면 멈출 수 있다. 가끔 중요한 질문에 쓰는 용도로. 강의 전 강사 컴퓨터에서 한 번 돌려 보기.</aside>
 </section>
 
 <!-- 29 말로 앱 만들어 깃허브에 배포 -->
@@ -671,7 +671,7 @@
 <section class="slide" data-scene="stream" data-seg="9" data-title="복습 게임 · 정답 슈팅">
   <div class="row grow mid" style="gap:70px">
     <div class="col grow" style="gap:26px">
-      <p class="k rise">마무리 게임 · 3분</p>
+      <p class="k rise">마무리 게임 · 연습 1문제 + 본게임 8문제</p>
       <h2 class="rise" style="--d:.1s;font-size:84px">마우스가 <span class="g">조종기</span>,<br>오늘 배운 걸로 <span class="g">출격!</span></h2>
       <div class="steps" style="gap:12px">
         <div class="step rise" style="--d:.25s;padding:16px 26px"><div class="num">1</div><p>주소 열고 <b>방 번호 4자리</b> + 닉네임 → 강사 화면에 <b>내 비행기</b></p></div>
@@ -685,7 +685,7 @@
       <p class="t" style="color:var(--ink);font-weight:700">vaszero.github.io/main/syc2/game</p>
     </div>
   </div>
-  <aside>"강사 화면 열기"를 누르면 새 탭에 게임이 열리고, 큰 글씨로 방 번호 4자리가 나와요(열 때마다 새 번호). 강사 화면은 한 탭만 열 것. 다 들어오면 '출격!' 버튼(또는 Space). 8문제 × 20초 ≈ 3분. F = 전체화면, M = 소리 끄기. 문제를 고치려면 game/host.html 맨 위 QUESTIONS. 연습: host.html?bots=20 은 가짜 참가자 20명.</aside>
+  <aside>"강사 화면 열기"를 누르면 새 탭에 게임이 열리고, 큰 글씨로 방 번호 4자리가 나와요(열 때마다 새 번호). 강사 화면은 한 탭만 열 것. 다 들어오면 '출격!' 버튼(또는 Space). 연습 1문제가 먼저 나오고 정답에서 멈춤 → 규칙 설명 후 Space를 눌러야 본게임 시작(점수 0부터). 본게임 8문제는 자동 진행(약 2분 40초), 이때는 Space를 누르지 말 것(건너뜀). 최종 순위가 나오면 시상 후 Space → 문제·정답 화면. 모두 약 3분 반이니 20:52쯤 시작하면 여유 있음. 게임 중 강사 화면을 다른 탭·창으로 가리지 말 것. F = 전체화면, M = 소리 끄기. 문제를 고치려면 game/host.html 맨 위 QUESTIONS. 연습: host.html?bots=20 은 가짜 참가자 20명.</aside>
 </section>
 
 <!-- 31 마무리 -->
@@ -699,9 +699,10 @@
     <div class="col pop" style="--d:.5s;align-items:center;gap:20px">
       <div class="qr" style="width:420px;height:420px"><img src="media/qr.png" alt="실습 허브로 가는 QR 코드"></div>
       <p class="t" style="color:var(--ink);font-weight:700">자료는 허브에 계속 있어요</p>
+      <p class="say">허브 맨 위 <b>체크리스트 한 번 더!</b></p>
     </div>
   </div>
-  <aside>질문 받기. 허브는 강의 후에도 열려 있다고 안내.</aside>
+  <aside>체크리스트 한 번 더: 먼저 5번 장으로 가서 '사후'를 누른 뒤 안내하면 전후가 비교됨. 질문 받기. 허브는 강의 후에도 열려 있다고 안내.</aside>
 </section>
 
 </div></div>
