@@ -71,6 +71,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03040c;font-family:Pr
 #podium .p .nm{font-size:28px;font-weight:900}
 #podium .p .sc{color:#b8c3e6;font-weight:700}
 #podium .p.first .nm{font-size:40px;color:#FFE27A}
+#review{left:50%;top:50%;transform:translate(-50%,-50%);width:min(1240px,94vw);max-height:94vh;overflow:auto;padding:22px 30px;text-align:center;display:none;z-index:7;background:rgba(10,14,38,.94)}
+#review h2{margin:0 0 10px;font-size:34px}
+.rv{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);text-align:left;font-size:22px;font-weight:700}
+.rv .n{width:40px;flex:none;color:#9fe7ff;font-weight:900}
+.rv .t{flex:1}
+.rv .opt{width:38%;flex:none;font-size:21px}
 #help{position:fixed;right:14px;top:10px;font-size:11px;color:rgba(255,255,255,.3);z-index:5}
 #fail{position:fixed;inset:0;display:none;place-items:center;font-size:22px;background:#03040c;z-index:20;text-align:center;padding:40px}
 </style>
@@ -81,7 +87,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03040c;font-family:Pr
 
 <div id="lobby" class="ui glass">
   <h1>정답 슈팅</h1>
-  <p>오늘 배운 것 · 8문제 · 약 3분<br>노트북에서 아래 주소 → <b>마우스</b>로 이동 · <b>누르고 있으면</b> 발사</p>
+  <p>오늘 배운 것 · 연습 1문제 + 본게임 8문제<br>노트북에서 아래 주소 → <b>마우스</b>로 이동 · <b>누르고 있으면</b> 발사</p>
   <div id="roomBox">방 번호 <b id="roomNo"></b></div>
   <div id="qr"></div>
   <div id="joinUrl"></div>
@@ -104,7 +110,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03040c;font-family:Pr
 <div id="board" class="ui glass"><h3>실시간 순위</h3><div id="brows"></div></div>
 <div id="toast" class="ui glass"></div>
 <div id="big"></div>
-<div id="podium" class="ui glass"><h2>🏆 최종 순위</h2><div class="rows" id="prow"></div><button class="btn sm" id="againBtn">처음부터 다시</button></div>
+<div id="podium" class="ui glass"><h2>🏆 최종 순위</h2><div class="rows" id="prow"></div><button class="btn sm" id="reviewBtn">문제·정답 보기 (Space)</button> <button class="btn sm" id="againBtn">처음부터 다시</button></div>
+<div id="review" class="ui glass"><h2>문제와 정답</h2><div id="rvRows"></div><button class="btn sm" id="rankBtn">순위로 돌아가기</button></div>
 <div id="help">Space 출격·다음 · F 전체화면 · M 소리</div>
 <div id="fail">인터넷 연결 또는 그래픽(WebGL)을 확인하고 새로고침해 주세요.</div>
 
@@ -119,6 +126,7 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 
 /* ====== 문제 (여기만 고치면 됩니다) — a: 정답 번호(0=A) ====== */
 const QUESTIONS = [
+  { practice: true, q: '맑은 날 하늘은 무슨 색? (정답은 먹고, 오답은 쏘기!)', o: ['빨강', '파랑', '노랑', '초록'], a: 1 }, // 연습: 끝나면 점수 0으로
   { q: '자료·배경·지침을 모아 두는 "업무 서류철"은?', o: ['플러그인', '프로젝트', '스킬', '에고'], a: 1 },
   { q: '일하는 순서·양식을 저장해 꺼내 쓰는 것은?', o: ['커넥터', '드라이브', '스킬', '프로젝트'], a: 2 },
   { q: '구글 드라이브·캘린더에 들어가는 "출입증"은?', o: ['커넥터', '스킬', '프로젝트', '회의록'], a: 0 },
@@ -129,6 +137,7 @@ const QUESTIONS = [
   { q: '말로 만든 앱에 "내 주소"가 생기려면?', o: ['"인쇄해 줘"', '"메일로 보내"', '"압축해 줘"', '"깃허브에 올려 줘"'], a: 3, x2: true },
 ];
 const QTIME = 20;              // 한 문제 시간(초)
+const REVEAL_AT = QTIME - 2.2;  // 정답 공개 시점. 연습 문제만 공개 뒤 Space를 누를 때까지 멈춤
 const WAVES = [2.2, 10.5];      // 정답 행성이 날아오는 시점
 /* ================================================================ */
 
@@ -433,7 +442,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function stateFor(p) {
   const r = rankList().indexOf(p) + 1;
   const base = { t: 'state', phase, color: p.color, name: p.name, score: p.score, rank: r, total: players.size };
-  if (phase === 'play' && qi >= 0) { const Q = QUESTIONS[qi]; Object.assign(base, { qi, n: QUESTIONS.length, q: Q.q, o: Q.o, x2: !!Q.x2 }); }
+  if (phase === 'play' && qi >= 0) { const Q = QUESTIONS[qi]; Object.assign(base, { qi, label: qLabel(qi), n: QUESTIONS.length, q: Q.q, o: Q.o, x2: !!Q.x2 }); }
   return base;
 }
 
@@ -447,22 +456,26 @@ function startGame() {
     else { big('출격!'); sfx.beep(880, .5); sfx.warp(); phase = 'play'; $('board').style.display = 'block'; $('roomTag').style.display = 'block'; nextQ(); }
   }; tick();
 }
+const REAL_N = QUESTIONS.filter(q => !q.practice).length;
+const qLabel = i => QUESTIONS[i].practice ? '연습' : 'Q' + QUESTIONS.slice(0, i + 1).filter(q => !q.practice).length;
 function nextQ() {
+  if (qi >= 0 && QUESTIONS[qi].practice) { players.forEach(p => { p.score = 0; }); renderBoard(); }
   qi++; if (qi >= QUESTIONS.length) return finale();
   const Q = QUESTIONS[qi]; qT = 0; wavesDone = 0; revealed = false; squadT = 1;
   players.forEach(p => { p.got = false; });
   $('qbox').style.display = 'block'; $('toast').style.display = 'none';
-  $('qno').textContent = `Q${qi + 1}/${QUESTIONS.length}`; $('x2').style.display = Q.x2 ? 'inline-block' : 'none';
+  $('qno').textContent = Q.practice ? '연습' : `${qLabel(qi)}/${REAL_N}`; $('x2').style.display = Q.x2 ? 'inline-block' : 'none';
   $('qtext').textContent = Q.q;
   $('opts').innerHTML = Q.o.map((o, i) => `<div class="opt ${'ABCD'[i]}"><b>${'ABCD'[i]}</b>${esc(o)}</div>`).join('');
   broadcast(p => stateFor(p));
-  if (Q.x2) big('마지막! 점수 2배', 84); else big(`Q${qi + 1}`, 150);
+  if (Q.x2) big('마지막! 점수 2배', 84); else if (Q.practice) big('연습! 점수는 안 남아요', 84); else big(qLabel(qi), 150);
 }
 function reveal() {
   revealed = true; const Q = QUESTIONS[qi];
+  orbs.forEach(o => o.alive && removeOrb(o)); // 일찍 공개해도 정답을 보고 먹지 못하게
   document.querySelectorAll('.opt').forEach((el, i) => el.classList.add(i === Q.a ? 'right' : 'dim'));
   const got = [...players.values()].filter(p => p.got).length;
-  $('toast').innerHTML = `정답 <b style="color:${OPT_COL[Q.a]}">${'ABCD'[Q.a]} · ${esc(Q.o[Q.a])}</b> — ${got}명이 먹었어요`; $('toast').style.display = 'block';
+  $('toast').innerHTML = `정답 <b style="color:${OPT_COL[Q.a]}">${'ABCD'[Q.a]} · ${esc(Q.o[Q.a])}</b> — ${got}명이 먹었어요${Q.practice ? '<div style="font-size:16px;font-weight:600;opacity:.75;text-align:center;margin-top:4px">Space → 본게임 시작 (점수 0부터)</div>' : ''}`; $('toast').style.display = 'block';
   broadcast(p => ({ t: 'reveal', correct: Q.a, got: p.got }));
 }
 function finale() {
@@ -476,6 +489,11 @@ function finale() {
   setTimeout(() => { $('podium').style.display = 'block'; sfx.fanfare(); fireworks(); }, 1600);
   broadcast(p => ({ t: 'end', score: p.score, rank: top.indexOf(p) + 1, total: players.size }));
 }
+function showReview() {
+  $('rvRows').innerHTML = QUESTIONS.map((Q, i) => Q.practice ? '' : `<div class="rv"><span class="n">${qLabel(i)}</span><span class="t">${esc(Q.q)}</span><span class="opt ${'ABCD'[Q.a]}"><b>${'ABCD'[Q.a]}</b>${esc(Q.o[Q.a])}</span></div>`).join('');
+  $('podium').style.display = 'none'; $('board').style.display = 'none'; $('review').style.display = 'block';
+}
+function hideReview() { $('review').style.display = 'none'; $('podium').style.display = 'block'; $('board').style.display = 'block'; }
 function resetGame() {
   phase = 'lobby'; qi = -1;
   players.forEach((p, i) => { p.score = 0; p.fire = false; });
@@ -497,10 +515,12 @@ function fireworks() {
 }
 $('startBtn').onclick = startGame;
 $('againBtn').onclick = resetGame;
+$('reviewBtn').onclick = showReview;
+$('rankBtn').onclick = hideReview;
 addEventListener('keydown', e => {
   if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   if (e.key === 'm' || e.key === 'M') sfx.toggle();
-  if (e.code === 'Space') { e.preventDefault(); if (phase === 'lobby') startGame(); else if (phase === 'play') qT = Math.max(qT, QTIME - .3); }
+  if (e.code === 'Space') { e.preventDefault(); if (e.repeat) return; if (phase === 'lobby') startGame(); else if (phase === 'play') { if (revealed) nextQ(); else { wavesDone = WAVES.length; qT = REVEAL_AT; reveal(); } } else if (phase === 'finale' && $('podium').style.display === 'block') showReview(); }
 });
 
 /* ---------- 소리 ---------- */
@@ -553,12 +573,12 @@ function frame() {
   const worldV = 150 * warp;
 
   if (playing) {
-    qT += dt;
+    if (!(revealed && QUESTIONS[qi].practice)) qT += dt;
     while (wavesDone < WAVES.length && qT >= WAVES[wavesDone]) { spawnWave(); wavesDone++; }
     squadT -= dt; if (squadT <= 0 && qT < QTIME - 3) { spawnSquad(); squadT = 2.6 + Math.random() * 1.5; }
-    if (!revealed && qT >= QTIME - 2.2) reveal();
+    if (!revealed && qT >= REVEAL_AT) reveal();
     if (qT >= QTIME) nextQ();
-    $('timer').firstElementChild.style.transform = `scaleX(${Math.max(0, 1 - qT / QTIME)})`;
+    $('timer').firstElementChild.style.transform = `scaleX(${Math.max(0, 1 - qT / REVEAL_AT)})`;
   }
 
   // 비행기

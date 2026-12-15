@@ -147,7 +147,7 @@ function onData(d) {
     else if (d.phase === 'play' && d.q) {
       show('sPlay');
       if (d.qi !== curQ) { curQ = d.qi; buzz(60); }
-      $('q').textContent = `Q${d.qi + 1}. ${d.q}${d.x2 ? ' (점수 2배)' : ''}`;
+      $('q').textContent = `${d.label || 'Q' + (d.qi + 1)}. ${d.q}${d.x2 ? ' (점수 2배)' : ''}`;
       $('opts').innerHTML = d.o.map((o, i) => `<div class="o ${'ABCD'[i]}"><b>${'ABCD'[i]}</b>${esc(o)}</div>`).join('');
       setScore(d);
     }
