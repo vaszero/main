@@ -22,7 +22,7 @@ function go(k) {
   void s.offsetWidth; s.classList.add('on');
   $$('video', s).forEach(v => { try { v.currentTime = 0; } catch (e) { } v.play().catch(() => { }); });
   window.Bg.set(s.dataset.scene || 'none');
-  const B = document.body; B.dataset.seg = s.dataset.seg || 0; B.toggleAttribute('data-op', s.classList.contains('op')); B.toggleAttribute('data-rest', s.classList.contains('rest')); B.toggleAttribute('data-cover', i === 0);
+  const B = document.body; B.dataset.seg = s.dataset.seg || 0; B.toggleAttribute('data-op', s.classList.contains('op')); B.toggleAttribute('data-rest', s.classList.contains('rest')); B.toggleAttribute('data-cover', i === 0); B.toggleAttribute('data-svy', s.classList.contains('svy'));
   startAnim(s);
   if (s.dataset.break) breakEnter(s);
   $('#prog i').style.width = ((i + 1) / N * 100) + '%';
@@ -190,6 +190,8 @@ addEventListener('keydown', e => {
   else if (k === '?' || /^[hH]$/.test(k)) toggle('help');
   else if (k === 'Escape') { toggle('grid', false); toggle('help', false); }
 });
+/* 설문 결과 화면: 거기서 누른 포인터 키와 응답 수를 받음 */
+addEventListener('message', e => { const f = $('.svy iframe'); if (!f || e.source !== f.contentWindow || !e.data) return; if (e.data.deckKey) dispatchEvent(new KeyboardEvent('keydown', { key: String(e.data.deckKey) })); if (Number.isInteger(e.data.count)) $('#svn').textContent = e.data.count; });
 let sx = null;
 addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
 addEventListener('touchend', e => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) go(i + (d < 0 ? 1 : -1)); sx = null; });
