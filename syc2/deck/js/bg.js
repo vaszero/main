@@ -220,6 +220,22 @@
     };
   });
 
+  /* PART 6 여는 장면(js/vibe.js): 글자가 먼저 나온 뒤 등장하고, 전용 카메라를 씁니다 */
+  let vibe = null, vT = 0; const VIN = 2.5, vLook = new T.Vector3(), vP = new T.Vector3(), basePos = C.position.clone();
+  if (window.VibeScene) reg('vibe', new T.Vector3(0, 0, 0), function (g) {
+    try { vibe = window.VibeScene({ T, R, g, mesh, slab, P }); } catch (e) { console.error('vibe', e); return; }
+    const bub = [...document.querySelectorAll('.vb-b')].map(el => ({ el, who: el.dataset.who, a: +el.dataset.a, b: +el.dataset.b, dx: +el.dataset.dx, dy: +el.dataset.dy }));
+    return function () {
+      const t = slow < 1 ? 14.5 : Math.max(0, vT - VIN - 0.5), u = t % vibe.LOOP; vibe.update(t);
+      const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+      bub.forEach(o => {
+        const on = u > o.a && u < o.b && vT > VIN + 0.5; o.el.classList.toggle('in', on); if (!on) return;
+        vP.copy(vibe.anchors[o.who]).project(C);
+        o.el.style.left = (vP.x * innerWidth / 2 / k + 960 + o.dx) + 'px'; o.el.style.top = (-vP.y * innerHeight / 2 / k + 540 + o.dy) + 'px';
+      });
+    };
+  });
+
   /* 마우스 시차 + 장면 전환 */
   let mx = 0, my = 0;
   window.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
@@ -230,11 +246,13 @@
   let last = performance.now(), t = 0;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt * slow;
-    C.position.x += (mx * 1.2 - C.position.x) * 0.04;
-    C.position.y += (1.4 - my * 0.8 - C.position.y) * 0.04;
-    C.lookAt(look);
+    basePos.x += (mx * 1.2 - basePos.x) * 0.04;
+    basePos.y += (1.4 - my * 0.8 - basePos.y) * 0.04;
+    C.position.copy(basePos); vLook.copy(look); vT += dt;
+    if (vibe && scenes.vibe.k > 0) { const w = ease(scenes.vibe.k); C.position.lerp(vP.set(vibe.cam.p.x + basePos.x * 0.25, vibe.cam.p.y, vibe.cam.p.z), w); vLook.lerp(vibe.cam.l, w); }
+    C.lookAt(vLook); C.updateMatrixWorld();
     for (const n in scenes) {
-      const s = scenes[n], target = n === cur ? 1 : 0;
+      const s = scenes[n], target = n === cur && (n !== 'vibe' || vT > VIN) ? 1 : 0;
       s.k += (target - s.k) * Math.min(1, dt * (target ? 2.4 : 3.2));
       if (Math.abs(s.k - target) < 0.002) s.k = target;
       const e = ease(s.k);
@@ -248,5 +266,6 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  window.Bg = { set: function (name) { cur = name === 'none' ? null : (scenes[name] ? name : 'dust'); } };
+  setTimeout(() => { try { R.compile(S, C); } catch (e) { } }, 1200); /* 첫 등장 때 멈칫하지 않게 미리 준비 */
+  window.Bg = { seek: function (x) { vT = x; }, set: function (name) { if (name === 'vibe') vT = 0; cur = name === 'none' ? null : (scenes[name] ? name : 'dust'); } };
 })();
