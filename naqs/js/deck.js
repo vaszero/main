@@ -22,6 +22,7 @@ function go(k) {
   void s.offsetWidth; s.classList.add('on');
   $$('video', s).forEach(v => { try { v.currentTime = 0; } catch (e) { } v.play().catch(() => { }); });
   window.Bg.set(s.dataset.scene || 'none');
+  const B = document.body; B.dataset.seg = s.dataset.seg || 0; B.toggleAttribute('data-op', s.classList.contains('op')); B.toggleAttribute('data-rest', s.classList.contains('rest')); B.toggleAttribute('data-cover', i === 0);
   startAnim(s);
   if (s.dataset.break) breakEnter(s);
   $('#prog i').style.width = ((i + 1) / N * 100) + '%';

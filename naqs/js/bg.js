@@ -7,7 +7,7 @@
   if (!T || !cv) { window.Bg = noop; return; }
   let R;
   try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { window.Bg = noop; return; }
-  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   R.outputEncoding = T.sRGBEncoding;
   R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.08;
   R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
@@ -236,6 +236,8 @@
     };
   });
 
+  try { if (window.CropScenes) { window.CropScenes({ T, R, reg, mesh, slab }); document.documentElement.classList.add('gl'); } } catch (e) { console.error('crops', e); }
+
   /* 마우스 시차 + 장면 전환 */
   let mx = 0, my = 0;
   window.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
@@ -244,7 +246,9 @@
   const slow = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.15 : 1;
   const ease = k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
   let last = performance.now(), t = 0;
+  let fN = 0, fT = 0, drawn = true;
   function frame(now) {
+    const raw = Math.min(.5, (now - last) / 1000);
     const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; t += dt * slow;
     basePos.x += (mx * 1.2 - basePos.x) * 0.04;
     basePos.y += (1.4 - my * 0.8 - basePos.y) * 0.04;
@@ -262,7 +266,10 @@
       s.g.position.y = s.g.userData.base.y - (1 - e) * 2.2;
       s.u(t, dt * slow);
     }
-    R.render(S, C);
+    /* 3D가 없는 장에서는 그리지 않아 영상 재생에 힘을 씀. 느린 컴퓨터면 해상도를 낮춤 */
+    const live = Object.keys(scenes).some(n => scenes[n].g.visible) && !document.body.classList.contains('zooming');
+    if (live) { fN++; fT += raw; if (fN === 50) { if (fT / 50 > .04 && R.getPixelRatio() > .7) { R.setPixelRatio(Math.max(.7, R.getPixelRatio() - .3)); size(); } fN = fT = 0; } }
+    if (live || drawn) R.render(S, C); drawn = live;
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
