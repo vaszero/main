@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시작 설문 · 청년 AI 기초</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--c:#1f4e79;--pre:#9fb4c9;--post:#f0a030;--bg:#f3f5f8;--ink:#222}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;cursor:pointer}
+/* 참가자(휴대폰) */
+#player{max-width:520px;margin:0 auto;padding:18px 16px 60px;font-size:18px}
+#player h1{font-size:23px;color:var(--c);margin:6px 0}
+.q{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 6px #0001}
+.q b{display:block;margin-bottom:8px}
+.q small{color:#666;font-weight:500}
+.opt{display:block;width:100%;text-align:left;background:#eef2f7;color:#222;padding:12px 14px;margin:6px 0;font-weight:500;font-size:17px}
+.opt.on{background:var(--c);color:#fff}
+input{width:100%;font:inherit;padding:12px;border:2px solid #ccd;border-radius:12px}
+.big{width:100%;padding:16px;background:var(--c);color:#fff;font-size:20px;margin-top:10px}
+#pMsg{text-align:center;color:#c33;margin-top:10px;min-height:1em}
+#done{text-align:center;padding-top:60px}
+/* 강사 화면 (발표 웹앱과 같은 색·글꼴) */
+#host{--u:min(1vh,.5625vw);--ink:#15212B;--dim:#5E6B72;--mint:#0E7C74;--mint2:#2BB3A3;--coral:#E2572F;--line:rgba(21,33,43,.1);
+  --sh:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(21,33,43,.05),0 18px 40px -18px rgba(21,33,43,.22);
+  height:100vh;display:flex;flex-direction:column;padding:calc(4*var(--u)) calc(5*var(--u)) calc(3*var(--u));
+  background:radial-gradient(ellipse 80% 70% at 75% 30%,#FFFFFF 0%,#F2F0EB 55%,#E6E3DC 100%);color:var(--ink);
+  font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;letter-spacing:-.01em}
+#host header{display:flex;align-items:flex-end;gap:calc(2*var(--u))}
+.ttl{flex:1;min-width:0}
+.kk{font-size:calc(2.3*var(--u));font-weight:700;color:var(--mint);display:flex;align-items:center;gap:calc(1.2*var(--u))}
+.kk::before{content:"";width:calc(3*var(--u));height:calc(.4*var(--u));border-radius:2px;background:currentColor}
+#host h1{margin:calc(1*var(--u)) 0 0;font-size:calc(5.6*var(--u));font-weight:800;line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
+#host h1 .g{color:var(--mint)}
+.tab{font:700 calc(2*var(--u)) inherit;font-family:inherit;background:#fff;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:calc(1*var(--u)) calc(2.2*var(--u));box-shadow:var(--sh);margin-bottom:calc(.6*var(--u))}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#qrBox{background:#fff;border:1px solid var(--line);border-radius:calc(1.6*var(--u));padding:calc(.8*var(--u));width:calc(11*var(--u));height:calc(11*var(--u));box-shadow:var(--sh)}
+#qr img,#qr canvas{width:100%!important;height:100%!important;display:block}
+.cnt{background:#fff;border:1px solid var(--line);border-radius:calc(2*var(--u));padding:calc(1*var(--u)) calc(2.4*var(--u));box-shadow:var(--sh);text-align:right;min-width:calc(17*var(--u))}
+#count{font-size:calc(7*var(--u));font-weight:800;line-height:1;color:var(--mint);letter-spacing:-.04em}
+#count small{font-size:calc(2.4*var(--u));font-weight:700;color:var(--dim);margin-left:calc(.4*var(--u));letter-spacing:0}
+#hostMsg{font-size:calc(1.4*var(--u));color:#9AA4A9;margin-top:calc(.4*var(--u));min-height:calc(1.4*var(--u))}
+#board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(2*var(--u));align-content:start;margin-top:calc(2.6*var(--u))}
+#board.few{grid-template-columns:repeat(2,1fr);gap:calc(2.6*var(--u))}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:calc(2.2*var(--u));padding:calc(2.2*var(--u)) calc(2.6*var(--u));box-shadow:var(--sh)}
+.qcard h3{margin:0 0 calc(1.3*var(--u));font-size:calc(2.7*var(--u));font-weight:800;letter-spacing:-.02em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 36% 5.6em;align-items:center;gap:calc(1.2*var(--u));margin:calc(.95*var(--u)) 0;font-size:calc(2.15*var(--u));color:var(--dim);font-weight:500}
+#board.few .row{font-size:calc(2.4*var(--u));margin:calc(1.2*var(--u)) 0}
+#board.few .qcard h3{font-size:calc(2.8*var(--u))}
+.row.top{color:var(--ink);font-weight:800}
+.pill{position:relative;height:calc(1.8*var(--u));border-radius:99px;background:#ECEEEC;overflow:visible}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#A9CFCA;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.row.top .fill{background:linear-gradient(90deg,var(--mint),var(--mint2));box-shadow:0 calc(.4*var(--u)) calc(1*var(--u)) calc(-.2*var(--u)) rgba(14,124,116,.45)}
+.premark{position:absolute;top:calc(-.45*var(--u));bottom:calc(-.45*var(--u));width:calc(.35*var(--u));border-radius:2px;background:var(--coral)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row.top .num{color:var(--mint)}
+.num small{display:block;font-size:.72em;color:var(--coral);font-weight:600}
+#legend{font-size:calc(1.6*var(--u));color:var(--dim);margin-top:calc(1*var(--u))}
+#legend b{color:var(--coral)}
+</style>
+</head>
+<body>
+
+<section id="player" hidden>
+  <h1 id="pTitle">나는 AI를 얼마나 쓰고 있을까?</h1>
+  <p id="pSub">1분이면 끝나요. 강사 화면에 모두의 결과가 바로 모입니다 (이름은 보이지 않아요).</p>
+  <input id="nameIn" maxlength="10" placeholder="닉네임 (예: 새해다짐)">
+  <div id="qs"></div>
+  <button class="big" id="sendBtn">제출하기</button>
+  <div id="pMsg"></div>
+</section>
+<section id="done" hidden>
+  <h1 style="color:var(--c)">제출 완료!</h1>
+  <p>강사 화면을 봐 주세요.<br>답을 바꾸고 싶으면 다시 제출하면 됩니다.</p>
+  <button class="big" style="max-width:300px" onclick="location.reload()">다시 하기</button>
+</section>
+
+<section id="host" hidden>
+  <header>
+    <div class="ttl"><p class="kk" id="hKick">실시간 응답 · 시작 설문</p><h1 id="hTitle"></h1></div>
+    <button class="tab on" data-r="pre">시작할 때</button><button class="tab" data-r="post">끝날 때</button>
+    <div id="qrBox" title="휴대폰 카메라로 찍어 주세요"><div id="qr"></div></div>
+    <div class="cnt"><div id="count">0<small>명 참여</small></div><div id="hostMsg">연결 중…</div></div>
+  </header>
+  <div id="board"></div>
+  <div id="legend" hidden><b>주황 세로선</b> = 시작할 때 비율 · 작은 주황 글씨 = 시작할 때 수치</div>
+</section>
+
+<script>
+// ?room=이름 을 붙이면 별도 방(시험용). QR 주소에는 없음
+const ROOM = new URLSearchParams(location.search).get('room');
+const HOST_ID = 'vaszero-youth-0112-check' + (ROOM ? '-' + ROOM.replace(/[^a-z0-9]/gi, '') : '');
+const KEY = 'youth0112-check' + (ROOM ? '-' + ROOM : '');
+// r: 묻는 회차 (pre 사전, post 사후, both 둘 다), multi: 여러 개 고르기
+const QS = [
+  {id:'who', r:'pre', t:'지금 나는', o:['학생','취업·이직 준비','직장인','기타']},
+  {id:'freq', r:'pre', t:'생성형 AI를 쓰는 빈도', o:['거의 안 씀','주 1~2번','거의 매일']},
+  {id:'ai', r:'pre', multi:1, t:'써 본 AI (여러 개)', o:['ChatGPT','Gemini','Claude','아직 없음']},
+  {id:'use', r:'pre', multi:1, t:'AI를 써 본 곳 (여러 개)', o:['공부·과제','글쓰기·자소서','일상 질문','아직 없음']},
+  {id:'ask', r:'both', t:'AI에게 질문할 때', o:['뭐라고 쓸지 막막함','한 줄로 물어봄','상황·조건까지 씀']},
+  {id:'chk', r:'both', t:'AI 답을 받은 뒤', o:['그대로 씀','가끔 확인함','출처까지 확인함']},
+];
+const inRound = (q, r) => q.r === r || q.r === 'both';
+
+// 회차별 응답 { 닉네임: {질문id: [고른 번호]} } → 질문별 보기 수 세기
+function tally(answers, q) {
+  const c = q.o.map(() => 0);
+  Object.values(answers).forEach(a => (a[q.id] || []).forEach(i => { if (i >= 0 && i < c.length) c[i]++; }));
+  return c;
+}
+console.assert(tally({a:{ask:[0]},b:{ask:[2]},c:{ask:[2]}}, QS.find(q => q.id === 'ask')).join() === '1,0,2', 'tally');
+console.assert(tally({a:{ai:[0,2]},b:{}}, QS.find(q => q.id === 'ai')).join() === '1,0,1,0', 'tally multi');
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+
+if (typeof Peer === 'undefined') document.body.innerHTML = '<p style="padding:40px;font-size:22px">인터넷 연결을 확인하고 새로고침해 주세요.</p>';
+else if (new URLSearchParams(location.search).has('host')) startHost(); else startPlayer();
+
+/* ---------- 강사 화면 ---------- */
+function startHost() {
+  $('host').hidden = false;
+  let data = {pre:{}, post:{}}, round = 'pre';
+  try { data = JSON.parse(localStorage.getItem(KEY)) || data; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
+  const conns = new Set();
+  const joinUrl = location.origin + location.pathname + (ROOM ? '?room=' + encodeURIComponent(ROOM) : '');
+  new QRCode($('qr'), {text: joinUrl, width: 300, height: 300});
+
+  function open() {
+    const peer = new Peer(HOST_ID);
+    peer.on('open', () => $('hostMsg').textContent = '응답을 기다리는 중');
+    peer.on('error', e => {
+      // 새로고침 직후엔 같은 주소가 아직 잡혀 있어서 잠깐 뒤 다시 시도
+      $('hostMsg').textContent = '연결 다시 시도 중… (' + e.type + ')';
+      if (e.type === 'unavailable-id' || e.type === 'network' || e.type === 'server-error') { peer.destroy(); setTimeout(open, 4000); }
+    });
+    peer.on('disconnected', () => { if (!peer.destroyed) peer.reconnect(); });
+    peer.on('connection', conn => {
+      conns.add(conn);
+      conn.on('open', () => conn.send({type:'state', round}));
+      conn.on('close', () => conns.delete(conn));
+      conn.on('data', d => {
+        if (!d || d.type !== 'ans' || !data[d.round]) return;
+        const name = String(d.name || '').trim().slice(0, 10) || ('익명' + Object.keys(data[d.round]).length);
+        const a = {};
+        QS.filter(q => inRound(q, d.round)).forEach(q => {
+          const v = Array.isArray(d.a && d.a[q.id]) ? d.a[q.id].filter(i => Number.isInteger(i) && i >= 0 && i < q.o.length) : [];
+          a[q.id] = q.multi ? [...new Set(v)] : v.slice(0, 1);
+        });
+        data[d.round][name] = a; save(); render();
+      });
+    });
+  }
+  open();
+
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    round = b.dataset.r;
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+    conns.forEach(c => c.open && c.send({type:'state', round}));
+    render();
+  });
+  // 강사용: 화면에서 Shift+R 두 번 누르면 이 회차 응답 지우기
+  let lastR = 0;
+  addEventListener('keydown', e => {
+    if (e.key !== 'R' || !e.shiftKey) return;
+    if (Date.now() - lastR < 800) { data[round] = {}; save(); render(); }
+    lastR = Date.now();
+  });
+
+  function render() {
+    const n = Object.keys(data[round]).length, np = Object.keys(data.pre).length;
+    $('count').innerHTML = n + '<small>명 참여</small>';
+    $('hTitle').innerHTML = round === 'pre' ? '지금 AI를 <span class="g">어디까지</span> 쓰고 있을까?' : '한 시간 뒤, <span class="g">이만큼</span> 달라졌어요';
+    $('hKick').textContent = round === 'pre' ? '실시간 응답 · 시작 설문' : '끝날 때 응답 · 시작할 때와 비교';
+    $('legend').hidden = round === 'pre';
+    const list = QS.filter(q => inRound(q, round));
+    $('board').classList.toggle('few', list.length <= 4);
+    const pct = (c, t) => t ? Math.round(c / t * 100) : 0;
+    $('board').innerHTML = list.map(q => {
+      const cur = tally(data[round], q), pre = round === 'post' && q.r === 'both' ? tally(data.pre, q) : null;
+      const top = Math.max(...cur), ti = top > 0 ? cur.indexOf(top) : -1;
+      return `<div class="qcard"><h3>${esc(q.t)}</h3>${q.o.map((o, i) => {
+        const v = pct(cur[i], n);
+        return `<div class="row${i === ti ? ' top' : ''}"><span>${esc(o)}</span><div class="pill"><div class="fill" style="width:${v}%"></div>${pre ? `<div class="premark" style="left:${pct(pre[i], np)}%"></div>` : ''}</div><span class="num">${v}% · ${cur[i]}${pre ? `<small>시작 ${pct(pre[i], np)}%</small>` : ''}</span></div>`;
+      }).join('')}</div>`;
+    }).join('');
+  }
+  render();
+}
+
+/* ---------- 참가자 (휴대폰) ---------- */
+function startPlayer() {
+  $('player').hidden = false;
+  let round = 'pre', conn = null, pending = null;
+  const flush = () => { conn.send(pending); pending = null; $('player').hidden = true; $('done').hidden = false; };
+  const pick = {};
+  $('pMsg').textContent = '강사 화면과 연결 중…';
+
+  function draw() {
+    $('pTitle').textContent = round === 'pre' ? '나는 AI를 얼마나 쓰고 있을까?' : '오늘 해 보고 나서, 지금 나는?';
+    $('qs').innerHTML = QS.filter(q => inRound(q, round)).map(q => `<div class="q"><b>${esc(q.t)}${q.multi ? ' <small>여러 개 가능</small>' : ''}</b>${
+      q.o.map((o, i) => `<button class="opt${(pick[q.id] || []).includes(i) ? ' on' : ''}" data-q="${q.id}" data-i="${i}">${esc(o)}</button>`).join('')}</div>`).join('');
+    $('qs').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const q = QS.find(x => x.id === b.dataset.q), i = +b.dataset.i, cur = pick[q.id] || [];
+      pick[q.id] = q.multi ? (cur.includes(i) ? cur.filter(x => x !== i) : [...cur, i]) : [i];
+      draw();
+    });
+  }
+  draw();
+
+  function connect() {
+    const peer = new Peer();
+    peer.on('error', () => { if (!pending) $('pMsg').textContent = '강사 화면이 아직 안 열렸어요. 먼저 골라 두고 제출해도 됩니다'; peer.destroy(); setTimeout(connect, 3000); });
+    peer.on('open', () => {
+      conn = peer.connect(HOST_ID, {reliable: true});
+      conn.on('open', () => { $('sendBtn').disabled = false; $('pMsg').textContent = ''; if (pending) flush(); });
+      conn.on('data', d => { if (d && d.type === 'state' && d.round !== round) { round = d.round; draw(); } });
+      conn.on('close', () => { setTimeout(connect, 2000); });
+    });
+  }
+  connect();
+
+  $('sendBtn').onclick = () => {
+    const name = $('nameIn').value.trim();
+    if (!name) { $('pMsg').textContent = '닉네임을 써 주세요'; return; }
+    const miss = QS.filter(q => inRound(q, round) && !(pick[q.id] || []).length);
+    if (miss.length) { $('pMsg').textContent = '"' + miss[0].t + '"을(를) 골라 주세요'; return; }
+    pending = {type:'ans', round, name, a: pick};
+    // shortcut: 강사 화면이 아직 안 열렸으면 이 창에 답을 들고 있다가 연결되는 순간 보냄
+    if (conn && conn.open) flush();
+    else { $('sendBtn').disabled = true; $('pMsg').textContent = '답은 저장됐어요. 강사 화면이 열리면 자동으로 보내집니다. 이 창을 닫지 마세요'; }
+  };
+}
+</script>
+</body>
+</html>
