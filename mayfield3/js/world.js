@@ -7,7 +7,7 @@ import { RenderPass } from './add/RenderPass.js';
 import { UnrealBloomPass } from './add/UnrealBloomPass.js';
 import { OutputPass } from './add/OutputPass.js';
 import { RoundedBoxGeometry } from './add/RoundedBoxGeometry.js';
-import { COLORS, ORDER } from './content.js?v=d1217n';
+import { COLORS, ORDER } from './content.js?v=d1217u';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), TL = new T.TextureLoader(), M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), S1 = V(1, 1, 1), UP = V(0, 1, 0), TAU = Math.PI * 2;
 const ease = u => 1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 3), smooth = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }, rnd = (r => () => (r = (r * 16807) % 2147483647) / 2147483647)(11);
@@ -28,7 +28,7 @@ const starGeo = (R, d) => { const s = new T.Shape(); for (let i = 0; i < 10; i++
 const serif = (w, px) => `${w} ${px}px "Noto Serif KR", serif`;
 
 // ---------- 홀을 이루는 조각 ----------
-const marbleT = tex('marble.jpg', 1), gardenT = tex('garden.jpg');
+const marbleT = tex('marble.jpg', 1), gardenT = tex('garden.jpg'), winterT = tex('winter.jpg');
 const marble = phy('#fff', { map:marbleT, roughness:.16, clearcoat:.6, clearcoatRoughness:.1 });
 function moulding(w, h, m, t = .09){      // 벽의 액자 몰딩
   const s = new T.Shape([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(p => new T.Vector2(...p))); s.holes.push(new T.Path([[-w / 2 + t, -h / 2 + t], [-w / 2 + t, h / 2 - t], [w / 2 - t, h / 2 - t], [w / 2 - t, -h / 2 + t]].map(p => new T.Vector2(...p))));
@@ -67,7 +67,9 @@ function hallScene(){
   ST.forEach(k => { const b = BAYS[k], m = b.dark ? deep : ivory; (b.pan || []).forEach(([x, w]) => { const a = moulding(w, 5, m), c = moulding(w - .5, 4.5, m, .05), d = moulding(w, 1.15, m); a.position.set(X(k) + x, 4.55, WZ + (b.dark ? .06 : 0)); c.position.set(X(k) + x, 4.55, WZ + (b.dark ? .06 : 0)); d.position.set(X(k) + x, 1, WZ + (b.dark ? .06 : 0)); bay[k].add(a, c, d); }); (b.win || []).forEach(x => bay[k].add(windowAt(X(k) + x, b.dark ? brassM : ivory, true))); });
   [[.16, .34, .12], [1.78, .1, .1], [HALL - .25, .5, .3], [HALL - .62, .12, .14]].forEach(([y, h, d]) => s.add(mesh(rb(L + 20, h, d, .03), ivory, cx, y, WZ + d / 2)));
   // 창밖 정원
-  let gi = 0; const gardens = wins.map(([x, k]) => { const m = new T.MeshBasicMaterial({ map:gardenT, color:'#fff', fog:false }), o = new T.Mesh(new T.PlaneGeometry(13, 7.35), m); o.position.set(x, 4, WZ - 4.5 - (gi++ % 4) * .12); bay[k].add(o); return { m, k }; });
+  let gi = 0; const gardens = wins.map(([x, k]) => { const m = new T.MeshBasicMaterial({ map:k === 'tree' ? winterT : gardenT, color:'#fff', fog:false }), o = new T.Mesh(new T.PlaneGeometry(13, 7.35), m); o.position.set(x, 4, WZ - 4.5 - (gi++ % 4) * .12); bay[k].add(o); return { m, k }; });
+  { const n = 900, p = new Float32Array(n * 3), sp = []; for (let i = 0; i < n; i++){ p.set([X('tree') - 4 + rnd() * 17, rnd() * 7.5, WZ - .9 - rnd() * 3], i * 3); sp.push(.35 + rnd() * .5); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); const o = new T.Points(g, new T.PointsMaterial({ map:glowTex, size:.1, color:'#fff', opacity:.9, ...add })); o.frustumCulled = false; bay.tree.add(o);
+    tick.push((t, dt) => { if (!bay.tree.visible) return; for (let i = 0; i < n; i++){ const j = i * 3; p[j + 1] -= sp[i] * dt; p[j] += Math.sin(t * .7 + i) * dt * .12; if (p[j + 1] < 0) p[j + 1] = 7.5; } g.attributes.position.needsUpdate = true; }); }
   // 반짝이는 대리석 바닥: 비치는 면 위에 대리석을 얇게 덮음
   const ref = new Reflector(new T.PlaneGeometry(L + 30, 26), { textureWidth:960, textureHeight:540, color:'#ffffff', clipBias:.002 }); ref.rotation.x = -Math.PI / 2; ref.position.set(cx, -.005, 6); s.add(ref);
   const ft = marbleT.clone(); ft.repeat.set((L + 30) / 3.2, 26 / 3.2); ft.needsUpdate = true; const fm = std('#fff', { map:ft, roughness:.35, transparent:true, opacity:.8 }), fl = new T.Mesh(new T.PlaneGeometry(L + 30, 26), fm); fl.rotation.x = -Math.PI / 2; fl.position.set(cx, 0, 6); fl.receiveShadow = true; s.add(fl);
@@ -158,7 +160,7 @@ function hallScene(){
     if (q.level != null){ if (q.from != null) lv = q.from; lvTo = q.level; lvAt = now + .9; } if (q.fin !== undefined) tr.finale(q.fin);
   }, tick(t, dt, W, H){
     now = t; const a = 1 - Math.exp(-dt * 2.1); c0.lerp(c1, a); l0.lerp(l1, a); camX = c0.x; cam.position.set(c0.x + Math.sin(t * .17) * .06, c0.y + Math.sin(t * .23) * .05, c0.z); cam.lookAt(l0.x, l0.y, l0.z);
-    day += (dayTo - day) * Math.min(1, dt * 1.6); const d = day; hemi.intensity = .3 + d * 1.45; sun.intensity = .05 + d * d * 2.3; fill.intensity = 6 + d * 10; fill.position.set(c0.x, 4.6, 5); skyC.set('#33433f').lerp(W3, Math.min(1, d * 1.15)); s.background.copy(skyC); s.fog.color.copy(skyC); gardens.forEach(g => { g.k === 'tree' ? g.m.color.setRGB(.3, .37, .5) : g.m.color.setRGB(.16 + d * .95, .22 + d * .88, .32 + d * .74); });
+    day += (dayTo - day) * Math.min(1, dt * 1.6); const d = day; hemi.intensity = .3 + d * 1.45; sun.intensity = .05 + d * d * 2.3; fill.intensity = 6 + d * 10; fill.position.set(c0.x, 4.6, 5); skyC.set('#33433f').lerp(W3, Math.min(1, d * 1.15)); s.background.copy(skyC); s.fog.color.copy(skyC); gardens.forEach(g => { g.k === 'tree' ? g.m.color.setRGB(.92, .92, .96) : g.m.color.setRGB(.16 + d * .95, .22 + d * .88, .32 + d * .74); });
     if (Math.abs(envSet - d) > .015){ envSet = d; api.setEnv(.22 + d * .78); } const sx = camX; sun.position.set(sx - 7, 9.5, 14); sun.target.position.set(sx + .5, 2.4, WZ); gobo.position.set(sx - 4.2, 6.75, 7.4); gobo.lookAt(sun.position); leaves.forEach((o, i) => { o.rotation.z += Math.sin(t * .8 + i) * .0016; });
     ST.forEach(k => { bay[k].visible = Math.abs(X(k) - camX) < STEP * .98; }); tick.forEach(f => f(t, dt)); } });
   let now = 0; const W3 = new T.Color('#f3ece0'); return api;
@@ -169,9 +171,9 @@ function chandelier(){ const g = new T.Group(), gm = phy('#fff', { roughness:.02
 function treePart(){
   const root = new T.Group(), tree = new T.Group(); root.add(tree); const HT = 7.1, Y0 = .75, R0 = 2.55, rad = y => R0 * Math.pow(Math.max(0, 1 - (y - Y0) / (HT - Y0)), .88);
   tree.add(mesh(cyl(.07, .26, HT - .2), std('#4c3826', { roughness:.95 }), 0, HT / 2)); tree.add(mesh(lathe([[0, 0], [.75, 0], [.8, .1], [.62, .2], [.7, .75], [.78, .8], [.6, .82]], 60), brassM));
-  const ft = tex('fir.png'), BN = 1500, g = new T.PlaneGeometry(1, 1, 2, 3); g.translate(0, .47, 0); { const p = g.attributes.position; for (let i = 0; i < p.count; i++){ const x = p.getX(i), y = p.getY(i); p.setZ(i, -Math.abs(x) * .22 - y * y * .1); } g.computeVertexNormals(); }
-  const fm = std('#b9c9b4', { map:ft, alphaTest:.42, side:T.DoubleSide, roughness:.75 }), br = new T.InstancedMesh(g, fm, BN), c = new T.Color(); br.castShadow = br.receiveShadow = true; br.frustumCulled = false; br.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking:T.RGBADepthPacking, map:ft, alphaTest:.42 });
-  for (let i = 0; i < BN; i++){ const u = Math.pow((i + .5) / BN, 1.55), y = Y0 + u * (HT - Y0 - .12), a = i * 2.39996 + rnd() * .5, deep = rnd(), r = rad(y) * (.3 + deep * .62), L = (.62 + (1 - u) * .62) * (.85 + rnd() * .3), dir = V(Math.cos(a), -.34 + u * .62 + rnd() * .2, Math.sin(a)).normalize(), side = V(-Math.sin(a), 0, Math.cos(a)), nor = V(0, 0, 0).crossVectors(side, dir).negate(); M.makeBasis(side, dir, nor); Q.setFromRotationMatrix(M); Q.multiply(new T.Quaternion().setFromAxisAngle(UP, (rnd() - .5) * .9)); M.compose(V(Math.cos(a) * r, y, Math.sin(a) * r), Q, V(L, L, L)); br.setMatrixAt(i, M); c.setHSL(.35 + rnd() * .03, .2, .5 + deep * .45); br.setColorAt(i, c); } tree.add(br);
+  const ft = tex('fir.png'), BN = 3400, g = new T.PlaneGeometry(1, 1, 2, 3); g.translate(0, .47, 0); { const p = g.attributes.position; for (let i = 0; i < p.count; i++){ const x = p.getX(i), y = p.getY(i); p.setZ(i, -Math.abs(x) * .22 - y * y * .1); } g.computeVertexNormals(); }
+  const fm = std('#a8c6b6', { map:ft, alphaTest:.42, side:T.DoubleSide, roughness:.75 }), br = new T.InstancedMesh(g, fm, BN), c = new T.Color(); br.castShadow = br.receiveShadow = true; br.frustumCulled = false; br.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking:T.RGBADepthPacking, map:ft, alphaTest:.42 });
+  for (let i = 0; i < BN; i++){ const u = Math.pow((i + .5) / BN, 1.55), y = Y0 + u * (HT - Y0 - .12), a = i * 2.39996 + rnd() * .5, deep = rnd(), r = rad(y) * (.22 + deep * .56), L = (.34 + (1 - u) * .42) * (.85 + rnd() * .3), dir = V(Math.cos(a), -.34 + u * .62 + rnd() * .2, Math.sin(a)).normalize(), side = V(Math.sin(a), 0, -Math.cos(a)), nor = V(0, 0, 0).crossVectors(side, dir); M.makeBasis(side, dir, nor); Q.setFromRotationMatrix(M); Q.multiply(new T.Quaternion().setFromAxisAngle(UP, (rnd() - .5) * .9)); M.compose(V(Math.cos(a) * r, y, Math.sin(a) * r), Q, V(L, L, L)); br.setMatrixAt(i, M); c.setHSL(.35 + rnd() * .03, .2, .5 + deep * .45); br.setColorAt(i, c); } tree.add(br);
   // 선물
   [[-1.75, 1.35, .72, '#f6efe2', '#c79f62'], [-.75, 1.95, .5, '#2f4d4a', '#e0bd85'], [.75, 1.9, .62, '#f6efe2', '#2f4d4a'], [1.75, 1.3, .78, '#2f4d4a', '#e0bd85'], [2.3, .2, .5, '#f6efe2', '#c79f62'], [-2.4, .3, .55, '#2f4d4a', '#e0bd85']].forEach(([x, z, w, a, b], i) => { const rm = phy(b, { roughness:.35, metalness:.5 }), G = group(mesh(rb(w, w * .8, w, .02), phy(a, { roughness:.5, clearcoat:.3 }), 0, w * .4), mesh(rb(w * .16, w * .82, w * 1.02, .01), rm, 0, w * .4), mesh(rb(w * 1.02, w * .82, w * .16, .01), rm, 0, w * .4)); [-1, 1].forEach(k => { const o = mesh(new T.TorusGeometry(w * .17, w * .045, 10, 30), rm, k * w * .15, w * .93); o.scale.z = 1.6; o.rotation.z = k * -.5; G.add(o); }); G.position.set(x, 0, z); G.rotation.y = i * .7; root.add(G); });
   // 꼭대기 별

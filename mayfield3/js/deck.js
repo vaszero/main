@@ -1,8 +1,8 @@
 // 강사 화면. 조작 주소는 index.html?go=1217 (go가 없으면 보기 전용이라 폰에 영향을 주지 않음)
-import { ORDER, COLORS, DEEP, SEQ, at, BANK, spentOf, WANT } from './content.js?v=d1217n';
-import { Store, DEMO } from './store.js?v=d1217n';
-import { createStage } from './world.js?v=d1217n';
-import * as snd from './sound.js?v=d1217n';
+import { ORDER, COLORS, DEEP, SEQ, at, BANK, spentOf, WANT } from './content.js?v=d1217u';
+import { Store, DEMO } from './store.js?v=d1217u';
+import { createStage } from './world.js?v=d1217u';
+import * as snd from './sound.js?v=d1217u';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const HOST = DEMO || new URLSearchParams(location.search).get('go') === '1217';
@@ -94,6 +94,7 @@ let fullAt = 0; setInterval(() => { if (key() !== 'tree' || fin || step > 1){ fu
 function push(){ if (HOST && ready) Store.set('state', { k:key(), i, s:step, r:rid, at:Math.round(Store.now()) }); }
 let drainId;
 function show(){
+  bar();
   const k = key(), view = k.startsWith('x_') ? 'color' : k; clearTimeout(drainId); clearTimeout(burnId); burnId = null;
   $$('.s').forEach(s => { s.classList.toggle('on', s.dataset.k === view); s.dataset.s = step; }); stage.style.background = $('.s.on').classList.contains('dk') ? 'linear-gradient(#35574f,#223b38)' : 'linear-gradient(#faf6ee,#e9e1d3)';
   if (k !== 'breath'){ snd.stop(); breathAt = 0; } if (k !== 'tree' && k !== 'end') fin = false; if (k !== 'kid') kidDone = false;
@@ -109,6 +110,7 @@ function show(){
   else if (k === 'dark'){ const d = { mode:'drain', keep:1 - (avg() ?? 60) / 100, dusk:.95, y:7.2, d:37 }; if (step === 0){ gl.show('facade', { mode:'all', dusk:.55, y:7.2, d:37 }); drainId = setTimeout(() => { gl.show('facade', d); snd.drop(); }, 1900); } else if (step === 1){ gl.show('facade', { ...d, mode:'all', slow:2.6 }); snd.glow(); } else gl.show('facade', { ...d, mode:'random' }); }      // 꺼졌던 창문이 하나씩 다시 켜짐
   else if (k === 'check') gl.show('facade', { mode:'live', shift:.2, d:46, dusk:.85, y:8.8 });
   else if (k === 'house') gl.show('facade', step ? { mode:'people', d:40, shift:-.22, dusk:.85, y:7.4 } : { mode:'people', dusk:.85, y:8.8, d:46 });
+  else if (k === 'hue') H('away');
   else if (k === 'cushion') H('chair');
   else if (k === 'breath'){ gl.show('garden'); $('#bt').textContent = '1분만, 같이 숨 쉬기'; $('#bn').textContent = '폰은 내려놓고, 어깨에 힘을 빼세요'; }
   else if (k === 'kid'){ H('jar', { stars:[130, 0, 14][step] }); drawKid(); }
@@ -141,10 +143,28 @@ addEventListener('keydown', async e => {
 });
 function run(r){ rid = r || 'r' + Date.now().toString(36); firstWish = true; fin = false; Store.setRun(rid); }      // 회차 바꾸기. 새 회차는 0명부터, 전 기록은 그대로 남음
 function reset(){ run(); go(0); }
-stage.addEventListener('click', () => { snd.unlock(); next(); });
-// 화면 버튼. 포커스를 잡지 않아 누른 뒤에도 포인터와 키보드가 그대로 먹음
-$('#nav').addEventListener('mousedown', e => e.preventDefault());
-$('#nav').addEventListener('click', e => { e.stopPropagation(); const q = e.target.closest('button'); if (!q) return; snd.unlock(); q.id === 'bk' ? prev() : next(); });
+stage.addEventListener('click', () => { if ($('#pn').className) return panel(); snd.unlock(); next(); });      // 목록이 열려 있으면 닫기만
+// ---------- 아래 막대: 커서를 화면 아래에 대면 나오고, 떼면 사라짐 ----------
+const NAME = { cover:'표지', me:'강사 소개', ask:'몇 번 하셨어요?', many:'괜찮습니다', mask:'웃는 가면', bank:'감정 통장 QR', spent:'감정 소진', dark:'회복탄력성', check:'색 찾기 QR', house:'우리 호텔의 색', hue:'색채심리학', cushion:'쿠션 언어', breath:'1분 호흡', kid:'어릴 땐 칭찬', voice:'바로 나!', praise:'셀프 칭찬', tree:'2027 소원 QR', end:'마무리' }, nameOf = k => NAME[k] || COLORS[k.slice(2)].ko;
+const PAGES = SEQ.flatMap((k, n) => [...Array(last(k) + 1)].map((_, q) => [n, q])), B = document.body.classList, panel = c => { const p = $('#pn'), open = c && !p.classList.contains(c); p.className = open ? c : ''; if (!open) return; p.innerHTML = c === 'all' ? '<div class="g4">' + SEQ.map((k, n) => `<button type="button" tabindex="-1" data-n="${n}"${n === i ? ' class="now"' : ''}>${nameOf(k)}</button>`).join('') + '</div>' : '<dl><dt>다음 장</dt><dd>포인터 [다음], → 키, 화면 클릭</dd><dt>이전 장</dt><dd>포인터 [이전], ← 키</dd><dt>N</dt><dd>지금 장면 건너뛰기</dd><dt>T</dt><dd>바로 트리로</dd><dt>E</dt><dd>바로 마무리로</dd><dt>C</dt><dd>창을 다시 열었을 때 하던 강의 이어 가기</dd><dt>M</dt><dd>캐롤 끄고 켜기</dd><dt>X</dt><dd>방금 올라온 소원 글 내리기</dd></dl>'; };
+function bar(){ const n = PAGES.findIndex(p => p[0] === i && p[1] === step); $('#pg').textContent = `${n + 1} / ${PAGES.length}`; $('#pt').textContent = nameOf(key()); $('#pb b').style.width = (n + 1) / PAGES.length * 100 + '%'; }
+let still, mx, my; const hideBar = () => { B.remove('bar', 'mv'); panel(); };
+addEventListener('mousemove', e => {
+  const moved = mx !== undefined && (e.screenX !== mx || e.screenY !== my); mx = e.screenX; my = e.screenY; if (!moved) return;
+  const r = stage.getBoundingClientRect(), y = (e.clientY - r.top) / r.height, low = y > (B.contains('bar') ? .9 : .88); B.add('mv'); clearTimeout(still);
+  if (low || e.target.closest('#pn')) B.add('bar'); else if (!$('#pn').className) B.remove('bar');
+  if (!B.contains('bar')) still = setTimeout(() => B.remove('mv'), 2500);
+});
+document.documentElement.addEventListener('mouseleave', () => { if (!$('#pn').className) hideBar(); }); addEventListener('keydown', hideBar);      // 포인터나 키보드로 넘기면 바로 숨음
+$('#nav').addEventListener('mousedown', e => e.preventDefault()); $('#pn').addEventListener('mousedown', e => e.preventDefault());      // 포커스를 잡지 않아 누른 뒤에도 포인터가 그대로 먹음
+$('#nav').addEventListener('click', e => {
+  e.stopPropagation(); snd.unlock(); const q = e.target.closest('button,#pb')?.id; if (!q) return;
+  if (q === 'al') return panel('all'); if (q === 'hp') return panel('help'); panel();
+  if (q === 'bk') prev(); else if (q === 'fw') next(); else if (q === 'fs') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+  else { const r = $('#pb').getBoundingClientRect(), p = PAGES[Math.max(0, Math.min(PAGES.length - 1, Math.floor((e.clientX - r.left) / r.width * PAGES.length)))]; go(...p); }
+});
+$('#pn').addEventListener('click', e => { e.stopPropagation(); const q = e.target.closest('button'); if (q){ panel(); go(+q.dataset.n); } });
+bar();
 
 // ---------- 시작 ----------
 gl.onLost(bad => { if (!bad) show(); });
