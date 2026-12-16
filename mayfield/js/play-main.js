@@ -132,6 +132,13 @@ function wishDone(){
   app.innerHTML = `<h1>${me.wish ? '트리에 달았어요' : '올 한 해<br>참 애쓰셨습니다'}</h1><p class="p">${me.wish ? '큰 화면에서 내 장식을 찾아보세요. 감정서에도 소망이 함께 들어갑니다.' : '감정서를 받아 두고 지친 날에 꺼내 보세요.'}</p>${me.wish ? `<div class="heal" style="background-color:${c.hex};color:${c.on}"><b>${esc(me.wish)}</b></div>` : ''}${saveBtns}<button class="ghost" id="rw">${me.wish ? '소망 고치기' : '소망 적기'}</button>`;
   bindSave(); $('#rw').onclick = wishForm;
 }
+function praise(){           // 셀프 칭찬: 다 같이 소리 내어 읽기
+  const c = COLORS[me.color];
+  app.innerHTML = `<p class="p" style="font-weight:800;color:#14201F">하나, 둘, 셋! 하면<br>소리 내어 읽어 주세요</p><div class="heal" style="background-color:${c.hex};color:${c.on};padding:44px 26px"><b style="font-size:36px;line-height:1.4;word-break:keep-all;text-wrap:balance">${c.praise[0]}</b></div><p class="p" style="margin-top:26px">지친 날에는 이 말도 꺼내 보세요.<br><b>${c.praise[1]}</b><br><b>${c.praise[2]}</b></p>`;
+}
+function gift(){
+  app.innerHTML = `<h1>나의 감정서를<br>지금 받아 두세요</h1><p class="p">올해의 감정 통장과 나의 색, 쉬는 방법이 한 장에 들어 있습니다.</p>${saveBtns}<p class="note">지금 못 받아도 강의 끝에 다시 받을 수 있습니다. 소망을 적은 뒤에 받으면 소망도 함께 들어갑니다.</p>`; bindSave();
+}
 function ready(){
   const man = (cv, w, h, r, hat, face) => { const d = 2, x = cv.getContext('2d'); cv.width = w * d; cv.height = h * d; x.scale(d, d); drawMan(x, w / 2, h - 6, r, { c:COLORS[me.color].hex, h:hat, f:face, team:COLORS[me.color].hex }); };
   app.innerHTML = `<h1>내 눈사람을 꾸며 주세요</h1><p class="p">내 대표 색 ${COLORS[me.color].ko} 모자를 썼어요. 고르면 큰 화면에서도 바로 바뀝니다.</p>
@@ -158,11 +165,11 @@ function render(print){
     const h = COLORS[COLORS[me.color].heal]; shown = 'breath'; redo = false; $('#sheet').style.display = 'none';
     b.style.background = h.hex; b.style.color = h.on; b.style.display = 'flex'; b.innerHTML = '<h1>폰은 잠시 내려놓고<br>큰 화면을 보세요</h1>'; return;
   }
-  const name = { game:'ready', wish:'wish', end:'end' }[st.k] || 'result';
+  const name = { game:'ready', wish:'wish', end:'end', praise:'praise', gift:'gift' }[st.k] || 'result';
   if (name === shown || (redo && name === 'result')) return;   // 다시 찾는 중이면 그대로 둠
   if (name === 'end' && $('#tx')) return;                       // 소망을 쓰는 중이면 마저 쓰게 둠
   shown = name; redo = false; scrollTo(0, 0);
-  ({ ready, wish:me.wish ? wishDone : wishForm, end:wishDone, result })[name]();
+  ({ ready, wish:me.wish ? wishDone : wishForm, end:wishDone, result, praise, gift })[name]();
 }
 let timer;
 Store.onConn = ok => { clearTimeout(timer); if (ok) $('#off').style.display = 'none'; else timer = setTimeout(() => { $('#off').style.display = 'block'; }, 3000); };

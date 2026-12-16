@@ -4,11 +4,12 @@ import { Store, DEMO, ROOM } from './store.js';
 import { DUR, LEAD, FLY, rank, teams } from './game-core.js';
 import { createStage } from './scene.js';
 import * as snd from './sound.js';
+import { sheet } from './sheet.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const HOST = DEMO || new URLSearchParams(location.search).get('go') === '1217';
-const SEQ = ['cover','me','bank','balance','top','science','check','result','c1','c2','c3','rest','breath','game','wish','end'];
+const SEQ = ['cover','me','bank','balance','top','science','check','result','c1','c2','c3','praise','breath','gift','game','wish','end'];
 const stage = $('#stage');
 function fit(){ const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${k}) translate(-50%,-50%)`; }
 addEventListener('resize', fit); fit();
@@ -48,14 +49,14 @@ function drawColor(k){
   const list = frozen || tally(), c = extra || list[k].c, o = COLORS[c], idx = list.findIndex(x => x.c === c), n = list[idx].n;
   $('#cn').textContent = o.ko; $('#cn').style.color = o.on; $('#cc').textContent = n ? `우리 중 ${n}명` : '';
   const h = COLORS[o.heal];
-  $('#cp').innerHTML = `<small>${rankName(list, idx)}</small><h2>${o.light}</h2><p class="sg">${o.scene}<br>지치면, ${o.stress}</p>
-   <div class="hl" style="background:${h.hex};color:${h.on}"><b>힐링 컬러 ${h.ko}<br>${o.why}</b>${['지금 1분', '일터에서', '퇴근 후'].map((t, i) => `<div><span>${t}</span>${o.care[i]}</div>`).join('')}</div>`;
+  $('#cp').innerHTML = `<small>${rankName(list, idx)}</small><h2>${o.light}</h2>
+   <div class="ls"><div class="lu"><b>빛</b>${o.sun.map(s => `<p>${s}</p>`).join('')}</div><div class="sh"><b>그림자</b>${o.sha.map(s => `<p>${s}</p>`).join('')}</div></div>
+   <div class="hl" style="background:${h.hex};color:${h.on}"><b>힐링 컬러 ${h.ko}, ${o.why}</b>${['지금 1분', '퇴근 후'].map((t, i) => `<div><span>${t}</span>${o.care[i * 2]}</div>`).join('')}</div>`;
   gl.show('obj', { c });
 }
-function drawRest(){
-  const list = frozen || tally();
-  $('#six').innerHTML = list.slice(3).map(o => { const c = COLORS[o.c]; const h = COLORS[c.heal]; return `<button data-c="${o.c}" style="background:${c.hex};color:${c.on}"><b>${c.ko}<span>${o.n}명</span></b><p>지치면, ${c.stress}</p><em style="background:${h.hex};color:${h.on}">${h.ko} 힐링<br>${c.care[2]}</em></button>`; }).join('');
-  $$('#six button').forEach(b => { b.onclick = e => { e.stopPropagation(); extra = b.dataset.c; show(); }; });
+function drawPraise(){       // 아홉 색의 칭찬을 한 장에. 카드를 누르면 그 색을 크게
+  $('#nine').innerHTML = ORDER.map(k => { const c = COLORS[k]; return `<button data-c="${k}" style="background:${c.hex};color:${c.on}"><b>${c.ko}</b><p>“${c.praise[0]}”</p></button>`; }).join('');
+  $$('#nine button').forEach(b => { b.onclick = e => { e.stopPropagation(); extra = b.dataset.c; show(); }; });
 }
 // 소망 카드: 새로 온 것부터 하나씩 크게, 다 보여 주면 처음부터 다시
 let seen = new Set(), cards = [], wishAt = 0, loopI = 0;
@@ -121,7 +122,10 @@ function onScore(id, s){
 }
 
 // ---------- 넘기기 ----------
-function push(){ if (HOST && ready) Store.set('state', { k: key().startsWith('c') && key().length === 2 ? 'color' : key(), i, s: breathAt ? 1 : 0, g: key() === 'game' ? run : null, top: (frozen || tally()).slice(0, 3).map(o => o.c), r: rid }); }
+// 감정서 견본: 실제로 받는 종이와 같은 그림
+let sample = false;
+function drawGift(){ if (sample) return; sample = true; sheet({ name:'김메이', color:'green', want:'yellow', wantSay:'오늘은 호기심이 더 필요한 날일 수 있어요', b:210000, m:0, items:[2, 5, 12, 13], wish:'하루에 한 번은 크게 웃기' }).then(cv => $('#gs2').replaceChildren(cv)).catch(() => { sample = false; }); }
+function push(){ if (HOST && ready) Store.set('state', { k: key().startsWith('c') && key().length === 2 ? 'color' : key(), i, s: breathAt ? 1 : 0, g: key() === 'game' ? run : null, top: (frozen || tally()).slice(0, 3).map(o => o.c), r: rid, at: Math.round(Store.now()) }); }
 function show(){
   const k = key(), view = extra || /^c\d$/.test(k) ? 'color' : k;
   $$('.s').forEach(s => s.classList.toggle('on', s.dataset.k === view));
@@ -137,11 +141,12 @@ function show(){
   else if (k === 'science') gl.show('orb', { shift:-.27, z:24 });
   else if (k === 'wish') { gl.show('tree', { shift:.23, close:true }); drawWish(); }
   else if (k === 'check') gl.show('tree', { shift:.13, close:true });
+  else if (k === 'gift') gl.show('orb', { shift:0, z:40, down:.4 });
   else if (k === 'result') { gl.show('tree', { shift:-.24 }); }
   else if (k === 'breath') { gl.show('breath'); $('#bt').innerHTML = '1분만<br>같이 숨 쉬기'; $('#bn').textContent = '폰은 내려놓고, 어깨에 힘을 빼세요'; }
   else if (k === 'game') { gl.show('game'); if (!run){ game3.stop(); $('#gr').style.display = 'block'; $('#gh').style.display = 'none'; $('#win').style.display = 'none'; $('#cd').style.display = 'none'; } }
   else gl.show(null);
-  if (k === 'rest') drawRest();
+  if (k === 'praise') drawPraise(); if (k === 'gift') drawGift();
 }
 function go(n){
   if (n < 0 || n >= SEQ.length) return; const from = key();
@@ -151,14 +156,19 @@ function go(n){
   if (/^c\d$/.test(k) && !frozen) frozen = tally();
   show(); push();
 }
+// 게임 중에는 한 번 누르면 안내, 4초 안에 한 번 더 누르면 넘어감. 어떤 장면에서도 막히지 않음
+let armed = -9e9;
+function hold(){
+  if (key() !== 'game' || !run || ended || performance.now() - armed < 4000) return false;
+  armed = performance.now(); flash('한 번 더 누르면 게임을 건너뜁니다', 4000); return true;
+}
 function next(){
-  if (extra){ extra = null; return show(); }
   if (key() === 'breath' && !breathAt){ breathAt = performance.now(); snd.calm(3 + (IN + OUT) * CYC); return push(); }
   if (key() === 'game' && !run) return startGame();
-  if (key() === 'game' && !ended) return;                           // 게임 중에는 실수로 넘어가지 않음
+  if (hold()) return;
   go(i + 1);
 }
-function prev(){ if (extra){ extra = null; return show(); } if (key() === 'game' && run && !ended) return; go(i - 1); }
+function prev(){ if (extra){ extra = null; return show(); } if (hold()) return; go(i - 1); }
 addEventListener('keydown', async e => {
   snd.unlock(); if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){ e.preventDefault(); if (!e.repeat) next(); }
@@ -166,27 +176,36 @@ addEventListener('keydown', async e => {
   else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   else if (e.code === 'KeyG' && key() === 'game' && ended){ run = null; ended = false; show(); push(); }      // 게임 한 번 더
   else if (e.code === 'KeyN' && key() === 'game') go(i + 1);                                                                  // 시간이 없을 때 게임 건너뛰기
+  else if (e.code === 'KeyC' && HOST && saved){ resume(saved); push(); }                                                       // 하던 장면부터 이어서
   else if (e.code === 'KeyX' && HOST && key() === 'wish' && cards[0]){ Store.set('w/' + cards[0].id, null); }                 // 부적절한 소망 지우기
   else if (e.code === 'KeyR' && e.shiftKey && HOST && confirm('연습 기록을 모두 지우고 처음부터 시작할까요?')) await reset();
 });
 async function reset(){ await Store.clear(); people = {}; bank = {}; wish = {}; seen = new Set(); cards = []; scores = {}; run = null; ended = false; frozen = null; rid = 'r' + Date.now().toString(36); drawPeople(); drawBank(); drawWish(); go(0); }
-stage.addEventListener('click', () => { snd.unlock(); if (key() !== 'rest') next(); });
+stage.addEventListener('click', () => { snd.unlock(); next(); });
 $('#gs').onclick = e => { e.stopPropagation(); snd.unlock(); startGame(); };
 
 // ---------- 시작 ----------
 gl.onFrame(t => { if (key() === 'breath') breathTick(t); if (key() === 'game') gameTick(t); if (key() === 'wish') wishTick(t); });
 const tag = s => { const t = $('#tag'); t.textContent = s || ''; t.style.display = s ? 'block' : 'none'; };
-const baseTag = DEMO ? '연습용 가상 참가자' : !HOST ? '보기 전용' : ROOM === 'mayfieldtest' ? '시험 방' : '';
+const baseTag = DEMO ? '연습용 가상 참가자' : !HOST ? '보기 전용: 휴대폰은 따라오지 않습니다' : ROOM === 'mayfieldtest' ? '시험 방' : '';
 tag(baseTag);
-let lost; Store.onConn = ok => { clearTimeout(lost); if (ok) tag(baseTag); else lost = setTimeout(() => tag('인터넷 연결을 확인해 주세요'), 4000); };
+let flashId; const flash = (s, ms) => { clearTimeout(flashId); tag(s); flashId = setTimeout(() => tag(baseTag), ms); };
+let lost, off = false; Store.onConn = ok => { clearTimeout(lost); if (!ok) lost = setTimeout(() => { off = true; tag('인터넷 연결을 확인해 주세요'); }, 4000); else if (off){ off = false; tag(baseTag); } };
 let pending = false; const redraw = () => { if (pending) return; pending = true; setTimeout(() => { pending = false; drawPeople(); }, 250); };
 drawPeople(); drawBank(); show();
 Promise.all([document.fonts?.load('900 84px Pretendard', '통장'), document.fonts?.ready]).finally(() => { fontsOk = 1; game3.key = ''; drawPeople(); drawBank(); });
+let saved = null;
+function resume(s){ saved = null; i = Math.min(SEQ.length - 1, s.i); if (s.g && Store.now() - s.g.t0 < (DUR + 2) * 1000){ run = s.g; beginGame(); } if (/^c\d$/.test(key())) frozen = tally(); show(); }
 Store.init().then(() => {
   let first = true;
   Store.on('state', s => {
     if (!first) return; first = false; ready = true; rid = s?.r || 'r' + Date.now().toString(36);
-    if (HOST && s && Number.isInteger(s.i)){ i = Math.min(SEQ.length - 1, s.i); if (s.g && Store.now() - s.g.t0 < (DUR + 2) * 1000){ run = s.g; beginGame(); } if (/^c\d$/.test(key())) frozen = tally(); show(); }
+    // 새로 열면 항상 표지부터. 강의 중 새로고침(10분 안)만 하던 장면으로 돌아감
+    const again = !DEMO && performance.getEntriesByType('navigation')[0]?.type === 'reload', recent = s && s.at && Store.now() - s.at < 6e5;
+    if (HOST && s && s.i > 0 && i === 0){
+      if (again && recent) resume(s);
+      else { saved = s; flash('하던 장면부터 이어 가려면 C', 8000); if (recent) return; }   // 다른 창에서 강의 중일 수 있으니 첫 조작 전에는 폰을 바꾸지 않음
+    }
     push();
   });
   Store.on('p', v => { people = v || {}; redraw(); if (/^c\d$/.test(key()) && frozen && frozen.every(o => !o.n)){ frozen = tally(); show(); } });

@@ -35,7 +35,7 @@ export const Store = {
     db.ref('.info/connected').on('value', s => this.onConn?.(!!s.val()));
   },
   now: () => Date.now() + offset,
-  set(p, v){ if (DEMO){ put(p, v); return Promise.resolve(); } return db.ref(BASE + '/' + p).set(v); },
+  set(p, v){ if (DEMO){ put(p, v); return Promise.resolve(); } if (!db) return Promise.resolve(); return db.ref(BASE + '/' + p).set(v); },
   on(p, f){
     if (DEMO){ subs.push({ p, f }); f(get(p) ?? null); return; }
     db.ref(BASE + '/' + p).on('value', s => f(s.val()));
