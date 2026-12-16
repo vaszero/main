@@ -1,8 +1,8 @@
 // 강사 화면. 조작 주소는 index.html?go=1217 (go가 없으면 보기 전용이라 폰에 영향을 주지 않음)
-import { ORDER, COLORS, DEEP, SEQ, at, BANK, spentOf, WANT } from './content.js?v=d1217j';
-import { Store, DEMO } from './store.js?v=d1217j';
-import { createStage } from './world.js?v=d1217j';
-import * as snd from './sound.js?v=d1217j';
+import { ORDER, COLORS, DEEP, SEQ, at, BANK, spentOf, WANT } from './content.js?v=d1217m';
+import { Store, DEMO } from './store.js?v=d1217m';
+import { createStage } from './world.js?v=d1217m';
+import * as snd from './sound.js?v=d1217m';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const HOST = DEMO || new URLSearchParams(location.search).get('go') === '1217';
@@ -137,9 +137,10 @@ addEventListener('keydown', async e => {
   else if (e.code === 'KeyM') flash(snd.toggle() ? '캐롤 끔' : '캐롤 켬', 1500);
   else if (e.code === 'KeyX' && HOST && hung.size){ const id = [...hung.keys()].pop(); hid[id] = 1; Store.set('hide/' + id, 1); drawWish(); flash('마지막 글을 내렸습니다', 2500); }      // 띄우기 곤란한 글
   else if (e.code === 'KeyC' && HOST && saved){ resume(saved); push(); }                                       // 하던 장면부터 이어서
-  else if (e.code === 'KeyR' && e.shiftKey && HOST && confirm('연습 기록을 모두 지우고 처음부터 시작할까요?')) await reset();
+  else if (e.code === 'KeyR' && e.shiftKey && HOST && confirm('처음부터 새로 시작할까요?')) reset();
 });
-async function reset(){ await Store.clear(); people = {}; bank = {}; wish = {}; hid = {}; hung.clear(); tree.clear(); fin = false; rid = 'r' + Date.now().toString(36); drawPeople(); drawBank(); drawWish(); go(0); }
+function run(r){ rid = r || 'r' + Date.now().toString(36); firstWish = true; fin = false; Store.setRun(rid); }      // 회차 바꾸기. 새 회차는 0명부터, 전 기록은 그대로 남음
+function reset(){ run(); go(0); }
 stage.addEventListener('click', () => { snd.unlock(); next(); });
 
 // ---------- 시작 ----------
@@ -154,14 +155,15 @@ if (DEMO) window.gl3 = gl;
 if (DEMO || Store.test){ $$('.qr img').forEach(m => { m.src = m.src.replace('.svg', '_demo.svg'); }); }      // 연습용 QR은 시험 방으로
 setTimeout(() => { if (key() === 'cover') gl.warm(); }, 2500);      // 첫 전환이 끊기지 않게 미리 준비
 drawPeople(); show();
-function resume(s){ saved = null; i = Math.max(0, SEQ.indexOf(s.k)); step = Math.min(last(key()), s.s | 0); show(); }
+function resume(s){ saved = null; run(s.r); i = Math.max(0, SEQ.indexOf(s.k)); step = Math.min(last(key()), s.s | 0); show(); }
 Store.init().then(() => {
   let first = true;
   Store.on('state', s => {
-    if (!first) return; first = false; ready = true; rid = s?.r || 'r' + Date.now().toString(36);
-    // 새로 열면 항상 표지부터. 강의 중 새로고침(10분 안)만 하던 장면으로 돌아감
-    const again = !DEMO && performance.getEntriesByType('navigation')[0]?.type === 'reload', recent = s && s.at && Store.now() - s.at < 6e5;
-    if (HOST && s && s.i > 0 && i === 0){ if (again && recent) resume(s); else { saved = s; flash('하던 장면부터 이어 가려면 C', 8000); if (recent) return; } }      // 다른 창에서 강의 중일 수 있으니 첫 조작 전에는 폰을 바꾸지 않음
+    if (!first){ if (!HOST) Store.setRun(s?.r); return; } first = false; ready = true;
+    // 주소를 열면 언제나 표지에서 새 회차로 시작. 강의 중 새로고침(10분 안)만 하던 장면과 답을 그대로 이어감
+    const again = !DEMO && performance.getEntriesByType('navigation')[0]?.type === 'reload', recent = s && s.r && s.at && Store.now() - s.at < 6e5;
+    if (!HOST){ if (s?.r) Store.setRun(s.r); return; }
+    if (again && recent && s.i > 0 && i === 0) resume(s); else { run(); if (!DEMO && recent && s.i > 0){ saved = s; flash('하던 강의를 이어 가려면 C', 8000); return; } }      // 첫 조작 전에는 폰을 바꾸지 않음
     push();
   });
   Store.on('p', v => { people = v || {}; rPeople(); });

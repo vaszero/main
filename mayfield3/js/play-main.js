@@ -1,7 +1,7 @@
 // 폰 화면. 강사 화면이 넘어가면 따라 바뀝니다. 감정 통장 → 색 찾기 → 2027년의 나 → 결과지
-import { ORDER, COLORS, DEEP, WORDS, SEQ, at, BANK, WANT, PRAISE, spentOf, sums, spentSay, diagnose, pairSay } from './content.js?v=d1217j';
-import { Store, ROOM } from './store.js?v=d1217j';
-import { sheets, toPDF } from './sheet.js?v=d1217j';
+import { ORDER, COLORS, DEEP, WORDS, SEQ, at, BANK, WANT, PRAISE, spentOf, sums, spentSay, diagnose, pairSay } from './content.js?v=d1217m';
+import { Store, ROOM } from './store.js?v=d1217m';
+import { sheets, toPDF } from './sheet.js?v=d1217m';
 
 const $ = s => document.querySelector(s), app = $('#app'), KEY = 'mglow_' + ROOM;
 let me = {}; try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* 저장 불가 브라우저 */ }
@@ -10,7 +10,8 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catc
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const words18 = WORDS.map(w => [Math.random(), w]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 // QR마다 열리는 화면이 정해져 있음(b 통장, c 색 찾기, t 트리, e 결과지). 막 찍었을 때는 무조건 그 활동을 열고, 강사가 다음으로 넘기면 그때부터 강사 화면을 따름
-const FLOOR = { b:'bank', c:'check', t:'tree', e:'end' }[new URLSearchParams(location.search).get('p') || new URLSearchParams(location.search).get('q')], first = { pin:!!FLOOR && !history.state?.seen, sig:null }, now = s => { if (s && first.pin){ const g = s.k + s.s; if (first.sig === null) first.sig = g; else if (first.sig !== g) first.pin = false; } if (first.pin) return { ...(s || {}), k:FLOOR, s:0 }; const v = s && SEQ.includes(s.k) ? s : { k:'cover', s:0 }; return FLOOR && at(v.k) < at(FLOOR) ? { ...v, k:FLOOR, s:0 } : v; };
+let FLOOR = { b:'bank', c:'check', t:'tree', e:'end' }[new URLSearchParams(location.search).get('p') || new URLSearchParams(location.search).get('q')]; let tabRun = history.state?.r;
+const first = { pin:!!FLOOR && !history.state?.seen, sig:null }, now = s => { if (s && first.pin){ const g = s.k + s.s; if (first.sig === null) first.sig = g; else if (first.sig !== g) first.pin = false; } if (first.pin) return { ...(s || {}), k:FLOOR, s:0 }; const v = s && SEQ.includes(s.k) ? s : { k:'cover', s:0 }; return FLOOR && at(v.k) < at(FLOOR) ? { ...v, k:FLOOR, s:0 } : v; };
 try { history.replaceState({ seen:1 }, ''); } catch { /* 새로고침 구분만 못 함 */ }      // 새로고침하면 고정하지 않고 강사 화면을 따름
 let st = now(null), shown = '', redo = '';
 const send = { b:() => Store.set('b/' + me.id, me.m), p:() => Store.set('p/' + me.id, { c:me.color }), w:() => Store.set('w/' + me.id, me.w) };
@@ -117,7 +118,9 @@ function render(){
 }
 let timer; Store.onConn = ok => { clearTimeout(timer); if (ok) $('#off').style.display = 'none'; else timer = setTimeout(() => { $('#off').style.display = 'block'; }, 3000); };
 Store.init().then(() => Store.on('state', s => {
+  if (s?.r){ if (tabRun && tabRun !== s.r){ FLOOR = null; first.pin = false; } tabRun = s.r; try { history.replaceState({ seen:1, r:s.r }, ''); } catch { /* 저장 못 해도 진행 */ } }      // 지난 강의 때 열어 둔 창은 새 강의를 처음부터 따라감
   st = now(s);
-  if (st.r && me.r !== st.r){ if (me.r){ me = { id:me.id }; shown = ''; redo = ''; } me.r = st.r; save(); }      // 강사가 새로 시작하면 연습 기록을 지움
+  if (st.r && me.r !== st.r){ if (me.r){ me = { id:me.id }; shown = ''; redo = ''; } me.r = st.r; save(); }
+  if (st.r) Store.setRun(st.r);      // 강사가 새로 시작하면 연습 기록을 지움
   render();
 })).catch(() => { app.innerHTML = '<h1>연결하지 못했어요</h1><p class="p">인터넷 연결을 확인하고 새로고침해 주세요.</p>'; });

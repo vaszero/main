@@ -22,22 +22,20 @@ function put(p, v){
 }
 // 연습 화면에서도 내 폰으로 해 볼 수 있게 시험 방을 함께 봄(처음부터 있던 기록은 무시)
 const TEST = DB + '/kmold-2026/' + (q.get('room') === 'dev' ? 'mayglowdev' : 'mayglowtest');
-function phones(){
-  let old = null; const seen = {};
-  const look = async () => {
-    try {
-      const v = await (await fetch(TEST + '.json')).json() || {}, all = ['b', 'p', 'w'].flatMap(q => Object.entries(v[q] || {}).map(([id, x]) => [q + '/' + id, x]));
-      if (!old) old = new Map(all.map(([k, x]) => [k, JSON.stringify(x)]));
-      else all.forEach(([k, x]) => { const s = JSON.stringify(x); if (old.get(k) !== s && seen[k] !== s){ seen[k] = s; put(k, x); } });
-    } catch { /* 인터넷이 없으면 가상 참가자만 */ }
-    setTimeout(look, 1500);
-  };
-  look();
+const seen = {};
+async function phones(){
+  const r = Store.run; if (r) try { const v = await (await fetch(TEST + '/s/' + r + '.json')).json() || {}; ['b', 'p', 'w'].forEach(q => Object.entries(v[q] || {}).forEach(([id, x]) => { const k = `s/${r}/${q}/${id}`, g = JSON.stringify(x); if (seen[k] !== g){ seen[k] = g; put(k, x); } })); } catch { /* 인터넷이 없으면 가상 참가자만 */ }
+  setTimeout(phones, 1500);
 }
+const inRun = p => /^(b|p|w|hide)(\/|$)/.test(p), full = p => inRun(p) ? `s/${Store.run}/${p}` : p, runSubs = [], wait = {};
 function script(src){
   return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
 }
 
+function watch(q, f){
+  if (DEMO){ const o = { p:q, f }; subs.push(o); f(get(q) ?? null); return () => { const k = subs.indexOf(o); if (k >= 0) subs.splice(k, 1); }; }
+  const ref = db.ref(BASE + '/' + q), h = s => f(s.val()); ref.on('value', h); return () => ref.off('value', h);
+}
 export const Store = {
   onConn: null, test: ROOM !== 'mayglow1217',
   async init(){
@@ -49,18 +47,15 @@ export const Store = {
     db.ref('.info/connected').on('value', s => this.onConn?.(!!s.val()));
   },
   now: () => Date.now() + offset,
-  set(p, v){ if (DEMO){ put(p, v); if (p === 'state') fetch(TEST + '/state.json', { method:'PUT', body:JSON.stringify(v) }).catch(() => {}); return Promise.resolve(); } if (!db) return Promise.resolve(); return db.ref(BASE + '/' + p).set(v); },
-  on(p, f){
-    if (DEMO){ subs.push({ p, f }); f(get(p) ?? null); return; }
-    db.ref(BASE + '/' + p).on('value', s => f(s.val()));
+  run: null,
+  set(p, v){
+    if (inRun(p) && !this.run){ wait[p] = v; return Promise.resolve(); }      // 회차를 아직 모르면 알게 되는 순간 보냄
+    const q = full(p); if (DEMO){ put(q, v); if (p === 'state') fetch(TEST + '/state.json', { method:'PUT', body:JSON.stringify(v) }).catch(() => {}); return Promise.resolve(); }
+    return db ? db.ref(BASE + '/' + q).set(v) : Promise.resolve();
   },
-  onChild(p, f){
-    if (DEMO){ subs.push({ p, f, child:true }); return; }
-    const r = db.ref(BASE + '/' + p), h = s => f(s.key, s.val());
-    r.on('child_added', h); r.on('child_changed', h);
-  },
-  clear(){
-    if (DEMO){ Object.keys(mem).forEach(k => put(k, null)); return Promise.resolve(); }
-    return db.ref(BASE).remove();
+  on(p, f){ if (inRun(p)){ const o = { p, f, off:null }; runSubs.push(o); if (this.run) o.off = watch(full(p), f); } else watch(p, f); },
+  setRun(r){
+    if (!r || r === this.run) return; this.run = r; runSubs.forEach(o => { o.off?.(); o.off = watch(full(o.p), o.f); });
+    Object.keys(wait).forEach(p => { const v = wait[p]; delete wait[p]; this.set(p, v); });
   },
 };

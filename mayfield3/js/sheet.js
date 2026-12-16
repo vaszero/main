@@ -1,5 +1,5 @@
 // 나의 색 결과지: A4 두 장을 폰에서 직접 그림(서버로 보내지 않음). 문구는 정경 대표의 익산 결과지 기준
-import { COLORS, DEEP, READ, PRAISE, ADVICE, HEALX, pairSay, spentOf, spentSay } from './content.js?v=d1217j';
+import { COLORS, DEEP, READ, PRAISE, ADVICE, HEALX, pairSay, spentOf, spentSay } from './content.js?v=d1217m';
 const logo = new Image(); logo.src = 'img/logo_w.svg';
 const W = 1240, H = 1754, K = '#223b38', SF = '"Noto Serif KR"';
 function paper(){
