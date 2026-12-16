@@ -60,7 +60,7 @@ function drawRest(){
 // 소망 카드: 새로 온 것부터 하나씩 크게, 다 보여 주면 처음부터 다시
 let seen = new Set(), cards = [], wishAt = 0, loopI = 0;
 function wishTick(t){
-  if (t - wishAt < 2.6) return; const all = Object.entries(wish).filter(([, w]) => w && w.t && COLORS[w.c]); if (!all.length) return; wishAt = t;
+  if (t - wishAt < 4) return; const all = Object.entries(wish).filter(([, w]) => w && w.t && COLORS[w.c]); if (!all.length) return; wishAt = t;
   let nx = all.find(([id, w]) => !seen.has(id + w.t)); if (!nx){ if (all.length < 4 && cards.length === all.length) return; nx = all[loopI++ % all.length]; if (cards[0]?.id === nx[0]) return; }
   seen.add(nx[0] + nx[1].t); cards = [{ id:nx[0], ...nx[1] }, ...cards.filter(c => c.id !== nx[0])].slice(0, 3); drawWish();
 }

@@ -138,7 +138,7 @@ function ready(){
   <div class="man"><canvas id="mn" style="width:220px;height:214px"></canvas><b>${esc(me.name)}</b></div>
   <div class="pk" id="hp" style="grid-template-columns:repeat(3,1fr)">${HATS.map(n => `<button><canvas style="width:70px;height:72px"></canvas><span>${n}</span></button>`).join('')}</div>
   <div class="pk" id="fp" style="grid-template-columns:repeat(4,1fr)">${FACES.map(n => `<button><canvas style="width:70px;height:72px"></canvas><span>${n}</span></button>`).join('')}</div>
-  <p class="p" style="margin-top:24px;font-weight:800;color:#14201F">곧 눈싸움을 시작합니다.<br>위로 밀면 던지기, 눈이 오면 피하기 버튼!<br>가장 적게 맞은 사람이 1등입니다.</p>`;
+  <p class="p" style="margin-top:24px;font-weight:800;color:#14201F">곧 눈싸움을 시작합니다.<br>위로 밀면 던지기, 눈이 오면 피하기 버튼!<br>가장 적게 맞은 사람이 1등입니다.<br>단, 다섯 번은 던지고 끝까지 움직여야 순위에 들어요.</p>`;
   const draw = () => { const h = hatOf(me.id, me.hat), f = faceOf(me.id, me.face); man($('#mn'), 220, 214, 56, h, f);
     [...$('#hp').children].forEach((b, i) => { b.classList.toggle('on', i === h); man(b.firstChild, 70, 72, 18, i, f); }); [...$('#fp').children].forEach((b, i) => { b.classList.toggle('on', i === f); man(b.firstChild, 70, 72, 18, h, i); }); };
   [['#hp', 'hat'], ['#fp', 'face']].forEach(([q, k]) => [...$(q).children].forEach((b, i) => { b.onclick = () => { me[k] = i; save(); pushMe(); draw(); }; })); draw();
@@ -176,4 +176,4 @@ Store.init().then(() => {
     if (me.name && !me.sent){ me.sent = 1; pushMe(); }
     render();
   });
-}).catch(() => { app.innerHTML = '<h1>연결하지 못했어요</h1><p class="p">와이파이를 확인하고 새로고침해 주세요.</p>'; });
+}).catch(() => { app.innerHTML = '<h1>연결하지 못했어요</h1><p class="p">인터넷 연결을 확인하고 새로고침해 주세요.</p>'; });
