@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light only">
+<title>지친 날, 나를 쉬게 하는 색 · 메이필드데이</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#060c1c;overflow:hidden;font-family:Pretendard,system-ui,sans-serif;color:#fff}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#0c1630}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.s{position:absolute;inset:0;display:none;word-break:keep-all}.s.on{display:block}.ab{position:absolute}p{margin:0}
+h1,h2,.d{font-family:Hahmlet,'Noto Serif KR',serif;font-weight:900;letter-spacing:-.035em;line-height:1.24;margin:0;text-wrap:balance}
+h1{font-size:150px}h2{font-size:92px}.warm{color:#ffd27a}
+.glow{text-shadow:0 0 60px rgba(8,14,34,.95),0 4px 26px rgba(8,14,34,.9)}
+.logo{position:absolute;right:84px;top:60px;height:66px}
+.mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 110px}
+.st{display:none}[data-s="0"] .s0,[data-s="1"] .s1,[data-s="2"] .s2{display:flex}[data-s="0"] .b0,[data-s="1"] .b1,[data-s="2"] .b2{display:block}
+.st>*{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.st>*:nth-child(2){animation-delay:.16s}.st>*:nth-child(3){animation-delay:.32s}.st>*:nth-child(4){animation-delay:.48s}
+@keyframes up{from{opacity:0;translate:0 34px}}
+@media (prefers-reduced-motion:reduce){.st>*{animation:none}}
+.cream{background:#fff3dc;color:#1a1630}
+#many{position:absolute;inset:0;overflow:hidden}#many b{position:absolute;font-family:Hahmlet,serif;font-weight:900;white-space:nowrap;animation:pop .35s both}@keyframes pop{from{opacity:0;scale:1.7}}
+#many i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;background:#1a1630;color:#ffd27a;border-radius:44px;padding:44px 84px 54px;white-space:nowrap;text-align:center;animation:pop .4s 1.9s both;box-shadow:0 40px 90px rgba(26,22,48,.5)}
+.ph{object-fit:cover;object-position:50% 18%;border-radius:280px 280px 24px 24px;border:14px solid #ffe2ab;box-shadow:0 0 120px rgba(255,197,107,.55)}
+.cert{display:flex;gap:20px}.cert div{flex:1;background:#ffd27a;color:#1a1630;border-radius:24px;padding:24px 8px;text-align:center;font-size:44px;font-weight:900;line-height:1.28}
+.og{display:flex;flex-wrap:wrap;gap:15px 14px}.og span{background:#fff;color:#14182c;border-radius:16px;padding:12px 23px;font-size:36px;font-weight:800}
+.qr{background:#fff;border-radius:36px;padding:26px;box-shadow:0 0 110px rgba(255,197,107,.5)}.qr img{display:block}
+.num{font-size:170px;font-weight:900;line-height:1;letter-spacing:-.05em}
+.rk{display:grid;gap:15px}.rk div{display:grid;grid-template-columns:190px 1fr;align-items:center;height:74px;font-size:46px;font-weight:900}.rk p{display:flex;align-items:center;gap:20px}.rk i{height:56px;border-radius:12px;min-width:10px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.li{font-size:66px;font-weight:800;line-height:1.3;margin-top:34px;padding-left:44px;position:relative}.li:before{content:'';position:absolute;left:0;top:14px;bottom:10px;width:12px;border-radius:9px;background:currentColor}
+.half{position:absolute;top:0;bottom:0;width:960px;padding:90px 80px}.half h2{font-size:124px}.half .li{font-size:72px;margin-top:62px}
+.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.pair div{display:grid;grid-template-columns:1fr 1.5fr;height:268px;border-radius:30px;overflow:hidden;animation:up .5s both}.pair b{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900}.pair p{padding:26px 22px;display:flex;flex-direction:column;justify-content:center}.pair em{font-family:Hahmlet,serif;font-style:normal;font-size:62px;font-weight:900;line-height:1.15}.pair span{font-size:38px;font-weight:800;line-height:1.28;margin-top:8px}
+.bt{font:inherit;border:0;cursor:pointer;background:#ffd27a;color:#1a1630;border-radius:22px;font-size:50px;font-weight:900;padding:22px 64px}
+.bar{position:absolute;left:0;right:0;top:0;height:128px;background:rgba(6,12,30,.88);display:flex;align-items:center;gap:26px;padding:0 44px;font-weight:900}.bar .big{font-size:68px}.ld{display:flex;gap:16px;margin-left:auto}.ld div{display:flex;align-items:center;gap:14px;background:#fff;color:#14182c;border-radius:18px;padding:9px 22px;font-size:38px}.ld b{color:#b3261e}
+#cd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:460px;font-weight:900;color:#ffd27a;text-shadow:0 0 90px #060c1c,0 0 30px #060c1c}
+#win{position:absolute;inset:0;display:none;background:linear-gradient(rgba(6,12,30,.1),rgba(6,12,30,.35) 45%,rgba(6,12,30,.94))}.pd{position:absolute;bottom:0;width:500px;border-radius:34px 34px 0 0;text-align:center;padding:26px 14px 0;animation:rise .8s cubic-bezier(.2,.9,.2,1) both}@keyframes rise{from{translate:0 560px}}.pd em{display:block;font-style:normal;font-size:56px;font-weight:900}.pd b{display:block;font-family:Hahmlet,serif;font-size:88px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pd span{font-size:46px;font-weight:900}
+#tag{position:absolute;left:20px;bottom:14px;font-size:24px;font-weight:700;background:#000;color:#fff;border-radius:10px;padding:6px 16px;display:none;z-index:9}
+</style></head><body><div id="stage"><canvas id="gl"></canvas>
+
+<section class="s" data-k="cover"><img class="logo" src="img/logo_w.svg" alt="메이필드호텔 서울">
+ <div class="ab glow" style="left:96px;top:120px"><h1>지친 날,<br>나를 <span class="warm">쉬게 하는 색</span></h1></div>
+ <p class="ab glow" style="left:104px;bottom:64px;font-size:44px;font-weight:800;line-height:1.45">2026. 12. 17. 메이필드데이<br>강사 정경</p></section>
+
+<section class="s cream" data-k="okay"><div class="mid st s0"><h1 style="font-size:176px">올해 “괜찮습니다”<br>몇 번 하셨어요?</h1></div><div class="st b1"><div id="many" style="animation:none"></div></div></section>
+
+<section class="s" data-k="self"><div class="mid st s0 glow" style="justify-content:flex-start;padding-top:64px"><h2 style="font-size:112px">손님 방의 불은 <span class="warm">매일</span> 켜 드렸습니다</h2></div>
+ <div class="mid st s1 glow" style="justify-content:flex-start;padding-top:64px"><h2 style="font-size:124px">내 마음의 불은<br><span class="warm">언제</span> 켜셨어요?</h2></div></section>
+
+<section class="s" data-k="me" style="background:radial-gradient(circle at 18% 40%,#38406e,#0c1630 62%)"><img class="ab ph" src="img/profile.jpg" alt="정경" style="left:90px;top:80px;width:540px;height:740px"><h2 class="ab" style="left:90px;width:540px;top:850px;text-align:center;font-size:100px">정 경</h2>
+ <div class="ab" style="left:710px;right:70px;top:84px"><div class="cert"><div>색채심리<br>상담사 1급</div><div>컬러아로마<br>활용지도사</div><div>CS강사<br>1급</div></div><h2 style="font-size:62px;margin:44px 0 24px">함께한 곳</h2>
+ <div class="og"><span>한화생명</span><span>한국폴리텍대학</span><span>한국복지사이버대학교</span><span>중앙한방병원</span><span>세종가톨릭정형외과</span><span>판교 새로튼튼재활의학과</span><span>양평군보건소</span><span>원주시정신건강복지센터</span><span>충북학생수련원</span><span>익산 모인여행숲도서관</span><span>원주중앙도서관</span><span>서울청년센터 중구</span><span>한국금형산업협동조합</span><span>향토음식연구회</span><span>원주시 소상공인연합회</span><span>원주 혁신도시 상인회</span><span>원주 여성사업가모임</span><span>리커리어캠프</span><span>모던필라테스</span></div></div></section>
+
+<section class="s" data-k="check"><h2 class="ab glow" style="left:90px;top:56px;font-size:104px">내 방의 불, 무슨 색일까요?</h2><div class="ab qr" style="left:90px;top:240px"><img src="img/qr.svg" alt="참여 QR" style="width:660px;height:660px"></div><p class="ab glow" style="left:90px;top:978px;width:712px;text-align:center;font-size:46px;font-weight:900">카메라로 비추고, 질문 3개</p>
+ <div class="ab glow" style="right:90px;bottom:54px;text-align:right"><span class="num warm" id="cn1">0</span><span style="font-size:66px;font-weight:900"> 개의 불이 켜졌습니다</span></div></section>
+
+<section class="s" data-k="guess"><div class="mid st s0 glow" style="justify-content:flex-start;padding-top:60px"><h2 style="font-size:124px">우리 호텔은 <span class="warm">무슨 색</span>일까요?</h2></div>
+ <div class="st b1"><div class="ab" style="right:0;top:0;bottom:0;width:860px;background:rgba(6,12,30,.9);padding:60px 60px 0 56px;animation:none"><h2 id="rt" style="font-size:78px;margin-bottom:34px"></h2><div class="rk" id="rk"></div></div></div></section>
+
+<section class="s" data-k="color"><div id="cc"></div></section>
+<section class="s" data-k="rare"><div class="ab glow" id="ra" style="left:0;right:0;top:54px;text-align:center"></div></section>
+
+<section class="s" data-k="power"><div class="mid st s0 glow" style="justify-content:flex-start;padding-top:80px"><h2 style="font-size:124px">불은 <span class="warm">꺼질 수 있습니다</span></h2></div>
+ <div class="mid st s1 glow" style="justify-content:flex-start;padding-top:56px"><h2 style="font-size:118px">다시 켜는 힘,<br><span class="warm">회복탄력성</span></h2></div></section>
+
+<section class="s" data-k="rest"><div id="re"></div></section>
+<section class="s cream" data-k="care"><div class="mid" id="ca"></div></section>
+<section class="s" data-k="breath"><div class="ab glow" style="left:0;right:0;top:56px;text-align:center"><h1 id="bt" style="font-size:170px;min-height:210px"></h1><p id="bn" class="warm" style="font-size:60px;font-weight:900"></p></div></section>
+
+<section class="s" data-k="praise"><div class="st b0"><div class="mid cream" style="animation:none"><p style="font-size:62px;font-weight:900;margin-bottom:44px">내 어깨에 손을 얹고, 하나 둘 셋!</p><h1 style="font-size:190px">“<u style="text-decoration-thickness:12px;text-underline-offset:22px;text-decoration-color:#e58a00">내 이름</u>,<br>올해 참 애썼다”</h1></div></div>
+ <div class="st b1"><div id="pg" style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);animation:none"></div></div></section>
+
+<section class="s" data-k="card" style="background:radial-gradient(circle at 75% 45%,#3a4478,#0c1630 60%)"><h2 class="ab" style="left:100px;top:80px;font-size:112px">나의 <span class="warm">쉼 카드</span><br>받아 가세요</h2><div class="ab qr" style="left:100px;top:430px"><img src="img/qr.svg" alt="참여 QR" style="width:500px;height:500px"></div><p class="ab" style="left:700px;top:560px;font-size:52px;font-weight:900;line-height:1.5">폰에서<br><span class="warm">[사진으로 저장]</span><br>누르기</p><div class="ab" id="cs" style="right:110px;top:70px"></div></section>
+
+<section class="s" data-k="game"><div id="gr"><div class="bar" style="height:232px"><img src="img/qr.svg" alt="참여 QR" style="height:200px;border-radius:14px;background:#fff;padding:6px"><div style="margin-left:20px"><h2 style="font-size:92px" class="warm">메이필드 불 켜기</h2><p style="font-size:50px;font-weight:900;margin-top:4px">등불을 밀어 내 빛은 받고, 먹구름은 피하기</p></div><button class="bt" id="gs" style="margin-left:auto">시작</button></div></div>
+ <div id="gh" style="display:none"><div class="bar"><span class="big warm" id="gt">40초</span><span class="big" id="gl2">불빛 0개</span><div class="ld" id="ld"></div></div></div><div id="cd"></div><div id="win"></div></section>
+
+<section class="s" data-k="end"><img class="logo" src="img/logo_w.svg" alt="메이필드호텔 서울"><div class="st b0"><div class="ab glow" style="left:96px;top:70px"><h1 style="font-size:142px">올 한 해,<br><span class="warm">참 애쓰셨습니다</span></h1></div></div>
+ <div class="st b1"><div class="ab glow" style="left:96px;top:70px"><h1 style="font-size:130px">2027년, 지친 날엔<br><span class="warm">내 방의 불부터</span> 켜세요</h1></div></div>
+ <div class="ab" style="right:70px;bottom:50px;display:flex;align-items:center;gap:24px;background:#fff;color:#14182c;border-radius:24px;padding:16px 30px 16px 16px;font-size:38px;font-weight:900;line-height:1.35"><img src="img/qr.svg" alt="QR" style="width:170px;height:170px"><span>쉼 카드를<br>못 받으셨다면</span></div></section>
+<div id="tag"></div></div><script type="module" src="js/deck.js"></script></body></html>

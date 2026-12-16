@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>강사 메모 · 나를 쉬게 하는 색</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>body{margin:0;font-family:Pretendard,system-ui,sans-serif;color:#1a1630;background:#fff;word-break:keep-all}header{position:sticky;top:0;background:#0c1630;color:#ffd27a;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:24px}main{padding:20px 20px 60px;max-width:760px;margin:auto}h1{font-size:30px;margin:0 0 4px}.t{font-size:19px;font-weight:800}.say{font-size:24px;font-weight:700;line-height:1.55;margin:14px 0;padding-left:16px;border-left:6px solid #f5a623}.do{font-size:20px;font-weight:600;line-height:1.5;margin:12px 0}button{font:inherit;font-size:18px;border:2px solid #ffd27a;background:none;color:#ffd27a;border-radius:10px;padding:6px 14px}.n{border-top:2px solid #1a1630;margin-top:26px;padding-top:14px;font-size:19px;font-weight:800}
+.all section{break-inside:avoid;border-bottom:1.5px solid #1a1630;padding:8px 0}.all h1{font-size:19px}.all .t{font-size:14px}.all .say{font-size:15.5px;margin:5px 0;line-height:1.45}.all .do{font-size:14.5px;margin:5px 0}</style></head><body>
+<header><span id="c">00:00 / 30:00</span><button id="b">시계 시작</button></header><main id="m"></main>
+<script type="module">
+import { Store } from './js/store.js';
+// [장면, 시각, [단계마다 [말, 행동]]]  말은 “ ”로, 행동은 그대로
+const N = [
+ ['표지','16:00 전',[[['노트북을 연결하고 표지를 띄워 둡니다. F는 전체 화면'],['“안녕하세요. 오늘 이 호텔에 불을 켜러 온 정경입니다”']]]],
+ ['괜찮습니다','16:00, 1분',[[['“올해 ‘괜찮습니다’, 몇 번이나 하셨어요? 열 번 넘으신 분? 백 번 넘으신 분?”'],['손 들게 하고 2초 쉬기']],[['“손님 앞에서는 당연히 괜찮아야죠. 그런데 정말, 괜찮으셨어요?”']]]],
+ ['손님 방의 불','16:01, 1분',[[['“손님 방의 불은 매일 켜 드렸습니다”']],[['불이 꺼질 때까지 말없이 2초'],['“그런데 내 마음의 불은 언제 켜셨어요? 오늘 30분은 내 방의 불을 켜는 시간입니다”']]]],
+ ['강사 소개','16:02, 20초',[[['“색으로 마음을 읽어 드리는 정경입니다” 한마디만 하고 넘기기']]]],
+ ['색 찾기 QR','16:03, 3분',[[['“카메라로 비추고 질문 3개만 누르세요. 안 열리면 옆 분과 한 폰으로 하셔도 됩니다”'],['한 명이 끝낼 때마다 창문에 불이 켜짐. 55명쯤이면 “열 개만 더 켜 볼까요?” 하고 다음으로'],['늦은 분은 계속 이어서 할 수 있음']]]],
+ ['우리 호텔의 색','16:06, 1분',[[['“우리 호텔은 무슨 색이 제일 많을까요? 큰 소리로 외쳐 주세요!”']],[['가장 많은 색만 짚고 바로 넘기기. 순위를 다 읽지 않기']]]],
+ ['가장 많은 색','16:07, 2분',[[['“이 색인 분 손 들어 주세요. 이런 말 자주 하시죠?” 다 같이 따라 읽기']],[['세 줄을 읽고 “맞으세요?”']],[['불이 어두워짐. “그런데 지치면 이렇게 됩니다”'],['“단점이 아니라 애쓴 흔적입니다”']]]],
+ ['두 번째 색','16:09, 1분 30초',[[['“출근한 나는 이렇습니다. 그런데 퇴근하면?” 잠깐 멈추기']],[['따옴표 문장은 지친 목소리로 읽기']]]],
+ ['세 번째 색','16:10, 1분 30초',[[['“이 사람, 무슨 색일까요?” 세 줄을 읽고 답 받기']],[['맞힌 분께 박수. 시간이 밀렸으면 이 장면은 N으로 건너뛰기']]]],
+ ['가장 귀한 색','16:12, 40초',[[['“이 색이 없으면 우리 호텔에 빈틈이 생깁니다. 이분들께 박수!”'],['한 명뿐이면 이름을 부르지 말고 박수만']]]],
+ ['회복탄력성','16:13, 40초',[[['“불은 누구나 꺼질 수 있습니다. 강한 사람은 안 꺼지는 사람이 아닙니다”']],[['“꺼진 불을 다시 켜는 힘, 그것이 회복탄력성입니다. 그럼 내 불은 무슨 색으로 켜야 할까요?”']]]],
+ ['나를 쉬게 하는 색','16:13 40초, 1분 40초',[[['색 이름을 외치게 하고 답 받기']],[['폰에도 자기 답이 함께 열림. 필요한 것 한 줄을 천천히 읽기']],[['“내 색을 찾고 오른쪽을 보세요. 오늘 밤 하나만 해 보시면 됩니다”'],['한두 색만 손 들게 하고 넘기기']]]],
+ ['지금 1분 돌보기','16:15, 1분',[[['“어깨를 귀까지 올립니다. 더, 더, 더… 툭!” 두 번']],[['“두 손을 비비고, 따뜻해지면 눈 위에 살포시”']],[['“내 어깨를 토닥이면서, 오늘도 애썼다”']]]],
+ ['1분 호흡','16:16, 1분 20초',[[['다음을 누르면 음악과 함께 시작. 4초 들이쉬고 6초 내쉬기 여섯 번'],['호텔 불빛이 밝아지면 들이쉬고 어두워지면 내쉬기'],['시작하면 말하지 않기. 밀렸으면 도중에 다음을 눌러도 됨']]]],
+ ['셀프 칭찬','16:17 30초, 1분 20초',[[['“어깨에 손을 얹고, 내 이름을 넣어서 하나 둘 셋!” 먼저 크게 시범']],[['“이번에는 내 색의 문장입니다. 폰에도 떠 있어요. 하나 둘 셋!”']]]],
+ ['쉼 카드','16:19, 1분',[[['“사진으로 저장을 눌러 두세요. 지친 날 꺼내 보시면 됩니다”'],['16:23이 넘었으면 E를 눌러 바로 마무리로']]]],
+ ['게임 「메이필드 불 켜기」','16:20, 5분',[[['“등불을 손가락으로 밀어서 내 빛은 받고, 먹구름은 피하세요. 40초입니다”'],['다음을 누르면 5초 뒤 시작'],['끝나면 1, 2, 3등이 나옴. 앞으로 모셔 박수와 사진'],['한 번 더 하려면 G. 그만두려면 다음을 두 번']]]],
+ ['마무리','16:25, 2분',[[['“이 불은 여러분이 켠 불입니다. 올 한 해, 참 애쓰셨습니다” 다 같이 박수'],['불 켜진 호텔 앞에서 단체 사진']],[['“2027년, 지친 날엔 내 방의 불부터 켜세요. 고맙습니다”'],['남는 3분은 접속, 시상, 사진이 밀렸을 때 쓰는 여유'],['모두 나간 뒤 표지에서 Shift+R로 기록 지우기']]]],
+];
+const $ = s => document.querySelector(s), li = a => a.map(([x]) => `<p class="${/^“/.test(x) ? 'say' : 'do'}">${x}</p>`).join('');
+if (location.search.includes('all')){ $('header').style.display = 'none'; $('#m').className = 'all'; $('#m').innerHTML = N.map((n, i) => `<section><h1>${i + 1}. ${n[0]}</h1><div class="t">${n[1]}</div>${n[2].map(li).join('')}</section>`).join(''); }
+else {
+  let st = { i:0, s:0 }, t0 = 0; try { t0 = +localStorage.mrT || 0; } catch { /* 없음 */ }
+  const draw = () => { const n = N[st.i] || N[0], s = Math.min(n[2].length - 1, st.s | 0), x = n[2][s + 1] ? n[0] + ' 이어서' : N[st.i + 1]?.[0]; $('#m').innerHTML = `<h1>${st.i + 1}. ${n[0]}${n[2].length > 1 ? ` (${s + 1}/${n[2].length})` : ''}</h1><div class="t">${n[1]}</div>${li(n[2][s])}${x ? `<div class="n">다음: ${x}</div>` : ''}`; };
+  $('#b').onclick = () => { t0 = t0 ? 0 : Date.now(); try { localStorage.mrT = t0; } catch { /* 없음 */ } };
+  setInterval(() => { const s = t0 ? Math.floor((Date.now() - t0) / 1000) : 0; $('#c').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} / 30:00`; $('#b').textContent = t0 ? '처음으로' : '시계 시작'; }, 300);
+  draw(); Store.init().then(() => Store.on('state', s => { st = s || { i:0, s:0 }; draw(); }));
+}
+</script></body></html>

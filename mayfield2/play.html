@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light only"><meta name="theme-color" content="#0c1630">
+<title>메이필드데이 · 나를 쉬게 하는 색</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#fff8ea;color:#1a1630;font-family:Pretendard,system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none;word-break:keep-all}
+h1{font-family:Hahmlet,serif;font-weight:900;margin:0;line-height:1.3;letter-spacing:-.03em;font-size:32px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #f57c00;outline-offset:2px}
+.top{background:#0c1630;padding:calc(12px + env(safe-area-inset-top)) 20px 12px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:17px;font-weight:800}.top img{height:30px}
+#app{max-width:520px;margin:0 auto;padding:28px 20px calc(36px + env(safe-area-inset-bottom))}
+.p{font-size:19px;line-height:1.55;margin:12px 0 22px;font-weight:600}
+.big{width:100%;min-height:64px;border:0;border-radius:16px;background:#0c1630;color:#ffd27a;font-size:22px;font-weight:900;margin-top:20px}.big:disabled{background:#d8d2c4;color:#3c3850}
+.ghost{width:100%;min-height:56px;border:2px solid #0c1630;border-radius:16px;background:none;font-size:19px;font-weight:800;margin-top:12px}
+input{width:100%;font:inherit;font-size:22px;font-weight:700;padding:17px;border:2px solid #0c1630;border-radius:16px;background:#fff;color:#1a1630;user-select:text;-webkit-user-select:text}
+.bar{display:flex;gap:8px;margin-bottom:22px}.bar i{flex:1;height:8px;border-radius:9px;background:#dfd6c2}.bar i.on{background:#f5a623}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.sw button{aspect-ratio:.92;border:5px solid #fff;border-radius:60px 60px 12px 12px;box-shadow:0 8px 20px rgba(26,22,48,.22);transition:transform .15s}.sw button:active,.sw button.on{transform:scale(.92)}
+.wd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.wd button{min-height:58px;border-radius:14px;border:2px solid #cfc6b2;background:#fff;font-weight:800;font-size:19px}.wd button.on{background:#0c1630;border-color:#0c1630;color:#ffd27a}
+.room{margin:-28px -20px 0;background:#0c1630;color:#fff;padding:34px 20px 30px;text-align:center}.win{width:176px;height:214px;margin:0 auto 22px;border-radius:88px 88px 10px 10px;border:9px solid #e9cf9f;position:relative;overflow:hidden}.win:before{content:'';position:absolute;left:50%;top:0;bottom:0;width:7px;margin-left:-3px;background:#e9cf9f}.win:after{content:'';position:absolute;top:44%;left:0;right:0;height:7px;background:#e9cf9f}
+.room small{display:block;font-size:20px;font-weight:800}.room b{display:block;font-family:Hahmlet,serif;font-size:64px;line-height:1.2;font-weight:900}.room span{font-size:22px;font-weight:800}
+.box{background:#fff;border-radius:20px;padding:20px 22px;margin-top:16px;font-size:20px;font-weight:700;line-height:1.5}.box small{display:block;font-size:17px;font-weight:900;margin-bottom:4px}.box p{margin:0}
+.lock{background:#0c1630;color:#ffd27a;text-align:center;font-size:21px;font-weight:900;line-height:1.5}
+.note{font-size:16px;font-weight:600;margin-top:20px;line-height:1.5}
+#full{position:fixed;inset:0;display:none;z-index:4;align-items:center;justify-content:center;text-align:center;padding:30px;background:#0c1630;color:#fff}#full h1{font-size:38px;text-wrap:balance}
+#game{position:fixed;inset:0;background:#0c1630;display:none;touch-action:none;z-index:5}#game canvas{width:100%;height:100%;display:block;touch-action:none}
+#sheet{position:fixed;inset:0;background:#0c1630;color:#fff;display:none;z-index:6;overflow:auto;padding:20px;text-align:center;font-size:18px;font-weight:700;line-height:1.5}#sheet img{width:100%;max-width:440px;border-radius:10px;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}#sheet button,#sheet a{display:block;width:100%;max-width:440px;margin:14px auto;padding:17px;border-radius:14px;border:0;background:#ffd27a;color:#1a1630;font-size:20px;font-weight:900;text-decoration:none}
+#off{position:fixed;left:0;right:0;bottom:0;background:#8a1c1c;color:#fff;padding:13px;text-align:center;font-weight:800;font-size:17px;display:none;z-index:9}
+</style></head><body>
+<div class="top"><img src="img/logo_w.svg" alt="메이필드호텔 서울"><span id="who"></span></div>
+<main id="app"><p class="p">불러오는 중입니다</p></main>
+<div id="full"></div><div id="game"><canvas></canvas></div>
+<div id="sheet"><button>닫기</button><p></p><img alt="나의 쉼 카드"><a></a></div>
+<div id="off">연결이 끊겼어요. 다시 잇는 중입니다</div>
+<script type="module" src="js/play-main.js"></script></body></html>
