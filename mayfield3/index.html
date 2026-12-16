@@ -30,7 +30,7 @@ h1{font-size:140px}h2{font-size:92px}.g{color:var(--gold)}
 .og{display:flex;flex-wrap:wrap;gap:14px 13px}.og span{background:#fff;border:2px solid #dcc9a8;padding:11px 21px;font-size:36px;font-weight:700}
 .num{font-family:'Noto Serif KR',serif;font-size:170px;font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:lining-nums}
 .li{font-size:62px;font-weight:700;line-height:1.36;margin-top:30px;padding-left:42px;position:relative;letter-spacing:-.02em}.li:before{content:'';position:absolute;left:0;top:16px;bottom:14px;width:6px;background:var(--line)}
-.rk{display:grid;gap:10px}.rk div{display:grid;grid-template-columns:190px 1fr;align-items:center;height:68px;font-size:46px;font-weight:700}.rk p{display:flex;align-items:center;gap:20px}.rk i{height:50px;min-width:10px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.rk{position:relative;--h:82px;--f:46px;--l:190px}.rk div{position:absolute;left:0;right:0;top:0;height:var(--h);display:grid;grid-template-columns:var(--l) 1fr;align-items:center;font-size:var(--f);font-weight:700;transform:translateY(calc(var(--r)*var(--h)));transition:transform .7s cubic-bezier(.3,.7,.2,1)}.rk p{display:flex;align-items:center;gap:16px}.rk i{height:calc(var(--h)*.64);min-width:6px;transition:width .6s cubic-bezier(.2,.8,.2,1)}.rk b{transform-origin:0 50%}.rk .up b{animation:up .5s}@keyframes up{40%{transform:scale(1.45)}}
 .row{display:flex;align-items:center;gap:28px;font-size:54px;font-weight:700;line-height:1.3;margin-top:26px}.row b{flex:none;min-width:150px;text-align:center;background:#f4d097;color:#223b38;padding:7px 14px;font-size:46px;text-shadow:none}.row.in b{background:#bfe0cd}
 #baby b{position:absolute;background:var(--iv);font-family:'Noto Serif KR',serif;font-weight:700;white-space:nowrap;padding:14px 36px 20px;box-shadow:0 14px 34px rgba(62,45,22,.22);border:2px solid #d9bd8c;animation:up .6s both;transition:opacity .8s,translate 1.4s}[data-s="1"] #baby b,[data-s="2"] #baby b{opacity:0;translate:0 200px}
 .sci{display:grid;grid-template-columns:1fr 1fr;gap:56px;width:100%;text-align:left}.sci .card{padding:70px 66px 60px}.sci h2{font-size:82px}.sci p{font-size:50px;font-weight:700;line-height:1.42;margin-top:28px}.sci small{display:block;font-size:34px;font-weight:600;margin-top:32px;line-height:1.4}
@@ -52,7 +52,7 @@ h1{font-size:140px}h2{font-size:92px}.g{color:var(--gold)}
  <div class="ab st b1" style="left:960px;right:60px;top:300px"><h2 style="font-size:140px">손님 앞에서는<br><span class="g">웃는 가면</span></h2><div class="rule"></div><p class="sub">오늘 내 기분이 어떻든</p></div>
  <div class="ab st b2" style="left:960px;right:40px;top:240px"><p class="sub">웃음까지 일이 되는 사람</p><div class="rule"></div><h1 style="font-size:200px"><span class="g">감정<br>노동자</span></h1></div></section>
 
-<section class="s" data-k="bank"><h2 class="ab" style="left:96px;top:60px;font-size:104px">올 한 해, 나의 <span class="g">감정 통장</span></h2><div class="ab card qr" style="left:100px;top:240px"><img src="img/qr.svg" alt="참여 QR" style="width:620px;height:620px"></div><p class="ab" style="left:100px;top:970px;width:696px;text-align:center;font-size:46px;font-weight:800">카메라로 비추고, 있었던 일 고르기</p>
+<section class="s" data-k="bank"><h2 class="ab" style="left:96px;top:60px;font-size:104px">올 한 해, 나의 <span class="g">감정 통장</span></h2><div class="ab card qr" style="left:100px;top:240px"><img src="img/qr_b.svg" alt="참여 QR" style="width:620px;height:620px"></div><p class="ab" style="left:100px;top:970px;width:696px;text-align:center;font-size:46px;font-weight:800">카메라로 비추고, 있었던 일 고르기</p>
  <div class="ab card cnt"><span class="num g" id="bn1">0</span> 명이 정리했습니다</div></section>
 
 <section class="s dk" data-k="spent"><div class="ab" id="sp" style="left:900px;right:60px;top:130px"></div></section>
@@ -61,10 +61,11 @@ h1{font-size:140px}h2{font-size:92px}.g{color:var(--gold)}
  <div class="mid st s1"><h2 style="font-size:116px">다시 켜는 힘, <span class="g">회복탄력성</span></h2></div>
  <div class="mid st s2"><h2 style="font-size:116px">켜는 스위치는 <span class="g">사람마다 다릅니다</span></h2></div></section>
 
-<section class="s dk" data-k="check"><h2 class="ab" style="left:96px;top:60px;font-size:104px">나의 <span class="g">색</span> 찾기</h2><div class="ab card qr" style="left:100px;top:240px"><img src="img/qr.svg" alt="참여 QR" style="width:620px;height:620px"></div><p class="ab" style="left:100px;top:970px;width:696px;text-align:center;font-size:46px;font-weight:800">같은 QR, 질문 3개</p>
+<section class="s dk" data-k="check"><h2 class="ab" style="left:96px;top:60px;font-size:104px">나의 <span class="g">색</span> 찾기</h2><div class="ab card qr" style="left:96px;top:250px"><img src="img/qr_c.svg" alt="참여 QR" style="width:560px;height:560px"></div><p class="ab" style="left:100px;top:920px;width:632px;text-align:center;font-size:46px;font-weight:800;line-height:1.35">질문 3개에 답하면<br>내 색이 올라갑니다</p>
+ <div class="ab card" style="right:60px;top:250px;width:590px;height:790px;padding:38px 30px 0 44px"><div class="rk" id="rk2" style="--h:79px;--f:44px;--l:164px"></div></div>
  <div class="ab" style="right:96px;top:50px;text-align:right"><span class="num g" id="cn1">0</span><span style="font-size:58px;font-weight:700"> 개의 불이 켜졌습니다</span></div></section>
 
-<section class="s dk" data-k="house"><div class="mid st s0"><h2 style="font-size:116px">우리 호텔에는 <span class="g">어떤 색</span>이 많을까요?</h2></div>
+<section class="s dk" data-k="house"><div class="mid st s0"><h2 style="font-size:116px">우리 호텔이 <span class="g">이렇게 켜졌습니다</span></h2></div>
  <div class="st b1"><div class="ab card" style="right:60px;top:60px;bottom:60px;width:800px;padding:64px 40px 0 66px"><h2 id="rt" style="font-size:74px;margin-bottom:30px"></h2><div class="rk" id="rk"></div></div></div></section>
 
 <section class="s" data-k="color"><div id="cc"></div></section>
@@ -83,9 +84,9 @@ h1{font-size:140px}h2{font-size:92px}.g{color:var(--gold)}
 <section class="s" data-k="praise"><div class="ab st b0" style="left:100px;top:330px;width:1120px"><h1 style="font-size:176px">“정경아,<br>애썼어.<br><span class="g">사랑해”</span></h1></div>
  <div class="ab st b1" style="left:100px;top:170px;width:1120px"><p class="sub">내 어깨를 도닥도닥, 하나 둘 셋!</p><div class="rule"></div><h1 style="font-size:176px">“<u style="text-decoration-thickness:8px;text-underline-offset:24px;text-decoration-color:#c9a468">내 이름</u>,<br>애썼어.<br><span class="g">사랑해”</span></h1></div></section>
 
-<section class="s dk" data-k="tree"><div class="b0 st"><div class="ab" style="left:100px;top:56px"><h2 style="font-size:112px">2027년,<br>나는 <span class="g">어떤 사람?</span></h2></div><div class="ab card qr" style="left:100px;top:390px"><img src="img/qr.svg" alt="참여 QR" style="width:470px;height:470px"></div><p class="ab" style="left:100px;top:968px;width:546px;text-align:center;font-size:46px;font-weight:800">내 불빛 고르고 쓰기</p></div>
+<section class="s dk" data-k="tree"><div class="b0 st"><div class="ab" style="left:100px;top:56px"><h2 style="font-size:112px">2027년,<br>나는 <span class="g">어떤 사람?</span></h2></div><div class="ab card qr" style="left:100px;top:390px"><img src="img/qr_t.svg" alt="참여 QR" style="width:470px;height:470px"></div><p class="ab" style="left:100px;top:968px;width:546px;text-align:center;font-size:46px;font-weight:800">내 불빛 고르고 쓰기</p></div>
  <div class="ab card cnt" id="tn"><span class="num g" id="wn">0</span> 개의 다짐</div></section>
 
 <section class="s dk" data-k="end"><div class="st b0"><div class="ab" style="left:100px;top:210px"><img src="img/logo_w.svg" alt="메이필드호텔 서울" style="height:74px;margin-bottom:50px"><h1 style="font-size:132px">2027년,<br>바라는 대로<br><span class="g">다 이루어집니다</span></h1></div></div>
- <div class="st b1"><div class="ab" style="left:100px;top:70px"><h1 style="font-size:104px">지친 날, 꺼내 보세요<br><span class="g">나의 색 결과지</span></h1></div><div class="ab card qr" style="left:100px;top:420px"><img src="img/qr.svg" alt="참여 QR" style="width:470px;height:470px"></div><p class="ab" style="left:690px;top:600px;font-size:50px;font-weight:700;line-height:1.5">폰에서<br><span class="g">[PDF로 받기]</span></p></div></section>
+ <div class="st b1"><div class="ab" style="left:100px;top:70px"><h1 style="font-size:104px">지친 날, 꺼내 보세요<br><span class="g">나의 색 결과지</span></h1></div><div class="ab card qr" style="left:100px;top:420px"><img src="img/qr_e.svg" alt="참여 QR" style="width:470px;height:470px"></div><p class="ab" style="left:690px;top:600px;font-size:50px;font-weight:700;line-height:1.5">폰에서<br><span class="g">[PDF로 받기]</span></p></div></section>
 <div id="tag"></div></div><script type="module" src="js/deck.js"></script></body></html>

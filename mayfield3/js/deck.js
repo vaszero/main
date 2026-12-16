@@ -20,9 +20,19 @@ const key = () => SEQ[i], last = k => (STEPS[k] || 1) - 1;
 const done = () => Object.entries(people).filter(([, p]) => p && COLORS[p.c]).map(([id, p]) => ({ id, c:p.c }));
 function tally(){ const n = {}; ORDER.forEach(c => { n[c] = 0; }); done().forEach(p => n[p.c]++); return ORDER.map(c => ({ c, n:n[c] })).sort((a, b) => b.n - a.n); }
 function drawPeople(){
-  const d = done(), l = tally(), max = Math.max(1, l[0].n); hotel.people(d); $('#cn1').textContent = d.length;
-  $('#rt').textContent = d.length ? `우리 ${d.length}명의 색` : '내 색에 손 들어 주세요';
-  $('#rk').innerHTML = l.map(o => `<div><span>${COLORS[o.c].ko}</span><p><i style="width:${d.length ? o.n / max * 400 : 400}px;background:${COLORS[o.c].glow}"></i>${d.length ? o.n : ''}</p></div>`).join('');
+  const d = done(); hotel.people(d); $('#cn1').textContent = d.length; graph($('#rk2'), d, 270, ORDER);
+  if (!growing) house(d);
+}
+// 색 막대: 한 명 답할 때마다 막대가 늘어남. 줄 순서(l)는 자라는 동안 고정
+let growing = null;
+function graph(box, d, W, l){
+  if (!box.firstChild) box.innerHTML = ORDER.map((c, k) => `<div data-c="${c}" style="--r:${k}"><span>${COLORS[c].ko}</span><p><i style="background:${COLORS[c].glow};width:6px"></i><b>0</b></p></div>`).join('');
+  const n = {}; ORDER.forEach(c => { n[c] = 0; }); d.forEach(p => n[p.c]++); const max = Math.max(10, ...Object.values(n));
+  l.forEach((c, r) => { const e = box.querySelector(`[data-c=${c}]`), b = e.querySelector('b'); e.style.setProperty('--r', r); e.querySelector('i').style.width = Math.max(6, n[c] / max * W) + 'px'; if (+b.textContent !== n[c]){ if (n[c] > +b.textContent){ e.classList.remove('up'); void e.offsetWidth; e.classList.add('up'); } b.textContent = n[c]; } });
+}
+function house(d){ $('#rt').textContent = d.length ? `우리 ${d.length}명의 색` : '우리의 색'; graph($('#rk'), d, 420, tally().map(o => o.c)); }
+function grow(){      // 모두의 색 장: 0명부터 다시 차오르고, 그 뒤로는 들어오는 대로 늘어남
+  clearInterval(growing); house([]); const t0 = performance.now(); growing = setInterval(() => { const d = done(), u = Math.min(1, Math.max(0, (performance.now() - t0 - 700) / 4500)); house(d.slice(0, Math.round(d.length * u))); if (u === 1){ clearInterval(growing); growing = null; } }, 90);
 }
 const masks = () => Object.values(bank).filter(m => Number.isInteger(m) && m > 0);
 const avg = () => { const a = masks(); return a.length ? Math.round(a.reduce((s, m) => s + spentOf(m), 0) / a.length) : null; };
@@ -87,6 +97,7 @@ function show(){
   if (k !== 'breath'){ snd.stop(); breathAt = 0; } if (k !== 'tree' && k !== 'end') fin = false; if (k !== 'kid') kidDone = false;
   if (k !== 'tree' && k !== 'end') tree.finale(false);
   snd.carol(k === 'tree' ? (step === 2 ? 'bright' : 'soft') : k === 'end' ? (step ? 'soft' : 'bright') : null);      // 캐롤: 쓰는 동안 잔잔하게, 켜지면 밝게
+  if (k === 'house' && step === 1) grow(); else { clearInterval(growing); growing = null; }
   if (view === 'color') drawColor(k);
   else if (k === 'ask') H('bell');
   else if (k === 'many') H('rain');
@@ -94,8 +105,8 @@ function show(){
   else if (k === 'bank'){ H('bank'); drawBank(); }
   else if (k === 'spent') drawSpent();
   else if (k === 'dark'){ const d = { mode:'drain', keep:1 - (avg() ?? 60) / 100, dusk:.95, y:7.2, d:37 }; if (step === 0){ gl.show('facade', { mode:'all', dusk:.55, y:7.2, d:37 }); drainId = setTimeout(() => { gl.show('facade', d); snd.drop(); }, 1900); } else gl.show('facade', step === 1 ? d : { ...d, mode:'random' }); }
-  else if (k === 'check') gl.show('facade', { mode:'count', shift:.2, d:38, dusk:.85, y:8.2 });
-  else if (k === 'house') gl.show('facade', step ? { mode:'people', d:40, shift:-.22, dusk:.85, y:7.4 } : { mode:'random', dusk:.85, y:7.2, d:37 });
+  else if (k === 'check') gl.show('facade', { mode:'live', shift:.03, d:80, dusk:.85, y:10 });
+  else if (k === 'house') gl.show('facade', step ? { mode:'people', d:40, shift:-.22, dusk:.85, y:7.4 } : { mode:'people', dusk:.85, y:8.8, d:46 });
   else if (k === 'cushion') H('chair');
   else if (k === 'breath'){ gl.show('garden'); $('#bt').textContent = '1분만, 같이 숨 쉬기'; $('#bn').textContent = '폰은 내려놓고, 어깨에 힘을 빼세요'; }
   else if (k === 'kid'){ H('jar', { stars:[130, 0, 14][step] }); drawKid(); }
@@ -135,6 +146,7 @@ tag(baseTag); let flashId; const flash = (s, ms) => { clearTimeout(flashId); tag
 let lost, off = false; Store.onConn = ok => { clearTimeout(lost); if (!ok) lost = setTimeout(() => { off = true; tag('인터넷 연결을 확인해 주세요'); }, 4000); else if (off){ off = false; tag(baseTag); } };
 const later = f => { let p = false; return () => { if (p) return; p = true; setTimeout(() => { p = false; f(); }, 250); }; }, rPeople = later(drawPeople), rBank = later(drawBank), rWish = later(drawWish);
 if (DEMO) window.gl3 = gl;
+if (DEMO || Store.test){ $$('.qr img').forEach(m => { m.src = m.src.replace('.svg', '_demo.svg'); }); }      // 연습용 QR은 시험 방으로
 setTimeout(() => { if (key() === 'cover') gl.warm(); }, 2500);      // 첫 전환이 끊기지 않게 미리 준비
 drawPeople(); show();
 function resume(s){ saved = null; i = Math.max(0, SEQ.indexOf(s.k)); step = Math.min(last(key()), s.s | 0); show(); }

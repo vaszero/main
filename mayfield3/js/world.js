@@ -232,12 +232,12 @@ function facadeScene(){
     const can = mesh(rb(4.6, .14, 1.7, .04), green, 0, 1.5, .8); add3(can, mesh(rb(4.7, .05, 1.75, .02), brass, 0, 1.41, .8)); [-2.1, 2.1].forEach(x => add3(mesh(cyl(.06, .07, 1.4), brass, x, .7, 1.5))); [-1.3, -.45, .45, 1.3].forEach(x => add3(mesh(rb(.74, 1.25, .06, .02), new T.MeshBasicMaterial({ color:new T.Color('#ffc76e').multiplyScalar(1.5) }), x, .64, .04)));
     const lf = std('#4d7a5c', { roughness:1 }), pot = std('#f3ece0'); for (let x = 2.9; x < w / 2 + 3; x += 1.3) [-1, 1].forEach(k => { const g = group(mesh(cyl(.26, .2, .4), pot, 0, .2), mesh(sph(.36, 16), lf, 0, .74), mesh(sph(.25, 16), lf, 0, 1.2)); g.position.set(k * x, 0, 1.2); add3(g); }); trim.traverse(o => { if (o.isMesh && o.material.envMapIntensity != null) o.material.envMapIntensity = .5; });
   }
-  const gr = mesh(new T.PlaneGeometry(120, 40), std('#e6dccb', { map:(() => { const t = marbleT.clone(); t.repeat.set(30, 10); t.needsUpdate = true; return t; })(), roughness:.5 }), 0, 0, 12); gr.rotation.x = -Math.PI / 2; s.add(gr); layout(50);
+  const gr = mesh(new T.PlaneGeometry(120, 120), std('#e6dccb', { map:(() => { const t = marbleT.clone(); t.repeat.set(30, 30); t.needsUpdate = true; return t; })(), roughness:.5 }), 0, 0, 52); gr.rotation.x = -Math.PI / 2; s.add(gr); layout(50);
   let mode = 'few', ppl = [], breath = 1, flick = 0, keep = .4, spread = .9, T0 = 0, dusk = .3, duskTo = .3; const C = new T.Color(), shown = new Set();
   function target(now){
     const put = (i, c, v) => { const d = Math.abs(tv[i] - v) > .01 || '#' + tc[i].getHexString() !== c.toLowerCase(); tc[i].set(c); tv[i] = v; if (d) at[i] = now + Math.random() * spread; };
     for (let i = 0; i < N; i++) put(i, W, { few:(i * 53 % 11 === 0) ? .8 : 0, all:1, random:1, drain:(i * 53 % 101) / 101 < keep ? 1 : 0 }[mode] ?? 0);
-    ppl.forEach((p, i) => { const k = order[i]; if (k == null) return; const c = COLORS[p.c]; if (mode === 'count') put(k, W, 1); else if (mode === 'people') put(k, c.glow, 1); });
+    ppl.forEach((p, i) => { const k = order[i]; if (k == null) return; const c = COLORS[p.c]; if (mode === 'count') put(k, W, 1); else if (mode === 'people' || mode === 'live') put(k, c.glow, 1); });
     if (mode === 'people' && !ppl.length) for (let i = 0; i < N; i++) put(i, glowOf(ORDER[i * 7 % 9]), 1);
   }
   let o = { d:40, x:0, y:7, shift:0 }, now = null;

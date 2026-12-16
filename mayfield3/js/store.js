@@ -20,6 +20,20 @@ function put(p, v){
     } else if (p === s.p || p.startsWith(s.p + '/') || s.p.startsWith(p + '/')) s.f(get(s.p) ?? null);
   });
 }
+// 연습 화면에서도 내 폰으로 해 볼 수 있게 시험 방을 함께 봄(처음부터 있던 기록은 무시)
+const TEST = DB + '/kmold-2026/mayglowtest';
+function phones(){
+  let old = null; const seen = {};
+  const look = async () => {
+    try {
+      const v = await (await fetch(TEST + '.json')).json() || {}, all = ['b', 'p', 'w'].flatMap(q => Object.entries(v[q] || {}).map(([id, x]) => [q + '/' + id, x]));
+      if (!old) old = new Map(all.map(([k, x]) => [k, JSON.stringify(x)]));
+      else all.forEach(([k, x]) => { const s = JSON.stringify(x); if (old.get(k) !== s && seen[k] !== s){ seen[k] = s; put(k, x); } });
+    } catch { /* 인터넷이 없으면 가상 참가자만 */ }
+    setTimeout(look, 1500);
+  };
+  look();
+}
 function script(src){
   return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
 }
@@ -27,7 +41,7 @@ function script(src){
 export const Store = {
   onConn: null, test: ROOM === 'mayglowtest',
   async init(){
-    if (DEMO) return;
+    if (DEMO){ phones(); return; }
     const v = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
     await script(v + 'app-compat.js'); await script(v + 'database-compat.js');
     firebase.initializeApp({ databaseURL: DB }); db = firebase.database();
@@ -35,7 +49,7 @@ export const Store = {
     db.ref('.info/connected').on('value', s => this.onConn?.(!!s.val()));
   },
   now: () => Date.now() + offset,
-  set(p, v){ if (DEMO){ put(p, v); return Promise.resolve(); } if (!db) return Promise.resolve(); return db.ref(BASE + '/' + p).set(v); },
+  set(p, v){ if (DEMO){ put(p, v); if (p === 'state') fetch(TEST + '/state.json', { method:'PUT', body:JSON.stringify(v) }).catch(() => {}); return Promise.resolve(); } if (!db) return Promise.resolve(); return db.ref(BASE + '/' + p).set(v); },
   on(p, f){
     if (DEMO){ subs.push({ p, f }); f(get(p) ?? null); return; }
     db.ref(BASE + '/' + p).on('value', s => f(s.val()));

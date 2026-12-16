@@ -9,7 +9,9 @@ if (!me.id) me = { id:'u' + Math.random().toString(36).slice(2, 10) };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch { /* 저장 불가 브라우저 */ } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const words18 = WORDS.map(w => [Math.random(), w]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-let st = { k:'cover', s:0 }, shown = '', redo = '';
+// QR마다 열리는 화면이 정해져 있음(b 통장, c 색 찾기, t 트리, e 결과지). 강사 화면이 더 뒤로 가 있으면 그쪽을 따름
+const FLOOR = { b:'bank', c:'check', t:'tree', e:'end' }[new URLSearchParams(location.search).get('q')], now = s => { const v = s && SEQ.includes(s.k) ? s : { k:'cover', s:0 }; return FLOOR && at(v.k) < at(FLOOR) ? { ...v, k:FLOOR, s:0 } : v; };
+let st = now(null), shown = '', redo = '';
 const send = { b:() => Store.set('b/' + me.id, me.m), p:() => Store.set('p/' + me.id, { c:me.color }), w:() => Store.set('w/' + me.id, me.w) };
 const bar = (n, t) => `<div class="bar">${[...Array(t)].map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>`;
 const put = h => { scrollTo(0, 0); app.innerHTML = h; };
@@ -114,7 +116,7 @@ function render(){
 }
 let timer; Store.onConn = ok => { clearTimeout(timer); if (ok) $('#off').style.display = 'none'; else timer = setTimeout(() => { $('#off').style.display = 'block'; }, 3000); };
 Store.init().then(() => Store.on('state', s => {
-  st = s && SEQ.includes(s.k) ? s : { k:'cover', s:0 };
+  st = now(s);
   if (st.r && me.r !== st.r){ if (me.r){ me = { id:me.id }; shown = ''; redo = ''; } me.r = st.r; save(); }      // 강사가 새로 시작하면 연습 기록을 지움
   render();
 })).catch(() => { app.innerHTML = '<h1>연결하지 못했어요</h1><p class="p">인터넷 연결을 확인하고 새로고침해 주세요.</p>'; });
