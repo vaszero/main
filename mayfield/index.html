@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light only">
+<title>색으로 마무리하는 나의 한 해 · 메이필드데이</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1718;overflow:hidden;font-family:Pretendard,system-ui,sans-serif;color:#14201F}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.s{position:absolute;inset:0;display:none;word-break:keep-all}.six p,.pr em,h2{text-wrap:balance}.s.on{display:block}.s.white{background:#fff}
+h1,h2,.serif{font-family:'Noto Serif KR',serif;font-weight:900;letter-spacing:-.03em;line-height:1.28;margin:0}
+h1{font-size:104px}h2{font-size:78px}p{margin:0}.ab{position:absolute}
+.logo{position:absolute;right:90px;top:64px;height:62px}
+.lt{color:#fff}.shade{text-shadow:0 3px 22px rgba(8,20,22,.65)}
+.bt{font:inherit;border:0;cursor:pointer;background:#fff;color:#14201F;border-radius:20px;font-size:44px;font-weight:800;padding:24px 56px}
+.in>*{animation:up .6s cubic-bezier(.2,.8,.2,1) both}.in>*:nth-child(2){animation-delay:.1s}.in>*:nth-child(3){animation-delay:.2s}.in>*:nth-child(4){animation-delay:.3s}
+@keyframes up{from{opacity:0;translate:0 28px}}
+@media (prefers-reduced-motion:reduce){.in>*{animation:none}}
+.card{background:#fff;border-radius:34px;box-shadow:0 2px 0 #fff inset,0 34px 70px rgba(70,52,20,.22),0 6px 16px rgba(70,52,20,.12)}.cream{background:radial-gradient(circle at 30% 10%,#fffaf0,#efe5d2)}
+.ph{object-fit:cover;object-position:50% 20%;border-radius:40px;box-shadow:0 40px 80px rgba(70,52,20,.35),0 8px 20px rgba(70,52,20,.2)}
+.ct3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.ct3 div{border-radius:28px;padding:26px 10px;text-align:center;font-size:46px;font-weight:900;line-height:1.28;box-shadow:0 22px 44px rgba(70,52,20,.28),inset 0 3px 0 rgba(255,255,255,.4)}.ct3 div:nth-child(1){background:#1E6FC8;color:#fff}.ct3 div:nth-child(2){background:#FFC81E}.ct3 div:nth-child(3){background:#C9252B;color:#fff}
+.og{display:flex;flex-wrap:wrap;gap:16px 14px}.og span{background:#fff;border-radius:18px;padding:13px 24px;font-size:37px;font-weight:800;box-shadow:0 10px 22px rgba(70,52,20,.2)}
+#lv{left:0;right:0;bottom:34px;height:130px}#lv div{position:absolute;transform:translateX(-50%);text-align:center;font-size:38px;font-weight:800;white-space:nowrap;line-height:1.25}#lv b{display:block;font-size:54px;font-weight:900}
+/* 결과 막대 */
+.rk{display:grid;gap:13px}.rk div{display:grid;grid-template-columns:190px 1fr 130px;align-items:center;font-size:42px;font-weight:800;height:66px;color:#fff}
+.rk i{display:block;height:50px;border-radius:0 12px 12px 0;min-width:6px;transition:width .9s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}.rk b{font-size:46px;padding-left:22px}
+/* 색 설명 */
+.cp{position:absolute;left:800px;right:0;top:0;bottom:0;background:linear-gradient(100deg,#fff,#fbf7ef);padding:56px 70px 0 76px;box-shadow:-30px 0 70px rgba(0,0,0,.25)}
+.cp small{display:block;font-size:36px;font-weight:800}.cp h2{font-size:70px;margin-top:4px}.cp .sg{font-size:42px;font-weight:700;line-height:1.4;margin-top:16px}
+.hl{margin-top:30px;border-radius:30px;padding:30px 36px 34px;box-shadow:0 24px 50px rgba(30,30,30,.25),inset 0 2px 0 rgba(255,255,255,.35)}.hl>b{font-size:50px;font-weight:900;display:block;line-height:1.25}.hl div{display:grid;grid-template-columns:190px 1fr;background:#fff;color:#14201F;border-radius:20px;padding:18px 26px;margin-top:16px;font-size:40px;font-weight:700;align-items:center;line-height:1.3;box-shadow:0 8px 18px rgba(0,0,0,.14)}.hl div span{font-weight:900}
+.nm{position:absolute;left:80px;top:70px;font-size:150px;line-height:1}.ct{position:absolute;left:84px;bottom:56px;font-size:50px;font-weight:900;background:#fff;color:#14201F;border-radius:20px;padding:10px 30px}.ct:empty{display:none}
+/* 나머지 색 */
+.six{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.six button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:30px;padding:28px 34px 30px;height:392px;box-shadow:0 26px 50px rgba(50,40,20,.28),inset 0 3px 0 rgba(255,255,255,.3);display:flex;flex-direction:column}
+.six b{font-family:'Noto Serif KR',serif;font-size:58px;font-weight:900;display:flex;justify-content:space-between;align-items:baseline;line-height:1.2}.six b span{font-family:Pretendard;font-size:38px}.six p{font-size:38px;font-weight:700;line-height:1.32;margin-top:8px}.six em{font-style:normal;margin-top:auto;border-radius:18px;padding:16px 20px;font-size:38px;font-weight:800;line-height:1.3;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+/* 소망 */
+#wc{left:90px;top:360px;width:860px;display:grid;gap:22px}#wc div{border-radius:28px;padding:30px 40px;font-weight:900;line-height:1.3;box-shadow:0 26px 60px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.3);animation:up .6s both}#wc div:first-child{font-size:68px;padding:46px 46px}#wc div:not(:first-child){font-size:40px;animation:none}
+/* 게임 */
+.hud{position:absolute;top:44px;color:#fff;font-weight:900;font-size:64px;line-height:1.1}.ld{position:absolute;right:56px;top:150px;width:400px;display:grid;gap:10px}
+.ld div{display:flex;align-items:center;gap:14px;background:rgba(10,24,26,.82);border-radius:14px;padding:10px 20px;font-size:34px;font-weight:800;color:#fff}.ld i{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid #fff}.ld b{margin-left:auto}.ld span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#cd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#fff;font-size:420px;font-weight:900;text-shadow:0 8px 60px #0b1718}
+#win{position:absolute;inset:0;display:none}.wn{position:absolute;text-align:center;color:#14201F;background:#fff;border-radius:20px;padding:12px 30px;transform:translateX(-50%);white-space:nowrap}.wn b{display:block;font-size:56px;font-weight:900;line-height:1.2}.wn span{font-size:33px;font-weight:800}
+.pill{background:rgba(8,26,32,.84);border-radius:22px;padding:10px 32px}.say{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;background:rgba(8,26,32,.9);color:#fff;border-radius:22px;padding:6px 32px;font-size:42px;font-weight:900;white-space:nowrap}.say:empty{display:none}
+#tag{position:absolute;left:24px;bottom:18px;font-size:24px;font-weight:700;background:#14201F;color:#fff;border-radius:10px;padding:6px 16px;display:none;z-index:9}
+</style></head><body>
+<div id="stage"><canvas id="gl"></canvas>
+
+<section class="s" data-k="cover"><img class="logo" src="img/logo_w.svg" alt="메이필드호텔 서울">
+  <div class="ab in lt shade" style="left:110px;top:250px"><h1>올해 내 마음에는<br>얼마가 남았을까?</h1><p style="font-size:48px;font-weight:800;margin-top:38px">감정 통장과 색으로 마무리하는 한 해</p><p style="font-size:42px;font-weight:700;margin-top:26px">2026. 12. 17. 메이필드데이<br>강사 정경</p></div></section>
+
+<section class="s" data-k="me">
+  <img class="ab ph" src="img/profile.jpg" alt="정경" style="left:80px;top:90px;height:760px;width:540px">
+  <div class="ab" style="left:80px;width:540px;top:880px;text-align:center"><h1 style="font-size:88px">정 경</h1><p style="font-size:40px;font-weight:800;margin-top:6px">바스제로 컨설팅 대표</p></div>
+  <div class="ab in" style="left:700px;right:70px;top:70px"><div class="ct3"><div>색채심리<br>상담사 1급</div><div>컬러아로마<br>활용지도사</div><div>CS강사<br>1급</div></div>
+  <h2 style="font-size:60px;margin:40px 0 22px">함께한 곳</h2><div class="og"><span>한화생명</span><span>한국폴리텍대학</span><span>한국복지사이버대학교</span><span>중앙한방병원</span><span>세종가톨릭정형외과</span><span>판교 새로튼튼재활의학과</span><span>양평군보건소</span><span>원주시정신건강복지센터</span><span>충북학생수련원</span><span>익산 모인여행숲도서관</span><span>원주중앙도서관</span><span>서울청년센터 중구</span><span>한국금형산업협동조합</span><span>향토음식연구회</span><span>원주시 소상공인연합회</span><span>원주 혁신도시 상인회</span><span>원주 여성사업가모임</span><span>리커리어캠프</span><span>모던필라테스</span></div></div></section>
+
+<section class="s" data-k="bank"><div class="ab" style="left:90px;top:66px"><h2>올해의 감정 통장,<br>잔고를 확인해 보세요</h2></div>
+  <div class="ab card" style="left:90px;top:336px;padding:32px"><img src="img/qr.svg" alt="참여 QR" style="width:590px;height:590px;display:block"></div>
+  <div class="ab card" style="right:80px;top:66px;padding:22px 40px;text-align:center"><div style="font-size:110px;font-weight:900;line-height:1"><span id="bn1">0</span><span style="font-size:54px">명</span></div><p style="font-size:38px;font-weight:800;margin-top:4px">통장 정리 완료</p></div></section>
+
+<section class="s" data-k="balance"><h2 class="ab" style="left:0;right:0;top:44px;text-align:center">우리의 평균 잔고</h2><div class="ab" id="avg" style="left:0;right:0;top:146px;text-align:center;font-size:130px;font-weight:900;line-height:1.1;letter-spacing:-.03em"></div><div id="lv" class="ab"></div></section>
+
+<section class="s" data-k="top"></section>
+
+<section class="s" data-k="science"><div class="ab in" style="left:1010px;right:80px;top:120px"><h2>색은 마음을 꺼내는<br>질문입니다</h2><div class="serif" style="font-size:230px;line-height:1.1;margin-top:30px">88%</div><p style="font-size:46px;font-weight:800;line-height:1.5;margin-top:10px">색을 보고 떠올리는 감정,<br>30개 나라가 이만큼 닮았습니다</p><p style="font-size:30px;font-weight:700;color:#3b4947;margin-top:44px;line-height:1.5">30개국 4,598명, 나라별 응답의 평균 유사도<br>Jonauskaite 외(2020), Psychological Science</p></div></section>
+
+<section class="s" data-k="check"><div class="ab lt shade" style="left:90px;top:74px"><h2>이제 폰에서<br>나의 색을 찾아보세요</h2></div>
+  <div class="ab" style="left:90px;top:372px;background:#fff;border-radius:36px;padding:30px;box-shadow:0 30px 70px rgba(0,0,0,.4)"><img src="img/qr.svg" alt="참여 QR" style="width:400px;height:400px;display:block"></div><p class="ab lt shade" style="left:90px;top:860px;font-size:42px;font-weight:800;line-height:1.45">폰 화면은 저절로 넘어갑니다<br>처음 오신 분만 QR을 찍어 주세요</p>
+  <div class="ab lt shade" style="right:90px;top:74px;text-align:right"><div style="font-size:150px;font-weight:900;line-height:1"><span id="lit">0</span><span style="font-size:64px">명</span></div><p style="font-size:42px;font-weight:800;margin-top:6px">색을 찾았습니다</p></div></section>
+
+<section class="s" data-k="result"><h2 class="ab lt shade" style="left:860px;top:74px" id="rt"></h2><div class="rk ab" id="rk" style="left:860px;right:50px;top:222px;background:rgba(8,26,32,.84);border-radius:30px;padding:26px 20px 26px 40px"></div></section>
+
+<section class="s" data-k="color"><div class="nm serif" id="cn"></div><div class="ct" id="cc"></div><div class="cp" id="cp"></div></section>
+
+<section class="s cream" data-k="rest"><h2 class="ab" style="left:80px;top:52px">다른 색은 이렇게 쉬어 갑니다</h2><div class="six ab" id="six" style="left:80px;right:80px;top:212px"></div></section>
+
+<section class="s" data-k="breath"><div class="ab lt shade" style="left:0;right:0;top:50%;transform:translateY(-50%);text-align:center"><h2 id="bt" style="font-size:84px"></h2></div><div class="ab lt shade" id="bn" style="left:0;right:0;bottom:50px;text-align:center;font-size:46px;font-weight:800"></div></section>
+
+<section class="s" data-k="game"><div id="gr" class="ab in lt" style="left:50%;transform:translateX(-50%);top:30px;width:1300px;background:rgba(8,26,32,.94);border-radius:36px;padding:22px 46px 26px;"><div style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px"><div><h1 style="font-size:86px">메이필드 눈싸움</h1><p style="font-size:44px;font-weight:800;margin-top:14px;line-height:1.45">위로 밀면 던지기, 눈이 날아오면 피하기<br>가장 적게 맞은 사람이 1등입니다</p></div><button class="bt" id="gs">시작</button></div></div>
+  <div id="gh" style="display:none"><div class="hud pill" style="left:50px" id="gt"></div><div class="hud pill" style="left:50%;transform:translateX(-50%);font-size:52px;white-space:nowrap">가장 적게 맞은 사람이 1등!</div><div class="ld" id="ld"></div><div class="say" id="gc"></div></div>
+  <div id="cd"></div><div id="win"></div></section>
+
+<section class="s" data-k="wish"><div class="ab lt shade" style="left:90px;top:70px"><h2>2027년 나의 소망을<br>트리에 달아 주세요</h2></div><div id="wc" class="ab"></div><p class="ab lt shade" style="left:90px;bottom:60px;font-size:50px;font-weight:800"><span id="wn" style="font-size:84px;font-weight:900">0</span>개의 소망이 달렸습니다</p></section>
+
+<section class="s" data-k="end"><img class="logo" src="img/logo_w.svg" alt="메이필드호텔 서울"><div class="ab in lt shade" style="left:110px;top:230px"><h1>올 한 해,<br>참 애쓰셨습니다</h1><p style="font-size:48px;font-weight:800;margin-top:40px;line-height:1.55">우리가 함께 완성한<br>메이필드의 2027년 트리</p><p style="font-size:42px;font-weight:800;margin-top:46px;line-height:1.5">내 감정서 PDF는 폰에서 받아 가세요</p></div></section>
+
+<div id="tag"></div></div>
+<script type="module" src="js/deck.js"></script>
+</body></html>

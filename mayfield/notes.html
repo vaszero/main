@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>강사 메모 · 메이필드데이</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>body{margin:0;font-family:Pretendard,system-ui,sans-serif;color:#14201F;background:#fff;word-break:keep-all}header{background:#1E3433;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:22px}main{padding:22px 20px 60px;max-width:720px;margin:auto}h1{font-size:30px;margin:0 0 4px}.t{font-size:17px;font-weight:700;color:#4A5957}li{font-size:22px;line-height:1.6;margin:10px 0}ul{padding-left:24px}button{font:inherit;font-size:17px;border:2px solid #fff;background:none;color:#fff;border-radius:10px;padding:6px 14px}.n{border-top:2px solid #14201F;margin-top:26px;padding-top:14px;font-size:18px;font-weight:700}</style></head><body>
+<header><span id="c">00:00</span><button id="b">시계 시작</button></header><main id="m"></main>
+<script type="module">
+import { Store } from './js/store.js'; import { COLORS } from './js/content.js';
+const N = [
+ ['표지','16:00','앞 순서가 끝나고 노트북을 연결하는 동안 띄워 둡니다','“통장 잔고는 매달 보시죠? 오늘은 올해 내 마음의 잔고를 확인해 보겠습니다”'],
+ ['강사 소개','16:00, 30초','이력은 읽지 않고 “색과 CS를 강의하는 정경입니다” 한마디로 넘어가기'],
+ ['감정 통장 QR','16:01, 3분','와이파이 이름과 비밀번호를 말로 안내','“내 이야기다 싶으면 고민 말고 다 누르세요. 돈 빌려 가서 안 갚은 사람, 떠오르시죠?”','통장을 정리할 때마다 저금통에 동전이 떨어짐. 50명쯤이면 “열 분만 더요” 하고 다음으로'],
+ ['평균 잔고','16:04, 1분','“우리 회사 평균 잔고입니다” 하고 잠깐 멈추기','마이너스가 있어도 누구인지 묻지 않기. “마이너스는 그만큼 애썼다는 기록입니다”'],
+ ['가장 많이 들어오고 나간 마음','16:05, 1분 30초','왼쪽 1위를 읽고 손 들기, 오른쪽 1위를 읽고 손 들기','“이 일, 나만 겪은 게 아니었습니다”'],
+ ['색은 마음을 꺼내는 질문','16:07, 40초','“색으로 사람을 판정하지는 못합니다. 나를 들여다보는 질문으로만 쓰겠습니다”'],
+ ['나의 색 찾기','16:08, 2분','폰 화면이 저절로 색 찾기로 바뀜. 질문은 3개','“아래에 감정서 PDF 받기 버튼이 있습니다. 강의 끝나고 받으셔도 됩니다”'],
+ ['우리의 색','16:10, 1분','“이 트리가 올해 메이필드의 모습입니다”','가장 많은 색과 가장 적은 색을 한 번씩 짚기'],
+ ['첫 번째 색','16:11, 1분 30초','이 색인 분 손 들기 → 지쳤을 때 모습에서 웃음 → 힐링 3가지','“지금 1분”은 그 자리에서 다 같이 해 보기'],
+ ['두 번째 색','16:12, 1분','손 들기 → 일터에서 할 일 한 가지만 말하기'],
+ ['세 번째 색','16:13, 1분','손 들기 → 퇴근 후 할 일 한 가지만 말하기'],
+ ['다른 색은 이렇게 쉬어 갑니다','16:14, 1분','카드를 누르면 그 색을 크게 볼 수 있음','“내 색 설명은 폰과 감정서에 다 들어 있습니다”'],
+ ['1분 호흡','16:15, 2분','다음을 누르면 음악과 함께 시작. 4초 들이쉬고 6초 내쉬기 6번'],
+ ['게임, 메이필드 눈싸움','16:18, 4분','“내 대표 색 모자를 쓴 눈사람이 마당에 나와 있습니다. 폰에서 모자와 표정을 골라 보세요” 30초 정도 기다리기','규칙 한마디: “위로 밀면 던지기, 눈이 날아오면 피하기 버튼. 가장 적게 맞은 사람이 1등입니다”','다음을 누르면 5초 뒤 시작, 45초','숨어만 있으면 순위에서 빠짐. “던지면서 피하셔야 합니다”','끝나면 1·2·3등이 나옴. 앞으로 모셔 박수, 사진','한 번 더 하려면 G, 그다음 다음 버튼. 시간이 없으면 N을 눌러 바로 트리로'],
+ ['2027년 소망 트리','16:22, 4분','소망을 보내면 고른 색과 모양의 장식이 트리에 달림','큰 글씨로 뜨는 소망을 서너 개 읽어 주기','지우고 싶은 글이 맨 위에 뜨면 X'],
+ ['마무리','16:26, 2분','“올 한 해 참 애쓰셨습니다” 다 같이 박수, 트리 앞 단체 사진','폰에서 감정서 PDF 받기 안내','16:30까지 남는 시간은 앞 순서가 밀렸을 때 쓰는 여유']];
+let st = { i:0 }, t0 = +localStorage.mfT || 0; const $ = s => document.querySelector(s);
+function draw(){ const n = N[st.i] || N[0], x = N[st.i + 1], top = st.top && st.i >= 8 && st.i <= 10 ? COLORS[st.top[st.i - 8]] : null;
+  $('#m').innerHTML = `<h1>${st.i + 1}. ${n[0]}${top ? ', ' + top.ko : ''}</h1><div class="t">${n[1]}</div><ul>${n.slice(2).map(s => `<li>${s}</li>`).join('')}${top ? `<li>힐링 컬러 ${COLORS[top.heal].ko}: ${top.care.join(' / ')}</li>` : ''}</ul>${x ? `<div class="n">다음: ${x[0]}</div>` : ''}`; }
+$('#b').onclick = () => { t0 = t0 ? 0 : Date.now(); localStorage.mfT = t0; };
+setInterval(() => { const s = t0 ? Math.floor((Date.now() - t0) / 1000) : 0; $('#c').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} / 30:00`; $('#b').textContent = t0 ? '처음으로' : '시계 시작'; }, 300);
+draw(); Store.init().then(() => Store.on('state', s => { st = s || { i:0 }; draw(); }));
+</script></body></html>
