@@ -51,7 +51,7 @@ function windowAt(x, wallM, dr = true){
 const STEP = 18, WZ = -4, HALL = 8.4;      // 자리 사이 간격, 벽 위치, 천장 높이
 // 자리: [창문 x 목록, 액자 x·폭 목록, 벽 색]
 const BAYS = {
-  cover:{ win:[4.1], pan:[[-2.6, 6.6]] }, bell:{ win:[-6.2, 6.2], pan:[[0, 6.6]] }, mask:{ pan:[[-3.9, 3.8], [2.6, 7.4]] }, bank:{ win:[5.2], pan:[[-2.2, 7.4]] }, candle:{ pan:[[-4, 3.6], [2.6, 7.6]] }, lamp:{ win:[-6.6], pan:[[1.4, 9.2]] },
+  cover:{ win:[4.1], pan:[[-2.6, 6.6]] }, bell:{ win:[-7.2, 7.2], pan:[[0, 6.6]] }, mask:{ pan:[[-3.9, 3.8], [2.6, 7.4]] }, bank:{ win:[5.2], pan:[[-2.2, 7.4]] }, candle:{ pan:[[-4, 3.6], [2.6, 7.6]] }, lamp:{ win:[-6.6], pan:[[1.4, 9.2]] },
   chair:{ win:[4.9], pan:[[-2.4, 7]] }, jar:{ pan:[[-2.6, 7.4], [4, 3.6]] }, mirror:{ pan:[[-2.8, 7], [3.7, 4]] }, tree:{ win:[-.6, 4.4, 9.2], pan:[[-5, 4.6]], dark:true },
 };
 const ST = Object.keys(BAYS), X = k => ST.indexOf(k) * STEP;
@@ -150,13 +150,14 @@ function hallScene(){
     cover:[0, 3.1, 10, .4, 3.35, 1], bell:[0, 3, 9.6, 0, 3.3, 1], rain:[0, 3.5, 10.4, 0, 3.7, 1], mask:[.4, 3.5, 9, .35, 3.55, .95], bank:[.5, 3.6, 10.6, .75, 3.1, 1], candle:[-.2, 3.5, 9.8, -.05, 3.6, .2], lamp:[-.1, 3.35, 9.6, .1, 3.5, .72], chair:[0, 2.9, 9.8, .3, 3.2, 1], jar:[.2, 3.3, 9.4, .2, 3.4, 1], jarc:[0, 3.3, 9.6, -5.4, 3.4, 1], mirror:[.3, 3.6, 9.4, .4, 3.75, 1], away:[-2, 3.6, 9.4, -5.8, 3.75, 1], tree:[.2, 3.3, 14.2, .25, 3.1, .42], treec:[2.1, 3.3, 14, 2.1, 3.1, .42], end:[-.5, 3.3, 14, -.75, 3.1, .42] };
   const c0 = V(-3, 3.4, 13), l0 = V(0, 3.3, -2); let c1 = c0.clone(), l1 = l0.clone(), camX = 0, jump = true; let envNow = 1, envSet = -1; const mats = new Set();
   api.setEnv = v => { envNow = v; s.traverse(o => { if (o.material && 'envMapIntensity' in o.material) mats.add(o.material); }); mats.forEach(m => { m.envMapIntensity = v * (m.metalness > .9 ? 1.15 : .62); }); };
-  Object.assign(api, { s, cam, tree:tr, set(q){
-    const v = VIEW[q.at] || VIEW.cover, st = { rain:'bell', jarc:'jar', away:'mirror', treec:'tree', end:'tree' }[q.at] || q.at, x = X(st); c1.set(x + v[0], v[1], v[2]); l1.set(x + v[3], v[4], -2); dayTo = v[5];
-    if (jump || Math.abs(c1.x - c0.x) > STEP * 1.6){ c0.copy(c1); c0.z += 2.2; c0.x -= 1.2; l0.copy(l1); day = dayTo; jump = false; }
+  const spot2 = q => { const v = VIEW[q.at] || VIEW.cover, st = { rain:'bell', jarc:'jar', away:'mirror', treec:'tree', end:'tree' }[q.at] || q.at; return [v, X(st)]; };
+  Object.assign(api, { s, cam, tree:tr, cut(q){ const [v, x] = spot2(q); return jump || Math.abs(x + v[0] - c0.x) > .45; }, set(q){
+    const [v, x] = spot2(q); c1.set(x + v[0], v[1], v[2]); l1.set(x + v[3], v[4], -2); dayTo = v[5];
+    if (jump || Math.abs(c1.x - c0.x) > .45){ c0.copy(c1); c0.z += .9; l0.copy(l1); camX = c0.x; day = dayTo; jump = false; }
     rainTo = q.at === 'rain' ? 1 : 0; if (q.turn != null) turnTo = q.turn; if (q.stars != null && q.stars !== starN){ starN = q.stars; jarT = 0; } waveOn = q.waves ? 1 : 0; if (q.c) api.lamp(q);
     if (q.level != null){ if (q.from != null) lv = q.from; lvTo = q.level; lvAt = now + .9; } if (q.fin !== undefined) tr.finale(q.fin);
   }, tick(t, dt, W, H){
-    now = t; const a = 1 - Math.exp(-dt * 2.1); c0.lerp(c1, a); l0.lerp(l1, a); camX = c0.x; cam.position.set(c0.x + Math.sin(t * .17) * .22, c0.y + Math.sin(t * .23) * .05, c0.z); cam.lookAt(l0.x, l0.y, l0.z);
+    now = t; const a = 1 - Math.exp(-dt * 2.1); c0.lerp(c1, a); l0.lerp(l1, a); camX = c0.x; cam.position.set(c0.x + Math.sin(t * .17) * .06, c0.y + Math.sin(t * .23) * .05, c0.z); cam.lookAt(l0.x, l0.y, l0.z);
     day += (dayTo - day) * Math.min(1, dt * 1.6); const d = day; hemi.intensity = .3 + d * 1.45; sun.intensity = .05 + d * d * 2.3; fill.intensity = 6 + d * 10; fill.position.set(c0.x, 4.6, 5); skyC.set('#33433f').lerp(W3, Math.min(1, d * 1.15)); s.background.copy(skyC); s.fog.color.copy(skyC); gardens.forEach(g => { g.k === 'tree' ? g.m.color.setRGB(.3, .37, .5) : g.m.color.setRGB(.16 + d * .95, .22 + d * .88, .32 + d * .74); });
     if (Math.abs(envSet - d) > .015){ envSet = d; api.setEnv(.22 + d * .78); } const sx = camX; sun.position.set(sx - 7, 9.5, 14); sun.target.position.set(sx + .5, 2.4, WZ); gobo.position.set(sx - 4.2, 6.75, 7.4); gobo.lookAt(sun.position); leaves.forEach((o, i) => { o.rotation.z += Math.sin(t * .8 + i) * .0016; });
     ST.forEach(k => { bay[k].visible = Math.abs(X(k) - camX) < STEP * .98; }); tick.forEach(f => f(t, dt)); } });
@@ -241,9 +242,10 @@ function facadeScene(){
   }
   let o = { d:40, x:0, y:7, shift:0 }, now = null;
   return { s, cam, breath(v){ breath = v; }, people(a){ ppl = a.slice(0, MAX); layout(ppl.length); target(T0); },
-    set(q){ o = { d:31, x:0, y:7.2, shift:0, ...q }; if (!now) now = { ...o, d:o.d + 7 }; mode = q.mode || 'few'; keep = q.keep ?? .4; duskTo = q.dusk ?? .75; spread = mode === 'drain' ? 3.2 : .9; breath = 1; layout(ppl.length); target(T0); },
+    cut(q){ return !now || Math.abs((q.shift || 0) - now.shift) > .02; },
+    set(q){ const cut = this.cut(q); o = { d:31, x:0, y:7.2, shift:0, ...q }; if (cut) now = { ...o, d:o.d + 2 }; mode = q.mode || 'few'; keep = q.keep ?? .4; duskTo = q.dusk ?? .75; spread = mode === 'drain' ? 3.2 : .9; breath = 1; layout(ppl.length); target(T0); },
     tick(t, dt, w, h){
-      T0 = t; const k = Math.min(1, dt * 1.7); for (const q of ['d', 'x', 'y', 'shift']) now[q] += (o[q] - now[q]) * k; dusk += (duskTo - dusk) * Math.min(1, dt * 1.2); cam.position.set(now.x + Math.sin(t * .14) * 2.2, now.y * .75 + Math.sin(t * .1) * .3, now.d); cam.lookAt(now.x, now.y, 0); cam.setViewOffset(w, h, -now.shift * w, 0, w, h);
+      T0 = t; const k = Math.min(1, dt * 1.7); for (const q of ['d', 'x', 'y', 'shift']) now[q] += (o[q] - now[q]) * k; dusk += (duskTo - dusk) * Math.min(1, dt * 1.2); cam.position.set(now.x + Math.sin(t * .14) * .5, now.y * .75 + Math.sin(t * .1) * .3, now.d); cam.lookAt(now.x, now.y, 0); cam.setViewOffset(w, h, -now.shift * w, 0, w, h);
       hemi.intensity = 2.3 - dusk * 1.95; sun.intensity = 1.9 * (1 - dusk) + .25; sun.color.set('#ffe8c8').lerp(C.set('#ffb27a'), dusk); hemi.color.set('#f4f8ff').lerp(C.set('#a9c0d8'), dusk); skyM.uniforms.a.value.set('#d5e6ee').lerp(C.set('#16384a'), dusk); skyM.uniforms.b.value.set('#fdf3e2').lerp(C.set('#e89a5e'), dusk);
       if (mode === 'random' && t - flick > .55){ flick = t; for (let i = 0; i < N; i++) if (Math.random() < .4){ tc[i].set(glowOf(ORDER[Math.floor(Math.random() * 9)])); at[i] = 0; } }
       for (let i = 0; i < N; i++){ const a = t > at[i] ? Math.min(1, dt * 5) : 0; val[i] += (tv[i] - val[i]) * a; cur[i].lerp(tc[i], a); const v = val[i] * breath; glass.setColorAt(i, C.copy(OFF).lerp(cur[i], v).multiplyScalar(1 + dusk * .9)); hcol.set([cur[i].r * v, cur[i].g * v, cur[i].b * v].map(z => z * (.1 + dusk * .42)), i * 3); } for (let i = N; i < MAX; i++) glass.setColorAt(i, OFF); glass.instanceColor.needsUpdate = hg.attributes.color.needsUpdate = true;
@@ -257,7 +259,7 @@ function gardenScene(){
     fragmentShader:'uniform sampler2D m;varying vec3 n;varying vec3 e;void main(){vec3 k=normalize(n);float f=pow(1.-max(0.,dot(k,e)),2.6);vec2 q=k.xy*(.62+.38*dot(k.xy,k.xy));vec3 c=texture2D(m,vec2(.5-q.x*.46,.5-q.y*.46)).rgb;c=c*1.12+vec3(1.,.95,.82)*f*.75;float h=pow(max(0.,dot(k,normalize(vec3(-.45,.62,.64)))),60.)*1.6+pow(max(0.,dot(k,normalize(vec3(.5,-.6,.6)))),14.)*.22;gl_FragColor=vec4(c+h,1.);}' })); orb.position.y = -1.05; s.add(orb);
   const rings = [1.16, 1.32, 1.5].map((r, i) => { const o = new T.Mesh(new T.TorusGeometry(1.65, .018 - i * .004, 12, 160), std('#dcb36c', { metalness:1, roughness:.2, transparent:true, opacity:.95 - i * .28 })); o.position.y = -1.05; s.add(o); return { o, r, i }; }), hz = spr('#fff6d8', .5, 9); hz.position.set(0, -1.05, -2); s.add(hz);
   const PN = 70, pm = new T.InstancedMesh(new T.CircleGeometry(.09, 12), std('#fff', { side:T.DoubleSide, roughness:.6, transparent:true, opacity:.9 }), PN), pd = [...Array(PN)].map(() => ({ x:(rnd() - .5) * 18, y:rnd() * 11, z:-5 + rnd() * 10, v:.25 + rnd() * .3, a:rnd() * 6 })); pm.frustumCulled = false; s.add(pm); let br = .5, now = .5;
-  return { s, cam, breath(v){ br = v; }, set(){}, tick(t, dt, W, H){ now += (br - now) * Math.min(1, dt * 5); orb.scale.setScalar(.58 + now * .44); rings.forEach(q => { q.o.scale.setScalar((.58 + now * .44) * (1 + (q.r - 1) * (.35 + now * .9))); q.o.rotation.set(Math.sin(t * .3 + q.i) * .28, Math.cos(t * .24 + q.i * 2) * .34, 0); }); hz.material.opacity = .18 + now * .5; pd.forEach((p, i) => { E.set(t + p.a, t * .7 + p.a, 0); M.compose(V(p.x + Math.sin(t * .5 + p.a) * .8, ((p.y - t * p.v) % 11 + 11) % 11 - 5.5, p.z), Q.setFromEuler(E), V(1, .55, 1)); pm.setMatrixAt(i, M); }); pm.instanceMatrix.needsUpdate = true; cam.position.set(Math.sin(t * .15) * .5, Math.sin(t * .2) * .15, 11 - now * .5); cam.lookAt(0, 0, 0); cam.setViewOffset(W, H, 0, 0, W, H); } };
+  return { s, cam, breath(v){ br = v; }, cut:() => false, set(){}, tick(t, dt, W, H){ now += (br - now) * Math.min(1, dt * 5); orb.scale.setScalar(.58 + now * .44); rings.forEach(q => { q.o.scale.setScalar((.58 + now * .44) * (1 + (q.r - 1) * (.35 + now * .9))); q.o.rotation.set(Math.sin(t * .3 + q.i) * .28, Math.cos(t * .24 + q.i * 2) * .34, 0); }); hz.material.opacity = .18 + now * .5; pd.forEach((p, i) => { E.set(t + p.a, t * .7 + p.a, 0); M.compose(V(p.x + Math.sin(t * .5 + p.a) * .8, ((p.y - t * p.v) % 11 + 11) % 11 - 5.5, p.z), Q.setFromEuler(E), V(1, .55, 1)); pm.setMatrixAt(i, M); }); pm.instanceMatrix.needsUpdate = true; cam.position.set(Math.sin(t * .15) * .5, Math.sin(t * .2) * .15, 11 - now * .5); cam.lookAt(0, 0, 0); cam.setViewOffset(W, H, 0, 0, W, H); } };
 }
 
 export function createStage(canvas){
@@ -269,5 +271,7 @@ export function createStage(canvas){
   (function loop(ms){ requestAnimationFrame(loop); const t = (ms || 0) / 1000, raw = t - last, dt = Math.min(.05, raw); last = t; hook?.(t); if (!mode) return;
     slow = raw > .04 && raw < .5 ? slow + 1 : Math.max(0, slow - 1); if (slow > 50 && low < 3){ low++; slow = 0; if (low === 1) ratio *= .75; else if (low === 2){ bl.enabled = false; ratio *= .85; } else r.shadowMap.autoUpdate = false; size(); }      // 노트북이 버거우면 해상도, 번짐, 그림자 순으로 줄임
     const o = S[mode]; o.tick(t, dt, W, H); rp.scene = o.s; rp.camera = o.cam; bl.strength = mode === 'garden' ? .1 : .22; r.info.autoReset = false; r.info.reset(); comp.render(); })();
-  return { S, r, info:() => ({ low, ratio, mode, calls:r.info.render.calls, tri:r.info.render.triangles }), show(m, opt = {}){ mode = m; canvas.style.visibility = m ? 'visible' : 'hidden'; if (m) S[m].set(opt); }, time:() => last, onFrame(f){ hook = f; }, warm(){ Object.values(S).forEach(o => r.compile(o.s, o.cam)); } };
+  const veil = document.createElement('canvas'); veil.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none'; canvas.after(veil); const vx = veil.getContext('2d');
+  const dissolve = () => { if (!mode || !last) return; comp.render(); veil.width = canvas.width; veil.height = canvas.height; vx.drawImage(canvas, 0, 0); veil.getAnimations().forEach(a => a.cancel()); veil.animate([{ opacity:1 }, { opacity:0 }], { duration:1100, easing:'ease-in-out' }); };
+  return { S, r, info:() => ({ low, ratio, mode, calls:r.info.render.calls, tri:r.info.render.triangles }), show(m, opt = {}){ if (m && (m !== mode || S[m].cut(opt))) dissolve(); mode = m; canvas.style.visibility = m ? 'visible' : 'hidden'; if (m) S[m].set(opt); }, time:() => last, onFrame(f){ hook = f; }, warm(){ Object.values(S).forEach(o => r.compile(o.s, o.cam)); } };
 }
