@@ -70,6 +70,7 @@ function drawWish(){
   const now = Object.entries(wish).map(([id, w]) => [id, clean(w)]).filter(([id, w]) => w && !hid[id]), keep = new Set(now.map(x => x[0]));
   [...hung.keys()].forEach(id => { if (!keep.has(id)){ tree.remove(id); hung.delete(id); } });
   const fresh = []; now.forEach(([id, w]) => { const sig = w.c + w.t; if (hung.get(id) === sig) return; if (hung.has(id)) tree.remove(id); hung.set(id, sig); fresh.push({ id, ...w }); });
+  tree.size(Math.max(done().length, hung.size) + 1);
   if (firstWish || key() !== 'tree') tree.place(fresh); else fresh.forEach(o => tree.send(o));      // 새로고침했을 때는 이미 걸린 채로 시작
   firstWish = false; $('#wn').textContent = hung.size;
 }
@@ -99,7 +100,7 @@ function show(){
   else if (k === 'kid'){ H('jar', { stars:[130, 0, 14][step] }); drawKid(); }
   else if (k === 'voice') H(step ? 'away' : 'mirror', { waves:!step });
   else if (k === 'praise') H('mirror', { waves:true });
-  else if (k === 'tree'){ if (step < 2) fin = false; H(step ? 'treec' : 'tree', { fin:step === 2 }); if (step === 2) light(); }
+  else if (k === 'tree'){ if (step < 2) fin = false; tree.size(done().length + 1); H(step ? 'treec' : 'tree', { fin:step === 2 }); if (step === 2) light(); }
   else if (k === 'end'){ H('end', { fin:true }); fin = true; }
   else H('cover');
 }
