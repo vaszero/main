@@ -1,5 +1,5 @@
 // 나의 색 결과지: A4 두 장을 폰에서 직접 그림(서버로 보내지 않음). 문구는 정경 대표의 익산 결과지 기준
-import { COLORS, DEEP, READ, PRAISE, ADVICE, HEALX, pairSay, spentOf, spentSay } from './content.js?v=d1217c';
+import { COLORS, DEEP, READ, PRAISE, ADVICE, HEALX, pairSay, spentOf, spentSay } from './content.js?v=d1217j';
 const logo = new Image(); logo.src = 'img/logo_w.svg';
 const W = 1240, H = 1754, K = '#223b38', SF = '"Noto Serif KR"';
 function paper(){
@@ -33,7 +33,7 @@ export async function sheets(me){
     R(80, 560, 1080, 170, 6, h.hex); T('먼저 이것부터', 30, 114, 610, h.on, 900); T(c.act.join(', '), 44, 112, 682, h.on, 900, 1010);
     [['눈으로 채우기', HX[1]], ['몸으로 쉬기', HX[2]], ['마음으로 쉬기', HX[3]]].forEach(([t, l], i) => { const y = 755 + i * 165; R(80, y, 1080, 145, 6, '#fff'); T(t, 34, 114, y + 84, K, 900, 250); l.forEach((s, k) => T(s, 36, 390, y + 62 + k * 52, K, 800, 740)); });
     R(80, 1250, 1080, 140, 6, '#fff'); T('3분 힐링', 34, 114, 1332, K, 900, 250); P(HX[4], 34, 390, 1305, 740, 1.45, K, 800);
-    const w = me.w, wc = w ? COLORS[w.c] : c; R(80, 1415, 1080, 195, 6, '#2f4d4a'); T(w ? '2027년의 나' : '나에게 해 줄 말', 32, 114, 1468, '#f4d097', 900); T(w ? w.t : ADVICE[id], 64, 112, 1540, '#fffaf0', 700, 1010, SF); if (w) T(`“${ADVICE[id]}”`, 32, 112, 1588, '#fff', 800, 1010); foot(2);
+    const w = me.w, wc = w ? COLORS[w.c] : c; R(80, 1415, 1080, 195, 6, '#2f4d4a'); T(w ? '2027년 나의 소원' : '나에게 해 줄 말', 32, 114, 1468, '#f4d097', 900); T(w ? w.t : ADVICE[id], 64, 112, 1540, '#fffaf0', 700, 1010, SF); if (w) T(`“${ADVICE[id]}”`, 32, 112, 1588, '#fff', 800, 1010); foot(2);
   }
   return [a.cv, b.cv];
 }

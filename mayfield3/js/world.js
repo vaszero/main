@@ -7,7 +7,7 @@ import { RenderPass } from './add/RenderPass.js';
 import { UnrealBloomPass } from './add/UnrealBloomPass.js';
 import { OutputPass } from './add/OutputPass.js';
 import { RoundedBoxGeometry } from './add/RoundedBoxGeometry.js';
-import { COLORS, ORDER } from './content.js?v=d1217c';
+import { COLORS, ORDER } from './content.js?v=d1217j';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), TL = new T.TextureLoader(), M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), S1 = V(1, 1, 1), UP = V(0, 1, 0), TAU = Math.PI * 2;
 const ease = u => 1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 3), smooth = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }, rnd = (r => () => (r = (r * 16807) % 2147483647) / 2147483647)(11);
@@ -262,16 +262,26 @@ function gardenScene(){
   return { s, cam, breath(v){ br = v; }, cut:() => false, set(){}, tick(t, dt, W, H){ now += (br - now) * Math.min(1, dt * 5); orb.scale.setScalar(.58 + now * .44); rings.forEach(q => { q.o.scale.setScalar((.58 + now * .44) * (1 + (q.r - 1) * (.35 + now * .9))); q.o.rotation.set(Math.sin(t * .3 + q.i) * .28, Math.cos(t * .24 + q.i * 2) * .34, 0); }); hz.material.opacity = .18 + now * .5; pd.forEach((p, i) => { E.set(t + p.a, t * .7 + p.a, 0); M.compose(V(p.x + Math.sin(t * .5 + p.a) * .8, ((p.y - t * p.v) % 11 + 11) % 11 - 5.5, p.z), Q.setFromEuler(E), V(1, .55, 1)); pm.setMatrixAt(i, M); }); pm.instanceMatrix.needsUpdate = true; cam.position.set(Math.sin(t * .15) * .5, Math.sin(t * .2) * .15, 11 - now * .5); cam.lookAt(0, 0, 0); cam.setViewOffset(W, H, 0, 0, W, H); } };
 }
 
-export function createStage(canvas){
+// 3D를 켤 수 없는 컴퓨터: 배경색과 글씨만으로 끝까지 진행
+function plain(canvas){
+  canvas.style.visibility = 'hidden'; const none = new Proxy(() => {}, { get:(_, k) => k === 'idle' ? () => true : none, apply:() => undefined }); let hook = null, last = 0; (function loop(ms){ requestAnimationFrame(loop); last = (ms || 0) / 1000; hook?.(last); })();
+  return { S:{ hall:none, facade:none, garden:none }, flat:true, info:() => ({ flat:true }), show(){}, time:() => last, onFrame(f){ hook = f; }, onLost(){}, warm(){} };
+}
+export function createStage(canvas){ try { return build(canvas); } catch (e) { console.warn('3D 없이 진행', e); return plain(canvas); } }
+function build(canvas){
   const r = new T.WebGLRenderer({ canvas, antialias:false, powerPreference:'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1;
-  const S = { hall:hallScene(), facade:facadeScene(), garden:gardenScene() }, pm = new T.PMREMGenerator(r); TL.load('tex/env.jpg', t => { t.mapping = T.EquirectangularReflectionMapping; t.colorSpace = T.SRGBColorSpace; const e = pm.fromEquirectangular(t).texture; Object.values(S).forEach(o => { o.s.environment = e; }); t.dispose(); });
+  const S = { hall:hallScene(), facade:facadeScene(), garden:gardenScene() }, light = t => { const e = new T.PMREMGenerator(r).fromEquirectangular(t).texture; Object.values(S).forEach(o => { o.s.environment = e; }); t.dispose(); }; let envT = null, lostCb = null, dead = false;
+  TL.load('tex/env.jpg', t => { t.mapping = T.EquirectangularReflectionMapping; t.colorSpace = T.SRGBColorSpace; envT = t; light(t); });
+  // 컴퓨터가 그래픽을 순간 놓쳤을 때: 캔버스를 감춰 장면 배경색을 보이고, 돌아오면 다시 그림
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; canvas.style.visibility = 'hidden'; lostCb?.(true); });
+  canvas.addEventListener('webglcontextrestored', () => { setTimeout(() => { if (envT){ envT.needsUpdate = true; light(envT); } size(); dead = false; canvas.style.visibility = mode ? 'visible' : 'hidden'; lostCb?.(false); }, 60); });
   let ratio = Math.min(1.25, devicePixelRatio || 1), W = 2, H = 2, mode = 'hall', last = 0, hook = null, slow = 0, low = 0; const rt = new T.WebGLRenderTarget(2, 2, { type:T.HalfFloatType, samples:4 }), comp = new EffectComposer(r, rt), rp = new RenderPass(S.hall.s, S.hall.cam), bl = new UnrealBloomPass(new T.Vector2(960, 540), .22, .5, 1.05); comp.addPass(rp); comp.addPass(bl); comp.addPass(new OutputPass());
   const size = () => { r.setPixelRatio(ratio); r.setSize(W, H, false); comp.setPixelRatio(ratio); comp.setSize(W, H); Object.values(S).forEach(o => { o.cam.aspect = W / H; o.cam.updateProjectionMatrix(); }); }, resize = () => { const w = canvas.clientWidth, h = canvas.clientHeight, b = canvas.getBoundingClientRect(), k = Math.max(.4, b.width / w || 1); ratio = Math.min(low ? .8 : 1.5, k * (devicePixelRatio || 1)); if (!w) return; W = w; H = h; size(); };
   addEventListener('resize', () => setTimeout(resize, 60)); resize();
-  (function loop(ms){ requestAnimationFrame(loop); const t = (ms || 0) / 1000, raw = t - last, dt = Math.min(.05, raw); last = t; hook?.(t); if (!mode) return;
+  (function loop(ms){ requestAnimationFrame(loop); const t = (ms || 0) / 1000, raw = t - last, dt = Math.min(.05, raw); last = t; hook?.(t); if (!mode || dead) return;
     slow = raw > .04 && raw < .5 ? slow + 1 : Math.max(0, slow - 1); if (slow > 50 && low < 3){ low++; slow = 0; if (low === 1) ratio *= .75; else if (low === 2){ bl.enabled = false; ratio *= .85; } else r.shadowMap.autoUpdate = false; size(); }      // 노트북이 버거우면 해상도, 번짐, 그림자 순으로 줄임
     const o = S[mode]; o.tick(t, dt, W, H); rp.scene = o.s; rp.camera = o.cam; bl.strength = mode === 'garden' ? .1 : .22; r.info.autoReset = false; r.info.reset(); comp.render(); })();
   const veil = document.createElement('canvas'); veil.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none'; canvas.after(veil); const vx = veil.getContext('2d');
-  const dissolve = () => { if (!mode || !last) return; comp.render(); veil.width = canvas.width; veil.height = canvas.height; vx.drawImage(canvas, 0, 0); veil.getAnimations().forEach(a => a.cancel()); veil.animate([{ opacity:1 }, { opacity:0 }], { duration:1100, easing:'ease-in-out' }); };
-  return { S, r, info:() => ({ low, ratio, mode, calls:r.info.render.calls, tri:r.info.render.triangles }), show(m, opt = {}){ if (m && (m !== mode || S[m].cut(opt))) dissolve(); mode = m; canvas.style.visibility = m ? 'visible' : 'hidden'; if (m) S[m].set(opt); }, time:() => last, onFrame(f){ hook = f; }, warm(){ Object.values(S).forEach(o => r.compile(o.s, o.cam)); } };
+  const dissolve = () => { if (!mode || !last || dead) return; comp.render(); veil.width = canvas.width; veil.height = canvas.height; vx.drawImage(canvas, 0, 0); veil.getAnimations().forEach(a => a.cancel()); veil.animate([{ opacity:1 }, { opacity:0 }], { duration:1100, easing:'ease-in-out' }); };
+  return { S, r, info:() => ({ low, ratio, mode, calls:r.info.render.calls, tri:r.info.render.triangles }), show(m, opt = {}){ if (m && (m !== mode || S[m].cut(opt))) dissolve(); mode = m; canvas.style.visibility = m && !dead ? 'visible' : 'hidden'; if (m) S[m].set(opt); }, onLost(f){ lostCb = f; }, time:() => last, onFrame(f){ hook = f; }, warm(){ Object.values(S).forEach(o => r.compile(o.s, o.cam)); } };
 }
