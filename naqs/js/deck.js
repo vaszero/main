@@ -21,7 +21,7 @@ function go(k) {
   $$('.rv', slides[k]).forEach(r => r.classList.toggle('sh', k < i)); i = k; zoomOff(); zi = -1; const s = slides[i];
   void s.offsetWidth; s.classList.add('on');
   $$('video', s).forEach(v => { try { v.currentTime = 0; } catch (e) { } v.play().catch(() => { }); });
-  window.Bg.set(s.dataset.scene || 'none');
+  window.Bg.set(s.dataset.scene || 'none'); window.gmShow && window.gmShow(s);
   const B = document.body; B.dataset.seg = s.dataset.seg || 0; B.toggleAttribute('data-op', s.classList.contains('op')); B.toggleAttribute('data-rest', s.classList.contains('rest')); B.toggleAttribute('data-cover', i === 0); B.toggleAttribute('data-svy', s.classList.contains('svy'));
   startAnim(s);
   if (s.dataset.break) breakEnter(s);
@@ -35,7 +35,11 @@ function go(k) {
 }
 
 /* 정답 하나씩 보이기 → 영상 크게 보기 → 다음 장 */
-function nextStep() { const r = slides[i] && $('.rv:not(.sh)', slides[i]); if (r) r.classList.add('sh'); else if (!zoomNext()) go(i + 1); }
+const GM = $('.gm iframe'); let gmOk = false;
+const gmSay = m => GM.contentWindow && GM.contentWindow.postMessage({ game: m }, '*');
+window.gmShow = s => { const on = s === GM.closest('.slide'); if (on || s.dataset.title === '산타 배달 방법') { if (!GM.src) GM.src = GM.dataset.src; } if (gmOk) gmSay(on ? 'show' : 'hide'); };
+addEventListener('message', e => { if (e.source !== GM.contentWindow || !e.data) return; if (e.data.game === 'ready') { gmOk = true; gmSay(slides[i] === GM.closest('.slide') ? 'show' : 'hide'); } if (slides[i] !== GM.closest('.slide')) return; if (e.data.game === 'go') go(i + 1); if (e.data.deckKey) dispatchEvent(new KeyboardEvent('keydown', { key: String(e.data.deckKey) })); });
+function nextStep() { if (gmOk && slides[i] === GM.closest('.slide')) { gmSay('next'); return; } const r = slides[i] && $('.rv:not(.sh)', slides[i]); if (r) r.classList.add('sh'); else if (!zoomNext()) go(i + 1); }
 
 /* 시연 영상 크게 보기: 다음을 한 번 누르면 영상이 화면 가득, 한 번 더 누르면 다음 장 */
 let zi = -1, zv = null;

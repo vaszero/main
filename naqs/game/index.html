@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>산타 농산물 배달 대작전</title>
+<style>
+@font-face{font-family:P;src:url(../lib/pretendard.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#12336B;font-family:P,system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ui{position:fixed;left:0;right:0;pointer-events:none;z-index:2}
+#top{top:calc(env(safe-area-inset-top) + 10px);padding:0 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pill{background:rgba(8,28,66,.72);border-radius:18px;padding:8px 16px;font-weight:800;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.pill small{display:block;font-size:14px;font-weight:600;opacity:.85}
+#tm.hurry{background:#D8202C}
+#q{top:calc(env(safe-area-inset-top) + 84px);padding:0 12px}
+#q>div{background:#fff;color:#10264E;border-radius:22px;padding:14px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center}
+#qt{font-size:23px;font-weight:800;line-height:1.3;word-break:keep-all}
+#qa{display:flex;gap:10px;margin-top:10px}#qa span{flex:1;border-radius:14px;padding:11px 6px;font-size:21px;font-weight:800;color:#fff;background:#1463C8;word-break:keep-all;line-height:1.2}#qa span+span{background:#D9480F}
+#msg{top:38%;text-align:center;font-weight:900;font-size:34px;line-height:1.25;text-shadow:0 2px 0 #0b2148,0 0 18px #0b2148;word-break:keep-all;padding:0 16px}
+#msg.p{animation:pop .9s both}@keyframes pop{0%{transform:scale(.6);opacity:0}18%{transform:scale(1.12);opacity:1}75%{transform:none;opacity:1}100%{opacity:0;transform:translateY(-24px)}}
+#msg.big{font-size:130px;animation:none}
+#tip{bottom:calc(env(safe-area-inset-bottom) + 22px);text-align:center;font-size:20px;font-weight:700}#tip b{display:inline-block;background:rgba(8,28,66,.78);border-radius:16px;padding:11px 18px;line-height:1.4;word-break:keep-all}
+.sheet{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 22px calc(env(safe-area-inset-bottom) + 24px);background:linear-gradient(180deg,rgba(13,44,98,.5),rgba(13,44,98,.93) 45%);text-align:center;touch-action:manipulation}
+h1{font-size:37px;line-height:1.2;font-weight:900;word-break:keep-all;text-shadow:0 3px 14px #0b2148}h1 em{font-style:normal;color:#FFD84D}
+.how{display:grid;gap:9px;width:100%;max-width:360px;text-align:left;font-size:19px;font-weight:700;line-height:1.35}.how div{background:rgba(255,255,255,.13);border-radius:14px;padding:11px 14px;word-break:keep-all}.how b{color:#FFD84D}
+input{width:100%;max-width:360px;font:800 24px P,sans-serif;padding:15px;border-radius:16px;border:0;text-align:center;color:#10264E;user-select:text;-webkit-user-select:text}
+button{width:100%;max-width:360px;font:900 26px P,sans-serif;padding:17px;border-radius:18px;border:0;color:#fff;background:#D8202C;box-shadow:0 6px 0 #8F0F19}button:disabled{opacity:.6}
+#net{font-size:17px;font-weight:600;line-height:1.45;min-height:24px;word-break:keep-all}
+#rk{font-size:76px;font-weight:900;color:#FFD84D;line-height:1.1}.cnt{font-size:22px;font-weight:700;line-height:1.6}
+@media (max-height:640px){h1{font-size:29px}.how{font-size:17px;gap:6px}.sheet{gap:10px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="ui" id="top" hidden><div class="pill" id="sc">0<small>점수</small></div><div class="pill" id="tm">3:00<small>남은 시간</small></div></div>
+<div class="ui" id="q" hidden><div><p id="qt"></p><div id="qa"><span></span><span></span></div></div></div>
+<div class="ui" id="msg"></div>
+<div class="ui" id="tip" hidden><b></b></div>
+<div class="sheet" id="in"><h1>🎅 산타 농산물<br><em>배달 대작전</em></h1>
+<div class="how"><div>👆 손가락을 대고 <b>좌우로 끌기</b></div><div>🥬 농산물은 <b>먹기</b></div><div>💣 농산물이 아니면 <b>피하기</b></div><div>🚪 문제가 나오면 <b>정답 문으로</b></div></div>
+<input id="nm" maxlength="6" placeholder="별명 (6글자까지)" autocomplete="off" enterkeyhint="go"><button id="go">트럭 타기</button><p id="net"></p></div>
+<div class="sheet" id="end" hidden><p class="cnt">내 순위</p><p id="rk">-</p><p class="cnt" id="cn"></p><p class="cnt">📺 <b>큰 화면</b>에서 시상식을 보세요!</p></div>
+<script src="../lib/three.min.js"></script><script src="../lib/peerjs.min.js"></script><script src="santa.js"></script>
+<script>
+(() => {
+const T = THREE, K = SantaKit(T), $ = s => document.querySelector(s), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
+const QS = [['AI에 민원 글을 넣기 전에?', '이름 지우기', '그대로 넣기'], ['AI가 법 조항을 알려 줬다면?', '직접 확인', '그냥 믿기'], ['일하는 순서를 저장해 두는 것은?', '스킬', '검색'], ['자료를 넣고 그 안에서 답을 찾는 곳은?', '제미나이 노트북', '휴지통'], ['AI가 메일을 보내려고 할 때는?', '보내기 전 멈춤', '알아서 발송']];
+const QAT = [22, 54, 86, 118, 150], LEN = SANTA.len, LX = 2.35;
+/* ---- 무대 ---- */
+const R = new T.WebGLRenderer({ canvas: $('#c'), antialias: true, powerPreference: 'high-performance' }); R.outputEncoding = T.sRGBEncoding;
+let pr = Math.min(devicePixelRatio || 1, 1.8);
+const S = new T.Scene(); S.background = K.col('#8CC8F5'); S.fog = new T.Fog(S.background, 38, 95);
+S.add(new T.HemisphereLight(0xffffff, 0xbcd4f0, .85)); const sun = new T.DirectionalLight(0xfff2d8, .75); sun.position.set(-6, 12, 8); S.add(sun);
+const cam = new T.PerspectiveCamera(66, .5, .1, 140), M = new T.MeshLambertMaterial({ vertexColors: true }), flat = c => new T.MeshLambertMaterial({ color: K.col(c) });
+function size() { const w = innerWidth, h = innerHeight; R.setPixelRatio(pr); R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w > h ? 48 : 66; cam.updateProjectionMatrix(); } addEventListener('resize', size); size();
+const snow = new T.Mesh(new T.PlaneGeometry(160, 220), flat('#F3F9FF')); snow.rotation.x = -Math.PI / 2; snow.position.set(0, -.04, -60); S.add(snow);
+const road = new T.Mesh(new T.PlaneGeometry(8.2, 220), flat('#7B8AA3')); road.rotation.x = -Math.PI / 2; road.position.z = -60; S.add(road);
+const scroll = []; // 같이 흘러가는 것
+const dash = K.bake([-1.2, 1.2].map(x => [new T.BoxGeometry(.14, .02, 2.4), '#FFFFFF', [x, .02, 0]])), edge = K.bake([-4.1, 4.1].map((x, i) => [K.RB(.5, .5, 5.6, .2, 3), i ? '#FFFFFF' : '#FFFFFF', [x, .1, 0]]).concat([-4.1, 4.1].map(x => [K.RB(.54, .54, 1.4, .2, 3), '#E2202D', [x, .1, 0]])));
+for (let k = 0; k < 16; k++) { const a = new T.Mesh(dash, M), b = new T.Mesh(edge, M); a.position.z = b.position.z = 12 - k * 6; a.userData.w = b.userData.w = 96; S.add(a, b); scroll.push(a, b); }
+const pine = K.bake(K.pine()), hs = ['#E8745A', '#F2B84B', '#5FA8D8'].map(c => K.bake(K.house(c)));
+for (let k = 0; k < 22; k++) { const h = k % 5 === 4, m = new T.Mesh(h ? hs[k % 3] : pine, M), s = k % 2 ? 1 : -1; m.position.set(s * (h ? 10 : rnd(6.4, 12)), 0, 12 - k * 4.4); if (h) m.rotation.y = -s * 1.1; else m.scale.setScalar(rnd(.8, 1.4)); m.userData.w = 96.8; S.add(m); scroll.push(m); }
+const fl = new T.BufferGeometry(), fp = new Float32Array(240 * 3); for (let k = 0; k < 240; k++) { fp[k * 3] = rnd(-12, 12); fp[k * 3 + 1] = rnd(0, 14); fp[k * 3 + 2] = rnd(-34, 8); } fl.setAttribute('position', new T.BufferAttribute(fp, 3)); const flakes = new T.Points(fl, new T.PointsMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); g.arc(16, 16, 14, 0, 7); g.fill(); return new T.CanvasTexture(c); })(), depthWrite: false, color: 0xffffff, size: .2, transparent: true, opacity: .9 })); flakes.frustumCulled = false; S.add(flakes);
+/* ---- 내 트럭 ---- */
+const ci = +(localStorage.getItem('santa-c') || (Math.random() * 10 | 0)); localStorage.setItem('santa-c', ci);
+const me = new T.Group(), body = new T.Mesh(K.truck(K.COLORS[ci], ci), M); me.add(body); me.scale.setScalar(.82); S.add(me);
+const sh = new T.Mesh(new T.CircleGeometry(1.7, 24), new T.MeshBasicMaterial({ color: 0x14233f, transparent: true, opacity: .28, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = .04; sh.scale.y = 1.4; me.add(sh);
+const deer = new T.Mesh(K.bake(K.deer()), M); deer.position.z = -4.1; deer.visible = false; me.add(deer);
+const geo = {}; for (const k in K.I) geo[k] = K.bake(K.I[k]());
+const cargo = []; for (let k = 0; k < 15; k++) { const m = new T.Mesh(geo.apple, M); m.position.set(-.52 + (k % 3) * .52, 1.12 + Math.floor(k / 9) * .42, .72 + Math.floor(k % 9 / 3) * .46); m.scale.setScalar(.42); m.rotation.y = k; m.visible = false; me.add(m); cargo.push(m); }
+let cn = 0; const load = k => { const m = cargo[cn % 15]; m.geometry = geo[k]; m.visible = true; m.userData.p = 1; cn++; }, drop = () => { for (let k = 0; k < 4 && cn > 0; k++) { cn--; const m = cargo[cn % 15]; if (m.visible) { m.visible = false; fly(m.geometry, me.position.x, 1.8, 1, .35); } } };
+/* ---- 튀는 조각 ---- */
+const bits = []; for (let k = 0; k < 26; k++) { const m = new T.Mesh(geo.apple, M); m.visible = false; S.add(m); bits.push(m); } let bi = 0;
+function fly(g, x, y, z, s) { const m = bits[bi++ % bits.length]; m.geometry = g; m.position.set(x, y, z); m.scale.setScalar(s); m.visible = true; m.userData = { v: [rnd(-5, 5), rnd(6, 10), rnd(-2, 6)], t: .9 }; }
+const starG = K.bake([[K.star(), '#FFD84D', [0, 0, 0], 0, .3]]);
+/* ---- 지나가는 것 ---- */
+const pool = []; for (let k = 0; k < 44; k++) { const m = new T.Mesh(geo.apple, M); m.visible = false; S.add(m); pool.push(m); }
+function put(k, x, z) { const m = pool.find(m => !m.visible); if (!m) return; m.geometry = geo[k]; m.visible = true; m.position.set(x, 1.05, z); m.scale.setScalar(k === 'leek' ? .95 : 1.1); m.rotation.set(0, k === 'fish' || k === 'crab' ? 0 : rnd(0, 6), 0); m.userData = { k, hit: 0 }; }
+let last = [0, 1]; // 같은 자리만 계속 좋은 일이 없게
+function row(z, easy) {
+  const L = [-LX, 0, LX], g = pick([0, 1, 2]), r = Math.random();
+  const bad = () => Math.random() < .24 ? pick(K.SEA) : pick(K.BAD);
+  for (let i = 0; i < 3; i++) {
+    if (i === g) { const k = pick(K.GOOD); for (let j = 0; j < (r < .45 ? 3 : 2); j++) put(k, L[i], z - j * 2.6); }
+    else if (easy) continue; else if (Math.random() < .62) put(bad(), L[i], z - rnd(0, 2)); else if (Math.random() < .4) put(pick(K.GOOD), L[i], z - 1);
+  }
+}
+/* ---- 정답 문 ---- */
+const gate = new T.Group(); gate.visible = false; S.add(gate);
+const gm = [0, 1].map(i => { const c = document.createElement('canvas'); c.width = 512; c.height = 420; const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; const m = new T.Mesh(new T.PlaneGeometry(3.7, 3.04), new T.MeshBasicMaterial({ map: t, transparent: true })); m.position.set(i ? 1.98 : -1.98, 2.1, 0); gate.add(m); return { c, t }; });
+gate.add(new T.Mesh(K.bake([-3.95, 0, 3.95].map(x => [K.RB(.34, 4.4, .34, .12, 3), '#E2202D', [x, 2.1, -.1]]).concat([[K.RB(8.4, .5, .5, .2, 3), '#FFFFFF', [0, 4.2, -.1]]], [...Array(9)].map((_, k) => [new T.SphereGeometry(.2, 10, 8), ['#FFD23F', '#FF5A5A', '#4BC06B'][k % 3], [-4 + k, 4.5, .1]]))), M));
+function paint(i, s) { const { c, t } = gm[i], g = c.getContext('2d'); g.clearRect(0, 0, 512, 420); g.globalAlpha = .93; g.fillStyle = i ? '#D9480F' : '#1463C8'; g.fillRect(0, 0, 512, 420); g.globalAlpha = 1; g.strokeStyle = '#fff'; g.lineWidth = 14; g.strokeRect(10, 10, 492, 400); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; const W = s.split(' '), L = W.length > 2 ? [W.slice(0, -1).join(' '), W[W.length - 1]] : W; let f = 110; g.font = `900 ${f}px P,sans-serif`; while (f > 50 && Math.max(...L.map(x => g.measureText(x).width)) > 450) g.font = `900 ${f -= 4}px P,sans-serif`; L.forEach((x, k) => g.fillText(x, 256, 214 + (k - (L.length - 1) / 2) * f * 1.15)); t.needsUpdate = true; }
+/* ---- 상태 ---- */
+let ph = 'in', t0 = 0, score = 0, combo = 0, best = 0, right = 0, boost = 0, slow = 0, qi = 0, qc = null, next = -30, tx = 0, x = 0, vx = 0, shake = 0, named = false;
+const reset = () => { score = combo = best = right = boost = slow = qi = cn = 0; qc = null; gate.visible = false; $('#q').hidden = true; pool.forEach(m => m.visible = false); cargo.forEach(m => m.visible = false); next = -34; hud(); };
+const hud = () => { $('#sc').firstChild.nodeValue = score; };
+let mt; function say(s, big) { const e = $('#msg'); e.textContent = s; e.className = 'ui ' + (big ? 'big' : ''); void e.offsetWidth; if (!big) e.classList.add('p'); clearTimeout(mt); mt = setTimeout(() => { e.textContent = ''; }, big ? 900 : 950); }
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } };
+function eat(m) {
+  const k = m.userData.k; m.visible = false; const run = ph === 'run';
+  if (K.GOOD.includes(k)) { combo++; best = Math.max(best, combo); const p = (10 + Math.min(10, Math.floor(combo / 5) * 2)) * (boost > 0 ? 2 : 1); if (run) score += p; load(k); for (let j = 0; j < 3; j++) fly(starG, me.position.x, 1.8, -1, rnd(.6, 1.1)); if (combo % 10 === 0) { say(`${combo}개 연속! 🎉`); news('c' + combo); } buzz(12); }
+  else if (boost > 0) fly(m.geometry, m.position.x, 1.4, -1, .9);
+  else { combo = 0; if (run) score = Math.max(0, score - 20); slow = .9; shake = .5; drop(); fly(m.geometry, m.position.x, 1.4, -1, .9); const s = K.NAME[k]; say(K.SEA.includes(k) ? `${s}는 수산물이에요! 🐟` : `앗, ${s}! 💥`); if (K.SEA.includes(k)) news('f' + s); buzz([60, 40, 60]); }
+  hud();
+}
+function ask() { const q = QS[qi], f = Math.random() < .5; qc = { r: f ? 0 : 1, a: f ? [q[1], q[2]] : [q[2], q[1]], ok: q[1] }; $('#qt').textContent = q[0]; document.querySelectorAll('#qa span').forEach((e, i) => { e.textContent = (i ? '' : '⬅ ') + qc.a[i] + (i ? ' ➡' : ''); paint(i, qc.a[i]); }); $('#q').hidden = false; gate.position.z = -125; gate.visible = true; qi++; }
+function pass() { const ok = (x > 0 ? 1 : 0) === qc.r; if (ok) { right++; score += 100; boost = 5; say('정답! 루돌프 부스터! 🦌'); news('b'); buzz(40); for (let j = 0; j < 10; j++) fly(starG, x + rnd(-1, 1), 2, 0, rnd(.8, 1.6)); } else { slow = 1.6; say(`정답은 “${qc.ok}”`); buzz([80, 50, 80]); } qc = null; $('#q').hidden = true; hud(); }
+/* ---- 손가락 끌기: 어디를 대도 되고, 움직인 만큼 트럭이 따라옴 ---- */
+let fin = null, fx = 0, bx = 0; const cv = $('#c');
+cv.addEventListener('pointerdown', e => { fin = e.pointerId; fx = e.clientX; bx = tx; try { cv.setPointerCapture(fin); } catch (_) { } e.preventDefault(); });
+cv.addEventListener('pointermove', e => { if (e.pointerId !== fin) return; const u = 7.6 / Math.min(innerWidth, 520); tx = bx + (e.clientX - fx) * u; if (Math.abs(tx) > 3) { tx = Math.sign(tx) * 3; fx = e.clientX; bx = tx; } });
+for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, e => { if (e.pointerId === fin) fin = null; });
+for (const n of ['touchmove', 'gesturestart', 'contextmenu']) document.addEventListener(n, e => { if (!e.target.closest('input')) e.preventDefault(); }, { passive: false });
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft') tx = Math.max(-3, tx - 1.2); if (e.key === 'ArrowRight') tx = Math.min(3, tx + 1.2); });
+/* ---- 화면 돌리기 ---- */
+let lt = performance.now(), cd = 9, ft = 0, fc = 0;
+function tick(now) {
+  requestAnimationFrame(tick); const raw = (now - lt) / 1000, dt = Math.min(.05, raw); lt = now;
+  if (raw < .3 && pr > 1) { ft += raw; if (++fc === 60) { if (ft / fc > .03) { pr = Math.max(1, pr - .4); size(); } ft = fc = 0; } } // 느린 폰은 화질을 조금 낮춤
+  let el = -99;
+  if (ph === 'ready' || ph === 'run') { el = (now - t0) / 1000; if (el < 0) { const c = Math.ceil(-el); if (c !== cd && c <= 3) { cd = c; say(c, 1); buzz(30); } } else if (ph === 'ready') { ph = 'run'; cd = 9; reset(); score = keep; keep = 0; hud(); if (el > 3) while (QAT[qi] < el) qi++; say('출발! 🎅'); $('#top').hidden = false; $('#tip').hidden = true; } const left = Math.max(0, Math.min(LEN, LEN - el)); $('#tm').firstChild.nodeValue = Math.floor(Math.ceil(left) / 60) + ':' + String(Math.ceil(left) % 60).padStart(2, '0'); $('#tm').classList.toggle('hurry', left <= 10); if (ph === 'run' && left <= 0) finish(); }
+  boost = Math.max(0, boost - dt); slow = Math.max(0, slow - dt); shake = Math.max(0, shake - dt);
+  const pr01 = ph === 'run' ? Math.min(1, el / 150) : 0, v = ph === 'ready' || ph === 'done' ? 5 : ph === 'in' ? 9 : boost > 0 ? 31 : slow > 0 ? 7 : 16 + pr01 * 7, d = v * dt;
+  const ox = x; x += (tx - x) * Math.min(1, dt * 14); vx += (((x - ox) / Math.max(dt, .001)) - vx) * .2;
+  me.position.set(x, Math.abs(Math.sin(now / 90)) * .05, 0); body.rotation.z = -vx * .018; me.rotation.y = -vx * .028; deer.visible = boost > 0; deer.position.y = Math.abs(Math.sin(now / 80)) * .35;
+  cargo.forEach(m => { const u = m.userData; if (u.p > 0) { u.p = Math.max(0, u.p - dt * 4); m.scale.setScalar(.42 * (1 + u.p * .8)); } });
+  for (const m of scroll) { m.position.z += d; if (m.position.z > 14) m.position.z -= m.userData.w; }
+  for (const m of pool) if (m.visible) { m.position.z += d; if (m.geometry !== geo.fish && m.geometry !== geo.crab) m.rotation.y += dt * 2; else m.rotation.y = Math.sin(now / 220) * .6; m.position.y = 1.05 + Math.sin(now / 260 + m.position.x) * .12; if (m.position.z > 9) m.visible = false; else if (Math.abs(m.position.z + .5) < 1.5 && Math.abs(m.position.x - x) < (K.GOOD.includes(m.userData.k) ? 1.3 : 1.0)) eat(m); }
+  next += d;
+  if (ph === 'run' || ph === 'wait') {
+    const qsoon = ph === 'run' && qi < 5 && el > QAT[qi] - 4.2;
+    if (ph === 'run' && qi < 5 && !qc && el >= QAT[qi] && el < LEN - 8) ask();
+    if (next > 0 && !qc && !qsoon && el < LEN - 1) { row(-78, ph === 'wait'); next = ph === 'wait' ? -13 : -(12.5 - pr01 * 2.5); }
+  }
+  if (qc) { gate.position.z += Math.max(d, 16 * dt); if (gate.position.z > -1) { pass(); } } else if (gate.visible) { gate.position.z += d; if (gate.position.z > 10) gate.visible = false; }
+  for (const m of bits) if (m.visible) { const u = m.userData; u.t -= dt; u.v[1] -= 24 * dt; m.position.x += u.v[0] * dt; m.position.y += u.v[1] * dt; m.position.z += u.v[2] * dt; m.rotation.x += dt * 7; m.rotation.z += dt * 5; if (u.t < 0) m.visible = false; }
+  for (let k = 0; k < 240; k++) { fp[k * 3 + 1] -= dt * 2.4; fp[k * 3 + 2] += d * .6; if (fp[k * 3 + 1] < 0) fp[k * 3 + 1] = 14; if (fp[k * 3 + 2] > 8) fp[k * 3 + 2] -= 42; } fl.attributes.position.needsUpdate = true;
+  cam.position.set(x * .45 + (shake ? rnd(-.15, .15) : 0), 6.3 + (boost ? .3 : 0), 9.4 + (boost ? 1 : 0)); cam.lookAt(x * .35, 1.1, -7); R.render(S, cam);
+}
+requestAnimationFrame(tick);
+/* ---- 강사 화면과 연결 ---- */
+const pid = localStorage.getItem('santa-id') || Math.random().toString(36).slice(2, 10); localStorage.setItem('santa-id', pid);
+const P0 = new URLSearchParams(location.search), room = SANTA.peer + (P0.get('room') || '');
+let peer, con, ok = false, fails = 0, nv = [], nt = 0;
+const net = s => { $('#net').textContent = s; }, tip = s => { $('#tip').hidden = !s; $('#tip b').textContent = s; };
+const tx1 = o => { if (con && con.open) try { con.send(o); } catch (e) { } }, news = s => { if (ph === 'run') nv.push(s); };
+const hello = () => tx1({ j: pid, n: $('#nm').value.trim() || '산타', c: ci, s: score });
+function dial() { clearTimeout(nt); if (ok) return; try { con && con.close(); } catch (e) { } const c = con = peer.connect(room, { reliable: true }); c.on('open', () => { if (c !== con) return; ok = true; fails = 0; hello(); net(''); if (ph === 'in') board(); else if (ph === 'wait') tip('연습 중이에요. 손가락을 좌우로 끌어 보세요!'); }); c.on('data', got); c.on('close', () => { if (c === con) lost(); }); nt = setTimeout(() => { if (!ok) lost(); }, 9000); }
+function lost() { ok = false; fails++; if (named && ph === 'in') net(fails > 2 ? '연결이 잘 안 돼요. 와이파이를 끄고 데이터로 바꿔 보세요. 계속 다시 시도하고 있어요.' : '강사 화면을 찾고 있어요…'); else if (ph === 'wait') tip('다시 연결하고 있어요…'); clearTimeout(nt); nt = setTimeout(() => { if (!peer || peer.destroyed) boot(); else if (peer.disconnected) { peer.reconnect(); nt = setTimeout(dial, 1500); } else dial(); }, 1200 + Math.random() * 1800); }
+function boot() { peer = new Peer(); peer.on('open', dial); peer.on('error', e => { if (e.type !== 'peer-unavailable' || !ok) lost(); }); peer.on('disconnected', () => { if (!ok) lost(); }); }
+function board() { ph = 'wait'; $('#in').hidden = true; $('#end').hidden = true; $('#top').hidden = true; reset(); tip('연습 중이에요. 손가락을 좌우로 끌어 보세요!'); if (pend) { const p = pend; pend = null; got(p); } }
+let pend = null, keep = 0; // 새로고침해도 점수 이어 가기
+function got(m) {
+  if (!m || typeof m !== 'object') return; if (ph === 'in' && m.p !== 'lobby') { pend = m; return; }
+  if (m.p === 'lobby') { if (ph !== 'in' && ph !== 'wait') board(); pend = null; }
+  if (m.p === 'run' && ph !== 'run' && ph !== 'ready' && m.in > -(LEN - 5) * 1000) { t0 = performance.now() + m.in; ph = 'ready'; keep = Number.isFinite(m.s) ? m.s : 0; reset(); $('#end').hidden = true; $('#top').hidden = false; tip('곧 출발합니다!'); }
+  if (m.p === 'end') { if (ph === 'run' || ph === 'ready') finish(); if (m.r) { $('#rk').textContent = m.r + '등'; $('#cn').textContent = `${m.t}명 중 · ${score}점 · 정답 ${right}/5`; buzz(m.r <= 3 ? [100, 60, 100, 60, 300] : 60); } }
+}
+function finish() { ph = 'done'; qc = null; gate.visible = false; $('#q').hidden = true; send(); $('#top').hidden = true; $('#rk').textContent = '두구두구…'; $('#cn').textContent = `${score}점 · 최고 ${best}개 연속 · 정답 ${right}/5`; $('#end').hidden = false; }
+function send() { tx1({ s: score, x: Math.round(x * 100) / 100, b: boost > 0 ? 1 : 0, h: slow > 0 ? 1 : 0, e: nv.splice(0, 2) }); }
+setInterval(() => { if (ph === 'run') send(); else if (ph === 'wait') tx1({ x: Math.round(x * 100) / 100 }); }, 600);
+$('#nm').value = localStorage.getItem('santa-n') || '';
+$('#go').onclick = () => { $('#nm').blur(); localStorage.setItem('santa-n', $('#nm').value.trim()); named = true; $('#go').disabled = true; $('#go').textContent = '연결 중…'; net('강사 화면을 찾고 있어요…'); boot(); try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => { }); } catch (e) { } };
+$('#nm').addEventListener('keydown', e => { if (e.key === 'Enter' && !named) $('#go').click(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && named && !ok) { clearTimeout(nt); nt = setTimeout(() => peer && !peer.destroyed ? dial() : boot(), 300); } });
+window.__g = { get s() { return { ph, score, x, tx, right, combo, qi, qc, ok }; }, set tx(v) { tx = v; }, demo(p) { $('#in').hidden = true; ph = 'ready'; t0 = performance.now() - (p || 0) * 1000; } };
+})();
+</script></body></html>
