@@ -44,22 +44,30 @@ function nextStep() { if (gmOk && slides[i] === GM.closest('.slide')) { gmSay('n
 /* 시연 영상 크게 보기: 다음을 한 번 누르면 영상이 화면 가득, 한 번 더 누르면 다음 장 */
 let zi = -1, zv = null;
 const zb = document.createElement('div'); zb.id = 'zoom'; $('#view').append(zb);
-function vids() { return $$('video:not([data-nz])', slides[i]); }
-function zoomOff() { if (zv) { zv.pause(); zb.replaceChildren(); zv = null; } zb.classList.remove('on'); document.body.classList.remove('zooming'); }
+const DEMO = new Map(); /* 장 → 시연 영상 목록. 설명 화면에서는 영상을 떼어 냄 */
+$$('.slide').forEach(s => {
+  const V = $$('video', s); if (!V.length) return;
+  const L = V.map(v => { const l = $('.phl', v.parentElement); return { src: v.getAttribute('src'), lab: l ? l.textContent : '' }; });
+  DEMO.set(s, L.length === 3 ? [L] : L.map(x => [x])); s.classList.add('demo');
+  V.forEach(v => { const p = v.parentElement; v.remove(); if (p.matches('.vw,.phb') && !p.children.length) p.remove(); });
+  const b = document.createElement('button'); b.className = 'cue'; b.textContent = '▶ 실제 화면'; b.onclick = () => zoomAt(0); s.append(b);
+});
+function vids() { return DEMO.get(slides[i]) || []; }
+function zoomOff() { if (zv) { $$('video', zb).forEach(v => v.pause()); zb.replaceChildren(); zv = null; } zb.className = ''; document.body.classList.remove('zooming'); }
 function zoomAt(k) {
-  zoomOff(); zi = k;
-  const o = vids()[k], src = o.getAttribute('src'), n = src.split('/').pop().split('.')[0];
-  const lab = $('.phl', o.parentElement), ph = window.CAM && window.CAM[n];
-  $$('video', slides[i]).forEach(v => v.pause());
-  zv = document.createElement('video'); zv.muted = true; zv.loop = true; zv.playsInline = true; zv.src = src;
-  zv.className = ph ? 'zp' : 'zl'; zb.append(zv);
-  if (lab) { const p = document.createElement('p'); p.textContent = lab.textContent; zb.append(p); }
-  zv.play().catch(() => { }); zb.classList.add('on');
-  if (ph) camera(zv, ph); else if (PAN[n]) pan(zv, PAN[n]);
-  document.body.classList.add('zooming');
+  zoomOff(); zi = k; const L = vids()[k];
+  if (L.length > 1) zb.classList.add('tri');
+  for (const o of L) {
+    const n = o.src.split('/').pop().split('.')[0], ph = window.CAM && window.CAM[n], box = L.length > 1 ? document.createElement('div') : zb;
+    const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = o.src; v.className = ph && L.length === 1 ? 'zp' : 'zl'; box.append(v);
+    if (o.lab) { const p = document.createElement('p'); p.textContent = o.lab; box.append(p); }
+    if (box !== zb) zb.append(box); zv = v; v.play().catch(() => { });
+    if (ph && L.length === 1) camera(v, ph); else if (PAN[n]) pan(v, PAN[n]);
+  }
+  zb.classList.add('on'); document.body.classList.add('zooming');
 }
 function camera(v, ph) {
-  if (zv !== v && !v.closest('.slide.on')) { v._c = 0; return; }
+  if (zv !== v) return;
   const t = v.currentTime; let a = ph[0], b = ph[ph.length - 1];
   for (const p of ph) { if (p[0] <= t) a = p; else { b = p; break; } }
   const r = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 1, u = r * r * (3 - 2 * r);
@@ -69,20 +77,14 @@ function camera(v, ph) {
 /* 글씨가 작은 웍스 화면: [시작 초, 배율, 가로 %, 세로 %] */
 const PAN = { w1: [[0, 1.7, 0, 0], [12.7, 1, 50, 50], [17, 1.45, 30, 12], [25.6, 1.45, 30, 22]], w2: [[0, 1.4, 25, 100], [6.2, 1.5, 25, 12], [15, 1.15, 50, 50], [22, 1.6, 8, 8]], w3: [[0, 1, 50, 50], [2, 1.75, 0, 8], [10, 1.75, 0, 45], [14.2, 1.5, 30, 70]], w4: [[0, 1.5, 15, 20], [2.4, 1.6, 100, 100], [6, 1.5, 5, 5]] };
 function pan(v, P) {
-  if (zv !== v && !v.closest('.slide.on')) { v._p = 0; return; }
+  if (zv !== v) return;
   let a = P[0]; for (const p of P) if (p[0] <= v.currentTime) a = p;
   v.style.transformOrigin = a[2] + '% ' + a[3] + '%'; v.style.transform = 'scale(' + a[1] + ')';
   requestAnimationFrame(() => pan(v, P));
 }
 function zoomNext() { if (zi + 1 < vids().length) { zoomAt(zi + 1); return true; } return false; }
-function prevStep() { if (zv) { zoomOff(); zi = -1; $$('video', slides[i]).forEach(v => v.play().catch(() => { })); } else go(i - 1); }
+function prevStep() { if (zv) { zoomOff(); zi = -1; } else go(i - 1); }
 zb.onclick = prevStep;
-$$('.slide video').forEach(v => v.addEventListener('click', () => { const k = vids().indexOf(v); if (k >= 0) zoomAt(k); }));
-
-/* 장 안의 휴대폰 영상도 크게 잘라 보여 주고, 영상에 맞춰 번호에 불을 켬 */
-$$('.slide video.ph').forEach(v => { const c = window.CAM && window.CAM[v.getAttribute('src').split('/').pop().split('.')[0]]; if (c) v.addEventListener('timeupdate', () => { if (!v._c) { v._c = 1; camera(v, c); } }); });
-$$('.slide .vw video').forEach(v => { const P = PAN[v.getAttribute('src').split('/').pop().split('.')[0]]; if (P) v.addEventListener('timeupdate', () => { if (!v._p) { v._p = 1; pan(v, P); } }); });
-$$('.slide [data-sync]').forEach(b => { const T = b.dataset.sync.split(',').map(Number), v = $('video', b.closest('.slide')); v.addEventListener('timeupdate', () => { let k = 0; T.forEach((t, j) => { if (v.currentTime >= t) k = j; }); [...b.children].forEach((e, j) => e.classList.toggle('now', j === k)); }); });
 
 /* ---------- 강의 시계 ---------- */
 const ck = $('#clock'); let start = +store.get('lec1216naqs_start') || 0, armed = 0;
