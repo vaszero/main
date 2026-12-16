@@ -117,3 +117,6 @@ h2.hm{font-size:68px}
 .cue{position:absolute;right:120px;bottom:84px;font:800 34px Pretendard,sans-serif;color:#fff;background:var(--a);border:0;border-radius:99px;padding:14px 34px;cursor:pointer}
 #zoom:not(.tri) p{font-size:48px;background:rgba(2,12,26,.85);border-radius:20px;padding:10px 30px;left:40px;top:36px}
 #zoom.tri{gap:1.6%;padding:0 2%}#zoom.tri>div{flex:1;height:96%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}#zoom.tri video{width:auto;max-width:100%;height:calc(100% - 90px);object-fit:contain;border-radius:16px;background:#fff}#zoom.tri p{position:static;font-size:2.2vw}
+
+.wx{position:absolute;left:120px;bottom:84px;font-size:36px;font-weight:600;color:#0B5B3B;background:#E3F6EC;border-radius:99px;padding:14px 34px;margin:0}.wx b{color:#064A2E}
+.slide.demo:has(.wx){padding:40px 120px 180px!important;gap:36px!important}
