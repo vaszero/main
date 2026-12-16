@@ -4,7 +4,7 @@ const stage = $('#stage'), slides = $$('.slide'), N = slides.length;
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { } } };
 
 /* 강의 일정: 14:00 시작 기준 분 */
-const PLAN = [[0,10,'여는 이야기'],[10,25,'AI 3대장'],[25,50,'개인 설정'],[50,60,'휴식'],[60,80,'질문하는 법'],[80,110,'챗GPT'],[110,120,'휴식'],[120,145,'제미나이'],[145,170,'클로드'],[170,180,'휴식'],[180,205,'일하는 AI'],[205,222,'네이버웍스'],[222,232,'안전·퀴즈'],[232,240,'자료집·질문']];
+const PLAN = [[0,10,'여는 이야기'],[10,35,'AI 첫걸음'],[35,50,'개인 설정'],[50,60,'휴식'],[60,85,'질문하는 법'],[85,110,'챗GPT'],[110,120,'휴식'],[120,147,'제미나이'],[147,170,'클로드'],[170,180,'휴식'],[180,202,'일하는 AI'],[202,217,'네이버웍스'],[217,227,'안전·퀴즈'],[227,240,'자료집·질문']];
 const AG = [0,1,2,4,5,7,8,10,11,12];
 const TOTAL = 240 * 60;
 
@@ -55,7 +55,7 @@ function zoomAt(k) {
   document.body.classList.add('zooming');
 }
 function camera(v, ph) {
-  if (zv !== v) return;
+  if (zv !== v && !v.closest('.slide.on')) { v._c = 0; return; }
   const t = v.currentTime; let a = ph[0], b = ph[ph.length - 1];
   for (const p of ph) { if (p[0] <= t) a = p; else { b = p; break; } }
   const r = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 1, u = r * r * (3 - 2 * r);
@@ -65,7 +65,7 @@ function camera(v, ph) {
 /* 글씨가 작은 웍스 화면: [시작 초, 배율, 가로 %, 세로 %] */
 const PAN = { w1: [[0, 1.7, 0, 0], [12.7, 1, 50, 50], [17, 1.45, 30, 12], [25.6, 1.45, 30, 22]], w2: [[0, 1.4, 25, 100], [6.2, 1.5, 25, 12], [15, 1.15, 50, 50], [22, 1.6, 8, 8]], w3: [[0, 1, 50, 50], [2, 1.75, 0, 8], [10, 1.75, 0, 45], [14.2, 1.5, 30, 70]], w4: [[0, 1.5, 15, 20], [2.4, 1.6, 100, 100], [6, 1.5, 5, 5]] };
 function pan(v, P) {
-  if (zv !== v) return;
+  if (zv !== v && !v.closest('.slide.on')) { v._p = 0; return; }
   let a = P[0]; for (const p of P) if (p[0] <= v.currentTime) a = p;
   v.style.transformOrigin = a[2] + '% ' + a[3] + '%'; v.style.transform = 'scale(' + a[1] + ')';
   requestAnimationFrame(() => pan(v, P));
@@ -74,6 +74,11 @@ function zoomNext() { if (zi + 1 < vids().length) { zoomAt(zi + 1); return true;
 function prevStep() { if (zv) { zoomOff(); zi = -1; $$('video', slides[i]).forEach(v => v.play().catch(() => { })); } else go(i - 1); }
 zb.onclick = prevStep;
 $$('.slide video').forEach(v => v.addEventListener('click', () => { const k = vids().indexOf(v); if (k >= 0) zoomAt(k); }));
+
+/* 장 안의 휴대폰 영상도 크게 잘라 보여 주고, 영상에 맞춰 번호에 불을 켬 */
+$$('.slide video.ph').forEach(v => { const c = window.CAM && window.CAM[v.getAttribute('src').split('/').pop().split('.')[0]]; if (c) v.addEventListener('timeupdate', () => { if (!v._c) { v._c = 1; camera(v, c); } }); });
+$$('.slide .vw video').forEach(v => { const P = PAN[v.getAttribute('src').split('/').pop().split('.')[0]]; if (P) v.addEventListener('timeupdate', () => { if (!v._p) { v._p = 1; pan(v, P); } }); });
+$$('.slide [data-sync]').forEach(b => { const T = b.dataset.sync.split(',').map(Number), v = $('video', b.closest('.slide')); v.addEventListener('timeupdate', () => { let k = 0; T.forEach((t, j) => { if (v.currentTime >= t) k = j; }); [...b.children].forEach((e, j) => e.classList.toggle('now', j === k)); }); });
 
 /* ---------- 강의 시계 ---------- */
 const ck = $('#clock'); let start = +store.get('lec1216naqs_start') || 0, armed = 0;
