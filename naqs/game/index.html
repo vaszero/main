@@ -37,7 +37,7 @@ button{width:100%;max-width:360px;font:900 26px P,sans-serif;padding:17px;border
 <div class="how"><div>👆 손가락을 대고 <b>좌우로 끌기</b></div><div>🥬 농산물은 <b>먹기</b></div><div>💣 농산물이 아니면 <b>피하기</b></div><div>🚪 문제가 나오면 <b>정답 문으로</b></div></div>
 <input id="nm" maxlength="6" placeholder="별명 (6글자까지)" autocomplete="off" enterkeyhint="go"><button id="go">트럭 타기</button><p id="net"></p></div>
 <div class="sheet" id="end" hidden><p class="cnt">내 순위</p><p id="rk">-</p><p class="cnt" id="cn"></p><p class="cnt">📺 <b>큰 화면</b>에서 시상식을 보세요!</p></div>
-<script src="../lib/three.min.js"></script><script src="../lib/peerjs.min.js"></script><script src="santa.js"></script>
+<script src="../lib/three.min.js"></script><script src="../lib/peerjs.min.js"></script><script src="santa.js"></script><script src="relay.js"></script>
 <script>
 (() => {
 const T = THREE, K = SantaKit(T), $ = s => document.querySelector(s), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
@@ -138,13 +138,13 @@ requestAnimationFrame(tick);
 /* ---- 강사 화면과 연결 ---- */
 const pid = localStorage.getItem('santa-id') || Math.random().toString(36).slice(2, 10); localStorage.setItem('santa-id', pid);
 const P0 = new URLSearchParams(location.search), room = SANTA.peer + (P0.get('room') || '');
-let peer, con, ok = false, fails = 0, nv = [], nt = 0;
+let peer, con, ok = false, fails = 0, rtk = 0; const onr = () => fails % 3 !== 0; let nv = [], nt = 0;
 const net = s => { $('#net').textContent = s; }, tip = s => { $('#tip').hidden = !s; $('#tip b').textContent = s; };
 const tx1 = o => { if (con && con.open) try { con.send(o); } catch (e) { } }, news = s => { if (ph === 'run') nv.push(s); };
 const hello = () => tx1({ j: pid, n: $('#nm').value.trim() || '산타', c: ci, s: score });
-function dial() { clearTimeout(nt); if (ok) return; try { con && con.close(); } catch (e) { } const c = con = peer.connect(room, { reliable: true }); c.on('open', () => { if (c !== con) return; ok = true; fails = 0; hello(); net(''); if (ph === 'in') board(); else if (ph === 'wait') tip('연습 중이에요. 손가락을 좌우로 끌어 보세요!'); }); c.on('data', got); c.on('close', () => { if (c === con) lost(); }); nt = setTimeout(() => { if (!ok) lost(); }, 9000); }
-function lost() { ok = false; fails++; if (named && ph === 'in') net(fails > 2 ? '연결이 잘 안 돼요. 와이파이를 끄고 데이터로 바꿔 보세요. 계속 다시 시도하고 있어요.' : '강사 화면을 찾고 있어요…'); else if (ph === 'wait') tip('다시 연결하고 있어요…'); clearTimeout(nt); nt = setTimeout(() => { if (!peer || peer.destroyed) boot(); else if (peer.disconnected) { peer.reconnect(); nt = setTimeout(dial, 1500); } else dial(); }, 1200 + Math.random() * 1800); }
-function boot() { peer = new Peer(); peer.on('open', dial); peer.on('error', e => { if (e.type !== 'peer-unavailable' || !ok) lost(); }); peer.on('disconnected', () => { if (!ok) lost(); }); }
+function dial() { clearTimeout(nt); if (ok) return; try { con && con.close(); } catch (e) { } const c = con = onr() ? Relay.connect(room, pid.charCodeAt(0) + fails - 1 - (fails / 3 | 0), pid) : peer.connect(room, { reliable: true }); c.on('open', () => { if (c !== con) return; ok = true; hello(); net(''); if (ph === 'in') board(); else if (ph === 'wait') tip('연습 중이에요. 손가락을 좌우로 끌어 보세요!'); }); c.on('data', got); c.on('close', () => { if (c === con) lost(); }); nt = setTimeout(() => { if (!ok) lost(); }, onr() ? 10000 : 4500); }
+function lost() { ok = false; fails++; if (named && ph === 'in') net(fails > 2 ? '연결이 잘 안 돼요. 와이파이를 끄고 데이터로 바꿔 보세요. 계속 다시 시도하고 있어요.' : '강사 화면을 찾고 있어요…'); else if (ph === 'wait') tip('다시 연결하고 있어요…'); clearTimeout(nt); nt = setTimeout(() => { if (onr()) dial(); else if (!peer || peer.destroyed) boot(); else if (peer.disconnected) { peer.reconnect(); nt = setTimeout(dial, 1500); } else dial(); }, (onr() ? 200 : 1200) + Math.random() * 1500); }
+function boot() { clearTimeout(nt); nt = setTimeout(() => { if (!ok) lost(); }, 5000); const q = peer = new Peer(); q.on('open', () => { if (!onr()) dial(); }); q.on('error', e => { if (onr() || q !== peer) return; if (e.type !== 'peer-unavailable' || !ok) lost(); }); q.on('disconnected', () => { if (!ok && !onr() && q === peer) lost(); }); }
 function board() { ph = 'wait'; $('#in').hidden = true; $('#end').hidden = true; $('#top').hidden = true; reset(); tip('연습 중이에요. 손가락을 좌우로 끌어 보세요!'); if (pend) { const p = pend; pend = null; got(p); } }
 let pend = null, keep = 0; // 새로고침해도 점수 이어 가기
 function got(m) {
@@ -155,11 +155,11 @@ function got(m) {
 }
 function finish() { ph = 'done'; qc = null; gate.visible = false; $('#q').hidden = true; send(); $('#top').hidden = true; $('#rk').textContent = '두구두구…'; $('#cn').textContent = `${score}점 · 최고 ${best}개 연속 · 정답 ${right}/5`; $('#end').hidden = false; }
 function send() { tx1({ s: score, x: Math.round(x * 100) / 100, b: boost > 0 ? 1 : 0, h: slow > 0 ? 1 : 0, e: nv.splice(0, 2) }); }
-setInterval(() => { if (ph === 'run') send(); else if (ph === 'wait') tx1({ x: Math.round(x * 100) / 100 }); }, 600);
+setInterval(() => { if (con && con.relay && (rtk ^= 1)) return; if (ph === 'run') send(); else if (ph === 'wait') tx1({ x: Math.round(x * 100) / 100 }); }, 600);
 $('#nm').value = localStorage.getItem('santa-n') || '';
 $('#go').onclick = () => { $('#nm').blur(); localStorage.setItem('santa-n', $('#nm').value.trim()); named = true; $('#go').disabled = true; $('#go').textContent = '연결 중…'; net('강사 화면을 찾고 있어요…'); boot(); try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => { }); } catch (e) { } };
 $('#nm').addEventListener('keydown', e => { if (e.key === 'Enter' && !named) $('#go').click(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && named && !ok) { clearTimeout(nt); nt = setTimeout(() => peer && !peer.destroyed ? dial() : boot(), 300); } });
-window.__g = { get s() { return { ph, score, x, tx, right, combo, qi, qc, ok }; }, set tx(v) { tx = v; }, demo(p) { $('#in').hidden = true; ph = 'ready'; t0 = performance.now() - (p || 0) * 1000; } };
+window.__g = { get s() { return { ph, score, x, tx, right, combo, qi, qc, ok, rel: !!(con && con.relay), fails }; }, set tx(v) { tx = v; }, demo(p) { $('#in').hidden = true; ph = 'ready'; t0 = performance.now() - (p || 0) * 1000; } };
 })();
 </script></body></html>
