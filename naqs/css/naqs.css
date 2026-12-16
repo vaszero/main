@@ -120,3 +120,45 @@ h2.hm{font-size:68px}
 
 .wx{position:absolute;left:120px;bottom:84px;font-size:36px;font-weight:600;color:#0B5B3B;background:#E3F6EC;border-radius:99px;padding:14px 34px;margin:0}.wx b{color:#064A2E}
 .slide.demo:has(.wx){padding:40px 120px 180px!important;gap:36px!important}
+.slide[data-title="AI는 무엇이 다른가"]>*:not(aside):not(.wx):not(.cue){zoom:1.2}
+.slide[data-title="말을 잇는 기계"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="AI 3대장"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="시작하는 법"]>*:not(aside):not(.wx):not(.cue){zoom:1.04}
+.slide[data-title="챗GPT가 잘하는 것"]>*:not(aside):not(.wx):not(.cue){zoom:1.16}
+.slide[data-title="제미나이가 잘하는 것"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="새 대화"]>*:not(aside):not(.wx):not(.cue){zoom:1.32}
+.slide[data-title="글 말고도"]>*:not(aside):not(.wx):not(.cue){zoom:1.32}
+.slide[data-title="이럴 땐 누구"]>*:not(aside):not(.wx):not(.cue){zoom:1.04}
+.slide[data-title="무료로 어디까지"]>*:not(aside):not(.wx):not(.cue){zoom:1.04}
+.slide[data-title="초보에서 심화까지"]>*:not(aside):not(.wx):not(.cue){zoom:1.12}
+.slide[data-title="같은 질문, 두 가지 답"]>*:not(aside):not(.wx):not(.cue){zoom:1.04}
+.slide[data-title="네 줄이면 충분"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="학습에 안 쓰이게"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="대충 시키면"]>*:not(aside):not(.wx):not(.cue){zoom:1.04}
+.slide[data-title="주문서 네 칸"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="고쳐 묻기 명령"]>*:not(aside):not(.wx):not(.cue){zoom:1.12}
+.slide[data-title="프롬프트 네 계단"]>*:not(aside):not(.wx):not(.cue){zoom:1.28}
+.slide[data-title="세어 보기"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="누가 잘 시켰을까"]>*:not(aside):not(.wx):not(.cue){zoom:1.04}
+.slide[data-title="그림, 대충 시키기"]>*:not(aside):not(.wx):not(.cue){zoom:1.04}
+.slide[data-title="캔버스란"]>*:not(aside):not(.wx):not(.cue){zoom:1.2}
+.slide[data-title="캔버스 순서"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="노트북이란"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="스튜디오 버튼"]>*:not(aside):not(.wx):not(.cue){zoom:1.12}
+.slide[data-title="노트북 활용"]>*:not(aside):not(.wx):not(.cue){zoom:1.12}
+.slide[data-title="어디까지 왔나"]>*:not(aside):not(.wx):not(.cue){zoom:1.12}
+.slide[data-title="스킬·프로젝트·플러그인"]>*:not(aside):not(.wx):not(.cue){zoom:1.04}
+.slide[data-title="프로젝트란"]>*:not(aside):not(.wx):not(.cue){zoom:1.32}
+.slide[data-title="스킬이란"]>*:not(aside):not(.wx):not(.cue){zoom:1.12}
+.slide[data-title="스킬 주문서"]>*:not(aside):not(.wx):not(.cue){zoom:1.32}
+.slide[data-title="스킬 있을 때 없을 때"]>*:not(aside):not(.wx):not(.cue){zoom:1.32}
+.slide[data-title="에고 전체 흐름"]>*:not(aside):not(.wx):not(.cue){zoom:1.16}
+.slide[data-title="에고 브라우저 · 일 시작하기"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="멈춤 규칙"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="배운 것을 웍스로"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="웍스 AI 어시스턴트"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="AI가 실제로 틀린 것"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="내일 딱 세 가지"]>*:not(aside):not(.wx):not(.cue){zoom:1.28}
+.slide[data-title="[더 보기] AI 회의 · 이렇게 말해요"]>*:not(aside):not(.wx):not(.cue){zoom:1.08}
+.slide[data-title="[더 보기] OX 퀴즈 1"]>*:not(aside):not(.wx):not(.cue){zoom:1.12}
+.slide[data-title="[더 보기] OX 퀴즈 2"]>*:not(aside):not(.wx):not(.cue){zoom:1.12}
