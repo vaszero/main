@@ -1,7 +1,7 @@
 // 폰 화면. 강사 화면이 넘어가면 따라 바뀝니다. 감정 통장 → 색 찾기 → 2027년의 나 → 결과지
-import { ORDER, COLORS, DEEP, WORDS, SEQ, at, BANK, WANT, PRAISE, spentOf, sums, spentSay, diagnose, pairSay } from './content.js';
-import { Store, ROOM } from './store.js';
-import { sheets, toPDF } from './sheet.js';
+import { ORDER, COLORS, DEEP, WORDS, SEQ, at, BANK, WANT, PRAISE, spentOf, sums, spentSay, diagnose, pairSay } from './content.js?v=d1217c';
+import { Store, ROOM } from './store.js?v=d1217c';
+import { sheets, toPDF } from './sheet.js?v=d1217c';
 
 const $ = s => document.querySelector(s), app = $('#app'), KEY = 'mglow_' + ROOM;
 let me = {}; try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* 저장 불가 브라우저 */ }
@@ -10,7 +10,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catc
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const words18 = WORDS.map(w => [Math.random(), w]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 // QR마다 열리는 화면이 정해져 있음(b 통장, c 색 찾기, t 트리, e 결과지). 강사 화면이 더 뒤로 가 있으면 그쪽을 따름
-const FLOOR = { b:'bank', c:'check', t:'tree', e:'end' }[new URLSearchParams(location.search).get('q')], now = s => { const v = s && SEQ.includes(s.k) ? s : { k:'cover', s:0 }; return FLOOR && at(v.k) < at(FLOOR) ? { ...v, k:FLOOR, s:0 } : v; };
+const FLOOR = { b:'bank', c:'check', t:'tree', e:'end' }[new URLSearchParams(location.search).get('p') || new URLSearchParams(location.search).get('q')], now = s => { const v = s && SEQ.includes(s.k) ? s : { k:'cover', s:0 }; return FLOOR && at(v.k) < at(FLOOR) ? { ...v, k:FLOOR, s:0 } : v; };
 let st = now(null), shown = '', redo = '';
 const send = { b:() => Store.set('b/' + me.id, me.m), p:() => Store.set('p/' + me.id, { c:me.color }), w:() => Store.set('w/' + me.id, me.w) };
 const bar = (n, t) => `<div class="bar">${[...Array(t)].map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>`;

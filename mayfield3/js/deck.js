@@ -1,8 +1,8 @@
 // 강사 화면. 조작 주소는 index.html?go=1217 (go가 없으면 보기 전용이라 폰에 영향을 주지 않음)
-import { ORDER, COLORS, DEEP, SEQ, at, BANK, spentOf, WANT } from './content.js';
-import { Store, DEMO } from './store.js';
-import { createStage } from './world.js';
-import * as snd from './sound.js';
+import { ORDER, COLORS, DEEP, SEQ, at, BANK, spentOf, WANT } from './content.js?v=d1217c';
+import { Store, DEMO } from './store.js?v=d1217c';
+import { createStage } from './world.js?v=d1217c';
+import * as snd from './sound.js?v=d1217c';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const HOST = DEMO || new URLSearchParams(location.search).get('go') === '1217';
@@ -20,7 +20,7 @@ const key = () => SEQ[i], last = k => (STEPS[k] || 1) - 1;
 const done = () => Object.entries(people).filter(([, p]) => p && COLORS[p.c]).map(([id, p]) => ({ id, c:p.c }));
 function tally(){ const n = {}; ORDER.forEach(c => { n[c] = 0; }); done().forEach(p => n[p.c]++); return ORDER.map(c => ({ c, n:n[c] })).sort((a, b) => b.n - a.n); }
 function drawPeople(){
-  const d = done(); hotel.people(d); $('#cn1').textContent = d.length; graph($('#rk2'), d, 270, ORDER);
+  const d = done(); hotel.people(d); $('#cn1').textContent = d.length;
   if (!growing) house(d);
 }
 // 색 막대: 한 명 답할 때마다 막대가 늘어남. 줄 순서(l)는 자라는 동안 고정
@@ -105,7 +105,7 @@ function show(){
   else if (k === 'bank'){ H('bank'); drawBank(); }
   else if (k === 'spent') drawSpent();
   else if (k === 'dark'){ const d = { mode:'drain', keep:1 - (avg() ?? 60) / 100, dusk:.95, y:7.2, d:37 }; if (step === 0){ gl.show('facade', { mode:'all', dusk:.55, y:7.2, d:37 }); drainId = setTimeout(() => { gl.show('facade', d); snd.drop(); }, 1900); } else if (step === 1){ gl.show('facade', { ...d, mode:'all', slow:2.6 }); snd.glow(); } else gl.show('facade', { ...d, mode:'random' }); }      // 꺼졌던 창문이 하나씩 다시 켜짐
-  else if (k === 'check') gl.show('facade', { mode:'live', shift:.03, d:80, dusk:.85, y:10 });
+  else if (k === 'check') gl.show('facade', { mode:'live', shift:.2, d:46, dusk:.85, y:8.8 });
   else if (k === 'house') gl.show('facade', step ? { mode:'people', d:40, shift:-.22, dusk:.85, y:7.4 } : { mode:'people', dusk:.85, y:8.8, d:46 });
   else if (k === 'cushion') H('chair');
   else if (k === 'breath'){ gl.show('garden'); $('#bt').textContent = '1분만, 같이 숨 쉬기'; $('#bn').textContent = '폰은 내려놓고, 어깨에 힘을 빼세요'; }

@@ -2,7 +2,7 @@
 const DB = 'https://kmold-ai-lecture-default-rtdb.asia-southeast1.firebasedatabase.app';
 const q = new URLSearchParams(location.search);
 export const DEMO = q.has('demo');                       // 서버 없이 가상 참가자로 연습
-export const ROOM = q.get('room') === 'test' ? 'mayglowtest' : 'mayglow1217';
+export const ROOM = { test:'mayglowtest', dev:'mayglowdev' }[q.get('room')] || 'mayglow1217';      // test 연습, dev 개발 시험(서로 섞이지 않음)
 const BASE = 'kmold-2026/' + ROOM;
 let db = null, offset = 0;
 const mem = {}, subs = [];
@@ -21,7 +21,7 @@ function put(p, v){
   });
 }
 // 연습 화면에서도 내 폰으로 해 볼 수 있게 시험 방을 함께 봄(처음부터 있던 기록은 무시)
-const TEST = DB + '/kmold-2026/mayglowtest';
+const TEST = DB + '/kmold-2026/' + (q.get('room') === 'dev' ? 'mayglowdev' : 'mayglowtest');
 function phones(){
   let old = null; const seen = {};
   const look = async () => {
@@ -39,7 +39,7 @@ function script(src){
 }
 
 export const Store = {
-  onConn: null, test: ROOM === 'mayglowtest',
+  onConn: null, test: ROOM !== 'mayglow1217',
   async init(){
     if (DEMO){ phones(); return; }
     const v = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';

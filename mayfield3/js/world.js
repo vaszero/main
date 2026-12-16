@@ -7,7 +7,7 @@ import { RenderPass } from './add/RenderPass.js';
 import { UnrealBloomPass } from './add/UnrealBloomPass.js';
 import { OutputPass } from './add/OutputPass.js';
 import { RoundedBoxGeometry } from './add/RoundedBoxGeometry.js';
-import { COLORS, ORDER } from './content.js';
+import { COLORS, ORDER } from './content.js?v=d1217c';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), TL = new T.TextureLoader(), M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), S1 = V(1, 1, 1), UP = V(0, 1, 0), TAU = Math.PI * 2;
 const ease = u => 1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 3), smooth = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }, rnd = (r => () => (r = (r * 16807) % 2147483647) / 2147483647)(11);
