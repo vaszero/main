@@ -133,7 +133,7 @@ tag(baseTag); let flashId; const flash = (s, ms) => { clearTimeout(flashId); tag
 let lost, off = false; Store.onConn = ok => { clearTimeout(lost); if (!ok) lost = setTimeout(() => { off = true; tag('인터넷 연결을 확인해 주세요'); }, 4000); else if (off){ off = false; tag(baseTag); } };
 const later = f => { let p = false; return () => { if (p) return; p = true; setTimeout(() => { p = false; f(); }, 250); }; }, rPeople = later(drawPeople), rBank = later(drawBank), rWish = later(drawWish);
 if (DEMO) window.gl3 = gl;
-setTimeout(() => gl.warm(), 2500);      // 첫 전환이 끊기지 않게 미리 준비
+setTimeout(() => { if (key() === 'cover') gl.warm(); }, 2500);      // 첫 전환이 끊기지 않게 미리 준비
 drawPeople(); show();
 function resume(s){ saved = null; i = Math.max(0, SEQ.indexOf(s.k)); step = Math.min(last(key()), s.s | 0); show(); }
 Store.init().then(() => {
