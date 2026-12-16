@@ -86,6 +86,7 @@ function show(){
   $$('.s').forEach(s => { s.classList.toggle('on', s.dataset.k === view); s.dataset.s = step; });
   if (k !== 'breath'){ snd.stop(); breathAt = 0; } if (k !== 'tree' && k !== 'end') fin = false; if (k !== 'kid') kidDone = false;
   if (k !== 'tree' && k !== 'end') tree.finale(false);
+  snd.carol(k === 'tree' ? (step === 2 ? 'bright' : 'soft') : k === 'end' ? (step ? 'soft' : 'bright') : null);      // 캐롤: 쓰는 동안 잔잔하게, 켜지면 밝게
   if (view === 'color') drawColor(k);
   else if (k === 'ask') H('bell');
   else if (k === 'many') H('rain');
@@ -118,6 +119,7 @@ addEventListener('keydown', async e => {
   else if (e.code === 'KeyN') go(i + 1);                                                                       // 지금 장면 전체 건너뛰기
   else if (e.code === 'KeyT') go(at('tree'));                                                                  // 시간이 모자랄 때 바로 트리로
   else if (e.code === 'KeyE') go(SEQ.length - 1);                                                              // 바로 마무리로
+  else if (e.code === 'KeyM') flash(snd.toggle() ? '캐롤 끔' : '캐롤 켬', 1500);
   else if (e.code === 'KeyX' && HOST && hung.size){ const id = [...hung.keys()].pop(); hid[id] = 1; Store.set('hide/' + id, 1); drawWish(); flash('마지막 글을 내렸습니다', 2500); }      // 띄우기 곤란한 글
   else if (e.code === 'KeyC' && HOST && saved){ resume(saved); push(); }                                       // 하던 장면부터 이어서
   else if (e.code === 'KeyR' && e.shiftKey && HOST && confirm('연습 기록을 모두 지우고 처음부터 시작할까요?')) await reset();
