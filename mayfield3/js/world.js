@@ -243,7 +243,7 @@ function facadeScene(){
   let o = { d:40, x:0, y:7, shift:0 }, now = null;
   return { s, cam, breath(v){ breath = v; }, people(a){ ppl = a.slice(0, MAX); layout(ppl.length); target(T0); },
     cut(q){ return !now || Math.abs((q.shift || 0) - now.shift) > .02; },
-    set(q){ const cut = this.cut(q); o = { d:31, x:0, y:7.2, shift:0, ...q }; if (cut) now = { ...o, d:o.d + 2 }; mode = q.mode || 'few'; keep = q.keep ?? .4; duskTo = q.dusk ?? .75; spread = mode === 'drain' ? 3.2 : .9; breath = 1; layout(ppl.length); target(T0); },
+    set(q){ const cut = this.cut(q); o = { d:31, x:0, y:7.2, shift:0, ...q }; if (cut) now = { ...o, d:o.d + 2 }; mode = q.mode || 'few'; keep = q.keep ?? .4; duskTo = q.dusk ?? .75; spread = q.slow || (mode === 'drain' ? 3.2 : .9); breath = 1; layout(ppl.length); target(T0); },
     tick(t, dt, w, h){
       T0 = t; const k = Math.min(1, dt * 1.7); for (const q of ['d', 'x', 'y', 'shift']) now[q] += (o[q] - now[q]) * k; dusk += (duskTo - dusk) * Math.min(1, dt * 1.2); cam.position.set(now.x + Math.sin(t * .14) * .5, now.y * .75 + Math.sin(t * .1) * .3, now.d); cam.lookAt(now.x, now.y, 0); cam.setViewOffset(w, h, -now.shift * w, 0, w, h);
       hemi.intensity = 2.3 - dusk * 1.95; sun.intensity = 1.9 * (1 - dusk) + .25; sun.color.set('#ffe8c8').lerp(C.set('#ffb27a'), dusk); hemi.color.set('#f4f8ff').lerp(C.set('#a9c0d8'), dusk); skyM.uniforms.a.value.set('#d5e6ee').lerp(C.set('#16384a'), dusk); skyM.uniforms.b.value.set('#fdf3e2').lerp(C.set('#e89a5e'), dusk);

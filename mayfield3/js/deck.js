@@ -104,7 +104,7 @@ function show(){
   else if (k === 'mask'){ H('mask', { turn:step === 2 ? 1 : 0 }); if (step === 2) snd.drop(); }
   else if (k === 'bank'){ H('bank'); drawBank(); }
   else if (k === 'spent') drawSpent();
-  else if (k === 'dark'){ const d = { mode:'drain', keep:1 - (avg() ?? 60) / 100, dusk:.95, y:7.2, d:37 }; if (step === 0){ gl.show('facade', { mode:'all', dusk:.55, y:7.2, d:37 }); drainId = setTimeout(() => { gl.show('facade', d); snd.drop(); }, 1900); } else gl.show('facade', step === 1 ? d : { ...d, mode:'random' }); }
+  else if (k === 'dark'){ const d = { mode:'drain', keep:1 - (avg() ?? 60) / 100, dusk:.95, y:7.2, d:37 }; if (step === 0){ gl.show('facade', { mode:'all', dusk:.55, y:7.2, d:37 }); drainId = setTimeout(() => { gl.show('facade', d); snd.drop(); }, 1900); } else if (step === 1){ gl.show('facade', { ...d, mode:'all', slow:2.6 }); snd.glow(); } else gl.show('facade', { ...d, mode:'random' }); }      // 꺼졌던 창문이 하나씩 다시 켜짐
   else if (k === 'check') gl.show('facade', { mode:'live', shift:.03, d:80, dusk:.85, y:10 });
   else if (k === 'house') gl.show('facade', step ? { mode:'people', d:40, shift:-.22, dusk:.85, y:7.4 } : { mode:'people', dusk:.85, y:8.8, d:46 });
   else if (k === 'cushion') H('chair');
