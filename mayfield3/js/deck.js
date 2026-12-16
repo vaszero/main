@@ -1,0 +1,159 @@
+// 강사 화면. 조작 주소는 index.html?go=1217 (go가 없으면 보기 전용이라 폰에 영향을 주지 않음)
+import { ORDER, COLORS, DEEP, SEQ, at, BANK, spentOf, WANT } from './content.js';
+import { Store, DEMO } from './store.js';
+import { createStage } from './world.js';
+import * as snd from './sound.js';
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const HOST = DEMO || new URLSearchParams(location.search).get('go') === '1217';
+const STEPS = { many:2, mask:3, spent:3, dark:3, house:2, cushion:2, kid:3, voice:2, praise:2, tree:3, end:2 };       // 한 장 안에서 [다음]을 누르는 횟수
+ORDER.forEach(c => { STEPS['x_' + c] = 3; });
+const stage = $('#stage');
+function fit(){ const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${k}) translate(-50%,-50%)`; }
+addEventListener('resize', fit); fit();
+const gl = createStage($('#gl')), { hall, facade:hotel, garden } = gl.S, tree = hall.tree, H = (at, o) => gl.show('hall', { at, ...o });
+document.fonts.load('700 100px "Noto Serif KR"', '괜찮습니다감정통장').finally(() => hall.letters()); setTimeout(() => hall.letters(), 5000);      // 카드와 통장의 글씨
+let i = 0, step = 0, people = {}, bank = {}, wish = {}, hid = {}, breathAt = 0, rid = null, ready = false, saved = null, fin = false, kidDone = false;
+const key = () => SEQ[i], last = k => (STEPS[k] || 1) - 1;
+
+// ---------- 집계 ----------
+const done = () => Object.entries(people).filter(([, p]) => p && COLORS[p.c]).map(([id, p]) => ({ id, c:p.c }));
+function tally(){ const n = {}; ORDER.forEach(c => { n[c] = 0; }); done().forEach(p => n[p.c]++); return ORDER.map(c => ({ c, n:n[c] })).sort((a, b) => b.n - a.n); }
+function drawPeople(){
+  const d = done(), l = tally(), max = Math.max(1, l[0].n); hotel.people(d); $('#cn1').textContent = d.length;
+  $('#rt').textContent = d.length ? `우리 ${d.length}명의 색` : '내 색에 손 들어 주세요';
+  $('#rk').innerHTML = l.map(o => `<div><span>${COLORS[o.c].ko}</span><p><i style="width:${d.length ? o.n / max * 400 : 400}px;background:${COLORS[o.c].glow}"></i>${d.length ? o.n : ''}</p></div>`).join('');
+}
+const masks = () => Object.values(bank).filter(m => Number.isInteger(m) && m > 0);
+const avg = () => { const a = masks(); return a.length ? Math.round(a.reduce((s, m) => s + spentOf(m), 0) / a.length) : null; };
+function drawBank(){ const n = masks().length; $('#bn1').textContent = n; hall.count(n, gl.time()); }
+function drawSpent(){
+  const a = avg(), m = masks(), box = $('#sp'); H('candle', step === 0 ? { from:1, level:1 } : step === 1 ? { from:1, level:1 - (a ?? 60) / 100 } : { level:1 - (a ?? 60) / 100 });
+  if (step === 0) box.innerHTML = '<h1 style="font-size:146px;margin-top:130px">우리 마음,<br>얼마나<br><span class="g">남았을까요?</span></h1>';
+  else if (step === 1) box.innerHTML = a == null ? '<h1 style="font-size:146px;margin-top:130px">반도 안 남은 분,<br><span class="g">손 들어 볼까요?</span></h1>' : `<div class="st" style="display:block;padding-top:70px"><p style="font-size:62px;font-weight:700">우리 ${m.length}명의 감정 소진</p><h1 style="font-size:340px;line-height:1.15"><span class="g" id="pc">0</span>%</h1><p style="font-size:60px;font-weight:700;margin-top:10px">${a > 50 ? '채운 마음보다 쓴 마음이 큽니다' : '그래도 채운 마음이 남았습니다'}</p></div>`;
+  else {
+    const n = BANK.map((b, k) => ({ t:b[0], v:b[1], n:m.filter(x => x >> k & 1).length })).sort((x, y) => y.n - x.n), out = n.filter(b => b.v < 0).slice(0, 3), inn = n.find(b => b.v > 0), row = (b, c) => `<div class="row ${c}">${m.length ? `<b>${b.n}명</b>` : ''}<span>${b.t}</span></div>`;
+    box.innerHTML = `<div class="st" style="display:block"><h2 style="font-size:84px">마음이 많이 나간 순간</h2>${out.map(b => row(b, '')).join('')}</div><div class="st" style="display:block;margin-top:54px"><h2 style="font-size:84px;color:#bfe6cf">마음이 채워진 순간</h2>${row(inn, 'in')}</div>`;
+  }
+  if (step === 1 && a != null){ const e = $('#pc'), t0 = performance.now(); (function f(){ if (!e.isConnected) return; const u = Math.min(1, Math.max(0, (performance.now() - t0 - 900) / 2200)); e.textContent = Math.round(a * (1 - (1 - u) ** 3)); if (u < 1) requestAnimationFrame(f); })(); }
+}
+
+// ---------- 색 아홉 가지: 밝은 면 → 그늘 → 쉬게 하는 색 ----------
+function drawColor(k){
+  const id = k.slice(2), c = COLORS[id], h = COLORS[c.heal], ink = DEEP[id], n = done().filter(p => p.c === id).length, R = 'display:block;left:900px;right:60px;'; H('lamp', { c:id, m:step });
+  $('#cc').innerHTML = step === 0 ? `<div class="ab st" style="${R}top:80px"><h1 style="font-size:180px;line-height:1.2;color:${ink}">${c.ko}${n ? `<span style="font:700 56px Pretendard;color:#223b38;margin-left:34px;letter-spacing:0">우리 중 ${n}명</span>` : ''}</h1><h2 style="font-size:78px;margin-top:22px">${c.light}</h2><div style="margin-top:16px">${c.lt.map(s => `<p class="li">${s}</p>`).join('')}</div><p class="d" style="font-size:64px;margin-top:60px">${c.talk}</p></div>`
+    : step === 1 ? `<div class="ab st" style="${R}top:190px"><h2 style="font-size:112px">${c.ko}도 지치면</h2><div style="margin-top:20px">${c.sd.map(s => `<p class="li">${s}</p>`).join('')}</div><p class="d" style="font-size:80px;margin-top:84px;color:${ink}">${c.tired}</p></div>`
+    : `<div class="ab st" style="${R}left:1010px;top:130px"><p style="font-size:58px;font-weight:700">${c.ko}의 힐링 컬러</p><h1 style="font-size:200px;line-height:1.15;color:${DEEP[c.heal]}">${h.ko}</h1><h2 style="font-size:74px;margin-top:16px">${c.hl}</h2><div style="margin-top:30px">${c.act.map(s => `<p class="li" style="font-size:60px">${s}</p>`).join('')}</div></div>`;
+}
+
+// ---------- 어린 시절의 칭찬 ----------
+function drawKid(){
+  if (step || kidDone) { kidDone = kidDone && step > 0; if (step) return; }
+  kidDone = true; const W = ['잘 먹네!', '걸었다!', '웃었다!', '아이고 예뻐', '최고!', '잘한다!', '대단해!', '씩씩하네!'], P = [[110, 90], [480, 190], [840, 70], [1180, 150], [130, 830], [500, 930], [760, 800], [1010, 910]];
+  $('#baby').innerHTML = W.map((w, k) => `<b style="left:${P[k][0]}px;top:${P[k][1]}px;font-size:${52 + k % 3 * 6}px;rotate:${(k * 7 % 5 - 2) * 1.6}deg;animation-delay:${.5 + k * .22}s">${w}</b>`).join('');
+}
+
+// ---------- 호흡: 유리구슬이 숨을 쉼 ----------
+const IN = 4, OUT = 6, CYC = 6;
+function breathTick(t){
+  if (!breathAt){ garden.breath(.5 + Math.sin(t * .9) * .15); return; }
+  const a = (performance.now() - breathAt) / 1000, B = $('#bt'), N = $('#bn');
+  if (a < 3){ B.textContent = '준비'; N.textContent = ''; garden.breath(.15); return; }
+  const b = a - 3, k = Math.floor(b / (IN + OUT)), u = b % (IN + OUT);
+  if (k >= CYC){ B.textContent = '잘하셨어요'; N.textContent = '어깨가 조금 내려갔나요?'; garden.breath(1); return; }
+  const inn = u < IN, p = inn ? u / IN : 1 - (u - IN) / OUT; garden.breath(.08 + .92 * (.5 - Math.cos(p * Math.PI) / 2)); B.textContent = inn ? '들이쉬고' : '천천히 내쉬고'; N.textContent = `${k + 1} / ${CYC}`;
+}
+
+// ---------- 2027년의 나: 트리 ----------
+const clean = w => w && COLORS[w.c] && typeof w.t === 'string' && w.t.trim() ? { c:w.c, t:w.t.trim().slice(0, 14) } : null, hung = new Map(); let firstWish = true;
+function drawWish(){
+  const now = Object.entries(wish).map(([id, w]) => [id, clean(w)]).filter(([id, w]) => w && !hid[id]), keep = new Set(now.map(x => x[0]));
+  [...hung.keys()].forEach(id => { if (!keep.has(id)){ tree.remove(id); hung.delete(id); } });
+  const fresh = []; now.forEach(([id, w]) => { const sig = w.c + w.t; if (hung.get(id) === sig) return; if (hung.has(id)) tree.remove(id); hung.set(id, sig); fresh.push({ id, ...w }); });
+  if (firstWish || key() !== 'tree') tree.place(fresh); else fresh.forEach(o => tree.send(o));      // 새로고침했을 때는 이미 걸린 채로 시작
+  firstWish = false; $('#wn').textContent = hung.size;
+}
+tree.onHang(f => { if (key() === 'tree') snd.chime(ORDER.indexOf(f.c)); });
+function light(){ if (fin) return; fin = true; tree.finale(true); snd.glow(); }
+let fullAt = 0; setInterval(() => { if (key() !== 'tree' || fin || step > 1){ fullAt = 0; return; } const d = done().length, w = Object.values(wish).filter(clean).length; if (d < 3 || w < d){ fullAt = 0; return; } fullAt ||= performance.now(); if (tree.idle() || performance.now() - fullAt > 9000) { step = 2; show(); push(); } }, 700);      // 마지막 사람까지 쓰면 저절로 반짝임
+
+// ---------- 넘기기 ----------
+function push(){ if (HOST && ready) Store.set('state', { k:key(), i, s:step, r:rid, at:Math.round(Store.now()) }); }
+let drainId;
+function show(){
+  const k = key(), view = k.startsWith('x_') ? 'color' : k; clearTimeout(drainId);
+  $$('.s').forEach(s => { s.classList.toggle('on', s.dataset.k === view); s.dataset.s = step; });
+  if (k !== 'breath'){ snd.stop(); breathAt = 0; } if (k !== 'tree' && k !== 'end') fin = false; if (k !== 'kid') kidDone = false;
+  if (k !== 'tree' && k !== 'end') tree.finale(false);
+  if (view === 'color') drawColor(k);
+  else if (k === 'ask') H('bell');
+  else if (k === 'many') H('rain');
+  else if (k === 'mask'){ H('mask', { turn:step === 2 ? 1 : 0 }); if (step === 2) snd.drop(); }
+  else if (k === 'bank'){ H('bank'); drawBank(); }
+  else if (k === 'spent') drawSpent();
+  else if (k === 'dark'){ const d = { mode:'drain', keep:1 - (avg() ?? 60) / 100, dusk:.95, y:7.2, d:37 }; if (step === 0){ gl.show('facade', { mode:'all', dusk:.55, y:7.2, d:37 }); drainId = setTimeout(() => { gl.show('facade', d); snd.drop(); }, 1900); } else gl.show('facade', step === 1 ? d : { ...d, mode:'random' }); }
+  else if (k === 'check') gl.show('facade', { mode:'count', shift:.2, d:38, dusk:.85, y:8.2 });
+  else if (k === 'house') gl.show('facade', step ? { mode:'people', d:40, shift:-.22, dusk:.85, y:7.4 } : { mode:'random', dusk:.85, y:7.2, d:37 });
+  else if (k === 'cushion') H('chair');
+  else if (k === 'breath'){ gl.show('garden'); $('#bt').textContent = '1분만, 같이 숨 쉬기'; $('#bn').textContent = '폰은 내려놓고, 어깨에 힘을 빼세요'; }
+  else if (k === 'kid'){ H('jar', { stars:[130, 0, 14][step] }); drawKid(); }
+  else if (k === 'voice') H(step ? 'away' : 'mirror', { waves:!step });
+  else if (k === 'praise') H('mirror', { waves:true });
+  else if (k === 'tree'){ if (step < 2) fin = false; H(step ? 'treec' : 'tree', { fin:step === 2 }); if (step === 2) light(); }
+  else if (k === 'end'){ H('end', { fin:true }); fin = true; }
+  else H('cover');
+}
+function go(n, s = 0){ if (n < 0 || n >= SEQ.length) return; i = n; step = s; show(); push(); }
+function next(){      // 어떤 장면에서도 막히지 않음
+  const k = key(); if (k === 'breath' && !breathAt){ breathAt = performance.now(); snd.calm(3 + (IN + OUT) * CYC); return; }
+  if (step < last(k)){ step++; show(); return push(); } go(i + 1);
+}
+function prev(){ if (step > 0){ step--; show(); return push(); } if (i) go(i - 1, last(SEQ[i - 1])); }
+addEventListener('keydown', async e => {
+  snd.unlock(); if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){ e.preventDefault(); if (!e.repeat) next(); }
+  else if (['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){ e.preventDefault(); if (!e.repeat) prev(); }
+  else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else if (e.code === 'KeyN') go(i + 1);                                                                       // 지금 장면 전체 건너뛰기
+  else if (e.code === 'KeyT') go(at('tree'));                                                                  // 시간이 모자랄 때 바로 트리로
+  else if (e.code === 'KeyE') go(SEQ.length - 1);                                                              // 바로 마무리로
+  else if (e.code === 'KeyX' && HOST && hung.size){ const id = [...hung.keys()].pop(); hid[id] = 1; Store.set('hide/' + id, 1); drawWish(); flash('마지막 글을 내렸습니다', 2500); }      // 띄우기 곤란한 글
+  else if (e.code === 'KeyC' && HOST && saved){ resume(saved); push(); }                                       // 하던 장면부터 이어서
+  else if (e.code === 'KeyR' && e.shiftKey && HOST && confirm('연습 기록을 모두 지우고 처음부터 시작할까요?')) await reset();
+});
+async function reset(){ await Store.clear(); people = {}; bank = {}; wish = {}; hid = {}; hung.clear(); tree.clear(); fin = false; rid = 'r' + Date.now().toString(36); drawPeople(); drawBank(); drawWish(); go(0); }
+stage.addEventListener('click', () => { snd.unlock(); next(); });
+
+// ---------- 시작 ----------
+gl.onFrame(t => { if (key() === 'breath') breathTick(t); });
+const tag = s => { const t = $('#tag'); t.textContent = s || ''; t.style.display = s ? 'block' : 'none'; };
+const baseTag = DEMO ? '연습용 가상 참가자' : !HOST ? '보기 전용: 휴대폰은 따라오지 않습니다' : Store.test ? '시험 방' : '';
+tag(baseTag); let flashId; const flash = (s, ms) => { clearTimeout(flashId); tag(s); flashId = setTimeout(() => tag(baseTag), ms); };
+let lost, off = false; Store.onConn = ok => { clearTimeout(lost); if (!ok) lost = setTimeout(() => { off = true; tag('인터넷 연결을 확인해 주세요'); }, 4000); else if (off){ off = false; tag(baseTag); } };
+const later = f => { let p = false; return () => { if (p) return; p = true; setTimeout(() => { p = false; f(); }, 250); }; }, rPeople = later(drawPeople), rBank = later(drawBank), rWish = later(drawWish);
+if (DEMO) window.gl3 = gl;
+setTimeout(() => gl.warm(), 2500);      // 첫 전환이 끊기지 않게 미리 준비
+drawPeople(); show();
+function resume(s){ saved = null; i = Math.max(0, SEQ.indexOf(s.k)); step = Math.min(last(key()), s.s | 0); show(); }
+Store.init().then(() => {
+  let first = true;
+  Store.on('state', s => {
+    if (!first) return; first = false; ready = true; rid = s?.r || 'r' + Date.now().toString(36);
+    // 새로 열면 항상 표지부터. 강의 중 새로고침(10분 안)만 하던 장면으로 돌아감
+    const again = !DEMO && performance.getEntriesByType('navigation')[0]?.type === 'reload', recent = s && s.at && Store.now() - s.at < 6e5;
+    if (HOST && s && s.i > 0 && i === 0){ if (again && recent) resume(s); else { saved = s; flash('하던 장면부터 이어 가려면 C', 8000); if (recent) return; } }      // 다른 창에서 강의 중일 수 있으니 첫 조작 전에는 폰을 바꾸지 않음
+    push();
+  });
+  Store.on('p', v => { people = v || {}; rPeople(); });
+  Store.on('b', v => { bank = v || {}; rBank(); });
+  Store.on('hide', v => { hid = v || {}; rWish(); });
+  Store.on('w', v => { wish = v || {}; rWish(); }); if (DEMO) bots();
+}).catch(() => tag('실시간 연결에 실패했습니다. 인터넷 확인 후 새로고침해 주세요'));
+
+// ---------- 연습용 가상 참가자 ----------
+function bots(){
+  const pool = ['blue','blue','blue','blue','green','green','green','orange','orange','pink','pink','red','red','red','yellow','yellow','magenta','purple','navy'], pick = a => a[Math.floor(Math.random() * a.length)], all = [...Array(70)].map((_, k) => ({ id:'bot' + k, c:pick(pool) })), n = { b:0, p:0, w:0 };
+  const put = { b:o => { let m = 0; BANK.forEach((b, k) => { if (Math.random() < (b[1] < 0 ? .56 : .42)) m |= 1 << k; }); Store.set('b/' + o.id, m || 4); }, p:o => Store.set('p/' + o.id, { c:o.c }), w:o => Store.set('w/' + o.id, { c:o.c, t:pick(WANT[o.c]) }) };
+  const fill = (q, from, ms) => setInterval(() => { if (i < from || n[q] > 69) return; do put[q](all[n[q]++]); while (i > from && n[q] < 70); }, ms);
+  fill('b', at('bank'), 130); fill('p', at('check'), 130); fill('w', at('tree'), 420);
+}
