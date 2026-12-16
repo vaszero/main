@@ -1,6 +1,6 @@
 // 파일 없이 브라우저가 직접 연주하는 소리. 첫 키 입력이나 클릭 뒤에 켜집니다.
 let ac, out;
-export function unlock(){ if (!ac){ ac = new AudioContext(); out = ac.createDynamicsCompressor(); out.connect(ac.destination); } if (ac.state === 'suspended') ac.resume(); begin(); }
+export function unlock(){ if (!ac){ ac = new AudioContext(); out = ac.createDynamicsCompressor(); out.connect(ac.destination); } if (ac.state === 'suspended') ac.resume(); decode(); begin(); }
 const hz = n => 440 * Math.pow(2, (n - 69) / 12);
 function tone(n, at, len, vol, type = 'triangle', dest = out, attack = .01){
   const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = hz(n);
@@ -8,9 +8,13 @@ function tone(n, at, len, vol, type = 'triangle', dest = out, attack = .01){
 }
 let stopFn = null;
 export function stop(){ stopFn?.(); stopFn = null; }
-// 호흡 음악: 느리게 겹치는 화음
+// 호흡 음악: 받은 명상 음악(tex/breath.mp3). 못 불러왔으면 아래의 화음으로 대신함
+let raw = null, med = null; fetch('tex/breath.mp3').then(r => r.ok ? r.arrayBuffer() : null).then(b => { raw = b; decode(); }).catch(() => {});
+function decode(){ if (ac && raw){ const b = raw; raw = null; ac.decodeAudioData(b).then(d => { med = d; }, () => {}); } }
 export function calm(sec){
   if (!ac) return; stop();
+  if (med){ const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime; s.buffer = med; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 1); s.connect(g).connect(ac.destination); s.start(t);
+    stopFn = () => { const n = ac.currentTime; g.gain.cancelScheduledValues(n); g.gain.setTargetAtTime(0, n, .6); s.stop(n + 4); }; return; }
   const g = ac.createGain(), f = ac.createBiquadFilter(), t = ac.currentTime + .05; f.type = 'lowpass'; f.frequency.value = 1100; g.connect(f).connect(out);
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 3); g.gain.setValueAtTime(1, t + sec - 4); g.gain.linearRampToValueAtTime(0, t + sec + 1);
   const ch = [[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,62]];
@@ -66,4 +70,4 @@ function begin(){
 }
 export function carol(mode){ want = mode; begin(); }
 export function toggle(){ mute = !mute; if (on) on.g.gain.setTargetAtTime(mute ? 0 : 1, ac.currentTime, .25); return mute; }      // M: 캐롤 끄고 켜기
-export const bus = () => ({ ac, out });
+export const bus = () => ({ ac, out, med });
