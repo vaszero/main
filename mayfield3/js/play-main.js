@@ -1,7 +1,7 @@
 // 폰 화면. 강사 화면이 넘어가면 따라 바뀝니다. 감정 통장 → 색 찾기 → 2027년의 나 → 결과지
-import { ORDER, COLORS, DEEP, WORDS, SEQ, at, BANK, WANT, PRAISE, spentOf, sums, spentSay, diagnose, pairSay } from './content.js?v=d1217m';
-import { Store, ROOM } from './store.js?v=d1217m';
-import { sheets, toPDF } from './sheet.js?v=d1217m';
+import { ORDER, COLORS, DEEP, WORDS, SEQ, at, BANK, WANT, PRAISE, spentOf, sums, spentSay, diagnose, pairSay } from './content.js?v=d1217n';
+import { Store, ROOM } from './store.js?v=d1217n';
+import { sheets, toPDF } from './sheet.js?v=d1217n';
 
 const $ = s => document.querySelector(s), app = $('#app'), KEY = 'mglow_' + ROOM;
 let me = {}; try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* 저장 불가 브라우저 */ }

@@ -1,8 +1,8 @@
 // 강사 화면. 조작 주소는 index.html?go=1217 (go가 없으면 보기 전용이라 폰에 영향을 주지 않음)
-import { ORDER, COLORS, DEEP, SEQ, at, BANK, spentOf, WANT } from './content.js?v=d1217m';
-import { Store, DEMO } from './store.js?v=d1217m';
-import { createStage } from './world.js?v=d1217m';
-import * as snd from './sound.js?v=d1217m';
+import { ORDER, COLORS, DEEP, SEQ, at, BANK, spentOf, WANT } from './content.js?v=d1217n';
+import { Store, DEMO } from './store.js?v=d1217n';
+import { createStage } from './world.js?v=d1217n';
+import * as snd from './sound.js?v=d1217n';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const HOST = DEMO || new URLSearchParams(location.search).get('go') === '1217';
@@ -142,6 +142,9 @@ addEventListener('keydown', async e => {
 function run(r){ rid = r || 'r' + Date.now().toString(36); firstWish = true; fin = false; Store.setRun(rid); }      // 회차 바꾸기. 새 회차는 0명부터, 전 기록은 그대로 남음
 function reset(){ run(); go(0); }
 stage.addEventListener('click', () => { snd.unlock(); next(); });
+// 화면 버튼. 포커스를 잡지 않아 누른 뒤에도 포인터와 키보드가 그대로 먹음
+$('#nav').addEventListener('mousedown', e => e.preventDefault());
+$('#nav').addEventListener('click', e => { e.stopPropagation(); const q = e.target.closest('button'); if (!q) return; snd.unlock(); q.id === 'bk' ? prev() : next(); });
 
 // ---------- 시작 ----------
 gl.onLost(bad => { if (!bad) show(); });
