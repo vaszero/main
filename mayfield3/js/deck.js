@@ -1,8 +1,8 @@
 // 강사 화면. 조작 주소는 index.html?go=1217 (go가 없으면 보기 전용이라 폰에 영향을 주지 않음)
-import { ORDER, COLORS, DEEP, SEQ, at, BANK, spentOf, WANT } from './content.js?v=d1217u';
-import { Store, DEMO } from './store.js?v=d1217u';
-import { createStage } from './world.js?v=d1217u';
-import * as snd from './sound.js?v=d1217u';
+import { ORDER, COLORS, DEEP, SEQ, at, BANK, spentOf, WANT } from './content.js?v=d1217z';
+import { Store, DEMO } from './store.js?v=d1217z';
+import { createStage } from './world.js?v=d1217z';
+import * as snd from './sound.js?v=d1217z';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const HOST = DEMO || new URLSearchParams(location.search).get('go') === '1217';
@@ -178,16 +178,17 @@ if (DEMO) window.gl3 = gl;
 if (DEMO || Store.test){ $$('.qr img').forEach(m => { m.src = m.src.replace('.svg', '_demo.svg'); }); }      // 연습용 QR은 시험 방으로
 setTimeout(() => { if (key() === 'cover') gl.warm(); }, 2500);      // 첫 전환이 끊기지 않게 미리 준비
 drawPeople(); show();
+window.up = 1; try { sessionStorage.removeItem('mgr'); } catch { /* 저장 불가 브라우저 */ }      // 무사히 켜짐
 function resume(s){ saved = null; run(s.r); i = Math.max(0, SEQ.indexOf(s.k)); step = Math.min(last(key()), s.s | 0); show(); }
 Store.init().then(() => {
   let first = true;
   Store.on('state', s => {
-    if (!first){ if (!HOST) Store.setRun(s?.r); return; } first = false; ready = true;
+    if (!first){ if (!HOST) Store.setRun(s?.r); return !HOST; } first = false; ready = true;
     // 주소를 열면 언제나 표지에서 새 회차로 시작. 강의 중 새로고침(10분 안)만 하던 장면과 답을 그대로 이어감
     const again = !DEMO && performance.getEntriesByType('navigation')[0]?.type === 'reload', recent = s && s.r && s.at && Store.now() - s.at < 6e5;
     if (!HOST){ if (s?.r) Store.setRun(s.r); return; }
-    if (again && recent && s.i > 0 && i === 0) resume(s); else { run(); if (!DEMO && recent && s.i > 0){ saved = s; flash('하던 강의를 이어 가려면 C', 8000); return; } }      // 첫 조작 전에는 폰을 바꾸지 않음
-    push();
+    if (again && recent && s.i > 0 && i === 0) resume(s); else { run(); if (!DEMO && recent && s.i > 0){ saved = s; flash('하던 강의를 이어 가려면 C', 8000); return false; } }      // 첫 조작 전에는 폰을 바꾸지 않음
+    push(); return false;      // 강사 화면은 장면을 보내기만 하므로 처음 한 번만 읽음
   });
   Store.on('p', v => { people = v || {}; rPeople(); });
   Store.on('b', v => { bank = v || {}; rBank(); });

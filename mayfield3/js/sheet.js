@@ -1,5 +1,5 @@
 // 나의 색 결과지: A4 두 장을 폰에서 직접 그림(서버로 보내지 않음). 문구는 정경 대표의 익산 결과지 기준
-import { COLORS, DEEP, READ, PRAISE, ADVICE, HEALX, pairSay, spentOf, spentSay } from './content.js?v=d1217u';
+import { COLORS, DEEP, READ, PRAISE, ADVICE, HEALX, pairSay, spentOf, spentSay } from './content.js?v=d1217z';
 const logo = new Image(); logo.src = 'img/logo_w.svg';
 const W = 1240, H = 1754, K = '#223b38', SF = '"Noto Serif KR"';
 function paper(){
@@ -8,7 +8,7 @@ function paper(){
   const P = (s, px, X, y, max, lh = 1.45, col = K, wt = 700) => { x.font = `${wt} ${px}px Pretendard, sans-serif`; x.fillStyle = col; let l = ''; s.split(' ').forEach(w => { const z = (l + ' ' + w).trim(); if (x.measureText(z).width > max && l){ x.fillText(l, X, y); y += px * lh; l = w; } else l = z; }); x.fillText(l, X, y); return y + px * lh; };
   const R = (X, y, a, b, r, col) => { x.fillStyle = col; x.beginPath(); if (x.roundRect) x.roundRect(X, y, a, b, r); else x.rect(X, y, a, b); x.fill(); };
   const win = (X, y, w, h, col) => { const a = p => { x.beginPath(); x.moveTo(X - p, y + h + p); x.lineTo(X - p, y + w / 2); x.arc(X + w / 2, y + w / 2, w / 2 + p, Math.PI, 0); x.lineTo(X + w + p, y + h + p); x.closePath(); }; const g = x.createRadialGradient(X + w / 2, y + h / 2, 30, X + w / 2, y + h / 2, 420); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)'); x.globalAlpha = .4; x.fillStyle = g; x.fillRect(X - 400, 0, W - X + 400, 520); x.globalAlpha = 1; a(16); x.fillStyle = '#c9a468'; x.fill(); a(0); x.fillStyle = col; x.fill(); x.fillStyle = '#c9a468'; x.fillRect(X + w / 2 - 5, y, 10, h); x.fillRect(X, y + h * .44, w, 10); };
-  const foot = n => { x.fillStyle = '#2f4d4a'; x.fillRect(0, H - 110, W, 110); T('2026. 12. 17. 메이필드데이, 강사 정경', 30, 80, H - 62, '#fff', 800); T('검사나 진단이 아니라 나를 들여다보는 질문입니다', 26, 80, H - 24, '#fff', 700, 760); T(`${n} / 2`, 32, 860, H - 44, '#f4d097', 900); if (logo.naturalWidth) x.drawImage(logo, 960, H - 88, 200, 200 * logo.naturalHeight / logo.naturalWidth); };
+  const foot = n => { x.fillStyle = '#2f4d4a'; x.fillRect(0, H - 110, W, 110); T('2026. 12. 17. 메이필드데이, 온티어 기업교육연구소 소장 정경', 30, 80, H - 62, '#fff', 800); T('검사나 진단이 아니라 나를 들여다보는 질문입니다', 26, 80, H - 24, '#fff', 700, 760); T(`${n} / 2`, 32, 860, H - 44, '#f4d097', 900); if (logo.naturalWidth) x.drawImage(logo, 960, H - 88, 200, 200 * logo.naturalHeight / logo.naturalWidth); };
   return { cv, x, T, P, R, win, foot };
 }
 export async function sheets(me){

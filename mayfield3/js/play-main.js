@@ -1,7 +1,7 @@
 // 폰 화면. 강사 화면이 넘어가면 따라 바뀝니다. 감정 통장 → 색 찾기 → 2027년의 나 → 결과지
-import { ORDER, COLORS, DEEP, WORDS, SEQ, at, BANK, WANT, PRAISE, spentOf, sums, spentSay, diagnose, pairSay } from './content.js?v=d1217u';
-import { Store, ROOM } from './store.js?v=d1217u';
-import { sheets, toPDF } from './sheet.js?v=d1217u';
+import { ORDER, COLORS, DEEP, WORDS, SEQ, at, BANK, WANT, PRAISE, spentOf, sums, spentSay, diagnose, pairSay } from './content.js?v=d1217z';
+import { Store, ROOM } from './store.js?v=d1217z';
+import { sheets, toPDF } from './sheet.js?v=d1217z';
 
 const $ = s => document.querySelector(s), app = $('#app'), KEY = 'mglow_' + ROOM;
 let me = {}; try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* 저장 불가 브라우저 */ }
@@ -116,6 +116,7 @@ function render(){
   const keepRedo = (redo === 'bank' && name === 'bankDone') || (redo === 'color' && (name === 'result' || name === 'rest')) || (redo === 'wish' && name === 'wishDone');      // 다시 고르는 중이면 그대로 둠
   if (name === shown || keepRedo) return; shown = name; redo = ''; VIEW[name]();
 }
+window.up = 1; try { sessionStorage.removeItem('mgr'); } catch { /* 저장 불가 브라우저 */ }      // 무사히 켜짐
 let timer; Store.onConn = ok => { clearTimeout(timer); if (ok) $('#off').style.display = 'none'; else timer = setTimeout(() => { $('#off').style.display = 'block'; }, 3000); };
 Store.init().then(() => Store.on('state', s => {
   if (s?.r){ if (tabRun && tabRun !== s.r){ FLOOR = null; first.pin = false; } tabRun = s.r; try { history.replaceState({ seen:1, r:s.r }, ''); } catch { /* 저장 못 해도 진행 */ } }      // 지난 강의 때 열어 둔 창은 새 강의를 처음부터 따라감
